@@ -83,6 +83,16 @@ export function BpjsNavbar() {
             WCAG 2.1 AA
           </span>
 
+          {/* BPJS Studio Visual Builder CTA */}
+          <a
+            href="/builder"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#009b4d] to-[#00803f] hover:brightness-110 text-white text-xs font-bold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
+            title="Buka BPJS Visual Studio Drag & Drop Editor Layar Penuh"
+          >
+            <span>BPJS Studio</span>
+            <span className="text-white/80 font-normal">⚡</span>
+          </a>
+
           {/* Primary CTA: Situs Dokumentasi Statis */}
           <a
             href="/docs/index.html"
@@ -131,6 +141,14 @@ export function BpjsNavbar() {
                 <span className="text-slate-400 text-xs">→</span>
               </a>
             ))}
+            <a
+              href="/builder"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2 rounded-xl text-sm font-bold text-[#009b4d] bg-emerald-50 hover:bg-emerald-100 flex items-center justify-between transition"
+            >
+              <span>⚡ BPJS Visual Studio (Drag & Drop)</span>
+              <span className="text-[#009b4d] text-xs">↗</span>
+            </a>
           </div>
 
           <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">

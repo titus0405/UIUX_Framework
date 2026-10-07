@@ -1,0 +1,2365 @@
+import React from "react";
+import { type Config, DropZone } from "@measured/puck";
+
+// ============================================================================
+// KOMPONEN BPJS KESEHATAN — KONFIGURASI PUCK VISUAL EDITOR (PRD §3 & §4)
+// Total: 46 Komponen Resmi BEM BPJS Kesehatan + Kontainer Tata Letak
+// ============================================================================
+
+export type BpjsPuckProps = {
+  // --- TATA LETAK & STRUKTUR ---
+  Container: {
+    maxWidth: "1280px" | "1024px" | "768px" | "100%";
+    padding: "sm" | "md" | "lg";
+    background: "surface" | "muted" | "transparent";
+  };
+  Grid2Col: {
+    gap: "sm" | "md" | "lg";
+    ratio: "1:1" | "1:2" | "2:1";
+  };
+  Card: {
+    title: string;
+    subtitle?: string;
+    bordered: boolean;
+    shadow: "none" | "sm" | "md";
+  };
+  SectionHeading: {
+    badge: string;
+    title: string;
+    description: string;
+  };
+  Divider: {
+    spacing: "sm" | "md" | "lg";
+  };
+
+  // --- 1. AKSI & NAVIGASI (11 Komponen - PRD §3.1) ---
+  Button: {
+    label: string;
+    variant: "primary" | "secondary" | "outline" | "danger" | "success";
+    size: "normal" | "compact" | "large";
+    fullWidth: boolean;
+  };
+  IconButton: {
+    icon: "search" | "bell" | "settings" | "user" | "download" | "printer" | "arrow-left" | "x";
+    label: string;
+    variant: "primary" | "secondary" | "outline" | "ghost";
+    title: string;
+  };
+  ButtonGroup: {
+    primaryText: string;
+    secondaryText: string;
+    dangerText: string;
+  };
+  Link: {
+    text: string;
+    url: string;
+  };
+  Breadcrumb: {
+    homeText: string;
+    sectionText: string;
+    currentText: string;
+  };
+  Pagination: {
+    currentPage: number;
+    totalPages: number;
+  };
+  Tabs: {
+    tab1: string;
+    tab2: string;
+    tab3: string;
+    activeTab: "1" | "2" | "3";
+  };
+  Stepper: {
+    step1: string;
+    step2: string;
+    step3: string;
+    currentStep: "1" | "2" | "3";
+  };
+  SidebarMenu: {
+    brandTitle: string;
+    item1: string;
+    item2: string;
+    item3: string;
+    item4: string;
+    activeItem: "1" | "2" | "3" | "4";
+  };
+  AppBar: {
+    title: string;
+    subTitle: string;
+    userName: string;
+    showSearch: boolean;
+  };
+  DropdownMenu: {
+    triggerLabel: string;
+    item1: string;
+    item2: string;
+    item3: string;
+  };
+
+  // --- 2. FORMULIR & MASUKAN (16 Komponen - PRD §3.2) ---
+  TextField: {
+    label: string;
+    placeholder: string;
+    helperText: string;
+    required: boolean;
+    hasError: boolean;
+    errorMessage: string;
+  };
+  Textarea: {
+    label: string;
+    placeholder: string;
+    rows: number;
+    helperText: string;
+  };
+  Select: {
+    label: string;
+    option1: string;
+    option2: string;
+    option3: string;
+    required: boolean;
+  };
+  MultiSelect: {
+    label: string;
+    tag1: string;
+    tag2: string;
+    tag3: string;
+    helperText: string;
+  };
+  Combobox: {
+    label: string;
+    placeholder: string;
+    helperText: string;
+  };
+  Checkbox: {
+    label: string;
+    checked: boolean;
+    helperText: string;
+  };
+  RadioGroup: {
+    label: string;
+    option1: string;
+    option2: string;
+    selected: "1" | "2";
+  };
+  Switch: {
+    label: string;
+    checked: boolean;
+    description: string;
+  };
+  DatePicker: {
+    label: string;
+    placeholder: string;
+    helperText: string;
+    required: boolean;
+  };
+  DateTimePicker: {
+    label: string;
+    helperText: string;
+    required: boolean;
+  };
+  DatePickerRange: {
+    labelAwal: string;
+    labelAkhir: string;
+    helperText: string;
+  };
+  TimePicker: {
+    label: string;
+    placeholder: string;
+    helperText: string;
+  };
+  FileUpload: {
+    label: string;
+    hint: string;
+    accept: string;
+  };
+  SearchField: {
+    placeholder: string;
+    buttonLabel: string;
+  };
+  FormLayout: {
+    title: string;
+    description: string;
+    columns: "1" | "2";
+  };
+  ValidationMessage: {
+    message: string;
+    type: "error" | "success" | "warning";
+  };
+
+  // --- 3. PENYAJIAN DATA (14 Komponen - PRD §3.3) ---
+  Table: {
+    title: string;
+    col1: string;
+    col2: string;
+    col3: string;
+    col4: string;
+  };
+  StatCard: {
+    title: string;
+    value: string;
+    trendText: string;
+    trendType: "positive" | "neutral" | "negative";
+    theme: "green" | "navy" | "blue";
+  };
+  List: {
+    title: string;
+    item1: string;
+    item2: string;
+    item3: string;
+    item4: string;
+    numbered: boolean;
+  };
+  Badge: {
+    text: string;
+    status: "success" | "warning" | "danger" | "info" | "neutral";
+  };
+  Avatar: {
+    name: string;
+    role: string;
+    status: "online" | "offline" | "busy";
+    size: "sm" | "md" | "lg";
+  };
+  Tooltip: {
+    text: string;
+    tooltipText: string;
+    position: "top" | "bottom";
+  };
+  Popover: {
+    buttonText: string;
+    title: string;
+    content: string;
+  };
+  Accordion: {
+    title1: string;
+    content1: string;
+    title2: string;
+    content2: string;
+  };
+  Timeline: {
+    step1: string;
+    desc1: string;
+    step2: string;
+    desc2: string;
+    step3: string;
+    desc3: string;
+  };
+  EmptyState: {
+    title: string;
+    description: string;
+    actionText: string;
+  };
+  SkeletonLoader: {
+    type: "card" | "table" | "text";
+  };
+  ProgressBar: {
+    label: string;
+    percentage: number;
+  };
+  Spinner: {
+    label: string;
+    size: "sm" | "md" | "lg";
+  };
+
+  // --- 4. UMPAN BALIK & NOTIFIKASI (5 Komponen - PRD §3.4) ---
+  Alert: {
+    title: string;
+    message: string;
+    type: "info" | "success" | "warning" | "danger";
+  };
+  Toast: {
+    message: string;
+    type: "success" | "info" | "warning" | "error";
+  };
+  ModalDialog: {
+    title: string;
+    message: string;
+    confirmText: string;
+    cancelText: string;
+  };
+  Drawer: {
+    title: string;
+    description: string;
+    openSide: "right" | "left";
+  };
+  Banner: {
+    text: string;
+    ctaText: string;
+    type: "info" | "success";
+  };
+};
+
+// ============================================================================
+// CONFIGURATION PUCK EDITOR
+// ============================================================================
+
+export const bpjsPuckConfig: Config<BpjsPuckProps> = {
+  categories: {
+    "tata-letak": {
+      title: "Tata Letak & Kontainer",
+      components: ["Container", "Grid2Col", "SectionHeading", "Divider"],
+    },
+    "aksi-navigasi": {
+      title: "Aksi & Navigasi (PRD §3.1 • 11 Komponen)",
+      components: [
+        "Button",
+        "IconButton",
+        "ButtonGroup",
+        "Link",
+        "Breadcrumb",
+        "Pagination",
+        "Tabs",
+        "Stepper",
+        "SidebarMenu",
+        "AppBar",
+        "DropdownMenu",
+      ],
+    },
+    "formulir": {
+      title: "Formulir & Masukan (PRD §3.2 • 16 Komponen)",
+      components: [
+        "TextField",
+        "Textarea",
+        "Select",
+        "MultiSelect",
+        "Combobox",
+        "Checkbox",
+        "RadioGroup",
+        "Switch",
+        "DatePicker",
+        "DateTimePicker",
+        "DatePickerRange",
+        "TimePicker",
+        "FileUpload",
+        "SearchField",
+        "FormLayout",
+        "ValidationMessage",
+      ],
+    },
+    "data": {
+      title: "Penyajian Data (PRD §3.3 • 14 Komponen)",
+      components: [
+        "Table",
+        "StatCard",
+        "Card",
+        "List",
+        "Badge",
+        "Avatar",
+        "Tooltip",
+        "Popover",
+        "Accordion",
+        "Timeline",
+        "EmptyState",
+        "SkeletonLoader",
+        "ProgressBar",
+        "Spinner",
+      ],
+    },
+    "feedback": {
+      title: "Umpan Balik & Notifikasi (PRD §3.4 • 5 Komponen)",
+      components: ["Alert", "Toast", "ModalDialog", "Drawer", "Banner"],
+    },
+  },
+
+  root: {
+    render: ({ children }) => (
+      <div className="bpjs-canvas font-sans antialiased bg-slate-50 min-h-screen text-slate-800 p-4 sm:p-6">
+        <link rel="stylesheet" href="/dist/bpjs.css" />
+        <div className="space-y-4 max-w-7xl mx-auto">{children}</div>
+      </div>
+    ),
+  },
+
+  components: {
+    // ------------------------------------------------------------------------
+    // TATA LETAK & STRUKTUR
+    // ------------------------------------------------------------------------
+    Container: {
+      label: "Container (Wadah Tata Letak)",
+      fields: {
+        maxWidth: {
+          type: "select",
+          label: "Lebar Maksimum",
+          options: [
+            { label: "Lebar Penuh (100%)", value: "100%" },
+            { label: "Besar (1280px)", value: "1280px" },
+            { label: "Sedang (1024px)", value: "1024px" },
+            { label: "Ringkas (768px)", value: "768px" },
+          ],
+        },
+        padding: {
+          type: "select",
+          label: "Jarak Dalam (Padding)",
+          options: [
+            { label: "Ringkas (16px)", value: "sm" },
+            { label: "Standar (24px)", value: "md" },
+            { label: "Lebar (40px)", value: "lg" },
+          ],
+        },
+        background: {
+          type: "select",
+          label: "Warna Latar",
+          options: [
+            { label: "Putih Bersih (Surface)", value: "surface" },
+            { label: "Abu Terang (Muted)", value: "muted" },
+            { label: "Transparan", value: "transparent" },
+          ],
+        },
+      },
+      defaultProps: {
+        maxWidth: "1280px",
+        padding: "md",
+        background: "surface",
+      },
+      render: ({ maxWidth, padding, background }) => {
+        const pClass = padding === "sm" ? "p-4" : padding === "lg" ? "p-8 sm:p-10" : "p-6";
+        const bgClass =
+          background === "surface"
+            ? "bg-white shadow-xs border border-slate-200/90"
+            : background === "muted"
+            ? "bg-slate-100/80 border border-slate-200"
+            : "bg-transparent";
+
+        return (
+          <div
+            className={`bpjs-container mx-auto rounded-3xl transition-all ${pClass} ${bgClass}`}
+            style={{ maxWidth }}
+          >
+            <DropZone zone="container-content" />
+          </div>
+        );
+      },
+    },
+
+    Grid2Col: {
+      label: "Grid 2 Kolom Seimbang",
+      fields: {
+        ratio: {
+          type: "select",
+          label: "Rasio Kolom",
+          options: [
+            { label: "1 : 1 (50% / 50%)", value: "1:1" },
+            { label: "1 : 2 (33% / 66%)", value: "1:2" },
+            { label: "2 : 1 (66% / 33%)", value: "2:1" },
+          ],
+        },
+        gap: {
+          type: "select",
+          label: "Jarak Antar Kolom",
+          options: [
+            { label: "Kecil (16px)", value: "sm" },
+            { label: "Standar (24px)", value: "md" },
+            { label: "Besar (32px)", value: "lg" },
+          ],
+        },
+      },
+      defaultProps: {
+        ratio: "1:1",
+        gap: "md",
+      },
+      render: ({ ratio, gap }) => {
+        const gapClass = gap === "sm" ? "gap-4" : gap === "lg" ? "gap-8" : "gap-6";
+        const gridCols =
+          ratio === "1:2"
+            ? "grid-cols-1 lg:grid-cols-3"
+            : ratio === "2:1"
+            ? "grid-cols-1 lg:grid-cols-3"
+            : "grid-cols-1 md:grid-cols-2";
+
+        const leftSpan = ratio === "2:1" ? "lg:col-span-2" : "lg:col-span-1";
+        const rightSpan = ratio === "1:2" ? "lg:col-span-2" : "lg:col-span-1";
+
+        return (
+          <div className={`grid ${gridCols} ${gapClass} w-full`}>
+            <div className={`${leftSpan} min-h-[90px] rounded-2xl border-2 border-dashed border-slate-200/90 p-2.5`}>
+              <DropZone zone="col-left" />
+            </div>
+            <div className={`${rightSpan} min-h-[90px] rounded-2xl border-2 border-dashed border-slate-200/90 p-2.5`}>
+              <DropZone zone="col-right" />
+            </div>
+          </div>
+        );
+      },
+    },
+
+    Card: {
+      label: "Card (Kartu Korporat)",
+      fields: {
+        title: { type: "text", label: "Judul Kartu" },
+        subtitle: { type: "text", label: "Subjudul" },
+        bordered: {
+          type: "select",
+          label: "Tampilkan Garis Tepi",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+        shadow: {
+          type: "select",
+          label: "Bayangan (Shadow)",
+          options: [
+            { label: "Ringan", value: "sm" },
+            { label: "Menengah", value: "md" },
+            { label: "Tanpa Bayangan", value: "none" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Informasi Kartu",
+        subtitle: "Ringkasan informasi layanan BPJS",
+        bordered: true,
+        shadow: "sm",
+      },
+      render: ({ title, subtitle, bordered, shadow }) => {
+        const borderClass = bordered ? "border border-slate-200" : "border-0";
+        const shadowClass =
+          shadow === "md"
+            ? "shadow-md"
+            : shadow === "sm"
+            ? "shadow-xs"
+            : "shadow-none";
+
+        return (
+          <article className={`bpjs-card bg-white rounded-2xl p-5 sm:p-6 transition ${borderClass} ${shadowClass}`}>
+            {(title || subtitle) && (
+              <header className="mb-4 pb-3 border-b border-slate-100">
+                {title && <h3 className="bpjs-card__title text-base font-bold text-[#003366]">{title}</h3>}
+                {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+              </header>
+            )}
+            <div className="bpjs-card__body">
+              <DropZone zone="card-body" />
+            </div>
+          </article>
+        );
+      },
+    },
+
+    SectionHeading: {
+      label: "Section Heading (Judul Bagian)",
+      fields: {
+        badge: { type: "text", label: "Teks Lencana Kecil" },
+        title: { type: "text", label: "Judul Utama" },
+        description: { type: "textarea", label: "Deskripsi Penjelas" },
+      },
+      defaultProps: {
+        badge: "Spesifikasi BPJS",
+        title: "Judul Bagian Halaman",
+        description: "Deskripsi penjelas alur dan tata letak dokumen resmi BPJS Kesehatan.",
+      },
+      render: ({ badge, title, description }) => (
+        <div className="space-y-2 py-2">
+          {badge && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-emerald-50 text-[#009b4d] border border-emerald-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#009b4d]" />
+              {badge}
+            </span>
+          )}
+          {title && <h2 className="text-2xl sm:text-3xl font-extrabold text-[#003366] tracking-tight">{title}</h2>}
+          {description && <p className="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed">{description}</p>}
+        </div>
+      ),
+    },
+
+    Divider: {
+      label: "Pemisah Horisontal (Divider)",
+      fields: {
+        spacing: {
+          type: "select",
+          label: "Jarak",
+          options: [
+            { label: "Rapat (12px)", value: "sm" },
+            { label: "Normal (24px)", value: "md" },
+            { label: "Lebar (40px)", value: "lg" },
+          ],
+        },
+      },
+      defaultProps: {
+        spacing: "md",
+      },
+      render: ({ spacing }) => {
+        const myClass = spacing === "sm" ? "my-3" : spacing === "lg" ? "my-10" : "my-6";
+        return <hr className={`border-t border-slate-200 ${myClass}`} />;
+      },
+    },
+
+    // ------------------------------------------------------------------------
+    // 1. AKSI & NAVIGASI (11 KOMPONEN)
+    // ------------------------------------------------------------------------
+    Button: {
+      label: "Button (Tombol Aksi)",
+      fields: {
+        label: { type: "text", label: "Teks Tombol" },
+        variant: {
+          type: "select",
+          label: "Varian Tombol",
+          options: [
+            { label: "Utama (Hijau BPJS)", value: "primary" },
+            { label: "Sekunder (Biru Navy)", value: "secondary" },
+            { label: "Outline (Garis Tepi)", value: "outline" },
+            { label: "Bahaya / Hapus (Merah)", value: "danger" },
+            { label: "Sukses (Emerald)", value: "success" },
+          ],
+        },
+        size: {
+          type: "select",
+          label: "Ukuran",
+          options: [
+            { label: "Standar (Normal)", value: "normal" },
+            { label: "Ringkas (Compact)", value: "compact" },
+            { label: "Besar (Large)", value: "large" },
+          ],
+        },
+        fullWidth: {
+          type: "select",
+          label: "Lebar Penuh (100%)",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Simpan Data",
+        variant: "primary",
+        size: "normal",
+        fullWidth: false,
+      },
+      render: ({ label, variant, size, fullWidth }) => {
+        let varClass = "bg-[#009b4d] hover:bg-[#00803f] text-white";
+        if (variant === "secondary") varClass = "bg-[#003366] hover:bg-[#002244] text-white";
+        if (variant === "outline") varClass = "bg-white border-2 border-[#009b4d] text-[#009b4d] hover:bg-emerald-50";
+        if (variant === "danger") varClass = "bg-rose-600 hover:bg-rose-700 text-white";
+        if (variant === "success") varClass = "bg-emerald-600 hover:bg-emerald-700 text-white";
+
+        const sizeClass =
+          size === "compact"
+            ? "px-3 py-1.5 text-xs"
+            : size === "large"
+            ? "px-6 py-3.5 text-base"
+            : "px-4 py-2.5 text-sm";
+
+        return (
+          <button
+            type="button"
+            className={`bpjs-button font-bold rounded-xl transition duration-200 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 ${varClass} ${sizeClass} ${
+              fullWidth ? "w-full" : "inline-flex items-center justify-center gap-2"
+            }`}
+          >
+            {label}
+          </button>
+        );
+      },
+    },
+
+    IconButton: {
+      label: "Icon Button (Tombol Ikon)",
+      fields: {
+        icon: {
+          type: "select",
+          label: "Ikon",
+          options: [
+            { label: "Pencarian (Search)", value: "search" },
+            { label: "Notifikasi (Bell)", value: "bell" },
+            { label: "Pengaturan (Settings)", value: "settings" },
+            { label: "Profil (User)", value: "user" },
+            { label: "Unduh (Download)", value: "download" },
+            { label: "Cetak (Printer)", value: "printer" },
+            { label: "Kembali (Arrow Left)", value: "arrow-left" },
+            { label: "Tutup (X)", value: "x" },
+          ],
+        },
+        label: { type: "text", label: "Teks Label (Opsional)" },
+        variant: {
+          type: "select",
+          label: "Varian",
+          options: [
+            { label: "Outline", value: "outline" },
+            { label: "Primary (Hijau)", value: "primary" },
+            { label: "Secondary (Navy)", value: "secondary" },
+            { label: "Ghost / Bersih", value: "ghost" },
+          ],
+        },
+        title: { type: "text", label: "Aria Tooltip Title" },
+      },
+      defaultProps: {
+        icon: "search",
+        label: "",
+        variant: "outline",
+        title: "Tombol Aksi Ikon",
+      },
+      render: ({ icon, label, variant, title }) => {
+        const iconSymbol: Record<string, string> = {
+          search: "🔍",
+          bell: "🔔",
+          settings: "⚙️",
+          user: "👤",
+          download: "📥",
+          printer: "🖨️",
+          "arrow-left": "←",
+          x: "✕",
+        };
+
+        const vClass =
+          variant === "primary"
+            ? "bg-[#009b4d] text-white hover:bg-[#00803f]"
+            : variant === "secondary"
+            ? "bg-[#003366] text-white hover:bg-[#002244]"
+            : variant === "ghost"
+            ? "bg-transparent text-slate-700 hover:bg-slate-100"
+            : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50";
+
+        return (
+          <button
+            type="button"
+            className={`bpjs-icon-button inline-flex items-center justify-center gap-1.5 p-2 rounded-xl text-xs font-bold transition ${vClass}`}
+            title={title}
+            aria-label={title}
+          >
+            <span>{iconSymbol[icon] || "•"}</span>
+            {label && <span>{label}</span>}
+          </button>
+        );
+      },
+    },
+
+    ButtonGroup: {
+      label: "Button Group (Grup Tombol)",
+      fields: {
+        primaryText: { type: "text", label: "Tombol Utama" },
+        secondaryText: { type: "text", label: "Tombol Sekunder" },
+        dangerText: { type: "text", label: "Tombol Ketiga (Batal/Hapus)" },
+      },
+      defaultProps: {
+        primaryText: "Simpan Data",
+        secondaryText: "Pratinjau",
+        dangerText: "Batal",
+      },
+      render: ({ primaryText, secondaryText, dangerText }) => (
+        <div className="bpjs-button-group flex flex-wrap items-center gap-2">
+          {primaryText && (
+            <button className="bpjs-button px-4 py-2 rounded-xl text-xs font-bold bg-[#009b4d] hover:bg-[#00803f] text-white transition">
+              {primaryText}
+            </button>
+          )}
+          {secondaryText && (
+            <button className="bpjs-button bpjs-button--outline px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              {secondaryText}
+            </button>
+          )}
+          {dangerText && (
+            <button className="bpjs-button bpjs-button--danger px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
+              {dangerText}
+            </button>
+          )}
+        </div>
+      ),
+    },
+
+    Link: {
+      label: "Link (Tautan Korporat)",
+      fields: {
+        text: { type: "text", label: "Teks Tautan" },
+        url: { type: "text", label: "URL Tujuan" },
+      },
+      defaultProps: {
+        text: "Pelajari Ketentuan BPJS Kesehatan →",
+        url: "#",
+      },
+      render: ({ text, url }) => (
+        <a
+          href={url}
+          className="bpjs-link text-xs font-bold text-[#0078c8] hover:text-[#0055a4] underline decoration-2 underline-offset-4 transition inline-flex items-center gap-1"
+        >
+          {text}
+        </a>
+      ),
+    },
+
+    Breadcrumb: {
+      label: "Breadcrumb (Navigasi Reremah)",
+      fields: {
+        homeText: { type: "text", label: "Induk 1" },
+        sectionText: { type: "text", label: "Induk 2" },
+        currentText: { type: "text", label: "Halaman Aktif" },
+      },
+      defaultProps: {
+        homeText: "Beranda",
+        sectionText: "Kepesertaan",
+        currentText: "Detail Data Peserta",
+      },
+      render: ({ homeText, sectionText, currentText }) => (
+        <nav aria-label="Breadcrumb" className="py-1">
+          <ol className="bpjs-breadcrumb flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+            <li>
+              <a href="#" className="hover:text-[#009b4d] transition">{homeText}</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a href="#" className="hover:text-[#009b4d] transition">{sectionText}</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-bold text-[#003366]">
+              {currentText}
+            </li>
+          </ol>
+        </nav>
+      ),
+    },
+
+    Pagination: {
+      label: "Pagination (Paginasi Tabel)",
+      fields: {
+        currentPage: { type: "number", label: "Halaman Aktif" },
+        totalPages: { type: "number", label: "Total Halaman" },
+      },
+      defaultProps: {
+        currentPage: 1,
+        totalPages: 5,
+      },
+      render: ({ currentPage, totalPages }) => (
+        <nav className="bpjs-pagination flex items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div className="text-xs text-slate-500">
+            Halaman <span className="font-bold text-slate-800">{currentPage}</span> dari{" "}
+            <span className="font-bold text-slate-800">{totalPages}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">«</button>
+            <button className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#009b4d] text-white">1</button>
+            <button className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">2</button>
+            <button className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">3</button>
+            <button className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">»</button>
+          </div>
+        </nav>
+      ),
+    },
+
+    Tabs: {
+      label: "Tabs (Tabulasi Panel)",
+      fields: {
+        tab1: { type: "text", label: "Label Tab 1" },
+        tab2: { type: "text", label: "Label Tab 2" },
+        tab3: { type: "text", label: "Label Tab 3" },
+        activeTab: {
+          type: "select",
+          label: "Tab Aktif",
+          options: [
+            { label: "Tab 1", value: "1" },
+            { label: "Tab 2", value: "2" },
+            { label: "Tab 3", value: "3" },
+          ],
+        },
+      },
+      defaultProps: {
+        tab1: "Data Identitas",
+        tab2: "Riwayat Pelayanan",
+        tab3: "Tagihan Iuran",
+        activeTab: "1",
+      },
+      render: ({ tab1, tab2, tab3, activeTab }) => (
+        <div className="bpjs-tabs border-b border-slate-200 flex gap-2">
+          {[
+            { id: "1", label: tab1 },
+            { id: "2", label: tab2 },
+            { id: "3", label: tab3 },
+          ].map((t) => (
+            <button
+              key={t.id}
+              className={`px-4 py-2.5 text-xs font-bold border-b-2 transition ${
+                activeTab === t.id
+                  ? "border-[#009b4d] text-[#009b4d]"
+                  : "border-transparent text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      ),
+    },
+
+    Stepper: {
+      label: "Stepper (Indikator Langkah)",
+      fields: {
+        step1: { type: "text", label: "Langkah 1" },
+        step2: { type: "text", label: "Langkah 2" },
+        step3: { type: "text", label: "Langkah 3" },
+        currentStep: {
+          type: "select",
+          label: "Langkah Aktif",
+          options: [
+            { label: "Langkah 1", value: "1" },
+            { label: "Langkah 2", value: "2" },
+            { label: "Langkah 3", value: "3" },
+          ],
+        },
+      },
+      defaultProps: {
+        step1: "Data Peserta",
+        step2: "Pilihan Faskes",
+        step3: "Konfirmasi",
+        currentStep: "2",
+      },
+      render: ({ step1, step2, step3, currentStep }) => {
+        const steps = [
+          { num: "1", label: step1 },
+          { num: "2", label: step2 },
+          { num: "3", label: step3 },
+        ];
+        const cur = parseInt(currentStep, 10);
+
+        return (
+          <div className="bpjs-stepper flex items-center justify-between w-full py-2 px-3 bg-white rounded-2xl border border-slate-200">
+            {steps.map((st, i) => {
+              const num = parseInt(st.num, 10);
+              const isCompleted = num < cur;
+              const isActive = num === cur;
+
+              return (
+                <React.Fragment key={st.num}>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
+                        isCompleted
+                          ? "bg-emerald-100 text-[#009b4d]"
+                          : isActive
+                          ? "bg-[#009b4d] text-white shadow-xs"
+                          : "bg-slate-100 text-slate-500"
+                      }`}
+                    >
+                      {isCompleted ? "✓" : st.num}
+                    </span>
+                    <span
+                      className={`text-xs ${
+                        isActive ? "font-bold text-[#003366]" : "text-slate-500 font-medium"
+                      }`}
+                    >
+                      {st.label}
+                    </span>
+                  </div>
+                  {i < steps.length - 1 && (
+                    <div className="flex-1 h-0.5 mx-3 bg-slate-200" />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        );
+      },
+    },
+
+    SidebarMenu: {
+      label: "Sidebar Menu (Navigasi Samping)",
+      fields: {
+        brandTitle: { type: "text", label: "Judul Modul" },
+        item1: { type: "text", label: "Menu 1" },
+        item2: { type: "text", label: "Menu 2" },
+        item3: { type: "text", label: "Menu 3" },
+        item4: { type: "text", label: "Menu 4" },
+        activeItem: {
+          type: "select",
+          label: "Menu Aktif",
+          options: [
+            { label: "Menu 1", value: "1" },
+            { label: "Menu 2", value: "2" },
+            { label: "Menu 3", value: "3" },
+            { label: "Menu 4", value: "4" },
+          ],
+        },
+      },
+      defaultProps: {
+        brandTitle: "Menu Portal JKN",
+        item1: "Dashboard Utama",
+        item2: "Daftar Kepesertaan",
+        item3: "Pengajuan Klaim",
+        item4: "Pengaturan Akun",
+        activeItem: "1",
+      },
+      render: ({ brandTitle, item1, item2, item3, item4, activeItem }) => {
+        const items = [
+          { id: "1", label: item1, icon: "📊" },
+          { id: "2", label: item2, icon: "👥" },
+          { id: "3", label: item3, icon: "📑" },
+          { id: "4", label: item4, icon: "⚙️" },
+        ];
+
+        return (
+          <nav className="bpjs-sidebar-menu bg-white border border-slate-200 rounded-2xl p-3 w-full space-y-1.5 shadow-xs">
+            {brandTitle && (
+              <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                {brandTitle}
+              </div>
+            )}
+            {items.map((it) => (
+              <a
+                key={it.id}
+                href="#"
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition ${
+                  activeItem === it.id
+                    ? "bg-[#009b4d] text-white shadow-xs"
+                    : "text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                <span>{it.icon}</span>
+                <span>{it.label}</span>
+              </a>
+            ))}
+          </nav>
+        );
+      },
+    },
+
+    AppBar: {
+      label: "App Bar (Header Korporat BPJS)",
+      fields: {
+        title: { type: "text", label: "Nama Aplikasi/Portal" },
+        subTitle: { type: "text", label: "Sub-Identitas" },
+        userName: { type: "text", label: "Nama User / Wilayah" },
+        showSearch: {
+          type: "select",
+          label: "Tampilkan Kolom Pencarian",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Portal Eksekutif JKN",
+        subTitle: "BPJS Kesehatan Pusat",
+        userName: "Direksi Pelayanan • Jakarta",
+        showSearch: true,
+      },
+      render: ({ title, subTitle, userName, showSearch }) => (
+        <header className="bpjs-app-bar bg-[#003366] text-white px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-md">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="/BPJS_Kesehatan.svg" alt="BPJS Logo" className="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div className="font-extrabold text-sm tracking-tight">{title}</div>
+              <div className="text-[11px] text-emerald-300 font-medium">{subTitle}</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 ml-auto">
+            {showSearch && (
+              <div className="relative hidden md:block">
+                <input
+                  type="text"
+                  placeholder="Cari NIK / Nomor BPJS..."
+                  className="bg-slate-800/80 text-white placeholder-slate-400 text-xs rounded-xl px-3.5 py-1.5 pl-8 border border-slate-700 focus:outline-none focus:border-emerald-400"
+                />
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+              </div>
+            )}
+            <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-800/80 text-xs font-semibold text-slate-200 border border-slate-700">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span>{userName}</span>
+            </div>
+          </div>
+        </header>
+      ),
+    },
+
+    DropdownMenu: {
+      label: "Dropdown Menu (Pilihan Aksi)",
+      fields: {
+        triggerLabel: { type: "text", label: "Teks Tombol Pemicu" },
+        item1: { type: "text", label: "Aksi 1" },
+        item2: { type: "text", label: "Aksi 2" },
+        item3: { type: "text", label: "Aksi 3" },
+      },
+      defaultProps: {
+        triggerLabel: "Opsi Ekspor ▼",
+        item1: "Unduh Laporan PDF",
+        item2: "Ekspor Data Excel (.xlsx)",
+        item3: "Cetak Dokumen Langsung",
+      },
+      render: ({ triggerLabel, item1, item2, item3 }) => (
+        <div className="bpjs-dropdown-menu inline-block relative text-left">
+          <button className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-[#003366] hover:bg-slate-50 flex items-center gap-2 shadow-xs">
+            <span>{triggerLabel}</span>
+          </button>
+          <div className="mt-1 w-48 rounded-xl bg-white border border-slate-200 shadow-lg p-1.5 space-y-1">
+            <a href="#" className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">{item1}</a>
+            <a href="#" className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">{item2}</a>
+            <a href="#" className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">{item3}</a>
+          </div>
+        </div>
+      ),
+    },
+
+    // ------------------------------------------------------------------------
+    // 2. FORMULIR & MASUKAN (16 KOMPONEN)
+    // ------------------------------------------------------------------------
+    TextField: {
+      label: "Text Field (Kolom Input Teks)",
+      fields: {
+        label: { type: "text", label: "Label Field" },
+        placeholder: { type: "text", label: "Placeholder" },
+        helperText: { type: "text", label: "Teks Bantuan / Hint" },
+        required: {
+          type: "select",
+          label: "Wajib Diisi (Required)",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+        hasError: {
+          type: "select",
+          label: "Status Validasi Galat (Error)",
+          options: [
+            { label: "Normal", value: false },
+            { label: "Galat (Error)", value: true },
+          ],
+        },
+        errorMessage: { type: "text", label: "Pesan Galat" },
+      },
+      defaultProps: {
+        label: "Nomor Induk Kependudukan (NIK)",
+        placeholder: "16 digit NIK terdaftar di e-KTP...",
+        helperText: "Wajib sesuai dengan data kependudukan Dukcapil",
+        required: true,
+        hasError: false,
+        errorMessage: "NIK harus berisi tepat 16 angka numerik.",
+      },
+      render: ({ label, placeholder, helperText, required, hasError, errorMessage }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">
+            {label} {required && <span className="text-rose-600">*</span>}
+          </label>
+          <input
+            type="text"
+            placeholder={placeholder}
+            className={`bpjs-input w-full px-3.5 py-2.5 rounded-xl text-xs bg-white transition border ${
+              hasError
+                ? "border-rose-500 focus:ring-1 focus:ring-rose-500"
+                : "border-slate-300 focus:border-[#009b4d] focus:ring-1 focus:ring-[#009b4d]"
+            }`}
+          />
+          {hasError && errorMessage ? (
+            <p className="bpjs-validation-message bpjs-validation-message--error text-[11px] text-rose-600 font-semibold">{errorMessage}</p>
+          ) : helperText ? (
+            <p className="text-[11px] text-slate-500">{helperText}</p>
+          ) : null}
+        </div>
+      ),
+    },
+
+    Textarea: {
+      label: "Textarea (Catatan / Alamat)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        placeholder: { type: "text", label: "Placeholder" },
+        rows: { type: "number", label: "Jumlah Baris" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        label: "Alasan Perubahan Faskes",
+        placeholder: "Misal: Pindah domisili tempat tinggal atau tempat kerja...",
+        rows: 3,
+        helperText: "Jelaskan secara singkat untuk verifikasi administrasi",
+      },
+      render: ({ label, placeholder, rows, helperText }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <textarea
+            rows={rows || 3}
+            placeholder={placeholder}
+            className="bpjs-textarea w-full px-3.5 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d] focus:ring-1 focus:ring-[#009b4d] transition"
+          />
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    Select: {
+      label: "Select (Menu Pilihan)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        option1: { type: "text", label: "Pilihan 1" },
+        option2: { type: "text", label: "Pilihan 2" },
+        option3: { type: "text", label: "Pilihan 3" },
+        required: {
+          type: "select",
+          label: "Wajib Diisi",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Pilih Fasilitas Kesehatan Tingkat Pertama (FKTP) Baru",
+        option1: "Puskesmas Gambir — Jakarta Pusat",
+        option2: "Klinik Pratama Sehat Mandiri",
+        option3: "Dokter Praktik Perorangan dr. Hidayat",
+        required: true,
+      },
+      render: ({ label, option1, option2, option3, required }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">
+            {label} {required && <span className="text-rose-600">*</span>}
+          </label>
+          <select className="bpjs-select w-full px-3.5 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d] focus:ring-1 focus:ring-[#009b4d] transition cursor-pointer">
+            <option value="">-- Silakan Pilih --</option>
+            {option1 && <option value="1">{option1}</option>}
+            {option2 && <option value="2">{option2}</option>}
+            {option3 && <option value="3">{option3}</option>}
+          </select>
+        </div>
+      ),
+    },
+
+    MultiSelect: {
+      label: "Multi-select (Pilihan Ganda / Tag)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        tag1: { type: "text", label: "Tag Terpilih 1" },
+        tag2: { type: "text", label: "Tag Terpilih 2" },
+        tag3: { type: "text", label: "Tag Terpilih 3" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        label: "Layanan Spesialis Rujukan",
+        tag1: "Poli Jantung",
+        tag2: "Poli Penyakit Dalam",
+        tag3: "Poli Mata",
+        helperText: "Dapat memilih lebih dari satu poli rujukan",
+      },
+      render: ({ label, tag1, tag2, tag3, helperText }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <div className="p-2 rounded-xl bg-white border border-slate-300 flex flex-wrap gap-1.5 items-center">
+            {tag1 && <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#009b4d] text-[11px] font-bold border border-emerald-200">{tag1} ✕</span>}
+            {tag2 && <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#009b4d] text-[11px] font-bold border border-emerald-200">{tag2} ✕</span>}
+            {tag3 && <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#009b4d] text-[11px] font-bold border border-emerald-200">{tag3} ✕</span>}
+            <span className="text-[11px] text-slate-400 ml-1">+ Tambah spesialis...</span>
+          </div>
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    Combobox: {
+      label: "Combobox (Pencarian & Pilihan)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        placeholder: { type: "text", label: "Placeholder" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        label: "Cari Diagnosis Medis (ICD-10)",
+        placeholder: "Ketik kode atau nama penyakit (misal: I10 Hipertensi)...",
+        helperText: "Pencarian real-time terhubung ke basis data BPJS TrustMark",
+      },
+      render: ({ label, placeholder, helperText }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <div className="relative">
+            <input
+              type="text"
+              placeholder={placeholder}
+              className="bpjs-input w-full pl-9 pr-8 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d]"
+            />
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▼</span>
+          </div>
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    Checkbox: {
+      label: "Checkbox (Kotak Centang)",
+      fields: {
+        label: { type: "text", label: "Teks Persetujuan" },
+        checked: {
+          type: "select",
+          label: "Centang Awal",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+        helperText: { type: "text", label: "Teks Tambahan" },
+      },
+      defaultProps: {
+        label: "Saya menyatakan bahwa data yang diisikan adalah benar dan dapat dipertanggungjawabkan",
+        checked: true,
+        helperText: "Data dilindungi oleh kebijakan privasi BPJS Kesehatan",
+      },
+      render: ({ label, checked, helperText }) => (
+        <div className="space-y-1">
+          <label className="bpjs-checkbox-wrapper flex items-start gap-2.5 text-xs text-slate-800 cursor-pointer">
+            <input
+              type="checkbox"
+              defaultChecked={checked}
+              className="bpjs-checkbox mt-0.5 rounded text-[#009b4d] focus:ring-[#009b4d]"
+            />
+            <span className="font-semibold leading-relaxed">{label}</span>
+          </label>
+          {helperText && <p className="text-[11px] text-slate-500 pl-6">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    RadioGroup: {
+      label: "Radio Group (Pilihan Tunggal)",
+      fields: {
+        label: { type: "text", label: "Pertanyaan / Kategori" },
+        option1: { type: "text", label: "Pilihan 1" },
+        option2: { type: "text", label: "Pilihan 2" },
+        selected: {
+          type: "select",
+          label: "Opsi Terpilih",
+          options: [
+            { label: "Pilihan 1", value: "1" },
+            { label: "Pilihan 2", value: "2" },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Golongan Kepesertaan JKN",
+        option1: "Pekerja Penerima Upah (PPU) Perusahaan / BUMN",
+        option2: "Peserta Mandiri / Pekerja Bukan Penerima Upah (PBPU)",
+        selected: "1",
+      },
+      render: ({ label, option1, option2, selected }) => (
+        <div className="space-y-2">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <div className="space-y-1.5">
+            <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input
+                type="radio"
+                name="bpjs-radio-sample"
+                defaultChecked={selected === "1"}
+                className="text-[#009b4d] focus:ring-[#009b4d]"
+              />
+              <span>{option1}</span>
+            </label>
+            <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input
+                type="radio"
+                name="bpjs-radio-sample"
+                defaultChecked={selected === "2"}
+                className="text-[#009b4d] focus:ring-[#009b4d]"
+              />
+              <span>{option2}</span>
+            </label>
+          </div>
+        </div>
+      ),
+    },
+
+    Switch: {
+      label: "Switch (Sakelar Toggle)",
+      fields: {
+        label: { type: "text", label: "Label Sakelar" },
+        description: { type: "text", label: "Keterangan" },
+        checked: {
+          type: "select",
+          label: "Status Aktif",
+          options: [
+            { label: "Aktif (ON)", value: true },
+            { label: "Nonaktif (OFF)", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Kirim Konfirmasi via WhatsApp Resmi BPJS",
+        description: "Pemberitahuan perubahan faskes akan dikirim ke nomor HP terdaftar",
+        checked: true,
+      },
+      render: ({ label, description, checked }) => (
+        <div className="bpjs-switch-wrapper flex items-center justify-between p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs">
+          <div className="space-y-0.5">
+            <span className="font-bold text-xs text-slate-800 block">{label}</span>
+            <span className="text-[11px] text-slate-500 block">{description}</span>
+          </div>
+          <div
+            className={`w-11 h-6 flex items-center rounded-full p-1 cursor-pointer transition ${
+              checked ? "bg-[#009b4d]" : "bg-slate-300"
+            }`}
+          >
+            <div
+              className={`bg-white w-4 h-4 rounded-full shadow-md transform transition ${
+                checked ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
+          </div>
+        </div>
+      ),
+    },
+
+    DatePicker: {
+      label: "Date Picker (Pemilih Tanggal)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        placeholder: { type: "text", label: "Placeholder" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+        required: {
+          type: "select",
+          label: "Wajib Diisi",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Tanggal Lahir Sesuai KTP",
+        placeholder: "DD/MM/YYYY",
+        helperText: "Format: Hari / Bulan / Tahun",
+        required: true,
+      },
+      render: ({ label, placeholder, helperText, required }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">
+            {label} {required && <span className="text-rose-600">*</span>}
+          </label>
+          <div className="relative">
+            <input
+              type="date"
+              placeholder={placeholder}
+              className="bpjs-input w-full px-3.5 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d]"
+            />
+          </div>
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    DateTimePicker: {
+      label: "DateTime Picker (Tanggal & Waktu)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+        required: {
+          type: "select",
+          label: "Wajib Diisi",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Waktu Janji Temu Pelayanan FKTP",
+        helperText: "Pilih tanggal dan jam kedatangan yang diinginkan",
+        required: true,
+      },
+      render: ({ label, helperText, required }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">
+            {label} {required && <span className="text-rose-600">*</span>}
+          </label>
+          <input
+            type="datetime-local"
+            className="bpjs-input w-full px-3.5 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d]"
+          />
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    DatePickerRange: {
+      label: "Date Picker Range (Rentang Tanggal)",
+      fields: {
+        labelAwal: { type: "text", label: "Label Dari Tanggal" },
+        labelAkhir: { type: "text", label: "Label Sampai Tanggal" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        labelAwal: "Periode Awal",
+        labelAkhir: "Periode Akhir",
+        helperText: "Rentang tanggal pelaporan klaim (Maksimal 31 hari per periode)",
+      },
+      render: ({ labelAwal, labelAkhir, helperText }) => (
+        <div className="space-y-1.5 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-800 mb-1">{labelAwal}</label>
+              <input type="date" className="bpjs-input w-full px-3 py-2 rounded-xl text-xs bg-white border border-slate-300" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-800 mb-1">{labelAkhir}</label>
+              <input type="date" className="bpjs-input w-full px-3 py-2 rounded-xl text-xs bg-white border border-slate-300" />
+            </div>
+          </div>
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    TimePicker: {
+      label: "Time Picker (Pemilih Jam/Waktu)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        placeholder: { type: "text", label: "Placeholder" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        label: "Jam Praktik Dokter",
+        placeholder: "08:00 WIB",
+        helperText: "Pilih jam kunjungan konsultasi",
+      },
+      render: ({ label, helperText }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <input
+            type="time"
+            defaultValue="09:00"
+            className="bpjs-input w-full px-3.5 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d]"
+          />
+          {helperText && <p className="text-[11px] text-slate-500">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    FileUpload: {
+      label: "File Upload (Unggah Berkas)",
+      fields: {
+        label: { type: "text", label: "Label" },
+        hint: { type: "text", label: "Keterangan Dokumen" },
+        accept: { type: "text", label: "Format File" },
+      },
+      defaultProps: {
+        label: "Unggah Dokumen Pendukung (Surat Rujukan / Kwitansi)",
+        hint: "Format PDF, JPG, atau PNG. Ukuran maksimal 5MB.",
+        accept: ".pdf,.jpg,.png",
+      },
+      render: ({ label, hint, accept }) => (
+        <div className="space-y-1.5 w-full">
+          <label className="block text-xs font-bold text-slate-800">{label}</label>
+          <div className="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-4 text-center bg-white transition cursor-pointer">
+            <div className="text-2xl mb-1">📁</div>
+            <div className="text-xs font-bold text-[#003366]">Pilih Berkas atau Tarik ke Sini</div>
+            <p className="text-[11px] text-slate-500 mt-0.5">{hint}</p>
+            <input type="file" accept={accept} className="hidden" />
+          </div>
+        </div>
+      ),
+    },
+
+    SearchField: {
+      label: "Search Field (Kolom Pencarian)",
+      fields: {
+        placeholder: { type: "text", label: "Placeholder" },
+        buttonLabel: { type: "text", label: "Label Tombol" },
+      },
+      defaultProps: {
+        placeholder: "Cari data peserta berdasarkan NIK atau No. Kartu JKN...",
+        buttonLabel: "Cari Data",
+      },
+      render: ({ placeholder, buttonLabel }) => (
+        <div className="flex items-center gap-2 w-full">
+          <div className="relative flex-1">
+            <input
+              type="text"
+              placeholder={placeholder}
+              className="bpjs-input w-full pl-9 pr-4 py-2.5 rounded-xl text-xs bg-white border border-slate-300 focus:border-[#009b4d]"
+            />
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          </div>
+          <button className="px-4 py-2.5 rounded-xl bg-[#009b4d] text-white font-bold text-xs hover:bg-[#00803f] transition shadow-xs">
+            {buttonLabel}
+          </button>
+        </div>
+      ),
+    },
+
+    FormLayout: {
+      label: "Form Layout (Grup Formulir)",
+      fields: {
+        title: { type: "text", label: "Judul Bagian Formulir" },
+        description: { type: "text", label: "Keterangan Alur" },
+        columns: {
+          type: "select",
+          label: "Jumlah Kolom",
+          options: [
+            { label: "1 Kolom (Vertikal)", value: "1" },
+            { label: "2 Kolom (Berdampingan)", value: "2" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Data Pokok Kepesertaan",
+        description: "Lengkapi data identitas resmi sesuai KTP dan KK.",
+        columns: "1",
+      },
+      render: ({ title, description, columns }) => (
+        <fieldset className="bpjs-form-layout bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-xs">
+          <legend className="font-extrabold text-sm text-[#003366] px-2">{title}</legend>
+          {description && <p className="text-xs text-slate-500 -mt-2 px-2">{description}</p>}
+          <div className={`grid gap-4 ${columns === "2" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
+            <DropZone zone="form-fields" />
+          </div>
+        </fieldset>
+      ),
+    },
+
+    ValidationMessage: {
+      label: "Validation Message (Pesan Validasi)",
+      fields: {
+        message: { type: "text", label: "Teks Pesan" },
+        type: {
+          type: "select",
+          label: "Tipe Validasi",
+          options: [
+            { label: "Galat (Error)", value: "error" },
+            { label: "Sukses (Success)", value: "success" },
+            { label: "Peringatan (Warning)", value: "warning" },
+          ],
+        },
+      },
+      defaultProps: {
+        message: "Data NIK berhasil diverifikasi dan terdaftar aktif.",
+        type: "success",
+      },
+      render: ({ message, type }) => {
+        const color =
+          type === "error"
+            ? "text-rose-600 bg-rose-50 border-rose-200"
+            : type === "warning"
+            ? "text-amber-700 bg-amber-50 border-amber-200"
+            : "text-[#009b4d] bg-emerald-50 border-emerald-200";
+
+        const icon = type === "error" ? "✕" : type === "warning" ? "⚠️" : "✓";
+
+        return (
+          <div className={`bpjs-validation-message px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-2 ${color}`}>
+            <span>{icon}</span>
+            <span>{message}</span>
+          </div>
+        );
+      },
+    },
+
+    // ------------------------------------------------------------------------
+    // 3. PENYAJIAN DATA (14 KOMPONEN)
+    // ------------------------------------------------------------------------
+    Table: {
+      label: "Table (Data Grid Peserta)",
+      fields: {
+        title: { type: "text", label: "Judul Tabel" },
+        col1: { type: "text", label: "Kolom 1" },
+        col2: { type: "text", label: "Kolom 2" },
+        col3: { type: "text", label: "Kolom 3" },
+        col4: { type: "text", label: "Kolom 4" },
+      },
+      defaultProps: {
+        title: "Daftar Kepesertaan JKN Aktif",
+        col1: "Nomor Kartu JKN",
+        col2: "Nama Lengkap",
+        col3: "Faskes Terdaftar (FKTP)",
+        col4: "Status Kepesertaan",
+      },
+      render: ({ title, col1, col2, col3, col4 }) => (
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          {title && (
+            <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 font-bold text-xs text-[#003366]">
+              {title}
+            </div>
+          )}
+          <div className="overflow-x-auto">
+            <table className="bpjs-table w-full text-left text-xs">
+              <thead className="bg-slate-100/80 text-slate-700 border-b border-slate-200 font-bold">
+                <tr>
+                  <th className="px-4 py-3">{col1}</th>
+                  <th className="px-4 py-3">{col2}</th>
+                  <th className="px-4 py-3">{col3}</th>
+                  <th className="px-4 py-3">{col4}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr className="hover:bg-slate-50 transition">
+                  <td className="px-4 py-3 font-mono text-[#0078c8] font-bold">0001234567891</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">Ahmad Fauzi</td>
+                  <td className="px-4 py-3">Puskesmas Kec. Gambir</td>
+                  <td className="px-4 py-3">
+                    <span className="bpjs-badge bpjs-badge--success px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-[#00803f]">Aktif</span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50 transition">
+                  <td className="px-4 py-3 font-mono text-[#0078c8] font-bold">0009876543210</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">Siti Nurhaliza</td>
+                  <td className="px-4 py-3">Klinik Pratama Sehat Sejahtera</td>
+                  <td className="px-4 py-3">
+                    <span className="bpjs-badge bpjs-badge--success px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-[#00803f]">Aktif</span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50 transition">
+                  <td className="px-4 py-3 font-mono text-[#0078c8] font-bold">0005544332211</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">Budi Santoso</td>
+                  <td className="px-4 py-3">Puskesmas Menteng</td>
+                  <td className="px-4 py-3">
+                    <span className="bpjs-badge bpjs-badge--warning px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Tertunda</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ),
+    },
+
+    StatCard: {
+      label: "Stat Card (Kartu KPI)",
+      fields: {
+        title: { type: "text", label: "Judul Metrik" },
+        value: { type: "text", label: "Angka / Nilai" },
+        trendText: { type: "text", label: "Keterangan Tren" },
+        trendType: {
+          type: "select",
+          label: "Arah Tren",
+          options: [
+            { label: "Positif (Hijau)", value: "positive" },
+            { label: "Netral (Abu)", value: "neutral" },
+            { label: "Negatif (Merah)", value: "negative" },
+          ],
+        },
+        theme: {
+          type: "select",
+          label: "Garis Aksen",
+          options: [
+            { label: "Hijau BPJS", value: "green" },
+            { label: "Navy BPJS", value: "navy" },
+            { label: "Biru Terang", value: "blue" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Peserta JKN Aktif",
+        value: "267.412.890",
+        trendText: "+3.2% Triwulan I",
+        trendType: "positive",
+        theme: "green",
+      },
+      render: ({ title, value, trendText, trendType, theme }) => {
+        const borderAksen =
+          theme === "navy"
+            ? "border-l-4 border-l-[#003366]"
+            : theme === "blue"
+            ? "border-l-4 border-l-[#0078c8]"
+            : "border-l-4 border-l-[#009b4d]";
+
+        const valColor =
+          theme === "navy"
+            ? "text-[#003366]"
+            : theme === "blue"
+            ? "text-[#0078c8]"
+            : "text-[#009b4d]";
+
+        return (
+          <div className={`bpjs-stat-card p-5 bg-white rounded-2xl border border-slate-200 shadow-xs ${borderAksen}`}>
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">{title}</span>
+            <div className={`text-3xl font-black mt-2 tracking-tight ${valColor}`}>{value}</div>
+            {trendText && (
+              <div className="mt-3">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#009b4d]">
+                  {trendText}
+                </span>
+              </div>
+            )}
+          </div>
+        );
+      },
+    },
+
+    List: {
+      label: "List (Daftar Item Data)",
+      fields: {
+        title: { type: "text", label: "Judul Daftar" },
+        item1: { type: "text", label: "Item 1" },
+        item2: { type: "text", label: "Item 2" },
+        item3: { type: "text", label: "Item 3" },
+        item4: { type: "text", label: "Item 4" },
+        numbered: {
+          type: "select",
+          label: "Jenis Penomoran",
+          options: [
+            { label: "Bullet / Titik", value: false },
+            { label: "Angka (1, 2, 3)", value: true },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Syarat Berkas Pendaftaran FKTP",
+        item1: "Kartu Tanda Penduduk (KTP) Asli yang masih berlaku",
+        item2: "Kartu Keluarga (KK) terbaru dari Disdukcapil",
+        item3: "Surat Izin Operasional Faskes Tingkat Pertama",
+        item4: "Nomor Rekening Bank atas nama Fasilitas Kesehatan",
+        numbered: true,
+      },
+      render: ({ title, item1, item2, item3, item4, numbered }) => {
+        const items = [item1, item2, item3, item4].filter(Boolean);
+        return (
+          <div className="bpjs-list bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
+            {title && <h4 className="font-bold text-xs text-[#003366]">{title}</h4>}
+            {numbered ? (
+              <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-700">
+                {items.map((it, idx) => <li key={idx} className="leading-relaxed">{it}</li>)}
+              </ol>
+            ) : (
+              <ul className="list-disc list-inside space-y-1.5 text-xs text-slate-700">
+                {items.map((it, idx) => <li key={idx} className="leading-relaxed">{it}</li>)}
+              </ul>
+            )}
+          </div>
+        );
+      },
+    },
+
+    Badge: {
+      label: "Badge / Chip Status",
+      fields: {
+        text: { type: "text", label: "Teks Lencana" },
+        status: {
+          type: "select",
+          label: "Status Warna",
+          options: [
+            { label: "Sukses / Aktif (Hijau)", value: "success" },
+            { label: "Peringatan / Tertunda (Kuning)", value: "warning" },
+            { label: "Bahaya / Nonaktif (Merah)", value: "danger" },
+            { label: "Informasi (Biru)", value: "info" },
+            { label: "Netral (Abu)", value: "neutral" },
+          ],
+        },
+      },
+      defaultProps: {
+        text: "Kepesertaan Aktif",
+        status: "success",
+      },
+      render: ({ text, status }) => {
+        let cls = "bg-emerald-100 text-[#00803f] border-emerald-200";
+        if (status === "warning") cls = "bg-amber-100 text-amber-800 border-amber-200";
+        if (status === "danger") cls = "bg-rose-100 text-rose-700 border-rose-200";
+        if (status === "info") cls = "bg-blue-100 text-blue-800 border-blue-200";
+        if (status === "neutral") cls = "bg-slate-100 text-slate-700 border-slate-200";
+
+        return (
+          <span className={`bpjs-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border shadow-xs ${cls}`}>
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            {text}
+          </span>
+        );
+      },
+    },
+
+    Avatar: {
+      label: "Avatar (Profil Peserta)",
+      fields: {
+        name: { type: "text", label: "Nama Lengkap" },
+        role: { type: "text", label: "Peran / Keterangan" },
+        status: {
+          type: "select",
+          label: "Status Kehadiran",
+          options: [
+            { label: "Online", value: "online" },
+            { label: "Offline", value: "offline" },
+            { label: "Sibuk (Busy)", value: "busy" },
+          ],
+        },
+        size: {
+          type: "select",
+          label: "Ukuran",
+          options: [
+            { label: "Sedang (40px)", value: "md" },
+            { label: "Besar (56px)", value: "lg" },
+            { label: "Ringkas (32px)", value: "sm" },
+          ],
+        },
+      },
+      defaultProps: {
+        name: "Dr. Bambang Setiawan",
+        role: "Verifikator Klaim Medis",
+        status: "online",
+        size: "md",
+      },
+      render: ({ name, role, status, size }) => {
+        const initials = name
+          .split(" ")
+          .map((n) => n[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
+
+        const sClass = size === "lg" ? "w-14 h-14 text-base" : size === "sm" ? "w-8 h-8 text-[11px]" : "w-10 h-10 text-xs";
+        const dotColor = status === "busy" ? "bg-rose-500" : status === "offline" ? "bg-slate-400" : "bg-emerald-500";
+
+        return (
+          <div className="bpjs-avatar flex items-center gap-3">
+            <div className="relative">
+              <div className={`${sClass} rounded-full bg-gradient-to-tr from-[#003366] to-[#009b4d] text-white font-bold flex items-center justify-center shadow-xs`}>
+                {initials || "BP"}
+              </div>
+              <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${dotColor}`} />
+            </div>
+            <div>
+              <div className="font-bold text-xs text-[#003366]">{name}</div>
+              {role && <div className="text-[11px] text-slate-500">{role}</div>}
+            </div>
+          </div>
+        );
+      },
+    },
+
+    Tooltip: {
+      label: "Tooltip (Petunjuk Melayang)",
+      fields: {
+        text: { type: "text", label: "Teks Elemen Utama" },
+        tooltipText: { type: "text", label: "Pesan Petunjuk" },
+        position: {
+          type: "select",
+          label: "Posisi",
+          options: [
+            { label: "Atas (Top)", value: "top" },
+            { label: "Bawah (Bottom)", value: "bottom" },
+          ],
+        },
+      },
+      defaultProps: {
+        text: "Klaim CBG Terverifikasi ⓘ",
+        tooltipText: "Nomor tarif klaim berbasis tarif INA-CBGs Kemenkes RI",
+        position: "top",
+      },
+      render: ({ text, tooltipText }) => (
+        <div className="bpjs-tooltip inline-block relative group cursor-help py-1">
+          <span className="text-xs font-bold text-[#0078c8] border-b border-dashed border-[#0078c8]">{text}</span>
+          <div className="absolute left-0 bottom-full mb-1.5 hidden group-hover:block z-30 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] shadow-lg whitespace-nowrap">
+            {tooltipText}
+          </div>
+        </div>
+      ),
+    },
+
+    Popover: {
+      label: "Popover (Panel Ringkas)",
+      fields: {
+        buttonText: { type: "text", label: "Label Pemicu" },
+        title: { type: "text", label: "Judul Panel" },
+        content: { type: "text", label: "Isi Keterangan" },
+      },
+      defaultProps: {
+        buttonText: "Lihat Rincian Faskes",
+        title: "FKTP Pratama Sehat Medika",
+        content: "Alamat: Jl. Sudirman No. 45 Jakarta Pusat. Jam Operasional: 08.00 - 21.00 WIB. Telepon: (021) 555-1234.",
+      },
+      render: ({ buttonText, title, content }) => (
+        <div className="bpjs-popover space-y-2 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs max-w-sm">
+          <button className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-800 hover:bg-slate-200 transition">
+            {buttonText}
+          </button>
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+            <h5 className="font-bold text-xs text-[#003366]">{title}</h5>
+            <p className="text-[11px] text-slate-600 leading-relaxed">{content}</p>
+          </div>
+        </div>
+      ),
+    },
+
+    Accordion: {
+      label: "Accordion (Panel Buka-Tutup)",
+      fields: {
+        title1: { type: "text", label: "Judul Panel 1" },
+        content1: { type: "textarea", label: "Isi Panel 1" },
+        title2: { type: "text", label: "Judul Panel 2" },
+        content2: { type: "textarea", label: "Isi Panel 2" },
+      },
+      defaultProps: {
+        title1: "Berapa lama proses persetujuan mutasi FKTP?",
+        content1: "Proses verifikasi mutasi faskes tingkat pertama membutuhkan waktu maksimal 1x24 jam kerja sejak berkas dinyatakan lengkap.",
+        title2: "Apakah rujukan FKTP berlaku untuk semua rumah sakit?",
+        content2: "Rujukan berlaku untuk FKRTL (rumah sakit) rujukan berjenjang yang terafiliasi dengan BPJS Kesehatan sesuai wilayah domisili.",
+      },
+      render: ({ title1, content1, title2, content2 }) => (
+        <div className="bpjs-accordion space-y-2 w-full">
+          <details className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs" open>
+            <summary className="font-bold text-xs text-[#003366] cursor-pointer hover:text-[#009b4d] transition list-none flex items-center justify-between">
+              <span>{title1}</span>
+              <span className="text-slate-400">▾</span>
+            </summary>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">{content1}</p>
+          </details>
+          <details className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs">
+            <summary className="font-bold text-xs text-[#003366] cursor-pointer hover:text-[#009b4d] transition list-none flex items-center justify-between">
+              <span>{title2}</span>
+              <span className="text-slate-400">▾</span>
+            </summary>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">{content2}</p>
+          </details>
+        </div>
+      ),
+    },
+
+    Timeline: {
+      label: "Timeline (Riwayat Aktivitas)",
+      fields: {
+        step1: { type: "text", label: "Tahap 1" },
+        desc1: { type: "text", label: "Keterangan 1" },
+        step2: { type: "text", label: "Tahap 2" },
+        desc2: { type: "text", label: "Keterangan 2" },
+        step3: { type: "text", label: "Tahap 3" },
+        desc3: { type: "text", label: "Keterangan 3" },
+      },
+      defaultProps: {
+        step1: "Pengajuan Klaim Diterima",
+        desc1: "12 Oktober 2026 • Loket Online BPJS",
+        step2: "Verifikasi Kelengkapan Medis",
+        desc2: "13 Oktober 2026 • Tim Verifikator Cabang",
+        step3: "Penyelesaian & Pembayaran Klaim",
+        desc3: "15 Oktober 2026 • Status Siap Dicairkan",
+      },
+      render: ({ step1, desc1, step2, desc2, step3, desc3 }) => (
+        <div className="bpjs-timeline space-y-4 p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
+          {[
+            { title: step1, desc: desc1, active: true },
+            { title: step2, desc: desc2, active: true },
+            { title: step3, desc: desc3, active: false },
+          ].map((item, idx) => (
+            <div key={idx} className="flex gap-3 relative">
+              <div className="flex flex-col items-center">
+                <span
+                  className={`w-3.5 h-3.5 rounded-full ${
+                    item.active ? "bg-[#009b4d] ring-4 ring-emerald-100" : "bg-slate-300"
+                  }`}
+                />
+                {idx < 2 && <span className="w-0.5 h-8 bg-slate-200 mt-1" />}
+              </div>
+              <div className="-mt-0.5">
+                <div className="font-bold text-xs text-slate-900">{item.title}</div>
+                <div className="text-[11px] text-slate-500">{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+
+    EmptyState: {
+      label: "Empty State (Keadaan Kosong)",
+      fields: {
+        title: { type: "text", label: "Judul" },
+        description: { type: "textarea", label: "Deskripsi" },
+        actionText: { type: "text", label: "Teks Tombol Aksi" },
+      },
+      defaultProps: {
+        title: "Belum Ada Pengajuan Klaim",
+        description: "Saat ini tidak ada berkas klaim yang tertunda verifikasi pada periode yang dipilih.",
+        actionText: "Buat Pengajuan Baru",
+      },
+      render: ({ title, description, actionText }) => (
+        <div className="bpjs-empty-state text-center py-8 px-4 rounded-2xl border border-dashed border-slate-300 bg-white space-y-2">
+          <div className="text-3xl">📋</div>
+          <h4 className="font-bold text-sm text-[#003366]">{title}</h4>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">{description}</p>
+          {actionText && (
+            <button className="px-4 py-2 rounded-xl text-xs font-bold bg-[#009b4d] text-white hover:bg-[#00803f] transition mt-2">
+              {actionText}
+            </button>
+          )}
+        </div>
+      ),
+    },
+
+    SkeletonLoader: {
+      label: "Skeleton Loader (Placeholder Memuat)",
+      fields: {
+        type: {
+          type: "select",
+          label: "Jenis Kerangka",
+          options: [
+            { label: "Kartu (Card)", value: "card" },
+            { label: "Tabel (Table)", value: "table" },
+            { label: "Paragraf Teks", value: "text" },
+          ],
+        },
+      },
+      defaultProps: {
+        type: "card",
+      },
+      render: ({ type }) => (
+        <div className="bpjs-skeleton w-full bg-white rounded-2xl p-4 border border-slate-200 animate-pulse space-y-3">
+          <div className="h-4 bg-slate-200 rounded w-1/3" />
+          <div className="h-3 bg-slate-200 rounded w-full" />
+          <div className="h-3 bg-slate-200 rounded w-4/5" />
+          {type === "table" && (
+            <div className="space-y-2 pt-2">
+              <div className="h-3 bg-slate-200 rounded w-full" />
+              <div className="h-3 bg-slate-200 rounded w-full" />
+            </div>
+          )}
+        </div>
+      ),
+    },
+
+    ProgressBar: {
+      label: "Progress Bar (Bilah Kemajuan)",
+      fields: {
+        label: { type: "text", label: "Label Kemajuan" },
+        percentage: { type: "number", label: "Persentase (0-100)" },
+      },
+      defaultProps: {
+        label: "Cakupan Kepesertaan Universal Health Coverage (UHC)",
+        percentage: 98,
+      },
+      render: ({ label, percentage }) => (
+        <div className="bpjs-progress-bar space-y-1.5 w-full bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex justify-between text-xs font-bold text-slate-700">
+            <span>{label}</span>
+            <span className="text-[#009b4d]">{percentage}%</span>
+          </div>
+          <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-[#009b4d] to-emerald-400 rounded-full transition-all duration-500"
+              style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
+            />
+          </div>
+        </div>
+      ),
+    },
+
+    Spinner: {
+      label: "Spinner (Indikator Loading)",
+      fields: {
+        label: { type: "text", label: "Teks Keterangan" },
+        size: {
+          type: "select",
+          label: "Ukuran",
+          options: [
+            { label: "Sedang", value: "md" },
+            { label: "Besar", value: "lg" },
+            { label: "Kecil", value: "sm" },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Memverifikasi data peserta dengan server BPJS...",
+        size: "md",
+      },
+      render: ({ label, size }) => {
+        const s = size === "lg" ? "w-8 h-8 border-3" : size === "sm" ? "w-4 h-4 border-2" : "w-6 h-6 border-2";
+        return (
+          <div className="bpjs-spinner flex items-center gap-3 p-3 bg-white rounded-2xl border border-slate-200">
+            <div className={`${s} border-[#009b4d] border-t-transparent rounded-full animate-spin shrink-0`} />
+            <span className="text-xs font-semibold text-slate-700">{label}</span>
+          </div>
+        );
+      },
+    },
+
+    // ------------------------------------------------------------------------
+    // 4. UMPAN BALIK & NOTIFIKASI (5 KOMPONEN)
+    // ------------------------------------------------------------------------
+    Alert: {
+      label: "Alert (Pesan Peringatan)",
+      fields: {
+        title: { type: "text", label: "Judul Notifikasi" },
+        message: { type: "textarea", label: "Isi Pesan" },
+        type: {
+          type: "select",
+          label: "Tipe Alert",
+          options: [
+            { label: "Informasi (Biru)", value: "info" },
+            { label: "Sukses (Hijau)", value: "success" },
+            { label: "Peringatan (Kuning)", value: "warning" },
+            { label: "Bahaya (Merah)", value: "danger" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Pemberitahuan Sistem BPJS",
+        message: "Perubahan data kepesertaan berhasil disimpan dan diteruskan ke database cabang.",
+        type: "success",
+      },
+      render: ({ title, message, type }) => {
+        let styles = {
+          border: "border-blue-200",
+          bg: "bg-blue-50/80",
+          text: "text-blue-900",
+          title: "text-blue-950",
+          icon: "ℹ️",
+        };
+        if (type === "success") {
+          styles = {
+            border: "border-emerald-200",
+            bg: "bg-emerald-50/80",
+            text: "text-emerald-900",
+            title: "text-[#00803f]",
+            icon: "✓",
+          };
+        } else if (type === "warning") {
+          styles = {
+            border: "border-amber-200",
+            bg: "bg-amber-50/80",
+            text: "text-amber-900",
+            title: "text-amber-950",
+            icon: "⚠️",
+          };
+        } else if (type === "danger") {
+          styles = {
+            border: "border-rose-200",
+            bg: "bg-rose-50/80",
+            text: "text-rose-900",
+            title: "text-rose-950",
+            icon: "✕",
+          };
+        }
+
+        return (
+          <div className={`bpjs-alert p-4 rounded-2xl border ${styles.border} ${styles.bg} flex items-start gap-3 w-full shadow-xs`} role="alert">
+            <span className="text-base shrink-0 font-bold">{styles.icon}</span>
+            <div className="space-y-0.5">
+              <h4 className={`font-bold text-xs ${styles.title}`}>{title}</h4>
+              <p className={`text-xs ${styles.text} leading-relaxed`}>{message}</p>
+            </div>
+          </div>
+        );
+      },
+    },
+
+    Toast: {
+      label: "Toast (Notifikasi Mengambang)",
+      fields: {
+        message: { type: "text", label: "Pesan Notifikasi" },
+        type: {
+          type: "select",
+          label: "Jenis",
+          options: [
+            { label: "Sukses", value: "success" },
+            { label: "Informasi", value: "info" },
+            { label: "Peringatan", value: "warning" },
+            { label: "Galat", value: "error" },
+          ],
+        },
+      },
+      defaultProps: {
+        message: "Perubahan data berhasil disimpan otomatis ke cloud BPJS.",
+        type: "success",
+      },
+      render: ({ message, type }) => {
+        const bg =
+          type === "error"
+            ? "bg-rose-600"
+            : type === "warning"
+            ? "bg-amber-600"
+            : type === "info"
+            ? "bg-[#003366]"
+            : "bg-[#009b4d]";
+
+        return (
+          <div className={`bpjs-toast inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-white text-xs font-bold shadow-lg ${bg}`}>
+            <span>✓</span>
+            <span>{message}</span>
+          </div>
+        );
+      },
+    },
+
+    ModalDialog: {
+      label: "Modal Dialog (Dialog Konfirmasi)",
+      fields: {
+        title: { type: "text", label: "Judul Modal" },
+        message: { type: "textarea", label: "Isi Konfirmasi" },
+        confirmText: { type: "text", label: "Label Konfirmasi" },
+        cancelText: { type: "text", label: "Label Batal" },
+      },
+      defaultProps: {
+        title: "Konfirmasi Pengiriman Klaim",
+        message: "Apakah Anda yakin seluruh berkas pelayanan medis ini telah diverifikasi dan siap diteruskan ke Kantor Cabang BPJS?",
+        confirmText: "Ya, Kirim Klaim",
+        cancelText: "Periksa Ulang",
+      },
+      render: ({ title, message, confirmText, cancelText }) => (
+        <div className="bpjs-card bg-white border border-slate-300 rounded-3xl p-6 shadow-2xl max-w-lg mx-auto space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 className="font-extrabold text-sm text-[#003366]">{title}</h3>
+            <span className="text-slate-400 text-xs">✕</span>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">{message}</p>
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button className="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">
+              {cancelText}
+            </button>
+            <button className="px-4 py-2 rounded-xl text-xs font-bold bg-[#009b4d] text-white hover:bg-[#00803f] shadow-xs">
+              {confirmText}
+            </button>
+          </div>
+        </div>
+      ),
+    },
+
+    Drawer: {
+      label: "Drawer (Panel Geser Samping)",
+      fields: {
+        title: { type: "text", label: "Judul Panel" },
+        description: { type: "textarea", label: "Deskripsi" },
+        openSide: {
+          type: "select",
+          label: "Posisi Panel",
+          options: [
+            { label: "Kanan (Right)", value: "right" },
+            { label: "Kiri (Left)", value: "left" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Panel Detail Rujukan FKTP",
+        description: "Menampilkan riwayat rujukan aktif, tanggal kadaluarsa surat, dan nama dokter penanggung jawab.",
+        openSide: "right",
+      },
+      render: ({ title, description, openSide }) => (
+        <div className={`p-4 bg-white border border-slate-200 rounded-2xl shadow-md max-w-md ${openSide === "right" ? "ml-auto" : "mr-auto"} space-y-3`}>
+          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h4 className="font-bold text-xs text-[#003366]">{title}</h4>
+            <span className="text-slate-400 text-xs">✕</span>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">{description}</p>
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500">
+            Area konten drawer rujukan dapat disesuaikan sesuai kebutuhan alur kerja.
+          </div>
+        </div>
+      ),
+    },
+
+    Banner: {
+      label: "Banner (Spanduk Pengumuman Korporat)",
+      fields: {
+        text: { type: "text", label: "Teks Pengumuman" },
+        ctaText: { type: "text", label: "Label Tombol Aksi" },
+        type: {
+          type: "select",
+          label: "Tema",
+          options: [
+            { label: "Hijau Korporat", value: "info" },
+            { label: "Navy Terang", value: "success" },
+          ],
+        },
+      },
+      defaultProps: {
+        text: "Kini pendaftaran skrining riwayat kesehatan dapat diakses langsung oleh peserta mandiri.",
+        ctaText: "Mulai Skrining",
+        type: "info",
+      },
+      render: ({ text, ctaText, type }) => {
+        const bg = type === "success" ? "bg-[#003366] text-white" : "bg-[#009b4d] text-white";
+        return (
+          <div className={`bpjs-banner px-5 py-3 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-sm ${bg}`}>
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              <span>📢</span>
+              <span>{text}</span>
+            </div>
+            {ctaText && (
+              <button className="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 font-bold text-xs hover:bg-slate-100 transition shadow-xs">
+                {ctaText}
+              </button>
+            )}
+          </div>
+        );
+      },
+    },
+  },
+};

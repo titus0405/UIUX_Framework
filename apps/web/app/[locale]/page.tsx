@@ -153,12 +153,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 Uji langsung tata letak komponen BPJS Kesehatan dengan kontrol viewport, zoom, tema terang/gelap, dan peninjau kode TSX/HTML.
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 items-center">
+              <a
+                href="/builder"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#009b4d] to-[#00803f] hover:brightness-110 text-white shadow-sm hover:shadow transition-all"
+                title="Buka BPJS Visual Studio Drag & Drop Editor Layar Penuh"
+              >
+                <span>Buka BPJS Studio Fullscreen</span>
+                <span className="text-white/80">↗</span>
+              </a>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#009b4d] animate-pulse" /> Live Iframe Preview
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
-                Density & Viewport
               </span>
             </div>
           </div>

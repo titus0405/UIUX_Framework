@@ -1,0 +1,1173 @@
+import type { Data } from "@measured/puck";
+import type { BpjsPuckProps } from "./puck-config";
+
+// ============================================================================
+// 15 TEMPLATE SKELETON RESMI BPJS KESEHATAN (PRD §4) + KANVAS KOSONG
+// ============================================================================
+
+export const BPJS_PUCK_TEMPLATES: Record<
+  string,
+  { name: string; category: string; description: string; data: Data<BpjsPuckProps> }
+> = {
+  // --------------------------------------------------------------------------
+  // 1. AUTENTIKASI
+  // --------------------------------------------------------------------------
+  login: {
+    name: "1. Halaman Masuk (Login)",
+    category: "Autentikasi",
+    description: "Formulir masuk akun portal JKN dengan email/NIK, kata sandi, dan proteksi aksesibilitas.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Portal Layanan BPJS Kesehatan",
+            subTitle: "Autentikasi Pengguna Terintegrasi",
+            userName: "Tamu",
+            showSearch: false,
+            id: "login-appbar",
+          },
+        },
+        {
+          type: "Card",
+          props: {
+            title: "Masuk ke Akun Portal JKN",
+            subtitle: "Gunakan email resmi BPJS Kesehatan atau NIK yang telah terdaftar.",
+            bordered: true,
+            shadow: "md",
+            id: "login-card",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Alamat Email / NIK",
+            placeholder: "nama@bpjs-kesehatan.go.id atau 16 digit NIK...",
+            helperText: "Gunakan kredensial resmi BPJS Kesehatan",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "login-email",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Kata Sandi",
+            placeholder: "Masukkan kata sandi akun Anda...",
+            helperText: "Minimal 8 karakter alfanumerik",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "login-password",
+          },
+        },
+        {
+          type: "Checkbox",
+          props: {
+            label: "Ingat saya pada perangkat ini selama 30 hari",
+            checked: true,
+            helperText: "Jangan centang jika Anda menggunakan komputer publik",
+            id: "login-remember",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Masuk ke Portal JKN",
+            variant: "primary",
+            size: "normal",
+            fullWidth: true,
+            id: "login-submit",
+          },
+        },
+        {
+          type: "Link",
+          props: {
+            text: "Lupa kata sandi akun Anda? Klik di sini untuk pemulihan →",
+            url: "#",
+            id: "login-forgot",
+          },
+        },
+      ],
+    },
+  },
+
+  "lupa-password": {
+    name: "2. Halaman Lupa Kata Sandi",
+    category: "Autentikasi",
+    description: "Formulir pemulihan kata sandi dengan instruksi verifikasi email terdaftar.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Pemulihan Akun BPJS",
+            subTitle: "Layanan Pemulihan Kata Sandi Mandiri",
+            userName: "Tamu",
+            showSearch: false,
+            id: "pwd-appbar",
+          },
+        },
+        {
+          type: "Alert",
+          props: {
+            title: "Petunjuk Pemulihan Kata Sandi",
+            message: "Masukkan alamat email yang terdaftar pada akun BPJS Kesehatan Anda. Tautan pemulihan akan dikirimkan otomatis.",
+            type: "info",
+            id: "pwd-alert",
+          },
+        },
+        {
+          type: "Card",
+          props: {
+            title: "Atur Ulang Kata Sandi Akun",
+            subtitle: "Verifikasi identitas kepesertaan Anda",
+            bordered: true,
+            shadow: "md",
+            id: "pwd-card",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Alamat Email Terdaftar",
+            placeholder: "nama@bpjs-kesehatan.go.id",
+            helperText: "Pastikan Anda memiliki akses aktif ke email tersebut",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "pwd-email",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Kirim Tautan Pemulihan Kata Sandi",
+            variant: "primary",
+            size: "normal",
+            fullWidth: true,
+            id: "pwd-submit",
+          },
+        },
+        {
+          type: "Link",
+          props: {
+            text: "← Kembali ke Halaman Masuk (Login)",
+            url: "#",
+            id: "pwd-back",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 2. DASHBOARD & DATA
+  // --------------------------------------------------------------------------
+  dashboard: {
+    name: "3. Dashboard Utama JKN",
+    category: "Dashboard & Data",
+    description: "Header korporat, kartu metrik KPI, notifikasi sistem, dan data grid kepesertaan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Dashboard Eksekutif JKN",
+            subTitle: "BPJS Kesehatan Pusat",
+            userName: "Direksi Pelayanan • Jakarta",
+            showSearch: true,
+            id: "appbar-dash",
+          },
+        },
+        {
+          type: "Banner",
+          props: {
+            text: "Portal Terintegrasi BPJS Kesehatan — Seluruh layanan operasional berjalan normal (Uptime 99.98%).",
+            ctaText: "Lihat Status Server",
+            type: "info",
+            id: "banner-dash",
+          },
+        },
+        {
+          type: "SectionHeading",
+          props: {
+            badge: "Metrik Kinerja Utama",
+            title: "Ringkasan Cakupan Kepesertaan Nasional",
+            description: "Pantauan real-time integrasi faskes tingkat pertama dan perputaran klaim layanan JKN.",
+            id: "heading-dash",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Peserta JKN Aktif",
+            value: "267.412.890",
+            trendText: "+3.2% Triwulan I",
+            trendType: "positive",
+            theme: "green",
+            id: "stat-1",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Faskes Terdaftar (FKTP)",
+            value: "23.842 Faskes",
+            trendText: "99.4% Faskes Terakreditasi",
+            trendType: "positive",
+            theme: "navy",
+            id: "stat-2",
+          },
+        },
+        {
+          type: "ProgressBar",
+          props: {
+            label: "Cakupan Kepesertaan Universal Health Coverage (UHC)",
+            percentage: 98,
+            id: "prog-uhc",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Daftar Kepesertaan JKN Aktif Terbaru",
+            col1: "Nomor Kartu JKN",
+            col2: "Nama Lengkap",
+            col3: "Faskes Terdaftar (FKTP)",
+            col4: "Status Kepesertaan",
+            id: "table-dash",
+          },
+        },
+        {
+          type: "Alert",
+          props: {
+            title: "Informasi Sinkronisasi Faskes",
+            message: "Sinkronisasi data klaim FKTP dan FKRTL dilakukan otomatis setiap 15 menit melalui API BPJS TrustMark.",
+            type: "info",
+            id: "alert-dash",
+          },
+        },
+      ],
+    },
+  },
+
+  "data-list-filter": {
+    name: "4. Daftar Data Peserta (Filter & Paginasi)",
+    category: "Dashboard & Data",
+    description: "Tata letak data grid lengkap dengan pencarian NIK, rentang tanggal, tabel data, dan paginasi.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Database Kepesertaan JKN",
+            subTitle: "Direktorat Perluasan & Pelayanan Peserta",
+            userName: "Petugas Loket Cabang",
+            showSearch: true,
+            id: "list-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Kepesertaan",
+            currentText: "Daftar Data Peserta",
+            id: "list-bc",
+          },
+        },
+        {
+          type: "SearchField",
+          props: {
+            placeholder: "Cari data peserta berdasarkan NIK atau No. Kartu...",
+            buttonLabel: "Cari Peserta",
+            id: "list-search",
+          },
+        },
+        {
+          type: "DatePickerRange",
+          props: {
+            labelAwal: "Tanggal Terdaftar Dari",
+            labelAkhir: "Sampai Tanggal",
+            helperText: "Filter rentang tanggal kepesertaan terdaftar",
+            id: "list-range",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Hasil Pencarian Data Peserta JKN",
+            col1: "Nomor Kartu JKN",
+            col2: "Nama Lengkap",
+            col3: "Faskes Tingkat 1",
+            col4: "Status Kepesertaan",
+            id: "list-table",
+          },
+        },
+        {
+          type: "Pagination",
+          props: {
+            currentPage: 1,
+            totalPages: 12,
+            id: "list-pagi",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 3. FORMULIR
+  // --------------------------------------------------------------------------
+  "form-single-col": {
+    name: "5. Formulir Satu Kolom",
+    category: "Formulir",
+    description: "Formulir pendaftaran vertikal 1 kolom terfokus, ramah mobile, dengan validasi masukan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Pendaftaran Peserta Mandiri",
+            subTitle: "Loket Pelayanan Online",
+            userName: "Pemohon",
+            showSearch: false,
+            id: "f1-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Layanan",
+            currentText: "Formulir Pendaftaran",
+            id: "f1-bc",
+          },
+        },
+        {
+          type: "Card",
+          props: {
+            title: "Formulir Pendaftaran Satu Kolom",
+            subtitle: "Pastikan data terisi lengkap sesuai dokumen KTP & Kartu Keluarga",
+            bordered: true,
+            shadow: "sm",
+            id: "f1-card",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nomor Induk Kependudukan (NIK)",
+            placeholder: "16 digit NIK terdaftar di e-KTP...",
+            helperText: "Wajib sesuai dengan data kependudukan Dukcapil",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "f1-nik",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nomor Kartu BPJS Kesehatan",
+            placeholder: "13 digit nomor kartu...",
+            helperText: "Tertera di kartu fisik atau Mobile JKN",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "f1-nobpjs",
+          },
+        },
+        {
+          type: "Select",
+          props: {
+            label: "Pilih Fasilitas Kesehatan Tingkat Pertama (FKTP) Baru",
+            option1: "Puskesmas Kec. Gambir — Jakarta Pusat",
+            option2: "Klinik Pratama Sehat Mandiri",
+            option3: "Dokter Praktik Perorangan dr. Hidayat",
+            required: true,
+            id: "f1-faskes",
+          },
+        },
+        {
+          type: "Textarea",
+          props: {
+            label: "Alasan Perubahan Faskes",
+            placeholder: "Misal: Pindah domisili tempat tinggal atau tempat kerja...",
+            rows: 3,
+            helperText: "Jelaskan secara singkat untuk verifikasi administrasi",
+            id: "f1-reason",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Kirim Konfirmasi via WhatsApp Resmi BPJS",
+            description: "Pemberitahuan perubahan faskes akan dikirim ke nomor HP terdaftar",
+            checked: true,
+            id: "f1-wa",
+          },
+        },
+        {
+          type: "Checkbox",
+          props: {
+            label: "Saya menyatakan bahwa data yang diisikan adalah benar dan dapat dipertanggungjawabkan",
+            checked: true,
+            helperText: "Data dilindungi oleh kebijakan privasi BPJS Kesehatan",
+            id: "f1-chk",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "Kirim Permohonan",
+            secondaryText: "Simpan Draf",
+            dangerText: "Batal",
+            id: "f1-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  "form-two-col": {
+    name: "6. Formulir Dua Kolom",
+    category: "Formulir",
+    description: "Formulir pembaruan data peserta berbasis grid 2 kolom seimbang dengan textarea dan switch.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Pembaruan Data Faskes Dua Kolom",
+            subTitle: "Portal Verifikator BPJS",
+            userName: "Staf Administrasi",
+            showSearch: false,
+            id: "f2-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Faskes",
+            currentText: "Formulir Dua Kolom",
+            id: "f2-bc",
+          },
+        },
+        {
+          type: "SectionHeading",
+          props: {
+            badge: "Formulir Grid 2 Kolom",
+            title: "Pembaruan Profil Faskes Tingkat Pertama",
+            description: "Lengkapi data faskes secara seimbang pada kolom identitas dan kolom operasional.",
+            id: "f2-head",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nama Resmi Fasilitas Kesehatan (FKTP)",
+            placeholder: "Contoh: Puskesmas Gambir Jakarta",
+            helperText: "Nama faskes sesuai surat izin operasional",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "f2-name",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nomor Surat Izin Operasional (SIO)",
+            placeholder: "SIO-440/123/BPJS/2026",
+            helperText: "Masa berlaku izin aktif",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "f2-sio",
+          },
+        },
+        {
+          type: "Select",
+          props: {
+            label: "Jenis Faskes",
+            option1: "Puskesmas Pemerintah",
+            option2: "Klinik Pratama Swasta",
+            option3: "Dokter Praktik Perorangan",
+            required: true,
+            id: "f2-type",
+          },
+        },
+        {
+          type: "Textarea",
+          props: {
+            label: "Alamat Lengkap Faskes",
+            placeholder: "Jl. Medan Merdeka Barat No. 12, Gambir, Jakarta Pusat",
+            rows: 3,
+            helperText: "Alamat operasional faskes untuk pencarian peserta",
+            id: "f2-addr",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Aktifkan Integrasi Antrean Online Mobile JKN",
+            description: "Hubungkan kuota loket FKTP langsung ke aplikasi Mobile JKN peserta",
+            checked: true,
+            id: "f2-switch",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "Perbarui Data Faskes",
+            secondaryText: "Uji Koneksi API",
+            dangerText: "Batal",
+            id: "f2-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  "wizard-form": {
+    name: "7. Formulir Bertahap (Wizard Form)",
+    category: "Formulir",
+    description: "Alur formulir multi-langkah (Stepper) untuk proses pendaftaran berurutan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Pendaftaran Bertahap (Wizard Form)",
+            subTitle: "Alur Multi-Langkah Kepesertaan",
+            userName: "Calon Peserta",
+            showSearch: false,
+            id: "wz-appbar",
+          },
+        },
+        {
+          type: "Stepper",
+          props: {
+            step1: "1. Data Peserta",
+            step2: "2. Faskes Tingkat 1",
+            step3: "3. Konfirmasi & Iuran",
+            currentStep: "2",
+            id: "wz-stepper",
+          },
+        },
+        {
+          type: "Card",
+          props: {
+            title: "Langkah 2: Pemilihan Fasilitas Kesehatan",
+            subtitle: "Tentukan faskes tingkat pertama terdekat dengan domisili Anda",
+            bordered: true,
+            shadow: "sm",
+            id: "wz-card",
+          },
+        },
+        {
+          type: "Select",
+          props: {
+            label: "Provinsi Domisili",
+            option1: "DKI Jakarta",
+            option2: "Jawa Barat",
+            option3: "Banten",
+            required: true,
+            id: "wz-prov",
+          },
+        },
+        {
+          type: "Select",
+          props: {
+            label: "Fasilitas Kesehatan Pilihan",
+            option1: "Puskesmas Kebon Sirih",
+            option2: "Klinik Sehat Bersama",
+            option3: "Dokter Keluarga dr. Anita",
+            required: true,
+            id: "wz-faskes",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Gunakan Faskes yang sama untuk seluruh anggota keluarga di KK",
+            description: "Otomatis menetapkan FKTP keluarga",
+            checked: true,
+            id: "wz-switch",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "Lanjut ke Tahap 3: Konfirmasi →",
+            secondaryText: "← Kembali ke Tahap 1",
+            dangerText: "Simpan Draf",
+            id: "wz-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 4. DETAIL, UPLOAD & REPORT
+  // --------------------------------------------------------------------------
+  "detail-page": {
+    name: "8. Halaman Detail Data Peserta",
+    category: "Dashboard & Data",
+    description: "Halaman ringkasan spesifik peserta dengan avatar, status badge, dan riwayat pelayanan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Detail Data Peserta JKN",
+            subTitle: "Ringkasan Profil Terpadu",
+            userName: "Petugas Verifikasi",
+            showSearch: true,
+            id: "det-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Daftar Peserta",
+            currentText: "Budi Santoso (0001234567891)",
+            id: "det-bc",
+          },
+        },
+        {
+          type: "Card",
+          props: {
+            title: "Profil Kepesertaan Aktif",
+            subtitle: "Segmen: Pekerja Penerima Upah (PPU BUMN)",
+            bordered: true,
+            shadow: "sm",
+            id: "det-card",
+          },
+        },
+        {
+          type: "Avatar",
+          props: {
+            name: "Budi Santoso",
+            role: "Peserta Utama • NIK: 3171012345670001",
+            status: "online",
+            size: "lg",
+            id: "det-avt",
+          },
+        },
+        {
+          type: "Badge",
+          props: {
+            text: "Kepesertaan Aktif (Iuran Lancar)",
+            status: "success",
+            id: "det-badge",
+          },
+        },
+        {
+          type: "Divider",
+          props: {
+            spacing: "sm",
+            id: "det-div",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Total Riwayat Pelayanan JKN",
+            value: "8 Kunjungan",
+            trendText: "Semua klaim terselesaikan",
+            trendType: "positive",
+            theme: "navy",
+            id: "det-stat",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Riwayat Kunjungan Faskes Terakhir",
+            col1: "Tanggal Pelayanan",
+            col2: "Faskes (FKTP/FKRTL)",
+            col3: "Diagnosa Utama",
+            col4: "Status Klaim",
+            id: "det-table",
+          },
+        },
+      ],
+    },
+  },
+
+  "upload-file": {
+    name: "9. Halaman Unggah Berkas",
+    category: "Formulir",
+    description: "Formulir unggah dokumen pendukung (Surat Rujukan, Kwitansi Klaim, Resume Medis).",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Unggah Berkas Pendukung Klaim",
+            subTitle: "Portal Pengajuan Klaim Mandiri & Faskes",
+            userName: "Staf Administrasi RS",
+            showSearch: false,
+            id: "up-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Klaim",
+            currentText: "Unggah Berkas Dokumen",
+            id: "up-bc",
+          },
+        },
+        {
+          type: "Alert",
+          props: {
+            title: "Ketentuan Unggah Dokumen Klaim",
+            message: "Pastikan berkas hasil scan terlihat jelas, tidak terpotong, dan memiliki stempel legalisir basah/digital faskes.",
+            type: "warning",
+            id: "up-alert",
+          },
+        },
+        {
+          type: "FileUpload",
+          props: {
+            label: "1. Surat Rujukan FKTP Asli",
+            hint: "Format PDF atau JPG (Maks. 5MB)",
+            accept: ".pdf,.jpg,.png",
+            id: "up-f1",
+          },
+        },
+        {
+          type: "FileUpload",
+          props: {
+            label: "2. Resume Medis & Hasil Pemeriksaan Penunjang",
+            hint: "Format PDF (Maks. 10MB)",
+            accept: ".pdf",
+            id: "up-f2",
+          },
+        },
+        {
+          type: "FileUpload",
+          props: {
+            label: "3. Rincian Biaya Pelayanan & Kwitansi",
+            hint: "Format PDF atau JPG (Maks. 5MB)",
+            accept: ".pdf,.jpg",
+            id: "up-f3",
+          },
+        },
+        {
+          type: "Textarea",
+          props: {
+            label: "Catatan Tambahan untuk Verifikator",
+            placeholder: "Tuliskan nomor SEP atau keterangan khusus klaim...",
+            rows: 3,
+            helperText: "Opsional jika ada catatan diagnosa khusus",
+            id: "up-note",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "Kirim Dokumen Klaim",
+            secondaryText: "Pratinjau Berkas",
+            dangerText: "Batalkan",
+            id: "up-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  settings: {
+    name: "10. Halaman Pengaturan (Settings)",
+    category: "Sistem & Pengaturan",
+    description: "Halaman konfigurasi profil, pengaturan notifikasi sistem klaim, dan preferensi akun.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Pengaturan Akun & Preferensi Sistem",
+            subTitle: "Pusat Konfigurasi Akun JKN",
+            userName: "Budi Santoso",
+            showSearch: false,
+            id: "set-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Akun",
+            currentText: "Pengaturan",
+            id: "set-bc",
+          },
+        },
+        {
+          type: "Tabs",
+          props: {
+            tab1: "Profil Pengguna",
+            tab2: "Preferensi Notifikasi",
+            tab3: "Keamanan Akun",
+            activeTab: "2",
+            id: "set-tabs",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Notifikasi Pengingat Tagihan Iuran Bulanan via WhatsApp",
+            description: "Kirim pesan 5 hari sebelum jatuh tempo tanggal 10 setiap bulan",
+            checked: true,
+            id: "set-sw1",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Notifikasi Status Klaim & Rujukan via Email",
+            description: "Kirim pemberitahuan saat surat rujukan FKTP diterbitkan",
+            checked: true,
+            id: "set-sw2",
+          },
+        },
+        {
+          type: "Switch",
+          props: {
+            label: "Autentikasi Dua Faktor (2FA) saat Masuk Akun",
+            description: "Kirim kode OTP ke nomor seluler terdaftar saat login",
+            checked: false,
+            id: "set-sw3",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "Simpan Pengaturan",
+            secondaryText: "Reset ke Default",
+            dangerText: "Keluar Sesi",
+            id: "set-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  report: {
+    name: "11. Halaman Cetak & Rekapitulasi Laporan",
+    category: "Dashboard & Data",
+    description: "Ringkasan laporan klaim bulanan dan pelayanan peserta dengan tabel rekapitulasi.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Laporan & Rekapitulasi Pelayanan JKN",
+            subTitle: "Pusat Data & Informasi BPJS Kesehatan",
+            userName: "Kepala Cabang",
+            showSearch: true,
+            id: "rep-appbar",
+          },
+        },
+        {
+          type: "DatePickerRange",
+          props: {
+            labelAwal: "Periode Awal Laporan",
+            labelAkhir: "Periode Akhir Laporan",
+            helperText: "Tentukan rentang tanggal laporan rekapitulasi pelayanan",
+            id: "rep-range",
+          },
+        },
+        {
+          type: "SectionHeading",
+          props: {
+            badge: "Rekapitulasi Nasional",
+            title: "Laporan Klaim Layanan Kesehatan Triwulan I",
+            description: "Ringkasan utilisasi pelayanan kesehatan tingkat pertama dan lanjutan.",
+            id: "rep-head",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Total Klaim Disetujui",
+            value: "Rp 14.829.410.000",
+            trendText: "+4.1% YoY",
+            trendType: "positive",
+            theme: "green",
+            id: "rep-stat1",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Tingkat Kepuasan Peserta",
+            value: "92.8%",
+            trendText: "Sangat Puas (Skor CSI)",
+            trendType: "positive",
+            theme: "blue",
+            id: "rep-stat2",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Rekapitulasi Pengajuan Berdasarkan Kantor Cabang",
+            col1: "Kode Cabang",
+            col2: "Nama Kantor Cabang",
+            col3: "Total Berkas",
+            col4: "Status Realisasi",
+            id: "rep-table",
+          },
+        },
+        {
+          type: "ButtonGroup",
+          props: {
+            primaryText: "🖨️ Cetak Dokumen Laporan",
+            secondaryText: "Unduh Berkas Excel (.xlsx)",
+            dangerText: "Kembali",
+            id: "rep-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 5. GALAT (ERROR)
+  // --------------------------------------------------------------------------
+  "error-403": {
+    name: "12. Halaman Galat 403 (Akses Ditolak)",
+    category: "Galat (Error)",
+    description: "Halaman penolakan izin hak akses dengan pesan jelas mematuhi EYD V dan panduan tindak lanjut.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Portal BPJS Kesehatan",
+            subTitle: "Akses Dibatasi",
+            userName: "Tamu",
+            showSearch: false,
+            id: "e403-appbar",
+          },
+        },
+        {
+          type: "EmptyState",
+          props: {
+            title: "403 — Akses Ditolak (Forbidden)",
+            description: "Anda tidak memiliki izin hak akses untuk melihat halaman ini. Silakan hubungi administrator BPJS Kesehatan cabang Anda.",
+            actionText: "Kembali ke Beranda Utama",
+            id: "e403-empty",
+          },
+        },
+        {
+          type: "Alert",
+          props: {
+            title: "Butuh Bantuan Akses?",
+            message: "Jika Anda merupakan petugas resmi BPJS, pastikan akun SSO Anda telah diberikan peran (role) yang sesuai oleh admin cabang.",
+            type: "warning",
+            id: "e403-alert",
+          },
+        },
+      ],
+    },
+  },
+
+  "error-404": {
+    name: "13. Halaman Galat 404 (Tidak Ditemukan)",
+    category: "Galat (Error)",
+    description: "Halaman not-found standar aplikasi JKN saat tautan tidak tersedia atau telah dipindahkan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Portal BPJS Kesehatan",
+            subTitle: "Halaman Tidak Ditemukan",
+            userName: "Tamu",
+            showSearch: false,
+            id: "e404-appbar",
+          },
+        },
+        {
+          type: "EmptyState",
+          props: {
+            title: "404 — Halaman Tidak Ditemukan",
+            description: "Tautan yang Anda tuju tidak tersedia, telah dipindahkan, atau alamat URL yang Anda masukkan salah.",
+            actionText: "Kembali ke Beranda",
+            id: "e404-empty",
+          },
+        },
+        {
+          type: "Link",
+          props: {
+            text: "Lihat Panduan Peta Situs Resmi BPJS Kesehatan →",
+            url: "#",
+            id: "e404-link",
+          },
+        },
+      ],
+    },
+  },
+
+  "error-500": {
+    name: "14. Halaman Galat 500 (Gangguan Server)",
+    category: "Galat (Error)",
+    description: "Halaman kesalahan internal server dengan penjelasan sopan dan kontak BPJS Care Center 165.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Portal BPJS Kesehatan",
+            subTitle: "Gangguan Sistem",
+            userName: "Tamu",
+            showSearch: false,
+            id: "e500-appbar",
+          },
+        },
+        {
+          type: "EmptyState",
+          props: {
+            title: "500 — Terjadi Gangguan pada Server",
+            description: "Mohon maaf, sistem sedang mengalami kendala teknis sementara. Tim pengembang BPJS Kesehatan sedang melakukan penanganan.",
+            actionText: "Coba Muat Ulang Halaman",
+            id: "e500-empty",
+          },
+        },
+        {
+          type: "Alert",
+          props: {
+            title: "Layanan BPJS Care Center 165",
+            message: "Jika kendala berlanjut, hubungi layanan pelanggan BPJS Care Center 165 yang siap melayani 24 jam setiap hari.",
+            type: "info",
+            id: "e500-alert",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 6. SISTEM & PENGATURAN / APP SHELL
+  // --------------------------------------------------------------------------
+  "app-shell": {
+    name: "15. Kerangka Aplikasi (App Shell)",
+    category: "Sistem & Pengaturan",
+    description: "Pondasi arsitektur tata letak: App Bar atas, navigasi samping, dan kontainer konten dinamis.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Aplikasi Terpadu BPJS Kesehatan",
+            subTitle: "Sistem Administrasi Korporat",
+            userName: "Administrator Cabang",
+            showSearch: true,
+            id: "sh-appbar",
+          },
+        },
+        {
+          type: "SidebarMenu",
+          props: {
+            brandTitle: "Modul Navigasi Utama",
+            item1: "Dashboard Eksekutif",
+            item2: "Daftar Kepesertaan",
+            item3: "Pelayanan Faskes",
+            item4: "Laporan & Audit",
+            activeItem: "1",
+            id: "sh-side",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Modul Utama",
+            currentText: "Kerangka Aplikasi",
+            id: "sh-bc",
+          },
+        },
+        {
+          type: "StatCard",
+          props: {
+            title: "Pengguna Aktif Bersamaan",
+            value: "1.420 Petugas",
+            trendText: "Server Responsif 12ms",
+            trendType: "positive",
+            theme: "green",
+            id: "sh-stat",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Antrean Verifikasi Data Terbaru",
+            col1: "Nomor Tiket",
+            col2: "Pemohon",
+            col3: "Layanan",
+            col4: "Status",
+            id: "sh-table",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 7. KANVAS KOSONG (BLANK CANVAS)
+  // --------------------------------------------------------------------------
+  blank: {
+    name: "Kanvas Kosong (Mulai dari Nol)",
+    category: "Umum",
+    description: "Kanvas kosong bersih siap disusun bebas dengan 46 komponen drag-and-drop BPJS Kesehatan.",
+    data: {
+      root: {},
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "BPJS Design System Canvas",
+            subTitle: "Ruang Desain Kosong",
+            userName: "Desainer UI/UX",
+            showSearch: false,
+            id: "appbar-blank",
+          },
+        },
+        {
+          type: "EmptyState",
+          props: {
+            title: "Kanvas Masih Kosong",
+            description: "Tarik komponen dari panel samping kiri (Tata Letak, Formulir, Aksi, Data, Umpan Balik) dan letakkan di sini untuk mulai mendesain.",
+            actionText: "Pelajari Panduan BPJS Editor",
+            id: "empty-starter",
+          },
+        },
+      ],
+    },
+  },
+};
