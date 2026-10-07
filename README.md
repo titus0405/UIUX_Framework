@@ -7,7 +7,7 @@ Pustaka antarmuka standar korporat untuk aplikasi web di lingkungan BPJS Kesehat
 ## 🌟 Fitur Utama
 
 - **Framework-Agnostic & Zero Dependency**: Murni CSS/SCSS dengan konvensi BEM ber-prefiks `bpjs-*`, dapat digunakan langsung di Next.js, React, Vue, Angular, Laravel, PHP, maupun file HTML statis tanpa runtime pihak ketiga.
-- **14 Template Skeleton Halaman**: Meliputi Dashboard Analitik, Login, Lupa Kata Sandi, Registrasi Faskes, Tabel Filter & Pencarian, Detail Pasien, Wizard Form, dan Halaman Error (403, 404, 500).
+- **15 Template Skeleton Halaman**: Meliputi Dashboard Analitik, Login, Lupa Kata Sandi, Registrasi Faskes, Tabel Filter & Pencarian, Detail Pasien, Wizard Form, Halaman Error (403, 404, 500), dan Kerangka Aplikasi (App Shell).
 - **46+ Komponen Antarmuka**: Form, tombol, modal, dropdown, pagination, alert, badge, data table, toast, accordions, dan tabs.
 - **Design Tokens W3C Standar**: Arsitektur 3 lapis token JSON (*primitives* → *semantics* → *components*) yang dikompilasi ke CSS custom properties (`--bpjs-*`).
 - **Aksesibilitas WCAG 2.1 Level AA**: Kontras rasio warna ≥ 4.5:1, dukungan penuh navigasi keyboard, semantik ARIA, dan indikator fokus visual (Skor Lighthouse 98/100).
@@ -26,7 +26,7 @@ UIUX_Framework/
 │       ├── components/        # Komponen UI Portal & Katalog
 │       └── public/
 │           ├── docs/          # Situs Dokumentasi Statis Mandiri (PRD §5.4)
-│           ├── bpjs-templates/# 14 Template Skeleton HTML Mandiri
+│           ├── bpjs-templates/# 15 Template Skeleton HTML Mandiri
 │           ├── bpjs.css       # Berkas CSS Standar Mandiri
 │           ├── microcopy.json # Pustaka Microcopy UX Writing JKN
 │           └── microcopy.csv  # Pustaka CSV Glosarium Istilah JKN

@@ -27,7 +27,7 @@ Sesuai dengan Spesifikasi Dokumen Kebutuhan Produk (PRD) & BRD BPJS Kesehatan:
   - **Umpan Balik (5 Komponen)**: Alert, Toast, Modal/Dialog, Drawer, Banner.
 
 #### 4. Template & Skeleton Halaman (PRD §4)
-- 14 Template HTML statis mandiri:
+- 15 Template HTML statis mandiri:
   1. Halaman Masuk (*Login*)
   2. Halaman Lupa Kata Sandi
   3. Dashboard
@@ -39,8 +39,10 @@ Sesuai dengan Spesifikasi Dokumen Kebutuhan Produk (PRD) & BRD BPJS Kesehatan:
   9. Halaman Unggah Berkas
   10. Halaman Pengaturan (*Settings*)
   11. Halaman Cetak / Laporan
-  12. Halaman Galat (403, 404, 500)
-  13. Kerangka Tata Letak Aplikasi (*App Shell*)
+  12. Halaman Galat 403 (*Akses Ditolak*)
+  13. Halaman Galat 404 (*Tidak Ditemukan*)
+  14. Halaman Galat 500 (*Gangguan Server*)
+  15. Kerangka Tata Letak Aplikasi (*App Shell*)
 
 #### 5. Aksesibilitas & Validasi Teknis (PRD §5)
 - Kepatuhan **WCAG 2.1 Level AA**:

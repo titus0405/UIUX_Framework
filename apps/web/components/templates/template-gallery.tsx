@@ -97,7 +97,7 @@ export function TemplateGallery() {
   };
 
   return (
-    <section id="templates" className="scroll-mt-24 space-y-8" aria-label="14 Template BPJS Kesehatan">
+    <section id="templates" className="scroll-mt-24 space-y-8" aria-label="15 Template BPJS Kesehatan">
       {/* Toast Notice when template loaded */}
       {loadedNotice && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-[0_10px_30px_rgba(16,185,129,0.5)] animate-bounce">
@@ -114,7 +114,7 @@ export function TemplateGallery() {
             <span>Spesifikasi PRD §4 • Kerangka Halaman BPJS Kesehatan</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#003366] tracking-tight">
-            14 Template & Skeleton Halaman Resmi
+            15 Template & Skeleton Halaman Resmi
           </h2>
           <p className="text-slate-600 mt-2 text-base sm:text-lg max-w-2xl leading-relaxed">
             Kerangka tata letak situs web bertema korporat BPJS Kesehatan berbasis CSS framework-agnostic. Tersedia markup HTML statis siap pakai dan pratinjau langsung.
@@ -128,7 +128,7 @@ export function TemplateGallery() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari dari 14 template BPJS..."
+            placeholder="Cari dari 15 template BPJS..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#009b4d] focus:ring-1 focus:ring-[#009b4d] transition shadow-sm"
           />
         </div>
@@ -249,7 +249,7 @@ export function TemplateGallery() {
             Tidak ada template yang cocok dengan pencarian "{searchQuery}".
           </p>
           <p className="text-xs text-slate-500">
-            Pilih kategori "Semua" untuk melihat seluruh 14 template resmi BPJS Kesehatan.
+            Pilih kategori "Semua" untuk melihat seluruh 15 template resmi BPJS Kesehatan.
           </p>
         </div>
       )}

@@ -237,7 +237,7 @@ export function EnhancedPageBuilderUI() {
             </span>
           </div>
           <p className="text-xs text-slate-600">
-            Pustaka resmi: Hanya komponen BEM ber-prefiks <code className="text-[#009b4d] font-semibold">bpjs-</code> dan 14 template skeleton resmi BPJS Kesehatan.
+            Pustaka resmi: Hanya komponen BEM ber-prefiks <code className="text-[#009b4d] font-semibold">bpjs-</code> dan 15 template skeleton resmi BPJS Kesehatan.
           </p>
         </div>
 
@@ -263,7 +263,7 @@ export function EnhancedPageBuilderUI() {
             className="px-3 py-2 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-[#003366] focus:outline-none cursor-pointer transition shadow-sm"
           >
             <option value="" disabled className="bg-white text-slate-500">
-              ⚡ Muat 14 Template Resmi BPJS...
+              ⚡ Muat 15 Template Resmi BPJS...
             </option>
             {BPJS_TEMPLATES_DATA.map((t) => (
               <option key={t.id} value={t.id} className="bg-white text-slate-800">

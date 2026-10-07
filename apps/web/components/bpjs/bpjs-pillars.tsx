@@ -221,7 +221,7 @@ export function BpjsPillars() {
             </p>
 
             <div className="pt-2 flex items-center text-xs font-bold text-teal-700 group-hover:translate-x-1 transition-transform">
-              <span>Lihat 14 Template Resmi →</span>
+              <span>Lihat 15 Template Resmi →</span>
             </div>
           </a>
 
@@ -414,7 +414,7 @@ export function BpjsPillars() {
             {/* Modal Footer */}
             <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-5 border-t border-slate-200 bg-slate-50 gap-3">
               <span className="text-xs text-slate-600 text-center sm:text-left">
-                Tersedia 40+ Komponen BEM & 14 Template Skeleton siap pakai.
+                Tersedia 40+ Komponen BEM & 15 Template Skeleton siap pakai.
               </span>
 
               <div className="flex items-center gap-2.5 w-full sm:w-auto">

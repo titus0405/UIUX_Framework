@@ -59,7 +59,7 @@ export function BpjsAccessibility() {
             Kepatuhan Aksesibilitas WCAG 2.1 Level AA
           </h2>
           <p className="text-slate-600 mt-2 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Seluruh komponen dan 14 template skeleton BPJS Kesehatan dirancang inklusif dan ramah disabilitas, memastikan layanan publik JKN dapat diakses oleh semua warga negara tanpa hambatan.
+            Seluruh komponen dan 15 template skeleton BPJS Kesehatan dirancang inklusif dan ramah disabilitas, memastikan layanan publik JKN dapat diakses oleh semua warga negara tanpa hambatan.
           </p>
         </div>
 

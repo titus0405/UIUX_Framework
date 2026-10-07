@@ -17,3 +17,4 @@ apps/web/lib/generated/
 .env*.local
 playwright-report/
 test-results/
+.serena/

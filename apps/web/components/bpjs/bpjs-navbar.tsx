@@ -15,7 +15,7 @@ export function BpjsNavbar() {
   }, []);
 
   const navLinks = [
-    { href: "#templates", label: "14 Template" },
+    { href: "#templates", label: "15 Template" },
     { href: "#komponen-bpjs", label: "40+ Komponen" },
     { href: "#dokumentasi-statis", label: "Dokumentasi" },
     { href: "#tokens-bpjs", label: "Tokens" },

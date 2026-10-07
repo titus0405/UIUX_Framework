@@ -69,7 +69,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href="#templates"
                 className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#009b4d] via-[#008c45] to-[#007a3d] text-white font-extrabold text-base shadow-[0_6px_22px_rgba(0,155,77,0.3)] hover:shadow-[0_10px_30px_rgba(0,155,77,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
               >
-                <span>Lihat 14 Template Resmi</span>
+                <span>Lihat 15 Template Resmi</span>
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </a>
 
@@ -99,7 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-slate-200">
               <a href="#templates" className="group block">
                 <div className="text-4xl sm:text-5xl font-black text-[#009b4d] tracking-tight group-hover:scale-105 transition-transform">
-                  14
+                  15
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
                   Template Skeleton (PRD §4)
@@ -133,7 +133,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* SECTION 1: 14 TEMPLATE SKELETON (PRD §4) */}
+        {/* SECTION 1: 15 TEMPLATE SKELETON (PRD §4) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <TemplateGallery />
         </div>
@@ -246,7 +246,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span>• Seluruh hak cipta dilindungi undang-undang.</span>
               </div>
               <div className="flex flex-wrap gap-4 text-slate-600">
-                <a href="#templates" className="hover:text-[#009b4d] transition">14 Template</a>
+                <a href="#templates" className="hover:text-[#009b4d] transition">15 Template</a>
                 <a href="#komponen-bpjs" className="hover:text-[#009b4d] transition">40+ Komponen</a>
                 <a href="#dokumentasi-statis" className="hover:text-[#009b4d] transition">Dokumentasi Statis</a>
                 <a href="#tokens-bpjs" className="hover:text-[#009b4d] transition">Design Tokens</a>
