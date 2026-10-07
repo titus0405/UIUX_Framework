@@ -1,6 +1,7 @@
 {
   "name": "@bpjs/design-system",
   "version": "1.0.0",
+  "type": "module",
   "description": "Design System Web BPJS Kesehatan — Framework-Agnostic CSS library based on W3C Design Tokens and WCAG 2.1 AA",
   "author": "BPJS Kesehatan UI/UX Team",
   "license": "UNLICENSED",
