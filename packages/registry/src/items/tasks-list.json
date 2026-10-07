@@ -1,0 +1,26 @@
+{
+  "name": "tasks-list",
+  "type": "registry:component",
+  "title": "Tasks List",
+  "description": "elements component \"TasksList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/TasksList.tsx",
+      "content": "@file:tasks-list-TasksList-7b01e8d8797f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

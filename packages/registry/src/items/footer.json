@@ -1,0 +1,26 @@
+{
+  "name": "footer",
+  "type": "registry:component",
+  "title": "Footer",
+  "description": "navigation component \"Footer\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "footer",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "footer"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/footer/Footer.tsx",
+      "content": "@file:footer-Footer-736877baf94f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

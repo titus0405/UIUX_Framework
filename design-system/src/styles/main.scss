@@ -1,0 +1,12 @@
+// Design System Web BPJS Kesehatan — Framework-Agnostic CSS (Sass/PostCSS)
+// Konvensi BEM dengan prefiks bpjs- untuk mencegah benturan gaya
+// Referensi: PRD §5.1 (BEM ber-prefiks), §2.1 (Design Token), §5.2 (WCAG 2.1 AA)
+
+@use "variables" as *;
+@use "reset" as *;
+@use "base" as *;
+@use "components/button" as *;
+@use "components/card" as *;
+@use "components/badge" as *;
+@use "components/table" as *;
+@use "components/alert" as *;

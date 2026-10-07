@@ -1,0 +1,26 @@
+{
+  "name": "user-info-form",
+  "type": "registry:component",
+  "title": "User Info Form",
+  "description": "form component \"UserInfoForm\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/UserInfoForm.tsx",
+      "content": "@file:user-info-form-UserInfoForm-fe9aa399a6fa.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

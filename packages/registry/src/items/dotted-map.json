@@ -1,0 +1,29 @@
+{
+  "name": "dotted-map",
+  "type": "registry:ui",
+  "title": "Dotted Map",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/dotted-map.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "svg-dotted-map",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/dotted-map.tsx",
+      "content": "@file:dotted-map-dotted-map-f9c59fcb355d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

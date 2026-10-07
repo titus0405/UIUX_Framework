@@ -1,0 +1,28 @@
+{
+  "name": "striped-pattern-dashed-demo",
+  "type": "registry:example",
+  "title": "Striped Pattern Dashed Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/striped-pattern-dashed.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "striped-pattern"
+  ],
+  "registryDependencies": [
+    "striped-pattern"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/striped-pattern-dashed.tsx",
+      "content": "@file:striped-pattern-dashed-demo-striped-pattern-dashed-e2a30eca536a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "scroll-progress",
+  "type": "registry:ui",
+  "title": "Scroll Progress",
+  "description": "Animated Scroll Progress for your pages",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/scroll-progress.tsx",
+      "content": "@file:scroll-progress-scroll-progress-737c1c3e51f4.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/scroll-progress.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Scroll Progress"
+  }
+}

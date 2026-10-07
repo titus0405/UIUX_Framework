@@ -1,0 +1,26 @@
+{
+  "name": "large-drop-down-menu",
+  "type": "registry:component",
+  "title": "Large Drop Down Menu",
+  "description": "elements component \"LargeDropDownMenu\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "ddm",
+  "tags": [
+    "tailkit",
+    "components",
+    "ddm"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/ddm/LargeDropDownMenu.tsx",
+      "content": "@file:large-drop-down-menu-LargeDropDownMenu-921c76c84493.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "animated-shiny-text-demo",
+  "type": "registry:example",
+  "title": "Animated Shiny Text Demo",
+  "description": "Example showing text with a shimmering light effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "animated-shiny-text",
+    "utils"
+  ],
+  "registryDependencies": [
+    "animated-shiny-text",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-shiny-text-demo.tsx",
+      "content": "@file:animated-shiny-text-demo-animated-shiny-text-demo-ec9ff17689e2.ts",
+      "type": "registry:example",
+      "target": "components/animated-shiny-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Shiny Text Demo"
+  }
+}

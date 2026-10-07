@@ -1,0 +1,26 @@
+{
+  "name": "side-bar2",
+  "type": "registry:component",
+  "title": "Side Bar2",
+  "description": "navigation component \"SideBar2\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "sidebar",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "sidebar"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/sidebar/SideBar2.tsx",
+      "content": "@file:side-bar2-SideBar2-c72e654d2b68.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

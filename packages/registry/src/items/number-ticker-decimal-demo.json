@@ -1,0 +1,32 @@
+{
+  "name": "number-ticker-decimal-demo",
+  "type": "registry:example",
+  "title": "Number Ticker Decimal Demo",
+  "description": "Example showing animated counting decimal numbers.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "number-ticker"
+  ],
+  "registryDependencies": [
+    "number-ticker"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/number-ticker-decimal-demo.tsx",
+      "content": "@file:number-ticker-decimal-demo-number-ticker-decimal-demo-fb602788868f.ts",
+      "type": "registry:example",
+      "target": "components/number-ticker-decimal-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Number Ticker Decimal Demo"
+  }
+}

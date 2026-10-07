@@ -1,0 +1,34 @@
+{
+  "name": "hero-video-dialog",
+  "type": "registry:ui",
+  "title": "Hero Video Dialog",
+  "description": "A hero video dialog component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/hero-video-dialog.tsx",
+      "content": "@file:hero-video-dialog-hero-video-dialog-794e87addd81.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/hero-video-dialog.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Hero Video Dialog"
+  }
+}

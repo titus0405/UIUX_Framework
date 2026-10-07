@@ -1,0 +1,47 @@
+{
+  "name": "ripple",
+  "type": "registry:ui",
+  "title": "Ripple",
+  "description": "An animated ripple effect typically used behind elements to emphasize them.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/ripple.tsx",
+      "content": "@file:ripple-ripple-8f2481d4253d.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/ripple.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-ripple": "ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite"
+    }
+  },
+  "css": {
+    "@keyframes ripple": {
+      "0%, 100%": {
+        "transform": "translate(-50%, -50%) scale(1)"
+      },
+      "50%": {
+        "transform": "translate(-50%, -50%) scale(0.9)"
+      }
+    }
+  },
+  "meta": {
+    "title": "Ripple"
+  }
+}

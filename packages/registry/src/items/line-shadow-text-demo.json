@@ -1,0 +1,33 @@
+{
+  "name": "line-shadow-text-demo",
+  "type": "registry:example",
+  "title": "Line Shadow Text Demo",
+  "description": "Example showing a text component with a moving line shadow.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "line-shadow-text"
+  ],
+  "registryDependencies": [
+    "line-shadow-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/line-shadow-text-demo.tsx",
+      "content": "@file:line-shadow-text-demo-line-shadow-text-demo-4afc29a3bd33.ts",
+      "type": "registry:example",
+      "target": "components/line-shadow-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Line Shadow Text Demo"
+  }
+}

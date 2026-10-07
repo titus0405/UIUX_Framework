@@ -1,0 +1,32 @@
+{
+  "name": "flickering-grid",
+  "type": "registry:ui",
+  "title": "Flickering Grid",
+  "description": "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/flickering-grid.tsx",
+      "content": "@file:flickering-grid-flickering-grid-e9b204a0789b.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/flickering-grid.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Flickering Grid"
+  }
+}

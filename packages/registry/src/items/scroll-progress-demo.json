@@ -1,0 +1,32 @@
+{
+  "name": "scroll-progress-demo",
+  "type": "registry:example",
+  "title": "Scroll Progress Demo",
+  "description": "Example showing animated scroll progress for your pages.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "scroll-progress"
+  ],
+  "registryDependencies": [
+    "scroll-progress"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/scroll-progress-demo.tsx",
+      "content": "@file:scroll-progress-demo-scroll-progress-demo-2395c11846d3.ts",
+      "type": "registry:example",
+      "target": "components/scroll-progress-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Scroll Progress Demo"
+  }
+}

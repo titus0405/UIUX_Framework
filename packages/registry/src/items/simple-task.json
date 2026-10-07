@@ -1,0 +1,26 @@
+{
+  "name": "simple-task",
+  "type": "registry:component",
+  "title": "Simple Task",
+  "description": "elements component \"SimpleTask\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/SimpleTask.tsx",
+      "content": "@file:simple-task-SimpleTask-c113d03377b5.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

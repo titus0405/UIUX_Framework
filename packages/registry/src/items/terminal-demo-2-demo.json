@@ -1,0 +1,28 @@
+{
+  "name": "terminal-demo-2-demo",
+  "type": "registry:example",
+  "title": "Terminal Demo 2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/terminal-demo-2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "terminal"
+  ],
+  "registryDependencies": [
+    "terminal"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/terminal-demo-2.tsx",
+      "content": "@file:terminal-demo-2-demo-terminal-demo-2-776461a2f69b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

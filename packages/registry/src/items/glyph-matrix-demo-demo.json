@@ -1,0 +1,29 @@
+{
+  "name": "glyph-matrix-demo-demo",
+  "type": "registry:example",
+  "title": "Glyph Matrix Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/glyph-matrix-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "glyph-matrix"
+  ],
+  "registryDependencies": [
+    "glyph-matrix"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/glyph-matrix-demo.tsx",
+      "content": "@file:glyph-matrix-demo-demo-glyph-matrix-demo-df5c0942e2f8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

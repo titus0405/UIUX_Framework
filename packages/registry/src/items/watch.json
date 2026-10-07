@@ -1,0 +1,26 @@
+{
+  "name": "watch",
+  "type": "registry:page",
+  "title": "Watch",
+  "description": "templates component \"Watch\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/Watch.tsx",
+      "content": "@file:watch-Watch-dd0c04e76e8d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

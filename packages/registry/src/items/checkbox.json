@@ -1,0 +1,26 @@
+{
+  "name": "checkbox",
+  "type": "registry:component",
+  "title": "Checkbox",
+  "description": "form component \"Checkbox\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "toggle",
+  "tags": [
+    "tailkit",
+    "forms",
+    "toggle"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/toggle/Checkbox.tsx",
+      "content": "@file:checkbox-Checkbox-6a1de001e937.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

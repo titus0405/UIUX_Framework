@@ -1,0 +1,32 @@
+{
+  "name": "spinning-text-demo",
+  "type": "registry:example",
+  "title": "Spinning Text Demo",
+  "description": "Example showing spinning text animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "spinning-text"
+  ],
+  "registryDependencies": [
+    "spinning-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/spinning-text-demo.tsx",
+      "content": "@file:spinning-text-demo-spinning-text-demo-f9f5932ddc4a.ts",
+      "type": "registry:example",
+      "target": "components/spinning-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Spinning Text Demo"
+  }
+}

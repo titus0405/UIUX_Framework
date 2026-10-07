@@ -1,0 +1,26 @@
+{
+  "name": "project-data-card",
+  "type": "registry:component",
+  "title": "Project Data Card",
+  "description": "elements component \"ProjectDataCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/ProjectDataCard.tsx",
+      "content": "@file:project-data-card-ProjectDataCard-3b3b209f4afa.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

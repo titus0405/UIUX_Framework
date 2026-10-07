@@ -1,0 +1,33 @@
+{
+  "name": "text-reveal",
+  "type": "registry:ui",
+  "title": "Text Reveal",
+  "description": "Fade in text as you scroll down the page.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/text-reveal.tsx",
+      "content": "@file:text-reveal-text-reveal-02f53c4f5ef2.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/text-reveal.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Text Reveal"
+  }
+}

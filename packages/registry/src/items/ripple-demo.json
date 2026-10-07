@@ -1,0 +1,32 @@
+{
+  "name": "ripple-demo",
+  "type": "registry:example",
+  "title": "Ripple Demo",
+  "description": "Example showing an animated ripple effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "ripple"
+  ],
+  "registryDependencies": [
+    "ripple"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/ripple-demo.tsx",
+      "content": "@file:ripple-demo-ripple-demo-65f5b750adc1.ts",
+      "type": "registry:example",
+      "target": "components/ripple-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Ripple Demo"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "covid-info",
+  "type": "registry:component",
+  "title": "Covid Info",
+  "description": "elements component \"CovidInfo\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/CovidInfo.tsx",
+      "content": "@file:covid-info-CovidInfo-f4916002dfd9.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

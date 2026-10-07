@@ -1,0 +1,40 @@
+{
+  "$schema": "https://design-tokens.org/schemas/0.1.0/tokens.schema.json",
+  "name": "bpjs-component-tokens",
+  "component": {
+    "button": {
+      "bg-color": { "$value": "{semantic.color.primary}" },
+      "bg-hover": { "$value": "{semantic.color.primary-dark}" },
+      "text-color": { "$value": "{primitive.color.bpjs-white}" },
+      "radius": { "$value": "{primitive.radius.bpjs-md}" },
+      "padding-x": { "$value": "{primitive.spacing.bpjs-lg}" },
+      "padding-y": { "$value": "{primitive.spacing.bpjs-sm}" },
+      "font-size": { "$value": "{primitive.font-size.bpjs-base}" },
+      "font-weight": { "$value": "600" }
+    },
+    "card": {
+      "bg-color": { "$value": "{semantic.color.surface}" },
+      "border-color": { "$value": "{primitive.color.bpjs-gray-300}" },
+      "radius": { "$value": "{primitive.radius.bpjs-lg}" },
+      "shadow": { "$value": "{primitive.shadow.bpjs-md}" },
+      "padding": { "$value": "{primitive.spacing.bpjs-xl}" }
+    },
+    "badge": {
+      "bg-color": { "$value": "{primitive.color.bpjs-blue-500}" },
+      "text-color": { "$value": "{primitive.color.bpjs-white}" },
+      "radius": { "$value": "{primitive.radius.bpjs-full}" },
+      "font-size": { "$value": "{primitive.font-size.bpjs-xs}" }
+    },
+    "table": {
+      "header-bg": { "$value": "{primitive.color.bpjs-gray-100}" },
+      "row-hover": { "$value": "{primitive.color.bpjs-blue-500}" },
+      "border-color": { "$value": "{primitive.color.bpjs-gray-300}" }
+    },
+    "alert": {
+      "danger-bg": { "$value": "{semantic.color.danger}" },
+      "danger-text": { "$value": "{primitive.color.bpjs-white}" },
+      "warning-bg": { "$value": "{semantic.color.warning}" },
+      "warning-text": { "$value": "{primitive.color.bpjs-gray-900}" }
+    }
+  }
+}

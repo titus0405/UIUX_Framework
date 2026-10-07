@@ -1,0 +1,29 @@
+{
+  "name": "glare-hover-demo-alert-demo",
+  "type": "registry:example",
+  "title": "Glare Hover Demo Alert Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/glare-hover-demo-alert.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "glare-hover"
+  ],
+  "registryDependencies": [
+    "glare-hover"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/glare-hover-demo-alert.tsx",
+      "content": "@file:glare-hover-demo-alert-demo-glare-hover-demo-alert-5690590579b7.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

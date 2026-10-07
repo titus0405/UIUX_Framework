@@ -1,0 +1,28 @@
+{
+  "name": "floating-3d-particles",
+  "type": "registry:ui",
+  "title": "Floating 3d Particles",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/floating-3d-particles.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/floating-3d-particles.tsx",
+      "content": "@file:floating-3d-particles-floating-3d-particles-fee5fbc77aa2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

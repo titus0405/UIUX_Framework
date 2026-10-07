@@ -1,0 +1,32 @@
+{
+  "name": "glyph-matrix",
+  "type": "registry:ui",
+  "title": "Glyph Matrix",
+  "description": "An animated grid of subtly shifting glyphs with fade effect and theme support.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/glyph-matrix.tsx",
+      "content": "@file:glyph-matrix-glyph-matrix-e289b9891a36.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/glyph-matrix.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Glyph Matrix"
+  }
+}

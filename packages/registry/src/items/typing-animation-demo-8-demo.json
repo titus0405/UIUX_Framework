@@ -1,0 +1,28 @@
+{
+  "name": "typing-animation-demo-8-demo",
+  "type": "registry:example",
+  "title": "Typing Animation Demo 8 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/typing-animation-demo-8.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "typing-animation"
+  ],
+  "registryDependencies": [
+    "typing-animation"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/typing-animation-demo-8.tsx",
+      "content": "@file:typing-animation-demo-8-demo-typing-animation-demo-8-a179636c46c4.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

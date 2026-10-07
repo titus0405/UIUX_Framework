@@ -1,0 +1,28 @@
+{
+  "name": "text-3d-flip-demo-2-demo",
+  "type": "registry:example",
+  "title": "Text 3d Flip Demo 2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/text-3d-flip-demo-2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "text-3d-flip"
+  ],
+  "registryDependencies": [
+    "text-3d-flip"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/text-3d-flip-demo-2.tsx",
+      "content": "@file:text-3d-flip-demo-2-demo-text-3d-flip-demo-2-6ddf6de610d8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "blur-fade",
+  "type": "registry:ui",
+  "title": "Blur Fade",
+  "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/blur-fade.tsx",
+      "content": "@file:blur-fade-blur-fade-1734f1318efb.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/blur-fade.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Blur Fade"
+  }
+}

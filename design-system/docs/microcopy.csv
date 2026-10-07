@@ -1,0 +1,17 @@
+Category,Component,Context,Text,Notes
+Aksi,bpjs-button,Simpan form,Simpan Data Peserta,"Jelas, hindari singkatan"
+Aksi,bpjs-button,Batal transaksi,Batalkan Perubahan,Eksplisit
+Aksi,bpjs-button,Masuk aplikasi,Masuk ke Akun,"Hindari 'Login' atau 'Sign In'"
+Aksi,bpjs-button,Keluar aplikasi,Keluar dari Akun,"Hindari 'Logout' atau 'Sign Out'"
+Aksi,bpjs-button,Kirim klaim,Ajukan Klaim Sekarang,Lugas dan berorientasi aksi
+Validasi Formulir,bpjs-validation-message,Wajib diisi,Kolom ini wajib diisi.,Baku dan sopan
+Validasi Formulir,bpjs-validation-message,Validasi NIK,Nomor NIK harus terdiri dari 16 digit angka yang sah.,Sertakan petunjuk perbaikan spesifik
+Validasi Formulir,bpjs-validation-message,Validasi Nomor JKN,Nomor Kartu JKN harus terdiri dari 13 digit angka.,Gunakan istilah resmi 'Nomor Kartu JKN'
+Validasi Formulir,bpjs-validation-message,Validasi Email,Masukkan alamat surat elektronik (email) dengan format yang benar.,Penjelasan format
+Validasi Formulir,bpjs-validation-message,Ukuran Berkas,Ukuran berkas tidak boleh melebihi 5 MB.,Spesifik batas kapasitas
+Umpan Balik,bpjs-alert,Sukses simpan,Data peserta berhasil disimpan ke dalam sistem JKN.,Afirmatif dan menenangkan
+Umpan Balik,bpjs-alert,Gagal sistem,Terjadi kendala pada sistem. Silakan coba kembali dalam beberapa saat.,Tidak menyalahkan pengguna
+Umpan Balik,bpjs-toast,Salin teks,Teks berhasil disalin ke papan klip.,Singkat dan jelas
+Halaman Galat,error-403,Akses Ditolak,Anda tidak memiliki hak akses untuk membuka halaman ini.,Pandu pengguna kembali ke Beranda
+Halaman Galat,error-404,Halaman Tidak Ditemukan,Halaman yang Anda cari tidak dapat ditemukan atau telah dipindahkan.,Tautkan tombol pencarian atau beranda
+Halaman Galat,error-500,Gangguan Server,Sedang terjadi gangguan pada peladen BPJS Kesehatan. Tim teknis sedang menangani.,Menjelaskan status secara transparan

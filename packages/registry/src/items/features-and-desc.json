@@ -1,0 +1,26 @@
+{
+  "name": "features-and-desc",
+  "type": "registry:component",
+  "title": "Features And Desc",
+  "description": "Page section component \"FeaturesAndDesc\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "feature",
+  "tags": [
+    "tailkit",
+    "components",
+    "feature"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/feature/FeaturesAndDesc.tsx",
+      "content": "@file:features-and-desc-FeaturesAndDesc-c458e045a8a3.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

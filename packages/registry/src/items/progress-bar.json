@@ -1,0 +1,26 @@
+{
+  "name": "progress-bar",
+  "type": "registry:component",
+  "title": "Progress Bar",
+  "description": "elements component \"ProgressBar\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "progress",
+  "tags": [
+    "tailkit",
+    "components",
+    "progress"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/progress/ProgressBar.tsx",
+      "content": "@file:progress-bar-ProgressBar-c9de558cacde.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

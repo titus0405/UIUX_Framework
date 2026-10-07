@@ -1,0 +1,47 @@
+// Alert — BEM: .bpjs-alert
+// Aksesibilitas: role="alert" / role="status", aria-live="polite", aria-atomic="true"
+// PRD §3 (Komponen Umpan Balik) / PRD §5.2 (WCAG 2.1 AA)
+
+.bpjs-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  font-family: $bpjs-font-sans;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+
+  // Dapat diakses: role eksplisit saat digunakan sebagai umpan balik waktu nyata
+  &[role="alert"] {
+    border-left-width: 4px;
+  }
+}
+
+.bpjs-alert--danger {
+  background-color: #fff5f5;
+  border-color: #fc8181;
+  color: #9b2c2c;
+  border-left-color: #c53030;
+}
+
+.bpjs-alert--warning {
+  background-color: #fffaf0;
+  border-color: #fbd38d;
+  color: #975a16;
+  border-left-color: #ecc94b;
+}
+
+.bpjs-alert--success {
+  background-color: #f0fff4;
+  border-color: #9ae6b4;
+  color: #276749;
+  border-left-color: #2f855a;
+}
+
+.bpjs-alert__icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}

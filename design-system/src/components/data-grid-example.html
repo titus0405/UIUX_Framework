@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="comfortable">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Data Grid — BPJS Kesehatan</title><link rel="stylesheet" href="../../dist/bpjs.css"></head>
+<body class="bpjs-body">
+  <main class="bpjs-container" style="padding:3rem 0;">
+    <h1 class="bpjs-heading-1" style="margin-bottom:1.5rem;">Daftar Data</h1>
+    <div class="bpjs-table-container" role="region" aria-label="Tabel data peserta JKN">
+      <table class="bpjs-table" aria-label="Data peserta JKN">
+        <caption class="bpjs-table__caption">Data Peserta Jaminan Kesehatan Nasional — Januari 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none">Nomor Peserta</th>
+            <th scope="col" aria-sort="ascending">Nama Lengkap</th>
+            <th scope="col">Status</th>
+            <th scope="col">Tanggal Daftar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>JKN-001234</td>
+            <td>Andi Wijaya</td>
+            <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>
+            <td>15/01/2026</td>
+          </tr>
+          <tr>
+            <td>JKN-005678</td>
+            <td>Siti Rahma</td>
+            <td><span class="bpjs-badge bpjs-badge--warning">Tertunda</span></td>
+            <td>10/01/2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <nav class="bpjs-pagination" aria-label="Navigasi halaman tabel">
+      <span class="bpjs-pagination__info">Halaman 1 dari 12</span>
+      <div class="bpjs-pagination__nav">
+        <button class="bpjs-pagination__btn" aria-label="Halaman sebelumnya" disabled>&laquo;</button>
+        <button class="bpjs-pagination__btn" aria-label="Halaman 1" aria-current="page">1</button>
+        <button class="bpjs-pagination__btn" aria-label="Halaman 2">2</button>
+        <button class="bpjs-pagination__btn" aria-label="Halaman berikutnya">&raquo;</button>
+      </div>
+    </nav>
+  </main>
+</body>
+</html>

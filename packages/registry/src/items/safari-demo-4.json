@@ -1,0 +1,32 @@
+{
+  "name": "safari-demo-4",
+  "type": "registry:example",
+  "title": "Safari Demo 4",
+  "description": "Fourth example showing a Safari browser mockup.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "safari"
+  ],
+  "registryDependencies": [
+    "safari"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/safari-demo-4.tsx",
+      "content": "@file:safari-demo-4-safari-demo-4-351b20f5af3a.ts",
+      "type": "registry:example",
+      "target": "components/safari-demo-4.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Safari Demo 4"
+  }
+}

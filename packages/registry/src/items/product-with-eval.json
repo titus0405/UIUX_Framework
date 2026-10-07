@@ -1,0 +1,26 @@
+{
+  "name": "product-with-eval",
+  "type": "registry:component",
+  "title": "Product With Eval",
+  "description": "commerce component \"ProductWithEval\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/ProductWithEval.tsx",
+      "content": "@file:product-with-eval-ProductWithEval-74f715b618dd.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

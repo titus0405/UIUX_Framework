@@ -1,0 +1,33 @@
+{
+  "name": "confetti",
+  "type": "registry:ui",
+  "title": "Confetti",
+  "description": "Confetti animations are best used to delight your users when something special happens",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "canvas-confetti",
+    "@types/canvas-confetti"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/confetti.tsx",
+      "content": "@file:confetti-confetti-883c9354403b.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/confetti.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti"
+  }
+}

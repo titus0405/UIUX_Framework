@@ -1,0 +1,27 @@
+{
+  "name": "smooth-cursor",
+  "type": "registry:ui",
+  "title": "Smooth Cursor",
+  "description": "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "framer-motion",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/smooth-cursor.tsx",
+      "content": "@file:smooth-cursor-smooth-cursor-10896688b41e.ts",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "complex-table",
+  "type": "registry:component",
+  "title": "Complex Table",
+  "description": "list component \"ComplexTable\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "table",
+  "tags": [
+    "tailkit",
+    "components",
+    "table"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/table/ComplexTable.tsx",
+      "content": "@file:complex-table-ComplexTable-4430bc52789a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

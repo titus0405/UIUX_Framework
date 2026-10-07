@@ -1,0 +1,34 @@
+{
+  "name": "animated-grid-pattern-demo",
+  "type": "registry:example",
+  "title": "Animated Grid Pattern Demo",
+  "description": "Example showing an animated grid pattern background.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-grid-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "animated-grid-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-grid-pattern-demo.tsx",
+      "content": "@file:animated-grid-pattern-demo-animated-grid-pattern-demo-63206789fabd.ts",
+      "type": "registry:example",
+      "target": "components/animated-grid-pattern-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Grid Pattern Demo"
+  }
+}

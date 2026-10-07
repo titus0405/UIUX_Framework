@@ -1,0 +1,26 @@
+{
+  "name": "shipped-card",
+  "type": "registry:component",
+  "title": "Shipped Card",
+  "description": "commerce component \"ShippedCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/ShippedCard.tsx",
+      "content": "@file:shipped-card-ShippedCard-7d0bfd5a400d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

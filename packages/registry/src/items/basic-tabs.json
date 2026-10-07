@@ -1,0 +1,26 @@
+{
+  "name": "basic-tabs",
+  "type": "registry:component",
+  "title": "Basic Tabs",
+  "description": "elements component \"BasicTabs\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "tabs",
+  "tags": [
+    "tailkit",
+    "components",
+    "tabs"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/tabs/BasicTabs.tsx",
+      "content": "@file:basic-tabs-BasicTabs-81d4675506be.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

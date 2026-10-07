@@ -1,0 +1,33 @@
+{
+  "name": "animated-subscribe-button",
+  "type": "registry:ui",
+  "title": "Animated Subscribe Button",
+  "description": "An animated subscribe button useful for showing a micro animation from intial to final result.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/animated-subscribe-button.tsx",
+      "content": "@file:animated-subscribe-button-animated-subscribe-button-d58addb02d0b.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/animated-subscribe-button.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Subscribe Button"
+  }
+}

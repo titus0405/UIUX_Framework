@@ -1,0 +1,24 @@
+{
+  "name": "backlight",
+  "type": "registry:ui",
+  "title": "Backlight",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/backlight.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/backlight.tsx",
+      "content": "@file:backlight-backlight-bd78e9cdc0c3.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

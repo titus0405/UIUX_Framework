@@ -1,0 +1,34 @@
+{
+  "name": "dot-pattern-with-glow-effect",
+  "type": "registry:example",
+  "title": "Dot Pattern with glow effect",
+  "description": "Example showing a dot pattern with glow effect",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "dot-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "dot-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/dot-pattern-with-glow-effect.tsx",
+      "content": "@file:dot-pattern-with-glow-effect-dot-pattern-with-glow-effect-8582a1656181.ts",
+      "type": "registry:example",
+      "target": "components/dot-pattern-with-glow-effect.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Dot Pattern with glow effect"
+  }
+}

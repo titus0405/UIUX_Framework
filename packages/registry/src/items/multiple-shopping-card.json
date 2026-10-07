@@ -1,0 +1,26 @@
+{
+  "name": "multiple-shopping-card",
+  "type": "registry:component",
+  "title": "Multiple Shopping Card",
+  "description": "commerce component \"MultipleShoppingCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/MultipleShoppingCard.tsx",
+      "content": "@file:multiple-shopping-card-MultipleShoppingCard-c2e6c7dc1da4.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "square-button",
+  "type": "registry:component",
+  "title": "Square Button",
+  "description": "elements component \"SquareButton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/SquareButton.tsx",
+      "content": "@file:square-button-SquareButton-d3dc740a7776.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

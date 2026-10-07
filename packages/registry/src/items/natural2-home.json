@@ -1,0 +1,26 @@
+{
+  "name": "natural2-home",
+  "type": "registry:page",
+  "title": "Natural2 Home",
+  "description": "templates component \"Natural2Home\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/Natural2Home.tsx",
+      "content": "@file:natural2-home-Natural2Home-57a07f4271e9.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

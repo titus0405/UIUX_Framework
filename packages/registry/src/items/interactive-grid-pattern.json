@@ -1,0 +1,32 @@
+{
+  "name": "interactive-grid-pattern",
+  "type": "registry:ui",
+  "title": "Interactive Grid Pattern",
+  "description": "A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/interactive-grid-pattern.tsx",
+      "content": "@file:interactive-grid-pattern-interactive-grid-pattern-e61874fcb8a2.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/interactive-grid-pattern.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Interactive Grid Pattern"
+  }
+}

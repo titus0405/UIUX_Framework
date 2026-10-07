@@ -1,0 +1,24 @@
+{
+  "name": "lodash-unique-id",
+  "type": "registry:lib",
+  "title": "Lodash Unique Id",
+  "description": "Local shim for \"lodash/uniqueId\"",
+  "source": "tailkit",
+  "category": "components",
+  "tags": [
+    "tailkit",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/lodash-unique-id.ts",
+      "content": "@file:lodash-unique-id-lodash-unique-id-7d51a7fab02d.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

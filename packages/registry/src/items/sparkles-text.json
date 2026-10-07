@@ -1,0 +1,33 @@
+{
+  "name": "sparkles-text",
+  "type": "registry:ui",
+  "title": "Sparkles Text",
+  "description": "A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/sparkles-text.tsx",
+      "content": "@file:sparkles-text-sparkles-text-2d1e2ce26bd2.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/sparkles-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Sparkles Text"
+  }
+}

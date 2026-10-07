@@ -1,0 +1,26 @@
+{
+  "name": "multiple-avatar",
+  "type": "registry:component",
+  "title": "Multiple Avatar",
+  "description": "elements component \"MultipleAvatar\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "avatars",
+  "tags": [
+    "tailkit",
+    "components",
+    "avatars"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/avatars/MultipleAvatar.tsx",
+      "content": "@file:multiple-avatar-MultipleAvatar-55d280a0e350.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

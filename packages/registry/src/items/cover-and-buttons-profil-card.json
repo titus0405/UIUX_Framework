@@ -1,0 +1,26 @@
+{
+  "name": "cover-and-buttons-profil-card",
+  "type": "registry:component",
+  "title": "Cover And Buttons Profil Card",
+  "description": "Page section component \"CoverAndButtonsProfilCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/CoverAndButtonsProfilCard.tsx",
+      "content": "@file:cover-and-buttons-profil-card-CoverAndButtonsProfilCard-f1f2eac9a4e8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "scroll-based-velocity",
+  "type": "registry:ui",
+  "title": "Scroll Based Velocity",
+  "description": "Scrolling text whose speed changes based on scroll speed",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/scroll-based-velocity.tsx",
+      "content": "@file:scroll-based-velocity-scroll-based-velocity-60992bb3c40d.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/scroll-based-velocity.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Scroll Based Velocity"
+  }
+}

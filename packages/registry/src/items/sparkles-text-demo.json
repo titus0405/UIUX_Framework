@@ -1,0 +1,32 @@
+{
+  "name": "sparkles-text-demo",
+  "type": "registry:example",
+  "title": "Sparkles Text Demo",
+  "description": "Example showing text with animated sparkle effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "sparkles-text"
+  ],
+  "registryDependencies": [
+    "sparkles-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/sparkles-text-demo.tsx",
+      "content": "@file:sparkles-text-demo-sparkles-text-demo-e349e6dc93eb.ts",
+      "type": "registry:example",
+      "target": "components/sparkles-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Sparkles Text Demo"
+  }
+}

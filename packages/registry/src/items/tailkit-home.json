@@ -1,0 +1,26 @@
+{
+  "name": "tailkit-home",
+  "type": "registry:page",
+  "title": "Tailkit Home",
+  "description": "templates component \"TailkitHome\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/TailkitHome.tsx",
+      "content": "@file:tailkit-home-TailkitHome-9478ccb80bf2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

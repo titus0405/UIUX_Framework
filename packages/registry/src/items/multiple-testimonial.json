@@ -1,0 +1,26 @@
+{
+  "name": "multiple-testimonial",
+  "type": "registry:component",
+  "title": "Multiple Testimonial",
+  "description": "Page section component \"MultipleTestimonial\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/MultipleTestimonial.tsx",
+      "content": "@file:multiple-testimonial-MultipleTestimonial-558eabdc1ad8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

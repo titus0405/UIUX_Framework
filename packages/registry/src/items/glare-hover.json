@@ -1,0 +1,28 @@
+{
+  "name": "glare-hover",
+  "type": "registry:ui",
+  "title": "Glare Hover",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/glare-hover.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/glare-hover.tsx",
+      "content": "@file:glare-hover-glare-hover-5f4d56c53f00.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

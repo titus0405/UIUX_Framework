@@ -1,0 +1,43 @@
+{
+  "name": "bento-demo",
+  "type": "registry:example",
+  "title": "Bento Demo",
+  "description": "Example showing a bento grid layout for showcasing features.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "lucide-react",
+    "animated-beam-multiple-outputs",
+    "animated-list-demo",
+    "bento-grid",
+    "marquee",
+    "utils"
+  ],
+  "registryDependencies": [
+    "button",
+    "marquee",
+    "bento-grid",
+    "animated-list-demo",
+    "animated-beam-multiple-outputs",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/bento-demo.tsx",
+      "content": "@file:bento-demo-bento-demo-e142a5d56072.ts",
+      "type": "registry:example",
+      "target": "components/bento-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Bento Demo"
+  }
+}

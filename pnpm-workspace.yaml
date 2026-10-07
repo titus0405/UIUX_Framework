@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "packages/targets/*"
+
+# pnpm 12: packages allowed to run lifecycle (build) scripts (mapping: pkg -> true/false).
+allowBuilds:
+  esbuild: true

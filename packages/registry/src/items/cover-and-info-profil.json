@@ -1,0 +1,26 @@
+{
+  "name": "cover-and-info-profil",
+  "type": "registry:component",
+  "title": "Cover And Info Profil",
+  "description": "Page section component \"CoverAndInfoProfil\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/CoverAndInfoProfil.tsx",
+      "content": "@file:cover-and-info-profil-CoverAndInfoProfil-0f7b7a026c78.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

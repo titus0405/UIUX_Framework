@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pustaka Microcopy BPJS Kesehatan",
+  "version": "1.0.0",
+  "standard": "EYD V & KBBI",
+  "items": [
+    {
+      "category": "Aksi",
+      "component": "bpjs-button",
+      "context": "Simpan form",
+      "text": "Simpan Data Peserta",
+      "notes": "Jelas, hindari singkatan"
+    },
+    {
+      "category": "Aksi",
+      "component": "bpjs-button",
+      "context": "Batal transaksi",
+      "text": "Batalkan Perubahan",
+      "notes": "Eksplisit"
+    },
+    {
+      "category": "Aksi",
+      "component": "bpjs-button",
+      "context": "Masuk aplikasi",
+      "text": "Masuk ke Akun",
+      "notes": "Hindari 'Login' atau 'Sign In'"
+    },
+    {
+      "category": "Aksi",
+      "component": "bpjs-button",
+      "context": "Keluar aplikasi",
+      "text": "Keluar dari Akun",
+      "notes": "Hindari 'Logout' atau 'Sign Out'"
+    },
+    {
+      "category": "Aksi",
+      "component": "bpjs-button",
+      "context": "Kirim pendaftaran klaim",
+      "text": "Ajukan Klaim Sekarang",
+      "notes": "Lugas dan berorientasi aksi"
+    },
+    {
+      "category": "Validasi Formulir",
+      "component": "bpjs-validation-message",
+      "context": "Wajib diisi",
+      "text": "Kolom ini wajib diisi.",
+      "notes": "Baku dan sopan"
+    },
+    {
+      "category": "Validasi Formulir",
+      "component": "bpjs-validation-message",
+      "context": "Validasi NIK",
+      "text": "Nomor NIK harus terdiri dari 16 digit angka yang sah.",
+      "notes": "Sertakan petunjuk perbaikan spesifik"
+    },
+    {
+      "category": "Validasi Formulir",
+      "component": "bpjs-validation-message",
+      "context": "Validasi Nomor Kartu JKN",
+      "text": "Nomor Kartu JKN harus terdiri dari 13 digit angka.",
+      "notes": "Gunakan istilah resmi 'Nomor Kartu JKN'"
+    },
+    {
+      "category": "Validasi Formulir",
+      "component": "bpjs-validation-message",
+      "context": "Validasi Email",
+      "text": "Masukkan alamat surat elektronik (email) dengan format yang benar.",
+      "notes": "Penjelasan format"
+    },
+    {
+      "category": "Validasi Formulir",
+      "component": "bpjs-validation-message",
+      "context": "Ukuran Berkas",
+      "text": "Ukuran berkas tidak boleh melebihi 5 MB.",
+      "notes": "Spesifik batas kapasitas"
+    },
+    {
+      "category": "Umpan Balik",
+      "component": "bpjs-alert",
+      "context": "Sukses simpan",
+      "text": "Data peserta berhasil disimpan ke dalam sistem JKN.",
+      "notes": "Afirmatif dan menenangkan"
+    },
+    {
+      "category": "Umpan Balik",
+      "component": "bpjs-alert",
+      "context": "Gagal sistem",
+      "text": "Terjadi kendala pada sistem. Silakan coba kembali dalam beberapa saat.",
+      "notes": "Tidak menyalahkan pengguna"
+    },
+    {
+      "category": "Umpan Balik",
+      "component": "bpjs-toast",
+      "context": "Salin teks",
+      "text": "Teks berhasil disalin ke papan klip.",
+      "notes": "Singkat dan jelas"
+    },
+    {
+      "category": "Halaman Galat",
+      "component": "error-403",
+      "context": "Akses Ditolak",
+      "text": "Anda tidak memiliki hak akses untuk membuka halaman ini.",
+      "notes": "Pandu pengguna kembali ke Beranda"
+    },
+    {
+      "category": "Halaman Galat",
+      "component": "error-404",
+      "context": "Halaman Tidak Ditemukan",
+      "text": "Halaman yang Anda cari tidak dapat ditemukan atau telah dipindahkan.",
+      "notes": "Tautkan tombol pencarian atau beranda"
+    },
+    {
+      "category": "Halaman Galat",
+      "component": "error-500",
+      "context": "Gangguan Server",
+      "text": "Sedang terjadi gangguan pada peladen BPJS Kesehatan. Tim teknis sedang menangani.",
+      "notes": "Menjelaskan status secara transparan"
+    }
+  ]
+}

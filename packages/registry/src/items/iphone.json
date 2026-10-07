@@ -1,0 +1,24 @@
+{
+  "name": "iphone",
+  "type": "registry:ui",
+  "title": "Iphone",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/iphone.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/iphone.tsx",
+      "content": "@file:iphone-iphone-69865b1a3384.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

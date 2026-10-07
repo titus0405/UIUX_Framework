@@ -1,0 +1,26 @@
+{
+  "name": "time-picker",
+  "type": "registry:component",
+  "title": "Time Picker",
+  "description": "form component \"TimePicker\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "dateTimePicker",
+  "tags": [
+    "tailkit",
+    "forms",
+    "dateTimePicker"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/dateTimePicker/TimePicker.tsx",
+      "content": "@file:time-picker-TimePicker-96d6f2252024.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

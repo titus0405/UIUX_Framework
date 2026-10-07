@@ -1,0 +1,26 @@
+{
+  "name": "horizontal-skeleton-card",
+  "type": "registry:component",
+  "title": "Horizontal Skeleton Card",
+  "description": "elements component \"HorizontalSkeletonCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "skeleton",
+  "tags": [
+    "tailkit",
+    "components",
+    "skeleton"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/skeleton/HorizontalSkeletonCard.tsx",
+      "content": "@file:horizontal-skeleton-card-HorizontalSkeletonCard-52f94b37ca83.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

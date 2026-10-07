@@ -1,0 +1,28 @@
+{
+  "name": "android",
+  "type": "registry:ui",
+  "title": "Android",
+  "description": "A mockup of an Android device.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/android.tsx",
+      "content": "@file:android-android-4533ffa5e388.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/android.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Android"
+  }
+}

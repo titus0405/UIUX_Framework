@@ -1,0 +1,28 @@
+{
+  "name": "animated-theme-toggler-square-demo-demo",
+  "type": "registry:example",
+  "title": "Animated Theme Toggler Square Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/animated-theme-toggler-square-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-theme-toggler"
+  ],
+  "registryDependencies": [
+    "animated-theme-toggler"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-theme-toggler-square-demo.tsx",
+      "content": "@file:animated-theme-toggler-square-demo-demo-animated-theme-toggler-square-demo-fc826da30a0d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

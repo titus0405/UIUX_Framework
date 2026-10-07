@@ -1,0 +1,26 @@
+{
+  "name": "create-account",
+  "type": "registry:component",
+  "title": "Create Account",
+  "description": "form component \"CreateAccount\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/CreateAccount.tsx",
+      "content": "@file:create-account-CreateAccount-e9294407e110.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

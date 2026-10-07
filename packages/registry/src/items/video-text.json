@@ -1,0 +1,32 @@
+{
+  "name": "video-text",
+  "type": "registry:ui",
+  "title": "Video Text",
+  "description": "A component that displays text with a video playing in the background.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/video-text.tsx",
+      "content": "@file:video-text-video-text-e5fed1334be7.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/video-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Video Text"
+  }
+}

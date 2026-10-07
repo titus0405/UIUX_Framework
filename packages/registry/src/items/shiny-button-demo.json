@@ -1,0 +1,32 @@
+{
+  "name": "shiny-button-demo",
+  "type": "registry:example",
+  "title": "Shiny Button Demo",
+  "description": "Example showing a shiny button with dynamic styles.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "shiny-button"
+  ],
+  "registryDependencies": [
+    "shiny-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/shiny-button-demo.tsx",
+      "content": "@file:shiny-button-demo-shiny-button-demo-503b847d0d8d.ts",
+      "type": "registry:example",
+      "target": "components/shiny-button-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Shiny Button Demo"
+  }
+}

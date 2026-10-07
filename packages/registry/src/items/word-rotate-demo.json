@@ -1,0 +1,32 @@
+{
+  "name": "word-rotate-demo",
+  "type": "registry:example",
+  "title": "Word Rotate Demo",
+  "description": "Example showing vertical word rotation animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "word-rotate"
+  ],
+  "registryDependencies": [
+    "word-rotate"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/word-rotate-demo.tsx",
+      "content": "@file:word-rotate-demo-word-rotate-demo-44ef44155868.ts",
+      "type": "registry:example",
+      "target": "components/word-rotate-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Word Rotate Demo"
+  }
+}

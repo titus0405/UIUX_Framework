@@ -1,0 +1,28 @@
+{
+  "name": "noise-texture-demo-2-demo",
+  "type": "registry:example",
+  "title": "Noise Texture Demo 2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/noise-texture-demo-2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "noise-texture"
+  ],
+  "registryDependencies": [
+    "noise-texture"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/noise-texture-demo-2.tsx",
+      "content": "@file:noise-texture-demo-2-demo-noise-texture-demo-2-29722131c833.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

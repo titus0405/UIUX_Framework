@@ -1,0 +1,29 @@
+{
+  "name": "dotted-map-demo-demo",
+  "type": "registry:example",
+  "title": "Dotted Map Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/dotted-map-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "countries-list",
+    "dotted-map"
+  ],
+  "registryDependencies": [
+    "dotted-map"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/dotted-map-demo.tsx",
+      "content": "@file:dotted-map-demo-demo-dotted-map-demo-4a65d3a1a536.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

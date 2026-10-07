@@ -1,0 +1,26 @@
+{
+  "name": "kpit-dashboard",
+  "type": "registry:page",
+  "title": "Kpit Dashboard",
+  "description": "templates component \"KpitDashboard\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "dashboardPages/dataDashboard",
+  "tags": [
+    "tailkit",
+    "templates",
+    "dashboardPages/dataDashboard"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/dashboardPages/dataDashboard/KpitDashboard.tsx",
+      "content": "@file:kpit-dashboard-KpitDashboard-c480150b22cd.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "highlighter",
+  "type": "registry:ui",
+  "title": "Highlighter",
+  "description": "A text highlighter that mimics the effect of a human-drawn marker stroke.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "rough-notation",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/highlighter.tsx",
+      "content": "@file:highlighter-highlighter-db789e205807.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/highlighter.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Highlighter"
+  }
+}

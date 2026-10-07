@@ -1,0 +1,28 @@
+{
+  "name": "hexagon-pattern",
+  "type": "registry:ui",
+  "title": "Hexagon Pattern",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/hexagon-pattern.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/hexagon-pattern.tsx",
+      "content": "@file:hexagon-pattern-hexagon-pattern-d88496bbebfb.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

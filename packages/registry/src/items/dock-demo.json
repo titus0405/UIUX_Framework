@@ -1,0 +1,37 @@
+{
+  "name": "dock-demo",
+  "type": "registry:example",
+  "title": "Dock Demo",
+  "description": "Example showing a MacOS-style dock implementation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "lucide-react",
+    "dock",
+    "utils"
+  ],
+  "registryDependencies": [
+    "button",
+    "dock",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/dock-demo.tsx",
+      "content": "@file:dock-demo-dock-demo-451c88b5b8e9.ts",
+      "type": "registry:example",
+      "target": "components/dock-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Dock Demo"
+  }
+}

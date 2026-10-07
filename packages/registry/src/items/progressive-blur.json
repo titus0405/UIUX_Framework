@@ -1,0 +1,32 @@
+{
+  "name": "progressive-blur",
+  "type": "registry:ui",
+  "title": "Progressive Blur",
+  "description": "The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/progressive-blur.tsx",
+      "content": "@file:progressive-blur-progressive-blur-00067026b0ce.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/progressive-blur.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Progressive Blur"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "grid-pattern-demo",
+  "type": "registry:example",
+  "title": "Grid Pattern Demo",
+  "description": "Example showing a background grid pattern made with SVGs.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "grid-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "grid-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/grid-pattern-demo.tsx",
+      "content": "@file:grid-pattern-demo-grid-pattern-demo-199f40847f92.ts",
+      "type": "registry:example",
+      "target": "components/grid-pattern-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Grid Pattern Demo"
+  }
+}

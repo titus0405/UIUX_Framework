@@ -1,0 +1,35 @@
+{
+  "name": "animated-beam-demo",
+  "type": "registry:example",
+  "title": "Animated Beam Demo",
+  "description": "Example showing an animated beam of light effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "animated-beam",
+    "utils"
+  ],
+  "registryDependencies": [
+    "animated-beam",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-beam-demo.tsx",
+      "content": "@file:animated-beam-demo-animated-beam-demo-9060c14ce997.ts",
+      "type": "registry:example",
+      "target": "components/animated-beam-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Beam Demo"
+  }
+}

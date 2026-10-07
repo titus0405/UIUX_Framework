@@ -1,0 +1,28 @@
+{
+  "name": "backlight-svg-demo-demo",
+  "type": "registry:example",
+  "title": "Backlight Svg Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/backlight-svg-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "backlight"
+  ],
+  "registryDependencies": [
+    "backlight"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/backlight-svg-demo.tsx",
+      "content": "@file:backlight-svg-demo-demo-backlight-svg-demo-d9206de81b13.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

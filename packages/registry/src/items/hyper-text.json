@@ -1,0 +1,33 @@
+{
+  "name": "hyper-text",
+  "type": "registry:ui",
+  "title": "Hyper Text",
+  "description": "A text animation that scrambles letters before revealing the final text.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/hyper-text.tsx",
+      "content": "@file:hyper-text-hyper-text-cee1760592f6.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/hyper-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Hyper Text"
+  }
+}

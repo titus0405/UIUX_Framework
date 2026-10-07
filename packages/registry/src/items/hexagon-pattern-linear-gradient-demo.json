@@ -1,0 +1,30 @@
+{
+  "name": "hexagon-pattern-linear-gradient-demo",
+  "type": "registry:example",
+  "title": "Hexagon Pattern Linear Gradient Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/hexagon-pattern-linear-gradient.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "hexagon-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils",
+    "hexagon-pattern"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/hexagon-pattern-linear-gradient.tsx",
+      "content": "@file:hexagon-pattern-linear-gradient-demo-hexagon-pattern-linear-gradient-2e4e35439d37.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

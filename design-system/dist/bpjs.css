@@ -1,0 +1,120 @@
+/* Design System Web BPJS Kesehatan — CSS Tunggal Ter-Minifikasi */
+/* Framework-Agnostic (Sass/SCSS → CSS standard) */
+/* Konvensi BEM ber-prefiks: bpjs- */
+
+/* --- _variables.scss --- */
+// Variabel Sass — mengacu pada Design Tokens JSON (W3C format)
+// Dikompilasi oleh Style Dictionary menjadi CSS custom properties
+// BRD §2.5 / PRD §2.1
+
+$bpjs-color-primary: var(--bpjs-color-primary, #0078c8);
+$bpjs-color-primary-dark: var(--bpjs-color-primary-dark, #0055a4);
+$bpjs-color-secondary: var(--bpjs-color-secondary, #009e7f);
+$bpjs-color-danger: var(--bpjs-color-danger, #c53030);
+$bpjs-color-success: var(--bpjs-color-success, #2f855a);
+$bpjs-color-warning: var(--bpjs-color-warning, #ecc94b);
+
+$bpjs-color-surface: var(--bpjs-color-surface, #ffffff);
+$bpjs-color-text-main: var(--bpjs-color-text-main, #1a1a2e);
+$bpjs-color-text-muted: var(--bpjs-color-text-muted, #4a5568);
+
+$bpjs-spacing-md: var(--bpjs-spacing-md, 16px);
+$bpjs-spacing-lg: var(--bpjs-spacing-lg, 24px);
+$bpjs-spacing-xl: var(--bpjs-spacing-xl, 32px);
+
+$bpjs-font-sans: var(--bpjs-font-family-sans, 'Open Sans', system-ui, sans-serif);
+
+/* --- _reset.scss --- */
+// Reset / Normalisasi minimal — framework-agnostic
+// BRD §3.1 / PRD §5.1
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $bpjs-font-sans;
+  color: $bpjs-color-text-main;
+  background-color: $bpjs-color-surface;
+  line-height: 1.6;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+// Aksesibilitas fokus — penanda fokus jelas (PRD §5.2, WCAG 2.1 AA)
+:focus-visible {
+  outline: 2px solid var(--bpjs-color-primary, #0078c8);
+  outline-offset: 3px;
+}
+
+/* --- _base.scss --- */
+// Base typography & layout helpers
+// BRD §2.1 / PRD §5.1
+
+.bpjs-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $bpjs-spacing-md;
+  padding-right: $bpjs-spacing-md;
+}
+
+.bpjs-heading-1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.bpjs-heading-2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.bpjs-text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.bpjs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* --- main.scss --- */
+// Design System Web BPJS Kesehatan — Framework-Agnostic CSS (Sass/PostCSS)
+// Konvensi BEM dengan prefiks bpjs- untuk mencegah benturan gaya
+// Referensi: PRD §5.1 (BEM ber-prefiks), §2.1 (Design Token), §5.2 (WCAG 2.1 AA)
+
+@use "variables" as *;
+@use "reset" as *;
+@use "base" as *;
+@use "components/button" as *;
+@use "components/card" as *;
+@use "components/badge" as *;
+@use "components/table" as *;
+@use "components/alert" as *;

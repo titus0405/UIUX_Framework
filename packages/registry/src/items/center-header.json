@@ -1,0 +1,26 @@
+{
+  "name": "center-header",
+  "type": "registry:component",
+  "title": "Center Header",
+  "description": "navigation component \"CenterHeader\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "header",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "header"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/header/CenterHeader.tsx",
+      "content": "@file:center-header-CenterHeader-ae0237f2f818.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

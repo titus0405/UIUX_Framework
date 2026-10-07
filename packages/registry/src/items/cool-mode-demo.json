@@ -1,0 +1,32 @@
+{
+  "name": "cool-mode-demo",
+  "type": "registry:example",
+  "title": "Cool Mode Demo",
+  "description": "Example showing cool mode effect for buttons and links.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "cool-mode"
+  ],
+  "registryDependencies": [
+    "cool-mode"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/cool-mode-demo.tsx",
+      "content": "@file:cool-mode-demo-cool-mode-demo-9fa9d171f7f3.ts",
+      "type": "registry:example",
+      "target": "components/cool-mode-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Cool Mode Demo"
+  }
+}

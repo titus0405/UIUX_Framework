@@ -1,0 +1,41 @@
+// Base typography & layout helpers
+// BRD §2.1 / PRD §5.1
+
+.bpjs-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $bpjs-spacing-md;
+  padding-right: $bpjs-spacing-md;
+}
+
+.bpjs-heading-1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.bpjs-heading-2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.bpjs-text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.bpjs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "word-rotate",
+  "type": "registry:ui",
+  "title": "Word Rotate",
+  "description": "A vertical rotation of words",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/word-rotate.tsx",
+      "content": "@file:word-rotate-word-rotate-d6f81efd6791.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/word-rotate.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Word Rotate"
+  }
+}

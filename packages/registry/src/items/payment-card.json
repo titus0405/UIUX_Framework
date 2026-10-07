@@ -1,0 +1,26 @@
+{
+  "name": "payment-card",
+  "type": "registry:component",
+  "title": "Payment Card",
+  "description": "elements component \"PaymentCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/PaymentCard.tsx",
+      "content": "@file:payment-card-PaymentCard-ecd7d95dbb07.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

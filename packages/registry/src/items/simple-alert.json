@@ -1,0 +1,26 @@
+{
+  "name": "simple-alert",
+  "type": "registry:component",
+  "title": "Simple Alert",
+  "description": "elements component \"SimpleAlert\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/SimpleAlert.tsx",
+      "content": "@file:simple-alert-SimpleAlert-a18a2f3b3397.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

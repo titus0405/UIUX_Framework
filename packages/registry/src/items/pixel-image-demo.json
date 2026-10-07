@@ -1,0 +1,32 @@
+{
+  "name": "pixel-image-demo",
+  "type": "registry:example",
+  "title": "Pixel Image Demo",
+  "description": "Example showing a pixelated image effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "pixel-image"
+  ],
+  "registryDependencies": [
+    "pixel-image"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/pixel-image-demo.tsx",
+      "content": "@file:pixel-image-demo-pixel-image-demo-2402124a9a98.ts",
+      "type": "registry:example",
+      "target": "components/pixel-image-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Pixel Image Demo"
+  }
+}

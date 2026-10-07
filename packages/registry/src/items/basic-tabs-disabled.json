@@ -1,0 +1,26 @@
+{
+  "name": "basic-tabs-disabled",
+  "type": "registry:component",
+  "title": "Basic Tabs Disabled",
+  "description": "elements component \"BasicTabsDisabled\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "tabs",
+  "tags": [
+    "tailkit",
+    "components",
+    "tabs"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/tabs/BasicTabsDisabled.tsx",
+      "content": "@file:basic-tabs-disabled-BasicTabsDisabled-0e1a258a66a0.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

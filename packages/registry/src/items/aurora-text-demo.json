@@ -1,0 +1,32 @@
+{
+  "name": "aurora-text-demo",
+  "type": "registry:example",
+  "title": "Aurora Text Demo",
+  "description": "Example showing a beautiful aurora text effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "aurora-text"
+  ],
+  "registryDependencies": [
+    "aurora-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/aurora-text-demo.tsx",
+      "content": "@file:aurora-text-demo-aurora-text-demo-c1bcbae17972.ts",
+      "type": "registry:example",
+      "target": "components/aurora-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Aurora Text Demo"
+  }
+}

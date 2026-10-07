@@ -1,0 +1,26 @@
+{
+  "name": "footer-light",
+  "type": "registry:component",
+  "title": "Footer Light",
+  "description": "navigation component \"FooterLight\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "footer",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "footer"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/footer/FooterLight.tsx",
+      "content": "@file:footer-light-FooterLight-c35e561709f5.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "lens-demo-3",
+  "type": "registry:example",
+  "title": "Lens Demo 3",
+  "description": "Third example showing a lens effect component",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lens"
+  ],
+  "registryDependencies": [
+    "button",
+    "lens"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/lens-demo-3.tsx",
+      "content": "@file:lens-demo-3-lens-demo-3-77d03d5472c7.ts",
+      "type": "registry:example",
+      "target": "components/lens-demo-3.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Lens Demo 3"
+  }
+}

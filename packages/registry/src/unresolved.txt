@@ -1,0 +1,73 @@
+bento-grid: @/components/ui/button
+icon-cloud: @/components/ui/button
+confetti: @/components/ui/button
+file-tree: @/components/ui/button
+file-tree: @/components/ui/scroll-area
+magic-card-demo: @/components/ui/button
+magic-card-demo: @/components/ui/card
+magic-card-demo: @/components/ui/input
+magic-card-demo: @/components/ui/label
+warp-background-demo: @/components/ui/card
+lens-demo: @/components/ui/button
+lens-demo: @/components/ui/card
+lens-demo: registry dep "card" (no item)
+lens-demo-2: @/components/ui/button
+lens-demo-2: @/components/ui/card
+lens-demo-2: registry dep "card" (no item)
+lens-demo-3: @/components/ui/button
+lens-demo-3: @/components/ui/card
+lens-demo-3: registry dep "card" (no item)
+progressive-blur-demo: @/components/ui/scroll-area
+code-comparison-demo: @/app/(auth)/auth/_middleware
+code-comparison-demo: @/app/(team)/team/_middleware
+bento-demo: @/components/ui/calendar
+bento-demo: registry dep "calendar" (no item)
+border-beam-demo: @/components/ui/button
+border-beam-demo: @/components/ui/card
+border-beam-demo: @/components/ui/input
+border-beam-demo: @/components/ui/label
+border-beam-demo-2: @/components/ui/button
+border-beam-demo-2: @/components/ui/card
+border-beam-demo-2: registry dep "card" (no item)
+border-beam-demo-3: @/components/ui/button
+border-beam-demo-3: @/components/ui/card
+border-beam-demo-3: @/components/ui/input
+border-beam-demo-3: @/components/ui/label
+border-beam-demo-3: registry dep "card" (no item)
+border-beam-demo-3: registry dep "input" (no item)
+border-beam-demo-3: registry dep "label" (no item)
+border-beam-demo-4: @/components/ui/button
+dock-demo: @/components/ui/button
+dock-demo: @/components/ui/separator
+dock-demo: @/components/ui/tooltip
+shine-border-demo: @/components/ui/button
+shine-border-demo: @/components/ui/card
+shine-border-demo: @/components/ui/input
+shine-border-demo: @/components/ui/label
+shine-border-demo-2: @/components/ui/button
+shine-border-demo-2: @/components/ui/card
+shine-border-demo-2: @/components/ui/input
+shine-border-demo-2: @/components/ui/label
+confetti-fireworks: @/components/ui/button
+confetti-stars: @/components/ui/button
+confetti-side-cannons: @/components/ui/button
+confetti-custom-shapes: @/components/ui/button
+confetti-emoji: @/components/ui/button
+cool-mode-demo: @/components/ui/button
+cool-mode-custom: @/components/ui/button
+animated-theme-toggler-demo: registry dep "https://magicui.design/animated-theme-toggler" (no item)
+glare-hover-demo-alert-demo: @/components/ui/alert
+glare-hover-demo-cta-demo: @/components/ui/button
+glare-hover-demo-cta-demo: @/components/ui/card
+glare-hover-demo-demo: @/components/ui/badge
+glare-hover-demo-demo: @/components/ui/button
+glare-hover-demo-demo: @/components/ui/card
+magic-card-demo2-demo: @/components/ui/button
+magic-card-demo2-demo: @/components/ui/card
+noise-texture-demo-2-demo: @/components/ui/button
+noise-texture-demo-2-demo: @/components/ui/card
+noise-texture-demo-2-demo: @/components/ui/input
+noise-texture-demo-2-demo: @/components/ui/label
+noise-texture-demo-3-demo: @/components/ui/button
+noise-texture-demo-4-demo: @/components/ui/input
+noise-texture-demo-4-demo: @/components/ui/label

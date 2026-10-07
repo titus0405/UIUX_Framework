@@ -1,0 +1,33 @@
+{
+  "name": "bento-demo-vertical",
+  "type": "registry:example",
+  "title": "Bento Vertical Demo",
+  "description": "Example showing a vertical bento grid layout.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "bento-grid"
+  ],
+  "registryDependencies": [
+    "bento-grid"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/bento-demo-vertical.tsx",
+      "content": "@file:bento-demo-vertical-bento-demo-vertical-3c421f9c0122.ts",
+      "type": "registry:example",
+      "target": "components/bento-demo-vertical.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Bento Vertical Demo"
+  }
+}

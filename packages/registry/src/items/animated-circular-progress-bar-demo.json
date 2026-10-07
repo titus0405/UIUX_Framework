@@ -1,0 +1,32 @@
+{
+  "name": "animated-circular-progress-bar-demo",
+  "type": "registry:example",
+  "title": "Animated Circular Progress Bar Demo",
+  "description": "Example showing an animated circular progress gauge.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-circular-progress-bar"
+  ],
+  "registryDependencies": [
+    "animated-circular-progress-bar"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-circular-progress-bar-demo.tsx",
+      "content": "@file:animated-circular-progress-bar-demo-animated-circular-progress-bar-demo-c227011daa99.ts",
+      "type": "registry:example",
+      "target": "components/animated-circular-progress-bar-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Circular Progress Bar Demo"
+  }
+}

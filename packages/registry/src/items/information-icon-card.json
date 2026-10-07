@@ -1,0 +1,26 @@
+{
+  "name": "information-icon-card",
+  "type": "registry:component",
+  "title": "Information Icon Card",
+  "description": "elements component \"InformationIconCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/InformationIconCard.tsx",
+      "content": "@file:information-icon-card-InformationIconCard-1bd56dbfe8ea.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

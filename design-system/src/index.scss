@@ -1,0 +1,19 @@
+// Design System Web BPJS Kesehatan — Entry Point (Framework-Agnostic)
+// Kompilasi: PostCSS / Sass / Style Dictionary → CSS tunggal (bpjs.css)
+// Mengacu pada semua Design Token JSON di tokens/
+
+@use "variables";
+@use "reset";
+@use "base";
+
+// Kategori Komponen (PRD §3 / BRD §4.2)
+@use "components/button";
+@use "components/button-group";
+@use "components/card";
+@use "components/badge";
+@use "components/table";
+@use "components/alert";
+@use "components/date-picker-range";
+
+// Template Skeleton (min 12 — BRD §4.3 / PRD §4)
+// Template statis tersedia di src/templates/ (HTML lengkap)

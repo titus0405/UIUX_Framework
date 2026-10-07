@@ -1,0 +1,26 @@
+{
+  "name": "select",
+  "type": "registry:component",
+  "title": "Select",
+  "description": "form component \"Select\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "select",
+  "tags": [
+    "tailkit",
+    "forms",
+    "select"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/select/Select.tsx",
+      "content": "@file:select-Select-0c3a22498a59.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

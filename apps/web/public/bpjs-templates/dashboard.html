@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — BPJS Kesehatan</title>
+  <meta name="description" content="Dashboard aplikasi web BPJS Kesehatan.">
+  <link rel="icon" type="image/svg+xml" href="/BPJS_Kesehatan.svg">
+  <link rel="stylesheet" href="../../dist/bpjs.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bpjs-body">
+  <header class="bpjs-app-bar" role="banner" aria-label="App Bar" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background-color: #003366; color: #ffffff;">
+    <div style="display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;">
+      <img src="/BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="28" height="28" style="object-fit: contain;">
+      <span><span style="color: #ffffff;">BPJS</span> <span style="color: #4ade80;">Kesehatan</span></span>
+    </div>
+    <nav aria-label="Navigasi utama" style="display: flex; gap: 1rem;">
+      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Beranda</a>
+      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Data</a>
+      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Pengaturan</a>
+    </nav>
+  </header>
+  <main class="bpjs-container" style="padding: 2rem 0;">
+    <h1 class="bpjs-heading-1" style="margin-bottom: 1.5rem;">Dashboard</h1>
+    <section aria-label="Ringkasan statistik" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+      <article class="bpjs-card" aria-label="Statistik peserta aktif">
+        <h2 class="bpjs-card__title">Peserta Aktif</h2>
+        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">234.567</p>
+        <p style="font-size: 0.875rem; color: #718096;">Naik 3,2% bulan ini</p>
+      </article>
+      <article class="bpjs-card" aria-label="Klaim diproses">
+        <h2 class="bpjs-card__title">Klaim Diproses</h2>
+        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">12.345</p>
+        <p style="font-size: 0.875rem; color: #718096;">Selesai 94%</p>
+      </article>
+      <article class="bpjs-card" aria-label="Fasilitas terdaftar">
+        <h2 class="bpjs-card__title">Fasilitas Terdaftar</h2>
+        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">8.901</p>
+        <p style="font-size: 0.875rem; color: #718096;">Peningkatan 120 fasilitas</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

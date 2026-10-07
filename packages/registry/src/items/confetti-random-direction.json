@@ -1,0 +1,32 @@
+{
+  "name": "confetti-random-direction",
+  "type": "registry:example",
+  "title": "Confetti Random Direction",
+  "description": "Example showing confetti with random directions.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-random-direction.tsx",
+      "content": "@file:confetti-random-direction-confetti-random-direction-afe31bce5010.ts",
+      "type": "registry:example",
+      "target": "components/confetti-random-direction.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Random Direction"
+  }
+}

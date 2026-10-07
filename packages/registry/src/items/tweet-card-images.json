@@ -1,0 +1,33 @@
+{
+  "name": "tweet-card-images",
+  "type": "registry:example",
+  "title": "Tweet Card Images",
+  "description": "Example showing a tweet card with images.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "client-tweet-card"
+  ],
+  "registryDependencies": [
+    "tweet-card",
+    "client-tweet-card"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/tweet-card-images.tsx",
+      "content": "@file:tweet-card-images-tweet-card-images-ab1c5e11d9c9.ts",
+      "type": "registry:example",
+      "target": "components/tweet-card-images.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Tweet Card Images"
+  }
+}

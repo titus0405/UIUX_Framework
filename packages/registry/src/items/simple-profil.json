@@ -1,0 +1,26 @@
+{
+  "name": "simple-profil",
+  "type": "registry:component",
+  "title": "Simple Profil",
+  "description": "Page section component \"SimpleProfil\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/SimpleProfil.tsx",
+      "content": "@file:simple-profil-SimpleProfil-9e92e8524363.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

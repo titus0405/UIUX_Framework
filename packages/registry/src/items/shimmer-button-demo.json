@@ -1,0 +1,32 @@
+{
+  "name": "shimmer-button-demo",
+  "type": "registry:example",
+  "title": "Shimmer Button Demo",
+  "description": "Example showing a button with a shimmering light effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "shimmer-button"
+  ],
+  "registryDependencies": [
+    "shimmer-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/shimmer-button-demo.tsx",
+      "content": "@file:shimmer-button-demo-shimmer-button-demo-55e74469431a.ts",
+      "type": "registry:example",
+      "target": "components/shimmer-button-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Shimmer Button Demo"
+  }
+}

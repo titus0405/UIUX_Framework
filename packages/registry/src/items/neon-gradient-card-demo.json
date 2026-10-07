@@ -1,0 +1,32 @@
+{
+  "name": "neon-gradient-card-demo",
+  "type": "registry:example",
+  "title": "Neon Gradient Card Demo",
+  "description": "Example showing a beautiful neon card effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "neon-gradient-card"
+  ],
+  "registryDependencies": [
+    "neon-gradient-card"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/neon-gradient-card-demo.tsx",
+      "content": "@file:neon-gradient-card-demo-neon-gradient-card-demo-94801ce7d94a.ts",
+      "type": "registry:example",
+      "target": "components/neon-gradient-card-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Neon Gradient Card Demo"
+  }
+}

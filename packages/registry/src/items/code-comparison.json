@@ -1,0 +1,36 @@
+{
+  "name": "code-comparison",
+  "type": "registry:ui",
+  "title": "Code Comparison",
+  "description": "A component which compares two code snippets.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "shiki",
+    "next-themes",
+    "@shikijs/transformers",
+    "lucide-react",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/code-comparison.tsx",
+      "content": "@file:code-comparison-code-comparison-cae4e403ad11.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/code-comparison.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Code Comparison"
+  }
+}

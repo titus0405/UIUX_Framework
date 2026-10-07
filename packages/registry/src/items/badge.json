@@ -1,0 +1,26 @@
+{
+  "name": "badge",
+  "type": "registry:component",
+  "title": "Badge",
+  "description": "elements component \"Badge\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "badges",
+  "tags": [
+    "tailkit",
+    "components",
+    "badges"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/badges/Badge.tsx",
+      "content": "@file:badge-Badge-7c134c1d5d73.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

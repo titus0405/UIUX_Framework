@@ -1,0 +1,26 @@
+{
+  "name": "simple-project-dashboard",
+  "type": "registry:page",
+  "title": "Simple Project Dashboard",
+  "description": "templates component \"SimpleProjectDashboard\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "dashboardPages/projectDashboard",
+  "tags": [
+    "tailkit",
+    "templates",
+    "dashboardPages/projectDashboard"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/dashboardPages/projectDashboard/SimpleProjectDashboard.tsx",
+      "content": "@file:simple-project-dashboard-SimpleProjectDashboard-e21de374a1d4.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

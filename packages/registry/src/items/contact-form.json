@@ -1,0 +1,26 @@
+{
+  "name": "contact-form",
+  "type": "registry:component",
+  "title": "Contact Form",
+  "description": "form component \"ContactForm\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/ContactForm.tsx",
+      "content": "@file:contact-form-ContactForm-3b8803861222.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

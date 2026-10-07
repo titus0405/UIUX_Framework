@@ -1,0 +1,32 @@
+{
+  "name": "code-comparison-demo",
+  "type": "registry:example",
+  "title": "Code Comparison Demo",
+  "description": "Example showing a component which compares two code snippets.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "code-comparison"
+  ],
+  "registryDependencies": [
+    "code-comparison"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/code-comparison-demo.tsx",
+      "content": "@file:code-comparison-demo-code-comparison-demo-66ca000d366e.ts",
+      "type": "registry:example",
+      "target": "components/code-comparison-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Code Comparison Demo"
+  }
+}

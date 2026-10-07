@@ -1,0 +1,30 @@
+{
+  "name": "icon-cloud",
+  "type": "registry:ui",
+  "title": "Icon Cloud",
+  "description": "An interactive 3D tag cloud component",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/icon-cloud.tsx",
+      "content": "@file:icon-cloud-icon-cloud-6511ed1365ec.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/icon-cloud.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Icon Cloud"
+  }
+}

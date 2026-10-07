@@ -1,0 +1,24 @@
+{
+  "name": "section-desc",
+  "type": "registry:ui",
+  "title": "Section Desc",
+  "description": "Shared section description helper used by tail-kit page sections",
+  "source": "tailkit",
+  "category": "components",
+  "tags": [
+    "tailkit",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/section-desc.tsx",
+      "content": "@file:section-desc-section-desc-c6e021d5e6d9.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "simple-skeleton",
+  "type": "registry:component",
+  "title": "Simple Skeleton",
+  "description": "elements component \"SimpleSkeleton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "skeleton",
+  "tags": [
+    "tailkit",
+    "components",
+    "skeleton"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/skeleton/SimpleSkeleton.tsx",
+      "content": "@file:simple-skeleton-SimpleSkeleton-4348fc4d0279.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

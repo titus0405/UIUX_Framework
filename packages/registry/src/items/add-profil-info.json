@@ -1,0 +1,26 @@
+{
+  "name": "add-profil-info",
+  "type": "registry:component",
+  "title": "Add Profil Info",
+  "description": "Page section component \"AddProfilInfo\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/AddProfilInfo.tsx",
+      "content": "@file:add-profil-info-AddProfilInfo-a05ad4837a0b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

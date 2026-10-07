@@ -1,0 +1,33 @@
+{
+  "name": "dot-pattern",
+  "type": "registry:ui",
+  "title": "Dot Pattern",
+  "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/dot-pattern.tsx",
+      "content": "@file:dot-pattern-dot-pattern-61547b114260.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/dot-pattern.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Dot Pattern"
+  }
+}

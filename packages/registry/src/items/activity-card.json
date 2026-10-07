@@ -1,0 +1,26 @@
+{
+  "name": "activity-card",
+  "type": "registry:component",
+  "title": "Activity Card",
+  "description": "elements component \"ActivityCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/ActivityCard.tsx",
+      "content": "@file:activity-card-ActivityCard-99cdfc87d8e9.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

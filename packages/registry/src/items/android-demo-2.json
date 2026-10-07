@@ -1,0 +1,32 @@
+{
+  "name": "android-demo-2",
+  "type": "registry:example",
+  "title": "Android Demo 2",
+  "description": "Second example showing a mockup of an Android device.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "android"
+  ],
+  "registryDependencies": [
+    "android"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/android-demo-2.tsx",
+      "content": "@file:android-demo-2-android-demo-2-c032d3b9ffc4.ts",
+      "type": "registry:example",
+      "target": "components/android-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Android Demo 2"
+  }
+}

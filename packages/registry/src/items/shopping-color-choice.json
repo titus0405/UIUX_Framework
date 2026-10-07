@@ -1,0 +1,26 @@
+{
+  "name": "shopping-color-choice",
+  "type": "registry:component",
+  "title": "Shopping Color Choice",
+  "description": "commerce component \"ShoppingColorChoice\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/ShoppingColorChoice.tsx",
+      "content": "@file:shopping-color-choice-ShoppingColorChoice-69aa1fb6c5bf.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

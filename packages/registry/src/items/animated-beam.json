@@ -1,0 +1,33 @@
+{
+  "name": "animated-beam",
+  "type": "registry:ui",
+  "title": "Animated Beam",
+  "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/animated-beam.tsx",
+      "content": "@file:animated-beam-animated-beam-a5b7c0fe35c9.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/animated-beam.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Beam"
+  }
+}

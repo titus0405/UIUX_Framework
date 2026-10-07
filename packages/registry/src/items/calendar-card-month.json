@@ -1,0 +1,26 @@
+{
+  "name": "calendar-card-month",
+  "type": "registry:component",
+  "title": "Calendar Card Month",
+  "description": "elements component \"CalendarCardMonth\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/CalendarCardMonth.tsx",
+      "content": "@file:calendar-card-month-CalendarCardMonth-4001d8039718.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "highlighter-demo",
+  "type": "registry:example",
+  "title": "Highlighter Demo",
+  "description": "Example showing the demo of a Highlighter",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "rough-notation",
+    "motion",
+    "highlighter"
+  ],
+  "registryDependencies": [
+    "highlighter"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/highlighter-demo.tsx",
+      "content": "@file:highlighter-demo-highlighter-demo-e39da5e3f074.ts",
+      "type": "registry:example",
+      "target": "components/highlighter-demo.tsx"
+    },
+    {
+      "path": "components/magicui/examples/examples/highlighter.tsx",
+      "content": "@file:highlighter-demo-highlighter-db789e205807.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/highlighter.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Highlighter Demo"
+  }
+}

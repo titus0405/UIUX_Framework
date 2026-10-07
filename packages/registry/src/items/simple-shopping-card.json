@@ -1,0 +1,26 @@
+{
+  "name": "simple-shopping-card",
+  "type": "registry:component",
+  "title": "Simple Shopping Card",
+  "description": "commerce component \"SimpleShoppingCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/SimpleShoppingCard.tsx",
+      "content": "@file:simple-shopping-card-SimpleShoppingCard-721eb93f105c.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

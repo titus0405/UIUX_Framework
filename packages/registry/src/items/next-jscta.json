@@ -1,0 +1,26 @@
+{
+  "name": "next-jscta",
+  "type": "registry:component",
+  "title": "Next Jscta",
+  "description": "Page section component \"NextJSCta\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/NextJSCta.tsx",
+      "content": "@file:next-jscta-NextJSCta-0a202c7a69f3.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

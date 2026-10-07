@@ -1,0 +1,30 @@
+{
+  "$schema": "https://design-tokens.org/schemas/0.1.0/tokens.schema.json",
+  "name": "bpjs-semantic-tokens",
+  "semantic": {
+    "color": {
+      "primary": { "$value": "{primitive.color.bpjs-blue-500}" },
+      "primary-dark": { "$value": "{primitive.color.bpjs-blue-700}" },
+      "primary-deep": { "$value": "{primitive.color.bpjs-blue-900}" },
+      "secondary": { "$value": "{primitive.color.bpjs-teal-500}" },
+      "accent": { "$value": "{primitive.color.bpjs-orange-500}" },
+      "danger": { "$value": "{primitive.color.bpjs-red-600}" },
+      "success": { "$value": "{primitive.color.bpjs-green-600}" },
+      "warning": { "$value": "{primitive.color.bpjs-yellow-400}" },
+      "text-main": { "$value": "{primitive.color.bpjs-gray-900}" },
+      "text-muted": { "$value": "{primitive.color.bpjs-gray-700}" },
+      "text-subtle": { "$value": "{primitive.color.bpjs-gray-500}" },
+      "surface": { "$value": "{primitive.color.bpjs-white}" },
+      "surface-muted": { "$value": "{primitive.color.bpjs-gray-100}" },
+      "surface-dark": { "$value": "{primitive.color.bpjs-gray-900}" }
+    },
+    "spacing": {
+      "2xs": { "$value": "{primitive.spacing.bpjs-2xs}" },
+      "xs": { "$value": "{primitive.spacing.bpjs-xs}" },
+      "sm": { "$value": "{primitive.spacing.bpjs-sm}" },
+      "md": { "$value": "{primitive.spacing.bpjs-md}" },
+      "lg": { "$value": "{primitive.spacing.bpjs-lg}" },
+      "xl": { "$value": "{primitive.spacing.bpjs-xl}" }
+    }
+  }
+}

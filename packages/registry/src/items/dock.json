@@ -1,0 +1,34 @@
+{
+  "name": "dock",
+  "type": "registry:ui",
+  "title": "Dock",
+  "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "class-variance-authority",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/dock.tsx",
+      "content": "@file:dock-dock-b59f88e8a12c.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/dock.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Dock"
+  }
+}

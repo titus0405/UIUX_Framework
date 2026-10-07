@@ -1,0 +1,26 @@
+{
+  "name": "features-square",
+  "type": "registry:component",
+  "title": "Features Square",
+  "description": "Page section component \"FeaturesSquare\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "feature",
+  "tags": [
+    "tailkit",
+    "components",
+    "feature"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/feature/FeaturesSquare.tsx",
+      "content": "@file:features-square-FeaturesSquare-c3f8f0ff2d68.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

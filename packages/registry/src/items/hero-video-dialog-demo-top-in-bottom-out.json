@@ -1,0 +1,32 @@
+{
+  "name": "hero-video-dialog-demo-top-in-bottom-out",
+  "type": "registry:example",
+  "title": "Hero Video Dialog Top In Bottom Out Demo",
+  "description": "Example showing a hero video dialog with top-in bottom-out animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "hero-video-dialog"
+  ],
+  "registryDependencies": [
+    "hero-video-dialog"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/hero-video-dialog-demo-top-in-bottom-out.tsx",
+      "content": "@file:hero-video-dialog-demo-top-in-bottom-out-hero-video-dialog-demo-top-in-bottom-out-9222ed50aeb7.ts",
+      "type": "registry:example",
+      "target": "components/hero-video-dialog-demo-top-in-bottom-out.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Hero Video Dialog Top In Bottom Out Demo"
+  }
+}

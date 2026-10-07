@@ -1,0 +1,33 @@
+{
+  "name": "particles-demo",
+  "type": "registry:example",
+  "title": "Particles Demo",
+  "description": "Example showing interactive particle effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "particles"
+  ],
+  "registryDependencies": [
+    "particles"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/particles-demo.tsx",
+      "content": "@file:particles-demo-particles-demo-628cfc00dab9.ts",
+      "type": "registry:example",
+      "target": "components/particles-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Particles Demo"
+  }
+}

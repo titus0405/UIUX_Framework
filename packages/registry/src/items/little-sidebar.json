@@ -1,0 +1,26 @@
+{
+  "name": "little-sidebar",
+  "type": "registry:component",
+  "title": "Little Sidebar",
+  "description": "navigation component \"LittleSidebar\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "sidebar",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "sidebar"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/sidebar/LittleSidebar.tsx",
+      "content": "@file:little-sidebar-LittleSidebar-346d8121299a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

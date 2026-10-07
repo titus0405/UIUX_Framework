@@ -1,0 +1,47 @@
+{
+  "name": "neon-gradient-card",
+  "type": "registry:ui",
+  "title": "Neon Gradient Card",
+  "description": "A beautiful neon card effect",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/neon-gradient-card.tsx",
+      "content": "@file:neon-gradient-card-neon-gradient-card-6779b2a6f5fb.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/neon-gradient-card.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-background-position-spin": "background-position-spin 3000ms infinite alternate"
+    }
+  },
+  "css": {
+    "@keyframes background-position-spin": {
+      "0%": {
+        "background-position": "top center"
+      },
+      "100%": {
+        "background-position": "bottom center"
+      }
+    }
+  },
+  "meta": {
+    "title": "Neon Gradient Card"
+  }
+}

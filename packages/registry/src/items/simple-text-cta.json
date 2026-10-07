@@ -1,0 +1,26 @@
+{
+  "name": "simple-text-cta",
+  "type": "registry:component",
+  "title": "Simple Text Cta",
+  "description": "Page section component \"SimpleTextCta\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/SimpleTextCta.tsx",
+      "content": "@file:simple-text-cta-SimpleTextCta-bbf19508b772.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

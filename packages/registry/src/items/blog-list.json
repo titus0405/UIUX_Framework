@@ -1,0 +1,26 @@
+{
+  "name": "blog-list",
+  "type": "registry:component",
+  "title": "Blog List",
+  "description": "Page section component \"BlogList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "blog",
+  "tags": [
+    "tailkit",
+    "components",
+    "blog"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/blog/BlogList.tsx",
+      "content": "@file:blog-list-BlogList-1f3ac476dce6.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

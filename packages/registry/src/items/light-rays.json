@@ -1,0 +1,29 @@
+{
+  "name": "light-rays",
+  "type": "registry:ui",
+  "title": "Light Rays",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/light-rays.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/light-rays.tsx",
+      "content": "@file:light-rays-light-rays-aaa1a3842223.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

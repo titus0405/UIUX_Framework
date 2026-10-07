@@ -1,0 +1,24 @@
+{
+  "name": "group-info",
+  "type": "registry:component",
+  "title": "Group Info",
+  "description": "profile component \"GroupInfo\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "tags": [
+    "tailkit",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/profile/GroupInfo.tsx",
+      "content": "@file:group-info-GroupInfo-ca9ef1868341.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

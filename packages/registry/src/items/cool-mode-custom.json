@@ -1,0 +1,32 @@
+{
+  "name": "cool-mode-custom",
+  "type": "registry:example",
+  "title": "Cool Mode Custom",
+  "description": "Example showing customized cool mode effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "cool-mode"
+  ],
+  "registryDependencies": [
+    "cool-mode"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/cool-mode-custom.tsx",
+      "content": "@file:cool-mode-custom-cool-mode-custom-0d3b748b0a15.ts",
+      "type": "registry:example",
+      "target": "components/cool-mode-custom.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Cool Mode Custom"
+  }
+}

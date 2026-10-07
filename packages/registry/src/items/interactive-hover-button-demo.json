@@ -1,0 +1,32 @@
+{
+  "name": "interactive-hover-button-demo",
+  "type": "registry:example",
+  "title": "Interactive Hover Button Demo",
+  "description": "Example showing an interactive button with hover effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "interactive-hover-button"
+  ],
+  "registryDependencies": [
+    "interactive-hover-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/interactive-hover-button-demo.tsx",
+      "content": "@file:interactive-hover-button-demo-interactive-hover-button-demo-eedaadd2909e.ts",
+      "type": "registry:example",
+      "target": "components/interactive-hover-button-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Interactive Hover Button Demo"
+  }
+}

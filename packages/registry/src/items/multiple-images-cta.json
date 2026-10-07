@@ -1,0 +1,26 @@
+{
+  "name": "multiple-images-cta",
+  "type": "registry:component",
+  "title": "Multiple Images Cta",
+  "description": "Page section component \"MultipleImagesCta\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/MultipleImagesCta.tsx",
+      "content": "@file:multiple-images-cta-MultipleImagesCta-722c47166816.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

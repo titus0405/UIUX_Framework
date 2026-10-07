@@ -1,0 +1,26 @@
+{
+  "name": "shopping-details-card",
+  "type": "registry:component",
+  "title": "Shopping Details Card",
+  "description": "commerce component \"ShoppingDetailsCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/ShoppingDetailsCard.tsx",
+      "content": "@file:shopping-details-card-ShoppingDetailsCard-e9d25282b2a6.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "rainbow-button",
+  "type": "registry:ui",
+  "title": "Rainbow Button",
+  "description": "An animated button with a rainbow effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/rainbow-button.tsx",
+      "content": "@file:rainbow-button-rainbow-button-3ba34f364563.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/rainbow-button.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-rainbow": "rainbow var(--speed, 2s) infinite linear"
+    },
+    "light": {
+      "color-1": "oklch(66.2% 0.225 25.9)",
+      "color-2": "oklch(60.4% 0.26 302)",
+      "color-3": "oklch(69.6% 0.165 251)",
+      "color-4": "oklch(80.2% 0.134 225)",
+      "color-5": "oklch(90.7% 0.231 133)"
+    },
+    "dark": {
+      "color-1": "oklch(66.2% 0.225 25.9)",
+      "color-2": "oklch(60.4% 0.26 302)",
+      "color-3": "oklch(69.6% 0.165 251)",
+      "color-4": "oklch(80.2% 0.134 225)",
+      "color-5": "oklch(90.7% 0.231 133)"
+    }
+  },
+  "css": {
+    "@keyframes rainbow": {
+      "0%": {
+        "background-position": "0%"
+      },
+      "100%": {
+        "background-position": "200%"
+      }
+    }
+  },
+  "meta": {
+    "title": "Rainbow Button"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "ripple-button-demo",
+  "type": "registry:example",
+  "title": "Ripple Button Demo",
+  "description": "Example showing an animated button with ripple effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "ripple-button"
+  ],
+  "registryDependencies": [
+    "ripple-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/ripple-button-demo.tsx",
+      "content": "@file:ripple-button-demo-ripple-button-demo-f68942443eaa.ts",
+      "type": "registry:example",
+      "target": "components/ripple-button-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Ripple Button Demo"
+  }
+}

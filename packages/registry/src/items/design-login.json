@@ -1,0 +1,26 @@
+{
+  "name": "design-login",
+  "type": "registry:component",
+  "title": "Design Login",
+  "description": "form component \"DesignLogin\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/DesignLogin.tsx",
+      "content": "@file:design-login-DesignLogin-3353e048bb24.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

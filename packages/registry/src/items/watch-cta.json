@@ -1,0 +1,26 @@
+{
+  "name": "watch-cta",
+  "type": "registry:component",
+  "title": "Watch Cta",
+  "description": "Page section component \"WatchCta\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/WatchCta.tsx",
+      "content": "@file:watch-cta-WatchCta-182ddd95be6a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

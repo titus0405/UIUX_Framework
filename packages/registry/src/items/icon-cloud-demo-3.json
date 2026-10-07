@@ -1,0 +1,32 @@
+{
+  "name": "icon-cloud-demo-3",
+  "type": "registry:example",
+  "title": "Icon Cloud Demo 3",
+  "description": "Third example showing an interactive 3D icon cloud.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "icon-cloud"
+  ],
+  "registryDependencies": [
+    "icon-cloud"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/icon-cloud-demo-3.tsx",
+      "content": "@file:icon-cloud-demo-3-icon-cloud-demo-3-7a8d2ac0731e.ts",
+      "type": "registry:example",
+      "target": "components/icon-cloud-demo-3.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Icon Cloud Demo 3"
+  }
+}

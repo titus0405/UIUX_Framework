@@ -1,0 +1,26 @@
+{
+  "name": "faq-hori",
+  "type": "registry:component",
+  "title": "Faq Hori",
+  "description": "Page section component \"FaqHori\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "faq",
+  "tags": [
+    "tailkit",
+    "components",
+    "faq"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/faq/FaqHori.tsx",
+      "content": "@file:faq-hori-FaqHori-f263cb1a4b70.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

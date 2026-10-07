@@ -1,0 +1,28 @@
+{
+  "name": "animated-theme-toggler-rectangle-demo-demo",
+  "type": "registry:example",
+  "title": "Animated Theme Toggler Rectangle Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/animated-theme-toggler-rectangle-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-theme-toggler"
+  ],
+  "registryDependencies": [
+    "animated-theme-toggler"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-theme-toggler-rectangle-demo.tsx",
+      "content": "@file:animated-theme-toggler-rectangle-demo-demo-animated-theme-toggler-rectangle-demo-7576c1c44a73.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

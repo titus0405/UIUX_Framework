@@ -1,0 +1,32 @@
+{
+  "name": "meteors-demo",
+  "type": "registry:example",
+  "title": "Meteors Demo",
+  "description": "Example showing a meteor shower effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "meteors"
+  ],
+  "registryDependencies": [
+    "meteors"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/meteors-demo.tsx",
+      "content": "@file:meteors-demo-meteors-demo-207e2d4d80f2.ts",
+      "type": "registry:example",
+      "target": "components/meteors-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Meteors Demo"
+  }
+}

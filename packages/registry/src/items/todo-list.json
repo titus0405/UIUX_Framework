@@ -1,0 +1,26 @@
+{
+  "name": "todo-list",
+  "type": "registry:component",
+  "title": "Todo List",
+  "description": "list component \"TodoList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "list",
+  "tags": [
+    "tailkit",
+    "components",
+    "list"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/list/TodoList.tsx",
+      "content": "@file:todo-list-TodoList-cff0724e0fc2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

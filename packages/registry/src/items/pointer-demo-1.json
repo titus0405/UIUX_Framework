@@ -1,0 +1,33 @@
+{
+  "name": "pointer-demo-1",
+  "type": "registry:example",
+  "title": "Pointer Demo 1",
+  "description": "Example showing a pointer effect component",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "pointer"
+  ],
+  "registryDependencies": [
+    "pointer"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/pointer-demo-1.tsx",
+      "content": "@file:pointer-demo-1-pointer-demo-1-a7fb0bf91935.ts",
+      "type": "registry:example",
+      "target": "components/pointer-demo-1.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Pointer Demo 1"
+  }
+}

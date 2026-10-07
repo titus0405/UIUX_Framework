@@ -1,0 +1,26 @@
+{
+  "name": "header",
+  "type": "registry:component",
+  "title": "Header",
+  "description": "navigation component \"Header\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "header",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "header"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/header/Header.tsx",
+      "content": "@file:header-Header-ae5a254cf0b3.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

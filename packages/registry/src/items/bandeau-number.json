@@ -1,0 +1,26 @@
+{
+  "name": "bandeau-number",
+  "type": "registry:component",
+  "title": "Bandeau Number",
+  "description": "Page section component \"BandeauNumber\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/BandeauNumber.tsx",
+      "content": "@file:bandeau-number-BandeauNumber-3203f5d4b003.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

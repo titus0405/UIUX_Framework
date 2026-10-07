@@ -1,0 +1,26 @@
+{
+  "name": "google-task",
+  "type": "registry:component",
+  "title": "Google Task",
+  "description": "elements component \"GoogleTask\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/GoogleTask.tsx",
+      "content": "@file:google-task-GoogleTask-d22bf86e1fc7.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

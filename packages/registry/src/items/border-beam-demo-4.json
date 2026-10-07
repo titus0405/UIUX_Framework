@@ -1,0 +1,33 @@
+{
+  "name": "border-beam-demo-4",
+  "type": "registry:example",
+  "title": "Border Beam Demo 4",
+  "description": "Example showing an animated border beam effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "border-beam"
+  ],
+  "registryDependencies": [
+    "button",
+    "border-beam"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/border-beam-demo-4.tsx",
+      "content": "@file:border-beam-demo-4-border-beam-demo-4-7dbc4933d535.ts",
+      "type": "registry:example",
+      "target": "components/border-beam-demo-4.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Border Beam Demo 4"
+  }
+}

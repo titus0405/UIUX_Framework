@@ -1,0 +1,28 @@
+{
+  "name": "noise-texture",
+  "type": "registry:ui",
+  "title": "Noise Texture",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/noise-texture.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/noise-texture.tsx",
+      "content": "@file:noise-texture-noise-texture-f13a46afdb24.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

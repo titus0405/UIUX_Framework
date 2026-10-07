@@ -1,0 +1,26 @@
+{
+  "name": "job-card",
+  "type": "registry:component",
+  "title": "Job Card",
+  "description": "elements component \"JobCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/JobCard.tsx",
+      "content": "@file:job-card-JobCard-8d66abecb465.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

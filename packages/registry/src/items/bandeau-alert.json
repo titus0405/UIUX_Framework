@@ -1,0 +1,26 @@
+{
+  "name": "bandeau-alert",
+  "type": "registry:component",
+  "title": "Bandeau Alert",
+  "description": "elements component \"BandeauAlert\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/BandeauAlert.tsx",
+      "content": "@file:bandeau-alert-BandeauAlert-aba5997ec636.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "light-rays-demo-demo",
+  "type": "registry:example",
+  "title": "Light Rays Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/light-rays-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "light-rays"
+  ],
+  "registryDependencies": [
+    "light-rays"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/light-rays-demo.tsx",
+      "content": "@file:light-rays-demo-demo-light-rays-demo-8f68e471537b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

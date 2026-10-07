@@ -1,0 +1,26 @@
+{
+  "name": "button-with-indications",
+  "type": "registry:component",
+  "title": "Button With Indications",
+  "description": "elements component \"ButtonWithIndications\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/ButtonWithIndications.tsx",
+      "content": "@file:button-with-indications-ButtonWithIndications-15d326058e7f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

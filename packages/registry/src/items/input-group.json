@@ -1,0 +1,26 @@
+{
+  "name": "input-group",
+  "type": "registry:component",
+  "title": "Input Group",
+  "description": "form component \"InputGroup\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "inputtext",
+  "tags": [
+    "tailkit",
+    "forms",
+    "inputtext"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/inputtext/InputGroup.tsx",
+      "content": "@file:input-group-InputGroup-77775ff476cb.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

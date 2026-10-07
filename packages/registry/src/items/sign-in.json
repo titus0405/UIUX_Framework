@@ -1,0 +1,26 @@
+{
+  "name": "sign-in",
+  "type": "registry:component",
+  "title": "Sign In",
+  "description": "form component \"SignIn\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/SignIn.tsx",
+      "content": "@file:sign-in-SignIn-6471eb855993.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

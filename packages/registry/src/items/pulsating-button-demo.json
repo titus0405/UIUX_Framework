@@ -1,0 +1,32 @@
+{
+  "name": "pulsating-button-demo",
+  "type": "registry:example",
+  "title": "Pulsating Button Demo",
+  "description": "Example showing an animated pulsating button.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "pulsating-button"
+  ],
+  "registryDependencies": [
+    "pulsating-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/pulsating-button-demo.tsx",
+      "content": "@file:pulsating-button-demo-pulsating-button-demo-af2c13b3ec82.ts",
+      "type": "registry:example",
+      "target": "components/pulsating-button-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Pulsating Button Demo"
+  }
+}

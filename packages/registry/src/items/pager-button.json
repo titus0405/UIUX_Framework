@@ -1,0 +1,26 @@
+{
+  "name": "pager-button",
+  "type": "registry:component",
+  "title": "Pager Button",
+  "description": "elements component \"PagerButton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/PagerButton.tsx",
+      "content": "@file:pager-button-PagerButton-9b87b03f0556.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

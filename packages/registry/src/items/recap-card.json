@@ -1,0 +1,26 @@
+{
+  "name": "recap-card",
+  "type": "registry:component",
+  "title": "Recap Card",
+  "description": "elements component \"RecapCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/RecapCard.tsx",
+      "content": "@file:recap-card-RecapCard-6560ecb09800.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "background404",
+  "type": "registry:page",
+  "title": "Background404",
+  "description": "templates component \"Background404\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "errorsPages/error404",
+  "tags": [
+    "tailkit",
+    "templates",
+    "errorsPages/error404"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/errorsPages/error404/Background404.tsx",
+      "content": "@file:background404-Background404-cc9fa1fef577.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

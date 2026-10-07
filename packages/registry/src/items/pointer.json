@@ -1,0 +1,33 @@
+{
+  "name": "pointer",
+  "type": "registry:ui",
+  "title": "Pointer",
+  "description": "A component that displays a pointer when hovering over an element",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/pointer.tsx",
+      "content": "@file:pointer-pointer-04eab7019cac.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/pointer.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Pointer"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "faq",
+  "type": "registry:component",
+  "title": "Faq",
+  "description": "Page section component \"Faq\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "faq",
+  "tags": [
+    "tailkit",
+    "components",
+    "faq"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/faq/Faq.tsx",
+      "content": "@file:faq-Faq-896d6aed2ac2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

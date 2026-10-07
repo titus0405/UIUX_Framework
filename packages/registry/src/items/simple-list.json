@@ -1,0 +1,26 @@
+{
+  "name": "simple-list",
+  "type": "registry:component",
+  "title": "Simple List",
+  "description": "list component \"SimpleList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "list",
+  "tags": [
+    "tailkit",
+    "components",
+    "list"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/list/SimpleList.tsx",
+      "content": "@file:simple-list-SimpleList-d99c04030109.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

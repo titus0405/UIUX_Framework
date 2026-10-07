@@ -1,0 +1,45 @@
+<!-- Validasi Kerangka Kerja — Framework-Agnostic (PRD §5.3 / BRD §3.1) -->
+<!-- Pustaka CSS ini TIDAK memiliki dependency JS eksternal wajib. -->
+<!-- Dapat digunakan di: React, Angular, Vue, Laravel (SSR), HTML statis. -->
+
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validasi Framework — BPJS Design System</title>
+  <meta name="description" content="Demonstrasi validasi framework CSS agnostik BPJS Kesehatan.">
+  <link rel="stylesheet" href="../dist/bpjs.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bpjs-body">
+  <main class="bpjs-container" style="padding:3rem 0;">
+    <h1 class="bpjs-heading-1" style="margin-bottom:0.5rem;">Validasi Kerangka Kerja</h1>
+    <p class="bpjs-text-body" style="color:#718096;margin-bottom:2rem;">Pustaka CSS framework-agnostic BPJS Kesehatan divalidasi pada 3 lingkungan berbeda sesuai PRD §5.3.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
+      <article class="bpjs-card" aria-label="Validasi React">
+        <h2 class="bpjs-card__title">React (Next.js / Component)</h2>
+        <div class="bpjs-card__body">
+          <p>Komponen <code>.bpjs-button</code>, <code>.bpjs-card</code>, dan token CSS dapat digunakan langsung di JSX tanpa library tambahan.</p>
+          <a href="#" class="bpjs-button" style="margin-top:0.75rem;display:inline-block;">Lihat Contoh</a>
+        </div>
+      </article>
+      <article class="bpjs-card" aria-label="Validasi Angular / Vue">
+        <h2 class="bpjs-card__title">Angular / Vue (Framework Komponen)</h2>
+        <div class="bpjs-card__body">
+          <p>CSS standar dapat diimpor sebagai module atau global style. Tidak diperlukan adapter JS khusus.</p>
+          <a href="#" class="bpjs-button bpjs-button--secondary" style="margin-top:0.75rem;display:inline-block;">Lihat Integrasi</a>
+        </div>
+      </article>
+      <article class="bpjs-card" aria-label="Validasi HTML Statis">
+        <h2 class="bpjs-card__title">HTML Statis / SSR</h2>
+        <div class="bpjs-card__body">
+          <p>Markup HTML lengkap tersedia di <code>src/templates/</code>. Tidak diperlukan kompilasi JS.</p>
+          <a href="#" class="bpjs-button" style="margin-top:0.75rem;display:inline-block;">Lihat Template</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "hyper-text-demo",
+  "type": "registry:example",
+  "title": "Hyper Text Demo",
+  "description": "Example showing text with scrambling letter animations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "hyper-text"
+  ],
+  "registryDependencies": [
+    "hyper-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/hyper-text-demo.tsx",
+      "content": "@file:hyper-text-demo-hyper-text-demo-99d09cb9a16b.ts",
+      "type": "registry:example",
+      "target": "components/hyper-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Hyper Text Demo"
+  }
+}

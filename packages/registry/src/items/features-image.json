@@ -1,0 +1,26 @@
+{
+  "name": "features-image",
+  "type": "registry:component",
+  "title": "Features Image",
+  "description": "Page section component \"FeaturesImage\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "feature",
+  "tags": [
+    "tailkit",
+    "components",
+    "feature"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/feature/FeaturesImage.tsx",
+      "content": "@file:features-image-FeaturesImage-79dd6b424010.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "grid-pattern-linear-gradient",
+  "type": "registry:example",
+  "title": "Grid Pattern Linear Gradient",
+  "description": "Example showing a grid pattern with linear gradient effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "grid-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "grid-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/grid-pattern-linear-gradient.tsx",
+      "content": "@file:grid-pattern-linear-gradient-grid-pattern-linear-gradient-bc381628bd28.ts",
+      "type": "registry:example",
+      "target": "components/grid-pattern-linear-gradient.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Grid Pattern Linear Gradient"
+  }
+}

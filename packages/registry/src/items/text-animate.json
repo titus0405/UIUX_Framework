@@ -1,0 +1,33 @@
+{
+  "name": "text-animate",
+  "type": "registry:ui",
+  "title": "Text Animate",
+  "description": "A text animation component that animates text using a variety of different animations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/text-animate.tsx",
+      "content": "@file:text-animate-text-animate-81c502aefd28.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/text-animate.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Text Animate"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "radio",
+  "type": "registry:component",
+  "title": "Radio",
+  "description": "form component \"Radio\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "toggle",
+  "tags": [
+    "tailkit",
+    "forms",
+    "toggle"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/toggle/Radio.tsx",
+      "content": "@file:radio-Radio-f4ec16569ebf.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "animated-list-demo",
+  "type": "registry:example",
+  "title": "Animated List Demo",
+  "description": "Example showing a list with sequenced item animations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-list",
+    "utils"
+  ],
+  "registryDependencies": [
+    "animated-list",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-list-demo.tsx",
+      "content": "@file:animated-list-demo-animated-list-demo-fea16a8113c9.ts",
+      "type": "registry:example",
+      "target": "components/animated-list-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated List Demo"
+  }
+}

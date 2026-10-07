@@ -1,0 +1,26 @@
+{
+  "name": "basic-tabs-underline",
+  "type": "registry:component",
+  "title": "Basic Tabs Underline",
+  "description": "elements component \"BasicTabsUnderline\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "tabs",
+  "tags": [
+    "tailkit",
+    "components",
+    "tabs"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/tabs/BasicTabsUnderline.tsx",
+      "content": "@file:basic-tabs-underline-BasicTabsUnderline-d1f76064c85d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

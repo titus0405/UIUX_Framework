@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir 2 Kolom — BPJS Kesehatan</title>
+  <link rel="stylesheet" href="../../dist/bpjs.css">
+</head>
+<body class="bpjs-body">
+  <main class="bpjs-container" style="max-width: 960px; padding: 3rem 0;">
+    <h1 class="bpjs-heading-1" style="margin-bottom: 2rem;">Formulir Perbarui Data</h1>
+    <form aria-label="Formulir perbarui data dua kolom" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <label for="bpjs-nama" class="bpjs-label" style="grid-column: 1;">Nama Lengkap</label>
+      <label for="bpjs-email" class="bpjs-label" style="grid-column: 2;">Email</label>
+      <input id="bpjs-nama" type="text" class="bpjs-input" aria-required="true">
+      <input id="bpjs-email" type="email" class="bpjs-input">
+
+      <label for="bpjs-alamat" class="bpjs-label" style="grid-column: 1 / -1;">Alamat Lengkap</label>
+      <textarea id="bpjs-alamat" class="bpjs-input" rows="3" style="grid-column: 1 / -1;"></textarea>
+
+      <button type="submit" class="bpjs-button" style="grid-column: 1 / -1; margin-top: 0.5rem;">Simpan Perubahan</button>
+    </form>
+  </main>
+</body>
+</html>

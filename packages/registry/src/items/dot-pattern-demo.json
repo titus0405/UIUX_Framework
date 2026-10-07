@@ -1,0 +1,34 @@
+{
+  "name": "dot-pattern-demo",
+  "type": "registry:example",
+  "title": "Dot Pattern Demo",
+  "description": "Example showing a background dot pattern made with SVGs.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "dot-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "dot-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/dot-pattern-demo.tsx",
+      "content": "@file:dot-pattern-demo-dot-pattern-demo-ec2811ff47ed.ts",
+      "type": "registry:example",
+      "target": "components/dot-pattern-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Dot Pattern Demo"
+  }
+}

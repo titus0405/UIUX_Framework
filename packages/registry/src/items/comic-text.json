@@ -1,0 +1,33 @@
+{
+  "name": "comic-text",
+  "type": "registry:ui",
+  "title": "Comic Text",
+  "description": "Comic text animation",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/comic-text.tsx",
+      "content": "@file:comic-text-comic-text-251bb093e5c3.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/comic-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Comic Text"
+  }
+}

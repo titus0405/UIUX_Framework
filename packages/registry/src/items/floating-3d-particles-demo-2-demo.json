@@ -1,0 +1,29 @@
+{
+  "name": "floating-3d-particles-demo-2-demo",
+  "type": "registry:example",
+  "title": "Floating 3d Particles Demo 2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/floating-3d-particles-demo-2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "floating-3d-particles"
+  ],
+  "registryDependencies": [
+    "floating-3d-particles"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/floating-3d-particles-demo-2.tsx",
+      "content": "@file:floating-3d-particles-demo-2-demo-floating-3d-particles-demo-2-55a674db38a8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

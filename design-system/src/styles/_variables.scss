@@ -1,0 +1,20 @@
+// Variabel Sass — mengacu pada Design Tokens JSON (W3C format)
+// Dikompilasi oleh Style Dictionary menjadi CSS custom properties
+// BRD §2.5 / PRD §2.1
+
+$bpjs-color-primary: var(--bpjs-color-primary, #0078c8);
+$bpjs-color-primary-dark: var(--bpjs-color-primary-dark, #0055a4);
+$bpjs-color-secondary: var(--bpjs-color-secondary, #009e7f);
+$bpjs-color-danger: var(--bpjs-color-danger, #c53030);
+$bpjs-color-success: var(--bpjs-color-success, #2f855a);
+$bpjs-color-warning: var(--bpjs-color-warning, #ecc94b);
+
+$bpjs-color-surface: var(--bpjs-color-surface, #ffffff);
+$bpjs-color-text-main: var(--bpjs-color-text-main, #1a1a2e);
+$bpjs-color-text-muted: var(--bpjs-color-text-muted, #4a5568);
+
+$bpjs-spacing-md: var(--bpjs-spacing-md, 16px);
+$bpjs-spacing-lg: var(--bpjs-spacing-lg, 24px);
+$bpjs-spacing-xl: var(--bpjs-spacing-xl, 32px);
+
+$bpjs-font-sans: var(--bpjs-font-family-sans, 'Open Sans', system-ui, sans-serif);

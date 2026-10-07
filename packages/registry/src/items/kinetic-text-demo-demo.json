@@ -1,0 +1,28 @@
+{
+  "name": "kinetic-text-demo-demo",
+  "type": "registry:example",
+  "title": "Kinetic Text Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/kinetic-text-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "kinetic-text"
+  ],
+  "registryDependencies": [
+    "kinetic-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/kinetic-text-demo.tsx",
+      "content": "@file:kinetic-text-demo-demo-kinetic-text-demo-e4e6da7d48d2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

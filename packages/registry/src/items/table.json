@@ -1,0 +1,26 @@
+{
+  "name": "table",
+  "type": "registry:component",
+  "title": "Table",
+  "description": "list component \"Table\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "table",
+  "tags": [
+    "tailkit",
+    "components",
+    "table"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/table/Table.tsx",
+      "content": "@file:table-Table-86aa51b9de17.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

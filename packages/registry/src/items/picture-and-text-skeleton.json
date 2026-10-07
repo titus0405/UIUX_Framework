@@ -1,0 +1,26 @@
+{
+  "name": "picture-and-text-skeleton",
+  "type": "registry:component",
+  "title": "Picture And Text Skeleton",
+  "description": "elements component \"PictureAndTextSkeleton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "skeleton",
+  "tags": [
+    "tailkit",
+    "components",
+    "skeleton"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/skeleton/PictureAndTextSkeleton.tsx",
+      "content": "@file:picture-and-text-skeleton-PictureAndTextSkeleton-890333780f22.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "information-modale",
+  "type": "registry:component",
+  "title": "Information Modale",
+  "description": "elements component \"InformationModale\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/InformationModale.tsx",
+      "content": "@file:information-modale-InformationModale-64d8f1f94faf.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

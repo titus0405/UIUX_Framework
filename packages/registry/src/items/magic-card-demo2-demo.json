@@ -1,0 +1,31 @@
+{
+  "name": "magic-card-demo2-demo",
+  "type": "registry:example",
+  "title": "Magic Card Demo2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/magic-card-demo2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "avatar-circles",
+    "magic-card"
+  ],
+  "registryDependencies": [
+    "avatar-circles",
+    "magic-card"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/magic-card-demo2.tsx",
+      "content": "@file:magic-card-demo2-demo-magic-card-demo2-97b2c0218c2a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "avatar",
+  "type": "registry:component",
+  "title": "Avatar",
+  "description": "elements component \"Avatar\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "avatars",
+  "tags": [
+    "tailkit",
+    "components",
+    "avatars"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/avatars/Avatar.tsx",
+      "content": "@file:avatar-Avatar-5e91a7f8090a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

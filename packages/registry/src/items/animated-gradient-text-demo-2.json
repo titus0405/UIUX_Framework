@@ -1,0 +1,32 @@
+{
+  "name": "animated-gradient-text-demo-2",
+  "type": "registry:example",
+  "title": "Animated Gradient Text Demo 2",
+  "description": "Second example showing text with animated gradient backgrounds.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-gradient-text"
+  ],
+  "registryDependencies": [
+    "animated-gradient-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-gradient-text-demo-2.tsx",
+      "content": "@file:animated-gradient-text-demo-2-animated-gradient-text-demo-2-90f27d8568a8.ts",
+      "type": "registry:example",
+      "target": "components/animated-gradient-text-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Gradient Text Demo 2"
+  }
+}

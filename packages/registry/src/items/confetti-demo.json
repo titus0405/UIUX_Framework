@@ -1,0 +1,32 @@
+{
+  "name": "confetti-demo",
+  "type": "registry:example",
+  "title": "Confetti Demo",
+  "description": "Example showing confetti animations for celebrations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-demo.tsx",
+      "content": "@file:confetti-demo-confetti-demo-422d120071c8.ts",
+      "type": "registry:example",
+      "target": "components/confetti-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Demo"
+  }
+}

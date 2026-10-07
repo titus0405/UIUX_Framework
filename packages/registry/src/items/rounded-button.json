@@ -1,0 +1,26 @@
+{
+  "name": "rounded-button",
+  "type": "registry:component",
+  "title": "Rounded Button",
+  "description": "elements component \"RoundedButton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/RoundedButton.tsx",
+      "content": "@file:rounded-button-RoundedButton-b7602363cd2b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

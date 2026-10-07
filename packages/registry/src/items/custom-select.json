@@ -1,0 +1,26 @@
+{
+  "name": "custom-select",
+  "type": "registry:component",
+  "title": "Custom Select",
+  "description": "form component \"CustomSelect\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "select",
+  "tags": [
+    "tailkit",
+    "forms",
+    "select"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/select/CustomSelect.tsx",
+      "content": "@file:custom-select-CustomSelect-4d2046b320ea.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

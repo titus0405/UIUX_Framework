@@ -1,0 +1,26 @@
+{
+  "name": "closable-long-alert",
+  "type": "registry:component",
+  "title": "Closable Long Alert",
+  "description": "elements component \"ClosableLongAlert\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/ClosableLongAlert.tsx",
+      "content": "@file:closable-long-alert-ClosableLongAlert-42fdade98a5b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

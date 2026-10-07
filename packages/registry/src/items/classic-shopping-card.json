@@ -1,0 +1,26 @@
+{
+  "name": "classic-shopping-card",
+  "type": "registry:component",
+  "title": "Classic Shopping Card",
+  "description": "commerce component \"ClassicShoppingCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "shopping",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "shopping"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/shopping/ClassicShoppingCard.tsx",
+      "content": "@file:classic-shopping-card-ClassicShoppingCard-612c43e82166.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

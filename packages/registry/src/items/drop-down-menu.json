@@ -1,0 +1,26 @@
+{
+  "name": "drop-down-menu",
+  "type": "registry:component",
+  "title": "Drop Down Menu",
+  "description": "elements component \"DropDownMenu\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "ddm",
+  "tags": [
+    "tailkit",
+    "components",
+    "ddm"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/ddm/DropDownMenu.tsx",
+      "content": "@file:drop-down-menu-DropDownMenu-7669c4c5afa2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

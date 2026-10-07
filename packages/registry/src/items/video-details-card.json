@@ -1,0 +1,26 @@
+{
+  "name": "video-details-card",
+  "type": "registry:component",
+  "title": "Video Details Card",
+  "description": "elements component \"VideoDetailsCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/VideoDetailsCard.tsx",
+      "content": "@file:video-details-card-VideoDetailsCard-01af69b78288.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

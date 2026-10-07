@@ -1,0 +1,32 @@
+{
+  "name": "confetti-stars",
+  "type": "registry:example",
+  "title": "Confetti Stars",
+  "description": "Example showing star-shaped confetti animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-stars.tsx",
+      "content": "@file:confetti-stars-confetti-stars-92e434d2067f.ts",
+      "type": "registry:example",
+      "target": "components/confetti-stars.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Stars"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "file-tree-demo",
+  "type": "registry:example",
+  "title": "File Tree Demo",
+  "description": "Example showing a component that displays folder and file structure.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "file-tree"
+  ],
+  "registryDependencies": [
+    "file-tree"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/file-tree-demo.tsx",
+      "content": "@file:file-tree-demo-file-tree-demo-4c027f20d29b.ts",
+      "type": "registry:example",
+      "target": "components/file-tree-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "File Tree Demo"
+  }
+}

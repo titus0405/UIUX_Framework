@@ -1,0 +1,32 @@
+{
+  "name": "avatar-circles",
+  "type": "registry:ui",
+  "title": "Avatar Circles",
+  "description": "Overlapping circles of avatars.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/avatar-circles.tsx",
+      "content": "@file:avatar-circles-avatar-circles-002bd0b9598c.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/avatar-circles.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Avatar Circles"
+  }
+}

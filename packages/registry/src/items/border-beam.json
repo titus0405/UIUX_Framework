@@ -1,0 +1,33 @@
+{
+  "name": "border-beam",
+  "type": "registry:ui",
+  "title": "Border Beam",
+  "description": "An animated beam of light which travels along the border of its container.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/border-beam.tsx",
+      "content": "@file:border-beam-border-beam-5a907d897390.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/border-beam.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Border Beam"
+  }
+}

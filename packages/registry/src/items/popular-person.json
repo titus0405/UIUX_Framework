@@ -1,0 +1,26 @@
+{
+  "name": "popular-person",
+  "type": "registry:component",
+  "title": "Popular Person",
+  "description": "elements component \"PopularPerson\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/PopularPerson.tsx",
+      "content": "@file:popular-person-PopularPerson-b5628b0eeddd.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

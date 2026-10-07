@@ -1,0 +1,26 @@
+{
+  "name": "natural3-home",
+  "type": "registry:page",
+  "title": "Natural3 Home",
+  "description": "templates component \"Natural3Home\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/Natural3Home.tsx",
+      "content": "@file:natural3-home-Natural3Home-38359787e588.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

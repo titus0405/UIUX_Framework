@@ -1,0 +1,32 @@
+{
+  "name": "confetti-fireworks",
+  "type": "registry:example",
+  "title": "Confetti Fireworks",
+  "description": "Example showing fireworks-style confetti animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-fireworks.tsx",
+      "content": "@file:confetti-fireworks-confetti-fireworks-1755a1a9846f.ts",
+      "type": "registry:example",
+      "target": "components/confetti-fireworks.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Fireworks"
+  }
+}

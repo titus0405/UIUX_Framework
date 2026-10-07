@@ -1,0 +1,33 @@
+{
+  "name": "tweet-card-demo",
+  "type": "registry:example",
+  "title": "Tweet Card Demo",
+  "description": "Example showing a tweet card with author info.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "client-tweet-card"
+  ],
+  "registryDependencies": [
+    "tweet-card",
+    "client-tweet-card"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/tweet-card-demo.tsx",
+      "content": "@file:tweet-card-demo-tweet-card-demo-77a7c4ece0e3.ts",
+      "type": "registry:example",
+      "target": "components/tweet-card-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Tweet Card Demo"
+  }
+}

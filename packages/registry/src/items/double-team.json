@@ -1,0 +1,26 @@
+{
+  "name": "double-team",
+  "type": "registry:component",
+  "title": "Double Team",
+  "description": "Page section component \"DoubleTeam\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "team",
+  "tags": [
+    "tailkit",
+    "components",
+    "team"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/team/DoubleTeam.tsx",
+      "content": "@file:double-team-DoubleTeam-f9f33fcd33c5.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

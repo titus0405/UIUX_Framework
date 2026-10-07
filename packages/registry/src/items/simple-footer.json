@@ -1,0 +1,26 @@
+{
+  "name": "simple-footer",
+  "type": "registry:component",
+  "title": "Simple Footer",
+  "description": "navigation component \"SimpleFooter\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "footer",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "footer"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/footer/SimpleFooter.tsx",
+      "content": "@file:simple-footer-SimpleFooter-c39ea1613921.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

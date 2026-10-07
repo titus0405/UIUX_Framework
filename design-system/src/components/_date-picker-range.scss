@@ -1,0 +1,55 @@
+// Date Picker Range — BEM: .bpjs-date-range
+// Aksesibilitas: aria-label untuk setiap input tanggal, navigasi keyboard antar input, label eksplisit
+// PRD §3 (Formulir: Date Picker Range) / BRD §4.2
+
+.bpjs-date-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $bpjs-spacing-md;
+  align-items: flex-end;
+}
+
+.bpjs-date-range__field {
+  display: flex;
+  flex-direction: column;
+  gap: $bpjs-spacing-2xs;
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+.bpjs-date-range__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $bpjs-color-text-main;
+  line-height: 1.4;
+}
+
+.bpjs-date-range__input {
+  font-family: $bpjs-font-sans;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: $bpjs-color-surface;
+  color: $bpjs-color-text-main;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--bpjs-color-primary, #0078c8);
+    outline-offset: 2px;
+    border-color: var(--bpjs-color-primary, #0078c8);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Mode gelap
+[data-theme="dark"] .bpjs-date-range__input {
+  background-color: #2d3748;
+  border-color: #4a5568;
+  color: #edf2f7;
+}

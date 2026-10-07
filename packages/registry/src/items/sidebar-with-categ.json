@@ -1,0 +1,26 @@
+{
+  "name": "sidebar-with-categ",
+  "type": "registry:component",
+  "title": "Sidebar With Categ",
+  "description": "navigation component \"SidebarWithCateg\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "sidebar",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "sidebar"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/sidebar/SidebarWithCateg.tsx",
+      "content": "@file:sidebar-with-categ-SidebarWithCateg-a6a10b7446c2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

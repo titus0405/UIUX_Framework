@@ -1,0 +1,26 @@
+{
+  "name": "multiple-button",
+  "type": "registry:component",
+  "title": "Multiple Button",
+  "description": "elements component \"MultipleButton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/MultipleButton.tsx",
+      "content": "@file:multiple-button-MultipleButton-13f5c589772e.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

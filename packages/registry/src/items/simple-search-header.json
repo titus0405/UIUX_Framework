@@ -1,0 +1,26 @@
+{
+  "name": "simple-search-header",
+  "type": "registry:component",
+  "title": "Simple Search Header",
+  "description": "navigation component \"SimpleSearchHeader\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "header",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "header"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/header/SimpleSearchHeader.tsx",
+      "content": "@file:simple-search-header-SimpleSearchHeader-5a613f2064db.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

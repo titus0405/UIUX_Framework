@@ -1,0 +1,26 @@
+{
+  "name": "timer-event",
+  "type": "registry:component",
+  "title": "Timer Event",
+  "description": "Page section component \"TimerEvent\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/TimerEvent.tsx",
+      "content": "@file:timer-event-TimerEvent-614e46760aed.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

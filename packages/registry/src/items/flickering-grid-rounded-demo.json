@@ -1,0 +1,32 @@
+{
+  "name": "flickering-grid-rounded-demo",
+  "type": "registry:example",
+  "title": "Flickering Grid Rounded Demo",
+  "description": "Example showing a flickering grid background with rounded corners.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "flickering-grid"
+  ],
+  "registryDependencies": [
+    "flickering-grid"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/flickering-grid-rounded-demo.tsx",
+      "content": "@file:flickering-grid-rounded-demo-flickering-grid-rounded-demo-c0b3f3b0b826.ts",
+      "type": "registry:example",
+      "target": "components/flickering-grid-rounded-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Flickering Grid Rounded Demo"
+  }
+}

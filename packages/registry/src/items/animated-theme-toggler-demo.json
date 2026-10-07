@@ -1,0 +1,32 @@
+{
+  "name": "animated-theme-toggler-demo",
+  "type": "registry:example",
+  "title": "Animated Theme Toggler Demo",
+  "description": "Example showing animation while changing the theme.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-theme-toggler"
+  ],
+  "registryDependencies": [
+    "animated-theme-toggler"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-theme-toggler-demo.tsx",
+      "content": "@file:animated-theme-toggler-demo-animated-theme-toggler-demo-d8733e695003.ts",
+      "type": "registry:example",
+      "target": "components/animated-theme-toggler-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Theme Toggler Demo"
+  }
+}

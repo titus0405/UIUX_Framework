@@ -1,0 +1,34 @@
+{
+  "name": "interactive-grid-pattern-demo-2",
+  "type": "registry:example",
+  "title": "Interactive Grid Pattern Demo 2",
+  "description": "Second example showing an interactive grid pattern background.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "interactive-grid-pattern",
+    "utils"
+  ],
+  "registryDependencies": [
+    "interactive-grid-pattern",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/interactive-grid-pattern-demo-2.tsx",
+      "content": "@file:interactive-grid-pattern-demo-2-interactive-grid-pattern-demo-2-bc2af20e75ce.ts",
+      "type": "registry:example",
+      "target": "components/interactive-grid-pattern-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Interactive Grid Pattern Demo 2"
+  }
+}

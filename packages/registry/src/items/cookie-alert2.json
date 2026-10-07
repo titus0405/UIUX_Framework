@@ -1,0 +1,26 @@
+{
+  "name": "cookie-alert2",
+  "type": "registry:component",
+  "title": "Cookie Alert2",
+  "description": "elements component \"CookieAlert2\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/CookieAlert2.tsx",
+      "content": "@file:cookie-alert2-CookieAlert2-6b35b821a8bd.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

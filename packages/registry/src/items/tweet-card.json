@@ -1,0 +1,33 @@
+{
+  "name": "tweet-card",
+  "type": "registry:ui",
+  "title": "Tweet Card",
+  "description": "A card that displays a tweet with the author's name, handle, and profile picture.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "react-tweet",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/tweet-card.tsx",
+      "content": "@file:tweet-card-tweet-card-eb3960082305.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/tweet-card.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Tweet Card"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "simple-testimonial",
+  "type": "registry:component",
+  "title": "Simple Testimonial",
+  "description": "Page section component \"SimpleTestimonial\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/SimpleTestimonial.tsx",
+      "content": "@file:simple-testimonial-SimpleTestimonial-ec70f6d92ba0.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

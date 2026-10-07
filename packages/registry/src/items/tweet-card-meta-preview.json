@@ -1,0 +1,33 @@
+{
+  "name": "tweet-card-meta-preview",
+  "type": "registry:example",
+  "title": "Tweet Card Meta Preview",
+  "description": "Example showing a tweet card with meta preview.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "client-tweet-card"
+  ],
+  "registryDependencies": [
+    "tweet-card",
+    "client-tweet-card"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/tweet-card-meta-preview.tsx",
+      "content": "@file:tweet-card-meta-preview-tweet-card-meta-preview-b0c8d42036f2.ts",
+      "type": "registry:example",
+      "target": "components/tweet-card-meta-preview.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Tweet Card Meta Preview"
+  }
+}

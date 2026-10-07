@@ -1,0 +1,28 @@
+{
+  "name": "dia-text-reveal-demo-demo",
+  "type": "registry:example",
+  "title": "Dia Text Reveal Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/dia-text-reveal-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "dia-text-reveal"
+  ],
+  "registryDependencies": [
+    "dia-text-reveal"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/dia-text-reveal-demo.tsx",
+      "content": "@file:dia-text-reveal-demo-demo-dia-text-reveal-demo-a443866d4d67.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

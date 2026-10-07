@@ -1,0 +1,26 @@
+{
+  "name": "notify-me-cta",
+  "type": "registry:component",
+  "title": "Notify Me Cta",
+  "description": "Page section component \"NotifyMeCta\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/NotifyMeCta.tsx",
+      "content": "@file:notify-me-cta-NotifyMeCta-88a9a7864107.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

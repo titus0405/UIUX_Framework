@@ -1,0 +1,26 @@
+{
+  "name": "input-text",
+  "type": "registry:component",
+  "title": "Input Text",
+  "description": "form component \"InputText\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "inputtext",
+  "tags": [
+    "tailkit",
+    "forms",
+    "inputtext"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/inputtext/InputText.tsx",
+      "content": "@file:input-text-InputText-32de9987988a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

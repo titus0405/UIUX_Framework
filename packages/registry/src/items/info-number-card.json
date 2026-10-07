@@ -1,0 +1,26 @@
+{
+  "name": "info-number-card",
+  "type": "registry:component",
+  "title": "Info Number Card",
+  "description": "elements component \"InfoNumberCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/InfoNumberCard.tsx",
+      "content": "@file:info-number-card-InfoNumberCard-7dba2a8ca0e2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

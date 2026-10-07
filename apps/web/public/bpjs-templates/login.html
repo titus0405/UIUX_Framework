@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — BPJS Kesehatan</title>
+  <meta name="description" content="Halaman masuk aplikasi web BPJS Kesehatan.">
+  <link rel="icon" type="image/svg+xml" href="/BPJS_Kesehatan.svg">
+  <link rel="stylesheet" href="../../dist/bpjs.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bpjs-body">
+  <main class="bpjs-container bpjs-layout--centered" style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <section class="bpjs-card" aria-label="Formulir Masuk" style="max-width: 400px; width: 100%;">
+      <header class="bpjs-card__header" style="text-align: center; margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: center; margin-bottom: 0.75rem;">
+          <img src="/BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="52" height="52" style="object-fit: contain;">
+        </div>
+        <h1 class="bpjs-heading-2">Masuk ke Akun</h1>
+        <p style="font-size: 0.875rem; color: #718096;">Jaminan Kesehatan Nasional</p>
+      </header>
+      <form aria-label="Formulir masuk akun JKN" style="display: flex; flex-direction: column; gap: 1rem;">
+        <label for="bpjs-email" class="bpjs-label" style="font-size: 0.875rem; font-weight: 600; color: #1a1a2e;">Alamat Email</label>
+        <input id="bpjs-email" type="email" class="bpjs-input" placeholder="nama@bpjs-kesehatan.go.id" aria-required="true" style="padding: 0.625rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.875rem; line-height: 1.5;">
+        <label for="bpjs-password" class="bpjs-label" style="font-size: 0.875rem; font-weight: 600; color: #1a1a2e;">Kata Sandi</label>
+        <input id="bpjs-password" type="password" class="bpjs-input" placeholder="Masukkan kata sandi" aria-required="true" style="padding: 0.625rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.875rem; line-height: 1.5;">
+        <button type="submit" class="bpjs-button">Masuk</button>
+      </form>
+      <footer style="margin-top: 1.5rem; text-align: center;">
+        <a href="#lupa-kata-sandi" class="bpjs-link" style="font-size: 0.875rem; color: #0078c8; text-decoration: underline;">Lupa kata sandi?</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

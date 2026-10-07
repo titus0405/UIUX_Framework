@@ -1,0 +1,64 @@
+// Button component — BEM: .bpjs-button
+// Aksesibilitas: aria-label jika hanya ikon; focus-visible; keyboard operable (Enter/Space)
+// PRD §3 (Komponen Aksi & Navigasi) / BRD §4.2
+
+.bpjs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: $bpjs-font-sans;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 100ms ease;
+  background-color: $bpjs-color-primary;
+  color: #ffffff;
+  text-decoration: none;
+  user-select: none;
+
+  &:hover:not(:disabled) {
+    background-color: $bpjs-color-primary-dark;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bpjs-color-primary, #0078c8);
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.bpjs-button--secondary {
+  background-color: transparent;
+  border: 1.5px solid $bpjs-color-primary;
+  color: $bpjs-color-primary;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(0, 120, 200, 0.08);
+  }
+}
+
+.bpjs-button--outline {
+  background-color: transparent;
+  border: 1.5px solid $bpjs-color-primary;
+  color: $bpjs-color-primary;
+}
+
+.bpjs-button--danger {
+  background-color: $bpjs-color-danger;
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+}

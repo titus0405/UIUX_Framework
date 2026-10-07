@@ -1,0 +1,33 @@
+{
+  "name": "number-ticker",
+  "type": "registry:ui",
+  "title": "Number Ticker",
+  "description": "Animate numbers to count up or down to a target number",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/number-ticker.tsx",
+      "content": "@file:number-ticker-number-ticker-20484d259456.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/number-ticker.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Number Ticker"
+  }
+}

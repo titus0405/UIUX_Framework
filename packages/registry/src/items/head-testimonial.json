@@ -1,0 +1,26 @@
+{
+  "name": "head-testimonial",
+  "type": "registry:component",
+  "title": "Head Testimonial",
+  "description": "Page section component \"HeadTestimonial\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/HeadTestimonial.tsx",
+      "content": "@file:head-testimonial-HeadTestimonial-a6afb5d90c41.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

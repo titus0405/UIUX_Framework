@@ -1,0 +1,26 @@
+{
+  "name": "full-photo-card",
+  "type": "registry:component",
+  "title": "Full Photo Card",
+  "description": "Page section component \"FullPhotoCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/FullPhotoCard.tsx",
+      "content": "@file:full-photo-card-FullPhotoCard-baa37166e735.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

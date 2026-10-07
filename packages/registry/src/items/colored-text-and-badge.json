@@ -1,0 +1,26 @@
+{
+  "name": "colored-text-and-badge",
+  "type": "registry:component",
+  "title": "Colored Text And Badge",
+  "description": "elements component \"ColoredTextAndBadge\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "badges",
+  "tags": [
+    "tailkit",
+    "components",
+    "badges"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/badges/ColoredTextAndBadge.tsx",
+      "content": "@file:colored-text-and-badge-ColoredTextAndBadge-7e05fc0650c2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "confirmation-card",
+  "type": "registry:component",
+  "title": "Confirmation Card",
+  "description": "elements component \"ConfirmationCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/ConfirmationCard.tsx",
+      "content": "@file:confirmation-card-ConfirmationCard-bd1d4391bdd5.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

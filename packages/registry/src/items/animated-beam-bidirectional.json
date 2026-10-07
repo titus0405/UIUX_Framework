@@ -1,0 +1,34 @@
+{
+  "name": "animated-beam-bidirectional",
+  "type": "registry:example",
+  "title": "Animated Beam Bidirectional",
+  "description": "Example showing a bidirectional animated beam effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-beam",
+    "utils"
+  ],
+  "registryDependencies": [
+    "animated-beam",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-beam-bidirectional.tsx",
+      "content": "@file:animated-beam-bidirectional-animated-beam-bidirectional-e7927675e635.ts",
+      "type": "registry:example",
+      "target": "components/animated-beam-bidirectional.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated Beam Bidirectional"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "glare-hover-demo-cta-demo",
+  "type": "registry:example",
+  "title": "Glare Hover Demo Cta Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/glare-hover-demo-cta.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "glare-hover"
+  ],
+  "registryDependencies": [
+    "glare-hover"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/glare-hover-demo-cta.tsx",
+      "content": "@file:glare-hover-demo-cta-demo-glare-hover-demo-cta-c4767fa3ac6b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

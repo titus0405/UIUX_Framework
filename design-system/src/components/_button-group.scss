@@ -1,0 +1,83 @@
+// Button Group — BEM: .bpjs-button-group
+// Aksesibilitas: role="group", aria-label, keyboard navigasi antar tombol, focus-visible jelas
+// PRD §3 (Aksi & Navigasi) / BRD §4.2
+// Microcopy (EYD V / KBBI): label baku menggunakan huruf kapital awal kalimat, istilah teknis tetap konsisten.
+
+.bpjs-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: $bpjs-spacing-xs;
+
+  // Penanda fokus kelompok saat tombol dalam kelompok menerima fokus
+  &:focus-within {
+    outline: 2px dashed var(--bpjs-color-primary, #0078c8);
+    outline-offset: 4px;
+    border-radius: $bpjs-radius-lg;
+  }
+
+  // Tombol dalam kelompok tidak memiliki border-radius sisi dalam saat bersebelahan
+  .bpjs-button {
+    &:not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    &:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    // Fokus visual jelas setiap tombol (prinsip aksesibilitas WCAG 2.1 AA)
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(0, 120, 200, 0.35);
+      z-index: 1;
+    }
+  }
+
+  // Kepadatan tampilan (data-density="compact")
+  [data-density="compact"] & {
+    gap: $bpjs-spacing-2xs;
+    .bpjs-button {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.8125rem;
+      gap: 0.25rem;
+    }
+  }
+}
+
+// Mode gelap otomatis (data-theme="dark") — PRD §2.2
+[data-theme="dark"] {
+  .bpjs-button-group {
+    .bpjs-button {
+      background-color: #009e7f; // token gelap sesuai tema
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        filter: brightness(0.92);
+      }
+    }
+
+    .bpjs-button--secondary {
+      border-color: #009e7f;
+      color: #009e7f;
+    }
+  }
+}
+
+// Varian horizontal (default) dan vertikal
+.bpjs-button-group--vertical {
+  flex-direction: column;
+
+  .bpjs-button {
+    &:first-child {
+      border-top-left-radius: $bpjs-radius-md;
+      border-top-right-radius: $bpjs-radius-md;
+    }
+    &:last-child {
+      border-bottom-left-radius: $bpjs-radius-md;
+      border-bottom-right-radius: $bpjs-radius-md;
+    }
+    &:not(:first-child):not(:last-child) {
+      border-radius: 0;
+    }
+  }
+}

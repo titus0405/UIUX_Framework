@@ -1,0 +1,26 @@
+{
+  "name": "search-form",
+  "type": "registry:component",
+  "title": "Search Form",
+  "description": "form component \"SearchForm\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/SearchForm.tsx",
+      "content": "@file:search-form-SearchForm-8abeb3f38e14.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

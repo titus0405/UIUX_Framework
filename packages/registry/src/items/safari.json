@@ -1,0 +1,28 @@
+{
+  "name": "safari",
+  "type": "registry:ui",
+  "title": "Safari",
+  "description": "A safari browser mockup to showcase your website.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/safari.tsx",
+      "content": "@file:safari-safari-8825cda89471.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/safari.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Safari"
+  }
+}

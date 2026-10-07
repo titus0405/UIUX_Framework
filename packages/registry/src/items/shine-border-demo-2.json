@@ -1,0 +1,33 @@
+{
+  "name": "shine-border-demo-2",
+  "type": "registry:example",
+  "title": "Shine Border Demo 2",
+  "description": "Second example showing an animated shining border effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "next-themes",
+    "shine-border"
+  ],
+  "registryDependencies": [
+    "shine-border"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/shine-border-demo-2.tsx",
+      "content": "@file:shine-border-demo-2-shine-border-demo-2-c51ef542cc2c.ts",
+      "type": "registry:example",
+      "target": "components/shine-border-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Shine Border Demo 2"
+  }
+}

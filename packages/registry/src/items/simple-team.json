@@ -1,0 +1,26 @@
+{
+  "name": "simple-team",
+  "type": "registry:component",
+  "title": "Simple Team",
+  "description": "Page section component \"SimpleTeam\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "team",
+  "tags": [
+    "tailkit",
+    "components",
+    "team"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/team/SimpleTeam.tsx",
+      "content": "@file:simple-team-SimpleTeam-4c75c2f35277.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

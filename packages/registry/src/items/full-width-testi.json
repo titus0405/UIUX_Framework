@@ -1,0 +1,26 @@
+{
+  "name": "full-width-testi",
+  "type": "registry:component",
+  "title": "Full Width Testi",
+  "description": "Page section component \"FullWidthTesti\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/FullWidthTesti.tsx",
+      "content": "@file:full-width-testi-FullWidthTesti-4f310668e7f2.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "confetti-custom-shapes",
+  "type": "registry:example",
+  "title": "Confetti Custom Shapes",
+  "description": "Example showing confetti with custom shape particles.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-custom-shapes.tsx",
+      "content": "@file:confetti-custom-shapes-confetti-custom-shapes-92f28a74abc2.ts",
+      "type": "registry:example",
+      "target": "components/confetti-custom-shapes.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Custom Shapes"
+  }
+}

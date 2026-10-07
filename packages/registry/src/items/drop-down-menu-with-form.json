@@ -1,0 +1,26 @@
+{
+  "name": "drop-down-menu-with-form",
+  "type": "registry:component",
+  "title": "Drop Down Menu With Form",
+  "description": "elements component \"DropDownMenuWithForm\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "ddm",
+  "tags": [
+    "tailkit",
+    "components",
+    "ddm"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/ddm/DropDownMenuWithForm.tsx",
+      "content": "@file:drop-down-menu-with-form-DropDownMenuWithForm-f268e636f547.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

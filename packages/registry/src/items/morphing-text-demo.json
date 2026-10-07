@@ -1,0 +1,32 @@
+{
+  "name": "morphing-text-demo",
+  "type": "registry:example",
+  "title": "Morphing Text Demo",
+  "description": "Example showing a dynamic text morphing component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "morphing-text"
+  ],
+  "registryDependencies": [
+    "morphing-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/morphing-text-demo.tsx",
+      "content": "@file:morphing-text-demo-morphing-text-demo-d72aceb5c7e8.ts",
+      "type": "registry:example",
+      "target": "components/morphing-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Morphing Text Demo"
+  }
+}

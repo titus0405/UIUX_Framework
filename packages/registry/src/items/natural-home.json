@@ -1,0 +1,26 @@
+{
+  "name": "natural-home",
+  "type": "registry:page",
+  "title": "Natural Home",
+  "description": "templates component \"NaturalHome\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/NaturalHome.tsx",
+      "content": "@file:natural-home-NaturalHome-64c4f924e4f8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

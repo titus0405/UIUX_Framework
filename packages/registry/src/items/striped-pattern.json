@@ -1,0 +1,32 @@
+{
+  "name": "striped-pattern",
+  "type": "registry:ui",
+  "title": "Striped Pattern",
+  "description": "A background striped pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/striped-pattern.tsx",
+      "content": "@file:striped-pattern-striped-pattern-d981b86d7570.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/striped-pattern.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Striped Pattern"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "clickable-badge",
+  "type": "registry:component",
+  "title": "Clickable Badge",
+  "description": "elements component \"ClickableBadge\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "badges",
+  "tags": [
+    "tailkit",
+    "components",
+    "badges"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/badges/ClickableBadge.tsx",
+      "content": "@file:clickable-badge-ClickableBadge-8a5cdc5bc982.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

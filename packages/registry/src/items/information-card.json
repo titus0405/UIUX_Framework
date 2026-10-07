@@ -1,0 +1,26 @@
+{
+  "name": "information-card",
+  "type": "registry:component",
+  "title": "Information Card",
+  "description": "elements component \"InformationCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "alert",
+  "tags": [
+    "tailkit",
+    "components",
+    "alert"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/alert/InformationCard.tsx",
+      "content": "@file:information-card-InformationCard-ab761fcd9b86.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

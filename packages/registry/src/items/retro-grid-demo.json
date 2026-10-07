@@ -1,0 +1,32 @@
+{
+  "name": "retro-grid-demo",
+  "type": "registry:example",
+  "title": "Retro Grid Demo",
+  "description": "Example showing an animated scrolling retro grid effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "retro-grid"
+  ],
+  "registryDependencies": [
+    "retro-grid"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/retro-grid-demo.tsx",
+      "content": "@file:retro-grid-demo-retro-grid-demo-afbecad401d3.ts",
+      "type": "registry:example",
+      "target": "components/retro-grid-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Retro Grid Demo"
+  }
+}

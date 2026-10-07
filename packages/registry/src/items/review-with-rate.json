@@ -1,0 +1,26 @@
+{
+  "name": "review-with-rate",
+  "type": "registry:component",
+  "title": "Review With Rate",
+  "description": "Page section component \"ReviewWithRate\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/ReviewWithRate.tsx",
+      "content": "@file:review-with-rate-ReviewWithRate-8a399c35b8b4.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+node_modules/
+.next/
+dist/
+!design-system/dist/
+.turbo/
+*.tsbuildinfo
+
+# Vendored upstream sources — cloned by `pnpm registry:sync`
+vendor/
+
+# Generated registry artifacts — produced by `pnpm registry:sync`
+packages/registry/src/files/
+packages/registry/dist/
+apps/web/lib/generated/
+
+.DS_Store
+.env*.local
+playwright-report/
+test-results/

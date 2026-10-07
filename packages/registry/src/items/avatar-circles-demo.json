@@ -1,0 +1,32 @@
+{
+  "name": "avatar-circles-demo",
+  "type": "registry:example",
+  "title": "Avatar Circles Demo",
+  "description": "Example showing overlapping avatar circles.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "avatar-circles"
+  ],
+  "registryDependencies": [
+    "avatar-circles"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/avatar-circles-demo.tsx",
+      "content": "@file:avatar-circles-demo-avatar-circles-demo-e0d111c098c2.ts",
+      "type": "registry:example",
+      "target": "components/avatar-circles-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Avatar Circles Demo"
+  }
+}

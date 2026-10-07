@@ -1,0 +1,26 @@
+{
+  "name": "notification-icon-badge",
+  "type": "registry:component",
+  "title": "Notification Icon Badge",
+  "description": "elements component \"NotificationIconBadge\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "badges",
+  "tags": [
+    "tailkit",
+    "components",
+    "badges"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/badges/NotificationIconBadge.tsx",
+      "content": "@file:notification-icon-badge-NotificationIconBadge-401467969fb5.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

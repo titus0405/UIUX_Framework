@@ -1,0 +1,26 @@
+{
+  "name": "store-button",
+  "type": "registry:component",
+  "title": "Store Button",
+  "description": "elements component \"StoreButton\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/StoreButton.tsx",
+      "content": "@file:store-button-StoreButton-0469c2bacfe9.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

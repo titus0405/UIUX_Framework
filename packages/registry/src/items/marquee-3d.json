@@ -1,0 +1,34 @@
+{
+  "name": "marquee-3d",
+  "type": "registry:example",
+  "title": "Marquee 3D",
+  "description": "Example showing a 3D infinite scrolling component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "marquee",
+    "utils"
+  ],
+  "registryDependencies": [
+    "marquee",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/marquee-3d.tsx",
+      "content": "@file:marquee-3d-marquee-3d-86a378309b4e.ts",
+      "type": "registry:example",
+      "target": "components/marquee-3d.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Marquee 3D"
+  }
+}

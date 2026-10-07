@@ -1,0 +1,26 @@
+{
+  "name": "slack-task",
+  "type": "registry:component",
+  "title": "Slack Task",
+  "description": "elements component \"SlackTask\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/SlackTask.tsx",
+      "content": "@file:slack-task-SlackTask-67598ea7f6b6.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

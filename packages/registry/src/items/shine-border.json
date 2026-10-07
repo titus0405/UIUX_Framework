@@ -1,0 +1,50 @@
+{
+  "name": "shine-border",
+  "type": "registry:ui",
+  "title": "Shine Border",
+  "description": "Shine border is an animated background border effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/shine-border.tsx",
+      "content": "@file:shine-border-shine-border-686ad27b5e1b.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/shine-border.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-shine": "shine var(--duration) infinite linear"
+    }
+  },
+  "css": {
+    "@keyframes shine": {
+      "0%": {
+        "background-position": "0% 0%"
+      },
+      "50%": {
+        "background-position": "100% 100%"
+      },
+      "to": {
+        "background-position": "0% 0%"
+      }
+    }
+  },
+  "meta": {
+    "title": "Shine Border"
+  }
+}

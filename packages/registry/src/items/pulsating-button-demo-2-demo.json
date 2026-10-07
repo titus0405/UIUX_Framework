@@ -1,0 +1,28 @@
+{
+  "name": "pulsating-button-demo-2-demo",
+  "type": "registry:example",
+  "title": "Pulsating Button Demo 2 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/pulsating-button-demo-2.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "pulsating-button"
+  ],
+  "registryDependencies": [
+    "pulsating-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/pulsating-button-demo-2.tsx",
+      "content": "@file:pulsating-button-demo-2-demo-pulsating-button-demo-2-afcdcd89d43e.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

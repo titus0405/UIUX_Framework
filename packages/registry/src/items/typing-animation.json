@@ -1,0 +1,33 @@
+{
+  "name": "typing-animation",
+  "type": "registry:ui",
+  "title": "Typing Animation",
+  "description": "Characters appearing in typed animation",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/typing-animation.tsx",
+      "content": "@file:typing-animation-typing-animation-d36e99b2cc34.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/typing-animation.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Typing Animation"
+  }
+}

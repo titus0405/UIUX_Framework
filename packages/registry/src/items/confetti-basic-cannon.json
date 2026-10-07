@@ -1,0 +1,32 @@
+{
+  "name": "confetti-basic-cannon",
+  "type": "registry:example",
+  "title": "Confetti Basic Cannon",
+  "description": "Example showing basic confetti cannon animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-basic-cannon.tsx",
+      "content": "@file:confetti-basic-cannon-confetti-basic-cannon-d5ca3145de8c.ts",
+      "type": "registry:example",
+      "target": "components/confetti-basic-cannon.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Basic Cannon"
+  }
+}

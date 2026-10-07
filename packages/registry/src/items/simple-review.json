@@ -1,0 +1,26 @@
+{
+  "name": "simple-review",
+  "type": "registry:component",
+  "title": "Simple Review",
+  "description": "Page section component \"SimpleReview\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/SimpleReview.tsx",
+      "content": "@file:simple-review-SimpleReview-7171c903a5f7.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

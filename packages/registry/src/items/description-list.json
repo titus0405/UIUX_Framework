@@ -1,0 +1,26 @@
+{
+  "name": "description-list",
+  "type": "registry:component",
+  "title": "Description List",
+  "description": "list component \"DescriptionList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "list",
+  "tags": [
+    "tailkit",
+    "components",
+    "list"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/list/DescriptionList.tsx",
+      "content": "@file:description-list-DescriptionList-5b460d13f88a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "confetti-emoji",
+  "type": "registry:example",
+  "title": "Confetti Emoji",
+  "description": "Example showing confetti with emoji particles.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "confetti"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/confetti-emoji.tsx",
+      "content": "@file:confetti-emoji-confetti-emoji-7810ac7d016c.ts",
+      "type": "registry:example",
+      "target": "components/confetti-emoji.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Confetti Emoji"
+  }
+}

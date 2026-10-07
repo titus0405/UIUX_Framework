@@ -1,0 +1,34 @@
+{
+  "name": "globe",
+  "type": "registry:ui",
+  "title": "Globe",
+  "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "cobe",
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/globe.tsx",
+      "content": "@file:globe-globe-b0f41479059d.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/globe.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Globe"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "cool-mode",
+  "type": "registry:ui",
+  "title": "Cool Mode",
+  "description": "Cool mode effect for buttons, links, and other DOMs",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/magicui/cool-mode.tsx",
+      "content": "@file:cool-mode-cool-mode-eb3dc2465947.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/cool-mode.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Cool Mode"
+  }
+}

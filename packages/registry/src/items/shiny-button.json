@@ -1,0 +1,33 @@
+{
+  "name": "shiny-button",
+  "type": "registry:ui",
+  "title": "Shiny Button",
+  "description": "A shiny button component with dynamic styles in the dark mode or light mode.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/shiny-button.tsx",
+      "content": "@file:shiny-button-shiny-button-ecc5f583b9c7.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/shiny-button.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Shiny Button"
+  }
+}

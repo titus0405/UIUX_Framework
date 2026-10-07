@@ -1,0 +1,26 @@
+{
+  "name": "simple-folio-home",
+  "type": "registry:page",
+  "title": "Simple Folio Home",
+  "description": "templates component \"SimpleFolioHome\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/folio",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/folio"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/folio/SimpleFolioHome.tsx",
+      "content": "@file:simple-folio-home-SimpleFolioHome-18fe441cb45e.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

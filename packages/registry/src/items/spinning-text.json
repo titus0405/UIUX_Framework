@@ -1,0 +1,33 @@
+{
+  "name": "spinning-text",
+  "type": "registry:ui",
+  "title": "Spinning Text",
+  "description": "The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/spinning-text.tsx",
+      "content": "@file:spinning-text-spinning-text-00a6a3fd3cd6.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/spinning-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Spinning Text"
+  }
+}

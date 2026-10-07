@@ -1,0 +1,59 @@
+{
+  "$schema": "https://design-tokens.org/schemas/0.1.0/tokens.schema.json",
+  "name": "bpjs-design-tokens",
+  "description": "Design System Web BPJS Kesehatan — Primitive Tokens",
+  "author": "UIUX Framework",
+  "version": "1.0.0",
+  "primitive": {
+    "color": {
+      "bpjs-blue-900": { "$value": "#003366", "$type": "color" },
+      "bpjs-blue-700": { "$value": "#0055a4", "$type": "color" },
+      "bpjs-blue-500": { "$value": "#0078c8", "$type": "color" },
+      "bpjs-teal-500": { "$value": "#009e7f", "$type": "color" },
+      "bpjs-orange-500": { "$value": "#e8771e", "$type": "color" },
+      "bpjs-gray-900": { "$value": "#1a1a2e", "$type": "color" },
+      "bpjs-gray-700": { "$value": "#4a5568", "$type": "color" },
+      "bpjs-gray-500": { "$value": "#718096", "$type": "color" },
+      "bpjs-gray-300": { "$value": "#cbd5e0", "$type": "color" },
+      "bpjs-gray-100": { "$value": "#edf2f7", "$type": "color" },
+      "bpjs-white": { "$value": "#ffffff", "$type": "color" },
+      "bpjs-red-600": { "$value": "#c53030", "$type": "color" },
+      "bpjs-green-600": { "$value": "#2f855a", "$type": "color" },
+      "bpjs-yellow-400": { "$value": "#ecc94b", "$type": "color" }
+    },
+    "spacing": {
+      "bpjs-2xs": { "$value": "4px", "$type": "dimension" },
+      "bpjs-xs": { "$value": "8px", "$type": "dimension" },
+      "bpjs-sm": { "$value": "12px", "$type": "dimension" },
+      "bpjs-md": { "$value": "16px", "$type": "dimension" },
+      "bpjs-lg": { "$value": "24px", "$type": "dimension" },
+      "bpjs-xl": { "$value": "32px", "$type": "dimension" },
+      "bpjs-2xl": { "$value": "48px", "$type": "dimension" }
+    },
+    "font-size": {
+      "bpjs-2xs": { "$value": "0.625rem", "$type": "dimension" },
+      "bpjs-xs": { "$value": "0.75rem", "$type": "dimension" },
+      "bpjs-sm": { "$value": "0.875rem", "$type": "dimension" },
+      "bpjs-base": { "$value": "1rem", "$type": "dimension" },
+      "bpjs-lg": { "$value": "1.125rem", "$type": "dimension" },
+      "bpjs-xl": { "$value": "1.25rem", "$type": "dimension" },
+      "bpjs-2xl": { "$value": "1.5rem", "$type": "dimension" },
+      "bpjs-3xl": { "$value": "1.875rem", "$type": "dimension" }
+    },
+    "font-family": {
+      "bpjs-sans": { "$value": "'Open Sans', system-ui, sans-serif", "$type": "fontFamily" }
+    },
+    "radius": {
+      "bpjs-none": { "$value": "0", "$type": "dimension" },
+      "bpjs-sm": { "$value": "4px", "$type": "dimension" },
+      "bpjs-md": { "$value": "8px", "$type": "dimension" },
+      "bpjs-lg": { "$value": "16px", "$type": "dimension" },
+      "bpjs-full": { "$value": "9999px", "$type": "dimension" }
+    },
+    "shadow": {
+      "bpjs-sm": { "$value": "0 1px 2px 0 rgba(26,26,46,0.05)", "$type": "shadow" },
+      "bpjs-md": { "$value": "0 4px 6px -1px rgba(26,26,46,0.1), 0 2px 4px -2px rgba(26,26,46,0.05)", "$type": "shadow" },
+      "bpjs-lg": { "$value": "0 10px 15px -3px rgba(26,26,46,0.1), 0 4px 6px -4px rgba(26,26,46,0.05)", "$type": "shadow" }
+    }
+  }
+}

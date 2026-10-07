@@ -1,0 +1,28 @@
+{
+  "name": "backlight-video-demo-demo",
+  "type": "registry:example",
+  "title": "Backlight Video Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/backlight-video-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "backlight"
+  ],
+  "registryDependencies": [
+    "backlight"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/backlight-video-demo.tsx",
+      "content": "@file:backlight-video-demo-demo-backlight-video-demo-66e4bc79ab7e.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

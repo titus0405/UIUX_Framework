@@ -1,0 +1,26 @@
+{
+  "name": "login-with-background",
+  "type": "registry:component",
+  "title": "Login With Background",
+  "description": "form component \"LoginWithBackground\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/LoginWithBackground.tsx",
+      "content": "@file:login-with-background-LoginWithBackground-4a8bc54d8495.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

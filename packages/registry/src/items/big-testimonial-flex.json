@@ -1,0 +1,26 @@
+{
+  "name": "big-testimonial-flex",
+  "type": "registry:component",
+  "title": "Big Testimonial Flex",
+  "description": "Page section component \"BigTestimonialFlex\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "testimonial",
+  "tags": [
+    "tailkit",
+    "components",
+    "testimonial"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/testimonial/BigTestimonialFlex.tsx",
+      "content": "@file:big-testimonial-flex-BigTestimonialFlex-285021369a9d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

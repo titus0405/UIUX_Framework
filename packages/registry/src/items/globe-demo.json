@@ -1,0 +1,32 @@
+{
+  "name": "globe-demo",
+  "type": "registry:example",
+  "title": "Globe Demo",
+  "description": "Example showing an autorotating, interactive WebGL globe.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "globe"
+  ],
+  "registryDependencies": [
+    "globe"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/globe-demo.tsx",
+      "content": "@file:globe-demo-globe-demo-89e1b3a4886e.ts",
+      "type": "registry:example",
+      "target": "components/globe-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Globe Demo"
+  }
+}

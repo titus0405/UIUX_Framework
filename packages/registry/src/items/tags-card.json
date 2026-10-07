@@ -1,0 +1,26 @@
+{
+  "name": "tags-card",
+  "type": "registry:component",
+  "title": "Tags Card",
+  "description": "elements component \"TagsCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/TagsCard.tsx",
+      "content": "@file:tags-card-TagsCard-55cbbdb17b2c.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

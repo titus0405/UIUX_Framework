@@ -1,0 +1,34 @@
+{
+  "name": "marquee-demo",
+  "type": "registry:example",
+  "title": "Marquee Demo",
+  "description": "Example showing an infinite scrolling component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "marquee",
+    "utils"
+  ],
+  "registryDependencies": [
+    "marquee",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/marquee-demo.tsx",
+      "content": "@file:marquee-demo-marquee-demo-db211a465b31.ts",
+      "type": "registry:example",
+      "target": "components/marquee-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Marquee Demo"
+  }
+}

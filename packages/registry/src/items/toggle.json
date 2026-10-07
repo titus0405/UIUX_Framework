@@ -1,0 +1,28 @@
+{
+  "name": "toggle",
+  "type": "registry:component",
+  "title": "Toggle",
+  "description": "form component \"Toggle\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "toggle",
+  "tags": [
+    "tailkit",
+    "forms",
+    "toggle"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lodash"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/toggle/Toggle.tsx",
+      "content": "@file:toggle-Toggle-1e234622fb4b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

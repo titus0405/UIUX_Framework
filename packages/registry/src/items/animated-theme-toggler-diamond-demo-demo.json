@@ -1,0 +1,28 @@
+{
+  "name": "animated-theme-toggler-diamond-demo-demo",
+  "type": "registry:example",
+  "title": "Animated Theme Toggler Diamond Demo Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/animated-theme-toggler-diamond-demo.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "animated-theme-toggler"
+  ],
+  "registryDependencies": [
+    "animated-theme-toggler"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/animated-theme-toggler-diamond-demo.tsx",
+      "content": "@file:animated-theme-toggler-diamond-demo-demo-animated-theme-toggler-diamond-demo-7e555d5dbcb4.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "number-ticker-demo-2",
+  "type": "registry:example",
+  "title": "Number Ticker Demo 2",
+  "description": "Example showing animated counting numbers.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "number-ticker"
+  ],
+  "registryDependencies": [
+    "number-ticker"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/number-ticker-demo-2.tsx",
+      "content": "@file:number-ticker-demo-2-number-ticker-demo-2-d7aea3890ddc.ts",
+      "type": "registry:example",
+      "target": "components/number-ticker-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Number Ticker Demo 2"
+  }
+}

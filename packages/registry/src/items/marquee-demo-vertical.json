@@ -1,0 +1,34 @@
+{
+  "name": "marquee-demo-vertical",
+  "type": "registry:example",
+  "title": "Marquee Vertical Demo",
+  "description": "Example showing a vertical infinite scrolling component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "marquee",
+    "utils"
+  ],
+  "registryDependencies": [
+    "marquee",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/marquee-demo-vertical.tsx",
+      "content": "@file:marquee-demo-vertical-marquee-demo-vertical-8a07a49bad83.ts",
+      "type": "registry:example",
+      "target": "components/marquee-demo-vertical.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Marquee Vertical Demo"
+  }
+}

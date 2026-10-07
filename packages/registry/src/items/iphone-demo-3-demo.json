@@ -1,0 +1,28 @@
+{
+  "name": "iphone-demo-3-demo",
+  "type": "registry:example",
+  "title": "Iphone Demo 3 Demo",
+  "description": "Harvested from disk (no registry.json entry): registry/example/iphone-demo-3.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "iphone"
+  ],
+  "registryDependencies": [
+    "iphone"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/iphone-demo-3.tsx",
+      "content": "@file:iphone-demo-3-demo-iphone-demo-3-54041aceb237.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

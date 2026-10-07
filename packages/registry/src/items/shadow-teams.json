@@ -1,0 +1,26 @@
+{
+  "name": "shadow-teams",
+  "type": "registry:component",
+  "title": "Shadow Teams",
+  "description": "Page section component \"ShadowTeams\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "team",
+  "tags": [
+    "tailkit",
+    "components",
+    "team"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/team/ShadowTeams.tsx",
+      "content": "@file:shadow-teams-ShadowTeams-0ff30d591b9d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

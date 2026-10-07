@@ -1,0 +1,26 @@
+{
+  "name": "lessons-list",
+  "type": "registry:component",
+  "title": "Lessons List",
+  "description": "elements component \"LessonsList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/LessonsList.tsx",
+      "content": "@file:lessons-list-LessonsList-e4dbe9421e1f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

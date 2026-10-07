@@ -1,0 +1,34 @@
+{
+  "name": "magic-card",
+  "type": "registry:ui",
+  "title": "Magic Card",
+  "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "next-themes",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/magic-card.tsx",
+      "content": "@file:magic-card-magic-card-7e31e28ee5c6.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/magic-card.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Magic Card"
+  }
+}

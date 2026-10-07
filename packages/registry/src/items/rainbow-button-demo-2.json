@@ -1,0 +1,32 @@
+{
+  "name": "rainbow-button-demo-2",
+  "type": "registry:example",
+  "title": "Rainbow Button Demo 2",
+  "description": "Example showing an animated button with rainbow effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "rainbow-button"
+  ],
+  "registryDependencies": [
+    "rainbow-button"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/rainbow-button-demo-2.tsx",
+      "content": "@file:rainbow-button-demo-2-rainbow-button-demo-2-1df26d08f572.ts",
+      "type": "registry:example",
+      "target": "components/rainbow-button-demo-2.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Rainbow Button Demo 2"
+  }
+}

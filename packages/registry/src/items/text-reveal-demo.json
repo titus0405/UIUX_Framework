@@ -1,0 +1,32 @@
+{
+  "name": "text-reveal-demo",
+  "type": "registry:example",
+  "title": "Text Reveal Demo",
+  "description": "Example showing text that fades in on scroll.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "text-reveal"
+  ],
+  "registryDependencies": [
+    "text-reveal"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/text-reveal-demo.tsx",
+      "content": "@file:text-reveal-demo-text-reveal-demo-56b06532c766.ts",
+      "type": "registry:example",
+      "target": "components/text-reveal-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Text Reveal Demo"
+  }
+}

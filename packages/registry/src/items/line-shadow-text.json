@@ -1,0 +1,48 @@
+{
+  "name": "line-shadow-text",
+  "type": "registry:ui",
+  "title": "Line Shadow Text",
+  "description": "A text component with a moving line shadow.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/line-shadow-text.tsx",
+      "content": "@file:line-shadow-text-line-shadow-text-2e684beb3dc0.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/line-shadow-text.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-line-shadow": "line-shadow 15s linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes line-shadow": {
+      "0%": {
+        "background-position": "0 0"
+      },
+      "100%": {
+        "background-position": "100% -100%"
+      }
+    }
+  },
+  "meta": {
+    "title": "Line Shadow Text"
+  }
+}

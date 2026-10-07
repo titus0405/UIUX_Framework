@@ -1,0 +1,33 @@
+{
+  "name": "orbiting-circles-demo",
+  "type": "registry:example",
+  "title": "Orbiting Circles Demo",
+  "description": "Example showing circles moving in orbital paths.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "orbiting-circles"
+  ],
+  "registryDependencies": [
+    "orbiting-circles"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/orbiting-circles-demo.tsx",
+      "content": "@file:orbiting-circles-demo-orbiting-circles-demo-ce11c6a8f9de.ts",
+      "type": "registry:example",
+      "target": "components/orbiting-circles-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Orbiting Circles Demo"
+  }
+}

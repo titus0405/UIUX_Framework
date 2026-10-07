@@ -1,0 +1,28 @@
+{
+  "name": "uiux-framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open component platform: unified registry (Magic UI + Tail-Kit), shadcn-compatible registry endpoints, CLI installer, and a visual page builder — extensible beyond React.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm run registry:sync && pnpm --filter @uif/web dev",
+    "build": "pnpm run registry:sync && pnpm -r --filter './packages/*' build && pnpm --filter @uif/web build",
+    "lint": "pnpm -r lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "registry:sync": "tsx scripts/sync.ts",
+    "registry:build": "tsx scripts/build-registry.ts",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "@types/node": "^24.0.0"
+  }
+}

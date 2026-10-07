@@ -1,0 +1,32 @@
+{
+  "name": "pixel-image",
+  "type": "registry:ui",
+  "title": "Pixel Image",
+  "description": "A component that displays an image with a pixelated effect, creating a retro aesthetic.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/pixel-image.tsx",
+      "content": "@file:pixel-image-pixel-image-dd2af17093b4.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/pixel-image.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Pixel Image"
+  }
+}

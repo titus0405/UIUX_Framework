@@ -1,0 +1,29 @@
+{
+  "name": "smooth-cursor-demo",
+  "type": "registry:example",
+  "title": "Smooth Cursor Demo",
+  "description": "Basic smooth cursor example",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "smooth-cursor"
+  ],
+  "registryDependencies": [
+    "smooth-cursor"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/smooth-cursor-demo.tsx",
+      "content": "@file:smooth-cursor-demo-smooth-cursor-demo-ffce769be38a.ts",
+      "type": "registry:example",
+      "target": "components/smooth-cursor-demo.tsx"
+    }
+  ]
+}

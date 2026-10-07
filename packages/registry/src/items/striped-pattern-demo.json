@@ -1,0 +1,32 @@
+{
+  "name": "striped-pattern-demo",
+  "type": "registry:example",
+  "title": "Striped Pattern Demo",
+  "description": "Example showing a background striped pattern made with SVGs.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "striped-pattern"
+  ],
+  "registryDependencies": [
+    "striped-pattern"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/striped-pattern-demo.tsx",
+      "content": "@file:striped-pattern-demo-striped-pattern-demo-ef858493539d.ts",
+      "type": "registry:example",
+      "target": "components/striped-pattern-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Striped Pattern Demo"
+  }
+}

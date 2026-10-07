@@ -1,0 +1,26 @@
+{
+  "name": "all-team",
+  "type": "registry:component",
+  "title": "All Team",
+  "description": "Page section component \"AllTeam\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "team",
+  "tags": [
+    "tailkit",
+    "components",
+    "team"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/team/AllTeam.tsx",
+      "content": "@file:all-team-AllTeam-eafe59d02f41.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

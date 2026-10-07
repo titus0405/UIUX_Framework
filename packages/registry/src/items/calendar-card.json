@@ -1,0 +1,26 @@
+{
+  "name": "calendar-card",
+  "type": "registry:component",
+  "title": "Calendar Card",
+  "description": "elements component \"CalendarCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/CalendarCard.tsx",
+      "content": "@file:calendar-card-CalendarCard-330eaf91894f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

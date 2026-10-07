@@ -1,0 +1,26 @@
+{
+  "name": "simple-notification-card",
+  "type": "registry:component",
+  "title": "Simple Notification Card",
+  "description": "elements component \"SimpleNotificationCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/SimpleNotificationCard.tsx",
+      "content": "@file:simple-notification-card-SimpleNotificationCard-669f0178505a.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

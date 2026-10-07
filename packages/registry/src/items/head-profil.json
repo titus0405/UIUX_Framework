@@ -1,0 +1,26 @@
+{
+  "name": "head-profil",
+  "type": "registry:component",
+  "title": "Head Profil",
+  "description": "Page section component \"HeadProfil\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "profile",
+  "tags": [
+    "tailkit",
+    "components",
+    "profile"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/profile/HeadProfil.tsx",
+      "content": "@file:head-profil-HeadProfil-7163d4e23921.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "form-subscribe",
+  "type": "registry:component",
+  "title": "Form Subscribe",
+  "description": "form component \"FormSubscribe\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "layout",
+  "tags": [
+    "tailkit",
+    "forms",
+    "layout"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/layout/FormSubscribe.tsx",
+      "content": "@file:form-subscribe-FormSubscribe-7a89dd81ff95.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

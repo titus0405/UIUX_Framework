@@ -1,0 +1,26 @@
+{
+  "name": "simple-photo-desc-card",
+  "type": "registry:component",
+  "title": "Simple Photo Desc Card",
+  "description": "elements component \"SimplePhotoDescCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/SimplePhotoDescCard.tsx",
+      "content": "@file:simple-photo-desc-card-SimplePhotoDescCard-fe81f6a1dd6d.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

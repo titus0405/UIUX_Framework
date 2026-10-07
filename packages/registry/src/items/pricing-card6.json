@@ -1,0 +1,26 @@
+{
+  "name": "pricing-card6",
+  "type": "registry:component",
+  "title": "Pricing Card6",
+  "description": "commerce component \"PricingCard6\" from tail-kit",
+  "source": "tailkit",
+  "category": "commerce",
+  "subcategory": "pricing",
+  "tags": [
+    "tailkit",
+    "commerce",
+    "pricing"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/commerce/pricing/PricingCard6.tsx",
+      "content": "@file:pricing-card6-PricingCard6-be11023e3fbc.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

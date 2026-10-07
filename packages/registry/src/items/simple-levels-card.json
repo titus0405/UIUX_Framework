@@ -1,0 +1,26 @@
+{
+  "name": "simple-levels-card",
+  "type": "registry:component",
+  "title": "Simple Levels Card",
+  "description": "elements component \"SimpleLevelsCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/SimpleLevelsCard.tsx",
+      "content": "@file:simple-levels-card-SimpleLevelsCard-b9f57324473f.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "animated-list",
+  "type": "registry:ui",
+  "title": "Animated List",
+  "description": "A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/animated-list.tsx",
+      "content": "@file:animated-list-animated-list-6abc53f3e192.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/animated-list.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Animated List"
+  }
+}

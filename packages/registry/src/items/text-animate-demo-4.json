@@ -1,0 +1,32 @@
+{
+  "name": "text-animate-demo-4",
+  "type": "registry:example",
+  "title": "Text Animate Demo 4",
+  "description": "Fourth example showing various text animations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "text-animate"
+  ],
+  "registryDependencies": [
+    "text-animate"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/text-animate-demo-4.tsx",
+      "content": "@file:text-animate-demo-4-text-animate-demo-4-a50c6de224f4.ts",
+      "type": "registry:example",
+      "target": "components/text-animate-demo-4.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Text Animate Demo 4"
+  }
+}

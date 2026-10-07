@@ -1,0 +1,26 @@
+{
+  "name": "features-cards",
+  "type": "registry:component",
+  "title": "Features Cards",
+  "description": "Page section component \"FeaturesCards\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "feature",
+  "tags": [
+    "tailkit",
+    "components",
+    "feature"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/feature/FeaturesCards.tsx",
+      "content": "@file:features-cards-FeaturesCards-f4aa06be4451.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

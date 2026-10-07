@@ -1,0 +1,32 @@
+{
+  "name": "progressive-blur-demo",
+  "type": "registry:example",
+  "title": "Progressive Blur Demo",
+  "description": "Example showing progressive blur effect for scrollable content.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "progressive-blur"
+  ],
+  "registryDependencies": [
+    "progressive-blur"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/progressive-blur-demo.tsx",
+      "content": "@file:progressive-blur-demo-progressive-blur-demo-a6790c9a8c8b.ts",
+      "type": "registry:example",
+      "target": "components/progressive-blur-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Progressive Blur Demo"
+  }
+}

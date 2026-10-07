@@ -1,0 +1,32 @@
+{
+  "name": "hero-video-dialog-demo",
+  "type": "registry:example",
+  "title": "Hero Video Dialog Demo",
+  "description": "Example showing a hero video dialog component.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "hero-video-dialog"
+  ],
+  "registryDependencies": [
+    "hero-video-dialog"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/hero-video-dialog-demo.tsx",
+      "content": "@file:hero-video-dialog-demo-hero-video-dialog-demo-68e290c08fdb.ts",
+      "type": "registry:example",
+      "target": "components/hero-video-dialog-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Hero Video Dialog Demo"
+  }
+}

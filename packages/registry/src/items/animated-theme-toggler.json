@@ -1,0 +1,39 @@
+{
+  "name": "animated-theme-toggler",
+  "type": "registry:ui",
+  "title": "Theme Toggler",
+  "description": "A component for theme changing animation.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/animated-theme-toggler.tsx",
+      "content": "@file:animated-theme-toggler-animated-theme-toggler-896f9f261d52.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/animated-theme-toggler.tsx"
+    }
+  ],
+  "css": {
+    "::view-transition-old(root), ::view-transition-new(root)": {
+      "animation": "none",
+      "mix-blend-mode": "normal"
+    }
+  },
+  "meta": {
+    "title": "Theme Toggler"
+  }
+}

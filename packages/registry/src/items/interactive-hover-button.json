@@ -1,0 +1,30 @@
+{
+  "name": "interactive-hover-button",
+  "type": "registry:ui",
+  "title": "Interactive Hover Button",
+  "description": "",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/interactive-hover-button.tsx",
+      "content": "@file:interactive-hover-button-interactive-hover-button-c83d5984a889.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/interactive-hover-button.tsx"
+    }
+  ]
+}

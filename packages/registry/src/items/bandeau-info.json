@@ -1,0 +1,26 @@
+{
+  "name": "bandeau-info",
+  "type": "registry:component",
+  "title": "Bandeau Info",
+  "description": "Page section component \"BandeauInfo\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "cta",
+  "tags": [
+    "tailkit",
+    "components",
+    "cta"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/cta/BandeauInfo.tsx",
+      "content": "@file:bandeau-info-BandeauInfo-8709667d0c30.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

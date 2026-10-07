@@ -1,0 +1,32 @@
+{
+  "name": "terminal-demo",
+  "type": "registry:example",
+  "title": "Terminal Demo",
+  "description": "Example showing a terminal with animated text.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "terminal"
+  ],
+  "registryDependencies": [
+    "terminal"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/terminal-demo.tsx",
+      "content": "@file:terminal-demo-terminal-demo-2dce131ee96a.ts",
+      "type": "registry:example",
+      "target": "components/terminal-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Terminal Demo"
+  }
+}

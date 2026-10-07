@@ -1,0 +1,32 @@
+{
+  "name": "video-text-demo",
+  "type": "registry:example",
+  "title": "Video Text Demo",
+  "description": "Example showing text with a video background.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "video-text"
+  ],
+  "registryDependencies": [
+    "video-text"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/video-text-demo.tsx",
+      "content": "@file:video-text-demo-video-text-demo-ff54cf3d5c46.ts",
+      "type": "registry:example",
+      "target": "components/video-text-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Video Text Demo"
+  }
+}

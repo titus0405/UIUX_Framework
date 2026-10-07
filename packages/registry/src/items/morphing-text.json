@@ -1,0 +1,32 @@
+{
+  "name": "morphing-text",
+  "type": "registry:ui",
+  "title": "Morphing Text",
+  "description": "A dynamic text morphing component for Magic UI.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/morphing-text.tsx",
+      "content": "@file:morphing-text-morphing-text-68549a7b7e6e.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/morphing-text.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Morphing Text"
+  }
+}

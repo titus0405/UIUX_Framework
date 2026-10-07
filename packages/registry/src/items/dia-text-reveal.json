@@ -1,0 +1,29 @@
+{
+  "name": "dia-text-reveal",
+  "type": "registry:ui",
+  "title": "Dia Text Reveal",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/dia-text-reveal.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/dia-text-reveal.tsx",
+      "content": "@file:dia-text-reveal-dia-text-reveal-5f335d2c532b.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "next-jshome",
+  "type": "registry:page",
+  "title": "Next Jshome",
+  "description": "templates component \"NextJSHome\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "homePages/simplePage",
+  "tags": [
+    "tailkit",
+    "templates",
+    "homePages/simplePage"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/homePages/simplePage/NextJSHome.tsx",
+      "content": "@file:next-jshome-NextJSHome-8513d200a28c.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

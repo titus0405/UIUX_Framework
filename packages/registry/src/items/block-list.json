@@ -1,0 +1,26 @@
+{
+  "name": "block-list",
+  "type": "registry:component",
+  "title": "Block List",
+  "description": "list component \"BlockList\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "list",
+  "tags": [
+    "tailkit",
+    "components",
+    "list"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/list/list/BlockList.tsx",
+      "content": "@file:block-list-BlockList-ce1a7cbf5be1.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

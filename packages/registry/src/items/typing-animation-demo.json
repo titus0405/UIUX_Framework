@@ -1,0 +1,32 @@
+{
+  "name": "typing-animation-demo",
+  "type": "registry:example",
+  "title": "Typing Animation Demo",
+  "description": "Example showing typed character animations.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "typing-animation"
+  ],
+  "registryDependencies": [
+    "typing-animation"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/typing-animation-demo.tsx",
+      "content": "@file:typing-animation-demo-typing-animation-demo-d9fe6523e064.ts",
+      "type": "registry:example",
+      "target": "components/typing-animation-demo.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Typing Animation Demo"
+  }
+}

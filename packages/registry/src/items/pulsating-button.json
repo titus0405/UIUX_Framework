@@ -1,0 +1,47 @@
+{
+  "name": "pulsating-button",
+  "type": "registry:ui",
+  "title": "Pulsating Button",
+  "description": "An animated pulsating button useful for capturing attention of users.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/pulsating-button.tsx",
+      "content": "@file:pulsating-button-pulsating-button-42ac16f048c4.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/pulsating-button.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-pulse": "pulse var(--duration) ease-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes pulse": {
+      "0%, 100%": {
+        "boxShadow": "0 0 0 0 var(--pulse-color)"
+      },
+      "50%": {
+        "boxShadow": "0 0 0 8px var(--pulse-color)"
+      }
+    }
+  },
+  "meta": {
+    "title": "Pulsating Button"
+  }
+}

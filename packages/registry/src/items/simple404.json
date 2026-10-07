@@ -1,0 +1,26 @@
+{
+  "name": "simple404",
+  "type": "registry:page",
+  "title": "Simple404",
+  "description": "templates component \"Simple404\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "errorsPages/error404",
+  "tags": [
+    "tailkit",
+    "templates",
+    "errorsPages/error404"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/errorsPages/error404/Simple404.tsx",
+      "content": "@file:simple404-Simple404-c2595366af3c.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

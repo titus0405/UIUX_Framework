@@ -1,0 +1,34 @@
+{
+  "name": "marquee-logos",
+  "type": "registry:example",
+  "title": "Marquee Logos",
+  "description": "Example showing an infinite scrolling logo carousel.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "marquee",
+    "utils"
+  ],
+  "registryDependencies": [
+    "marquee",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/examples/marquee-logos.tsx",
+      "content": "@file:marquee-logos-marquee-logos-8ca1a34f053c.ts",
+      "type": "registry:example",
+      "target": "components/marquee-logos.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Marquee Logos"
+  }
+}

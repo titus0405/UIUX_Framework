@@ -1,0 +1,26 @@
+{
+  "name": "task-card",
+  "type": "registry:component",
+  "title": "Task Card",
+  "description": "elements component \"TaskCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "data",
+  "tags": [
+    "tailkit",
+    "components",
+    "data"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/data/TaskCard.tsx",
+      "content": "@file:task-card-TaskCard-601eb32c8221.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "text-3d-flip",
+  "type": "registry:ui",
+  "title": "Text 3d Flip",
+  "description": "Harvested from disk (no registry.json entry): registry/magicui/text-3d-flip.tsx",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/text-3d-flip.tsx",
+      "content": "@file:text-3d-flip-text-3d-flip-f528ee205b58.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

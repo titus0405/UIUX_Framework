@@ -1,0 +1,26 @@
+{
+  "name": "input-area",
+  "type": "registry:component",
+  "title": "Input Area",
+  "description": "form component \"InputArea\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "inputtext",
+  "tags": [
+    "tailkit",
+    "forms",
+    "inputtext"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/inputtext/InputArea.tsx",
+      "content": "@file:input-area-InputArea-fc5e96b38fb8.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

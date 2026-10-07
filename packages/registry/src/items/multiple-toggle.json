@@ -1,0 +1,28 @@
+{
+  "name": "multiple-toggle",
+  "type": "registry:component",
+  "title": "Multiple Toggle",
+  "description": "form component \"MultipleToggle\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "toggle",
+  "tags": [
+    "tailkit",
+    "forms",
+    "toggle"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "lodash"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/toggle/MultipleToggle.tsx",
+      "content": "@file:multiple-toggle-MultipleToggle-004ad31110e0.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

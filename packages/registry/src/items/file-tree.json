@@ -1,0 +1,34 @@
+{
+  "name": "file-tree",
+  "type": "registry:ui",
+  "title": "File Tree",
+  "description": "A component used to showcase the folder and file structure of a directory.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "@radix-ui/react-accordion",
+    "lucide-react",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/file-tree.tsx",
+      "content": "@file:file-tree-file-tree-4b7319990869.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/file-tree.tsx"
+    }
+  ],
+  "meta": {
+    "title": "File Tree"
+  }
+}

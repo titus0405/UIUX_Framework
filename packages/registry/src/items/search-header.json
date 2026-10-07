@@ -1,0 +1,26 @@
+{
+  "name": "search-header",
+  "type": "registry:component",
+  "title": "Search Header",
+  "description": "navigation component \"SearchHeader\" from tail-kit",
+  "source": "tailkit",
+  "category": "navigation",
+  "subcategory": "header",
+  "tags": [
+    "tailkit",
+    "navigation",
+    "header"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/navigation/header/SearchHeader.tsx",
+      "content": "@file:search-header-SearchHeader-b7d7d6c24856.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "terminal",
+  "type": "registry:ui",
+  "title": "Terminal",
+  "description": "A terminal component",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/terminal.tsx",
+      "content": "@file:terminal-terminal-b4f86ad30e84.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/terminal.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Terminal"
+  }
+}

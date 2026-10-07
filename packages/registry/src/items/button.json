@@ -1,0 +1,26 @@
+{
+  "name": "button",
+  "type": "registry:component",
+  "title": "Button",
+  "description": "elements component \"Button\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "buttons",
+  "tags": [
+    "tailkit",
+    "components",
+    "buttons"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/elements/buttons/Button.tsx",
+      "content": "@file:button-Button-2f3fea3eb6ec.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

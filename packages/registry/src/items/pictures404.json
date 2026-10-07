@@ -1,0 +1,26 @@
+{
+  "name": "pictures404",
+  "type": "registry:page",
+  "title": "Pictures404",
+  "description": "templates component \"Pictures404\" from tail-kit",
+  "source": "tailkit",
+  "category": "templates",
+  "subcategory": "errorsPages/error404",
+  "tags": [
+    "tailkit",
+    "templates",
+    "errorsPages/error404"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/templates/errorsPages/error404/Pictures404.tsx",
+      "content": "@file:pictures404-Pictures404-90bbf0829987.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

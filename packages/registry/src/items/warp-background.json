@@ -1,0 +1,33 @@
+{
+  "name": "warp-background",
+  "type": "registry:ui",
+  "title": "Warp Background",
+  "description": "A card with a time warping background effect.",
+  "source": "magicui",
+  "category": "components",
+  "tags": [
+    "magicui",
+    "components"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "motion",
+    "utils"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/magicui/warp-background.tsx",
+      "content": "@file:warp-background-warp-background-81f611f76b3e.ts",
+      "type": "registry:ui",
+      "target": "components/magicui/warp-background.tsx"
+    }
+  ],
+  "meta": {
+    "title": "Warp Background"
+  }
+}

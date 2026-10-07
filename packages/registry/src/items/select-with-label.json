@@ -1,0 +1,26 @@
+{
+  "name": "select-with-label",
+  "type": "registry:component",
+  "title": "Select With Label",
+  "description": "form component \"SelectWithLabel\" from tail-kit",
+  "source": "tailkit",
+  "category": "forms",
+  "subcategory": "select",
+  "tags": [
+    "tailkit",
+    "forms",
+    "select"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/form/select/SelectWithLabel.tsx",
+      "content": "@file:select-with-label-SelectWithLabel-2cb626fd4843.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "blog-card",
+  "type": "registry:component",
+  "title": "Blog Card",
+  "description": "Page section component \"BlogCard\" from tail-kit",
+  "source": "tailkit",
+  "category": "components",
+  "subcategory": "blog",
+  "tags": [
+    "tailkit",
+    "components",
+    "blog"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/tailkit/components/pagesection/blog/BlogCard.tsx",
+      "content": "@file:blog-card-BlogCard-96d44c092896.ts",
+      "type": "registry:tsx"
+    }
+  ]
+}
