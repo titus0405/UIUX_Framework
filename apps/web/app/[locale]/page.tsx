@@ -45,12 +45,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <section className="relative pt-12 sm:pt-20 pb-8 px-4 sm:px-6" aria-label="Hero">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             {/* Announcement badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-emerald-200 text-xs sm:text-sm font-medium text-slate-700 shadow-[0_2px_12px_rgba(0,155,77,0.08)] hover:border-emerald-400 transition-colors">
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#00803f] text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/90 border border-emerald-200 text-[11px] sm:text-sm font-medium text-slate-700 shadow-[0_2px_12px_rgba(0,155,77,0.08)] hover:border-emerald-400 transition-colors">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#00803f] text-[10px] sm:text-xs font-bold uppercase tracking-wider shrink-0">
                 Resmi
               </span>
-              <span>Standar Baku Desain Web BPJS Kesehatan Sesuai BRD & PRD</span>
-              <span className="text-[#009b4d]">→</span>
+              <span className="truncate">Standar Baku Desain Web BPJS Kesehatan Sesuai BRD & PRD</span>
+              <span className="text-[#009b4d] shrink-0">→</span>
             </div>
 
             {/* Main Headline */}
@@ -60,7 +60,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
             {/* Subtitle */}
             <p className="text-base sm:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
-              Pustaka antarmuka pengguna berbasis CSS <a href="#komponen-bpjs" className="text-[#009b4d] font-semibold hover:underline" title="Lihat Pustaka Komponen Framework-Agnostic">framework-agnostic</a> dengan identitas korporat BPJS Kesehatan, <strong className="text-[#003366] font-semibold">14 skeleton templates</strong>, <strong className="text-[#003366] font-semibold">40+ komponen BEM</strong>, W3C design tokens, dan kepatuhan aksesibilitas <strong className="text-[#009b4d] font-semibold">WCAG 2.1 Level AA</strong>.
+              Pustaka antarmuka pengguna berbasis CSS <span className="text-[#009b4d] font-semibold">framework-agnostic (5 stack)</span> dengan identitas korporat BPJS Kesehatan, <strong className="text-[#003366] font-semibold">14 skeleton templates</strong>, <strong className="text-[#003366] font-semibold">40+ komponen BEM</strong>, W3C design tokens, dan kepatuhan aksesibilitas <strong className="text-[#009b4d] font-semibold">WCAG 2.1 Level AA</strong>.
             </p>
 
             {/* CTA Buttons */}
@@ -133,10 +133,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* SECTION 1: 15 TEMPLATE SKELETON (PRD §4) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <TemplateGallery />
-        </div>
+        {/* 15 SKELETON TEMPLATES MODAL (PRD §4) */}
+        <TemplateGallery />
 
         {/* SECTION 2: INTERACTIVE PAGE BUILDER CANVAS */}
         <section id="builder" className="max-w-7xl mx-auto px-4 sm:px-6 scroll-mt-24" aria-label="Visual Page Builder">
@@ -173,25 +171,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* SECTION 3: PUSTAKA 40+ KOMPONEN BEM (PRD §3) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <BpjsComponentsCatalog />
-        </div>
+        {/* PUSTAKA 40+ KOMPONEN BEM MODAL (PRD §3) */}
+        <BpjsComponentsCatalog />
 
         {/* SECTION 4: SITUS DOKUMENTASI STATIS (PRD §5.4) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <BpjsStaticDocs />
         </div>
 
-        {/* SECTION 5: DESIGN TOKENS EXPLORER (PRD §2) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <BpjsTokensExplorer />
-        </div>
+        {/* DESIGN TOKENS EXPLORER MODAL (PRD §2) */}
+        <BpjsTokensExplorer />
 
-        {/* SECTION 6: AKSESIBILITAS WCAG 2.1 LEVEL AA (PRD §5.2) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <BpjsAccessibility />
-        </div>
+        {/* AKSESIBILITAS WCAG 2.1 LEVEL AA MODAL (PRD §5.2) */}
+        <BpjsAccessibility />
 
         {/* SECTION 7: UX WRITING & GLOSARIUM JKN (PRD §6) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -229,9 +221,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <a href="#komponen-bpjs" className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-[#003366] text-xs font-semibold border border-slate-200 transition" title="Lihat Pustaka Komponen Framework-Agnostic">
+                <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
                   CSS Framework-Agnostic
-                </a>
+                </span>
                 <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
                   Konvensi BEM bpjs-*
                 </span>

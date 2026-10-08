@@ -1,11 +1,17 @@
 import "./globals.css";
 import "../../../design-system/dist/bpjs.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   title: "Design System & UI/UX Web BPJS Kesehatan — Portal Dokumentasi & Template",
   description:
-    "Standar resmi antarmuka pengguna berbasis CSS framework-agnostic BPJS Kesehatan dengan 14 skeleton templates, 40+ komponen BEM, W3C design tokens, dan kepatuhan aksesibilitas WCAG 2.1 AA.",
+    "Standar resmi antarmuka pengguna berbasis CSS framework-agnostic BPJS Kesehatan dengan 15 skeleton templates, 40+ komponen BEM, W3C design tokens, dan kepatuhan aksesibilitas WCAG 2.1 AA.",
   icons: {
     icon: [
       { url: "/BPJS_Kesehatan.svg", type: "image/svg+xml" },
@@ -30,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="min-h-screen bg-[#f8fafc] text-[#0f172a] font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900"
+        className="min-h-screen bg-[#f8fafc] text-[#0f172a] font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900 overflow-x-hidden"
         style={{ fontFamily: "'Plus Jakarta Sans', 'Open Sans', system-ui, -apple-system, sans-serif" }}
         suppressHydrationWarning
       >

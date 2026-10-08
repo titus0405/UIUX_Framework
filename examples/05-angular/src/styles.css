@@ -1,0 +1,7 @@
+/* Impor stylesheet BPJS Kesehatan */
+@import "../../../apps/web/public/bpjs.css";
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

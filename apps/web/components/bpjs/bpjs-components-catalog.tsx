@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Sparkles,
   Check,
@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Eye,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
 
 type CategoryKey = "aksi" | "formulir" | "data" | "feedback";
@@ -326,6 +327,7 @@ const BPJS_COMPONENTS: ComponentItem[] = [
 ];
 
 export function BpjsComponentsCatalog() {
+  const [isOpen, setIsOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("aksi");
   const [selectedComp, setSelectedComp] = useState<ComponentItem>(BPJS_COMPONENTS[0]);
   const [copied, setCopied] = useState(false);
@@ -336,6 +338,46 @@ export function BpjsComponentsCatalog() {
   const [inputValue, setInputValue] = useState("");
   const [alertType, setAlertType] = useState<"success" | "warning" | "danger">("success");
 
+  // Listen for programmatic event to open components modal
+  useEffect(() => {
+    const handleOpen = () => {
+      setIsOpen(true);
+    };
+
+    window.addEventListener("open-bpjs-components-modal", handleOpen);
+    return () => {
+      window.removeEventListener("open-bpjs-components-modal", handleOpen);
+    };
+  }, []);
+
+  // Intercept any click to '#komponen-bpjs' so it opens this modal instead of scrolling
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest("a");
+      if (target && target.getAttribute("href") === "#komponen-bpjs") {
+        e.preventDefault();
+        setIsOpen(true);
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+    };
+  }, []);
+
+  // Keyboard Escape listener
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const filtered = BPJS_COMPONENTS.filter((c) => c.category === activeCategory);
 
   const copyCode = (code: string) => {
@@ -344,54 +386,91 @@ export function BpjsComponentsCatalog() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  if (!isOpen) {
+    return null;
+  }
+
   return (
-    <section id="komponen-bpjs" className="scroll-mt-24 space-y-8" aria-label="Katalog 40+ Komponen BPJS">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#009b4d] uppercase tracking-widest mb-2">
-            <img src="/BPJS_Kesehatan.svg" alt="BPJS" className="w-4 h-4 object-contain" />
-            <span>Spesifikasi PRD §3 • Pustaka Komponen BEM</span>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="components-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setIsOpen(false);
+      }}
+    >
+      <div className="bg-white max-w-6xl w-full max-h-[92vh] flex flex-col rounded-3xl border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+        {/* Modal Header */}
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 bg-slate-50/90">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#009b4d] font-bold text-xl shadow-xs shrink-0">
+              <Layers size={22} />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3
+                  id="components-modal-title"
+                  className="text-base sm:text-lg font-extrabold text-[#003366]"
+                >
+                  Pustaka Komponen Framework-Agnostic (40+)
+                </h3>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-[#009b4d] border border-emerald-200 font-bold">
+                  PRD §3 • Konvensi BEM bpjs-*
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                40+ Komponen antarmuka standar CSS murni tanpa dependensi JavaScript wajib
+              </p>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#003366] tracking-tight">
-            Pustaka Komponen Framework-Agnostic (40+)
-          </h2>
-          <p className="text-slate-600 mt-2 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Komponen antarmuka berbasis CSS standar dengan konvensi BEM ber-prefiks <code className="text-[#009b4d] font-semibold">bpjs-</code>. Dirancang untuk bekerja di React, Vue, Angular, Laravel, maupun HTML statis tanpa JS eksternal wajib.
-          </p>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200 transition shrink-0 cursor-pointer"
+            title="Tutup dialog"
+          >
+            <X size={18} />
+          </button>
         </div>
 
-        {/* 4 Category Buttons */}
-        <div className="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
-          {[
-            { key: "aksi", label: "Aksi & Navigasi", icon: MousePointer },
-            { key: "formulir", label: "Formulir", icon: FileText },
-            { key: "data", label: "Penyajian Data", icon: Database },
-            { key: "feedback", label: "Umpan Balik", icon: BellRing },
-          ].map((cat) => {
-            const Icon = cat.icon;
-            const isActive = activeCategory === cat.key;
-            return (
-              <button
-                key={cat.key}
-                onClick={() => {
-                  setActiveCategory(cat.key as CategoryKey);
-                  const first = BPJS_COMPONENTS.find((c) => c.category === cat.key);
-                  if (first) setSelectedComp(first);
-                }}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-                  isActive
-                    ? "bg-gradient-to-r from-[#009b4d] to-[#00803f] text-white font-extrabold shadow-sm"
-                    : "text-slate-600 hover:text-[#003366] hover:bg-white"
-                }`}
-              >
-                <Icon size={14} />
-                <span>{cat.label}</span>
-              </button>
-            );
-          })}
+        {/* 4 Category Buttons Subheader */}
+        <div className="px-4 sm:px-6 py-3 bg-slate-50/60 border-b border-slate-200">
+          <div className="flex flex-wrap items-center gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+            {[
+              { key: "aksi", label: "Aksi & Navigasi", icon: MousePointer },
+              { key: "formulir", label: "Formulir & Kontrol", icon: FileText },
+              { key: "data", label: "Penyajian Data", icon: Database },
+              { key: "feedback", label: "Umpan Balik & Status", icon: BellRing },
+            ].map((cat) => {
+              const Icon = cat.icon;
+              const isActive = activeCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(cat.key as CategoryKey);
+                    const first = BPJS_COMPONENTS.find((c) => c.category === cat.key);
+                    if (first) setSelectedComp(first);
+                  }}
+                  className={`flex-1 min-w-[130px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#009b4d] to-[#00803f] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#003366] hover:bg-white"
+                  }`}
+                >
+                  <Icon size={14} />
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+
+        {/* Modal Body */}
+        <div className="flex-1 overflow-auto p-4 sm:p-6 space-y-6 bg-white">
 
       {/* Main Split Grid: List on Left, Live Preview on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -617,8 +696,28 @@ export function BpjsComponentsCatalog() {
               <code>{selectedComp.htmlSample}</code>
             </pre>
           </div>
+          </div>
         </div>
       </div>
-    </section>
-  );
+
+      {/* Modal Footer */}
+      <div className="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-5 border-t border-slate-200 bg-slate-50 gap-3">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
+          <Check size={14} className="text-[#009b4d]" />
+          <span>40+ Komponen BEM kompatibel penuh di React, Vue, Angular, Laravel, & HTML statis.</span>
+        </div>
+
+        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-semibold text-xs bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 }

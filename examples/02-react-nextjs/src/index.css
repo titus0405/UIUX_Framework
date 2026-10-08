@@ -1,0 +1,8 @@
+/* Impor Stylesheet Baku BPJS Kesehatan */
+@import "../../../apps/web/public/bpjs.css";
+
+/* Reset Pembantu Aplikasi */
+body {
+  margin: 0;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

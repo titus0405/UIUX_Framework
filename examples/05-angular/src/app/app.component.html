@@ -1,0 +1,115 @@
+<div class="bpjs-body" style="min-height: 100vh;">
+  <!-- App Bar -->
+  <header class="bpjs-app-bar">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="bpjs-app-bar__brand" style="font-weight: 800;">
+        BPJS <span style="color:#4ade80;">Kesehatan</span> — Angular Standalone
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <bpjs-badge variant="success">Stack 5: Angular 17/18</bpjs-badge>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="bpjs-container" style="padding-top: 2rem; padding-bottom: 3rem;">
+    <bpjs-alert
+      *ngIf="showAlert"
+      type="info"
+      title="Integrasi Angular Standalone Components"
+      [dismissible]="true"
+      (onClose)="showAlert = false"
+      style="margin-bottom: 1.5rem; display: block;"
+    >
+      Komponen Angular ini merupakan Standalone Components (bebas dari NgModule) yang langsung memakai stylesheet resmi <code>bpjs.css</code>.
+    </bpjs-alert>
+
+    <bpjs-card
+      title="Pelayanan Pasien JKN (Angular 17/18)"
+      subtitle="Manajemen data kepesertaan menggunakan sintaks Angular modern."
+    >
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+        <div style="width: 280px;">
+          <input
+            type="search"
+            class="bpjs-input"
+            placeholder="Cari nama atau NIK..."
+            [(ngModel)]="searchQuery"
+          />
+        </div>
+        <bpjs-button (onClick)="openModal()">
+          + Daftarkan Pasien Baru
+        </bpjs-button>
+      </div>
+
+      <div style="overflow-x: auto; width: 100%;">
+        <table class="bpjs-table">
+          <thead>
+            <tr>
+              <th>No. Kartu JKN</th>
+              <th>Nama Pasien</th>
+              <th>NIK (Disensor UU PDP)</th>
+              <th>Faskes Terdaftar</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of filteredPatients">
+              <td style="font-weight: 600;">{{ p.jknNumber }}</td>
+              <td>{{ p.name }}</td>
+              <td style="font-family: monospace;">{{ p.maskedNik }}</td>
+              <td>{{ p.fktp }}</td>
+              <td>
+                <bpjs-badge [variant]="p.status === 'Aktif' ? 'success' : 'warning'">
+                  {{ p.status }}
+                </bpjs-badge>
+              </td>
+              <td>
+                <bpjs-button variant="outline" size="sm">
+                  Detail
+                </bpjs-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </bpjs-card>
+  </main>
+
+  <!-- Modal Registrasi Pasien -->
+  <bpjs-modal
+    [isOpen]="isModalOpen"
+    title="Form Registrasi Pasien (Angular)"
+    (onClose)="closeModal()"
+  >
+    <form (ngSubmit)="savePatient()" id="ng-form-patient" style="display: flex; flex-direction: column; gap: 1rem;">
+      <bpjs-input
+        label="Nomor Induk Kependudukan (NIK)"
+        placeholder="16 digit angka KTP"
+        [(ngModel)]="formNik"
+        name="formNik"
+        [required]="true"
+        helperText="Data NIK dilindungi oleh UU PDP No. 27/2022"
+      ></bpjs-input>
+      <bpjs-input
+        label="Nama Lengkap Pasien"
+        placeholder="Sesuai kartu identitas resmi"
+        [(ngModel)]="formName"
+        name="formName"
+        [required]="true"
+      ></bpjs-input>
+      <bpjs-input
+        label="Faskes Tingkat Pertama (FKTP)"
+        placeholder="Contoh: Puskesmas Menteng"
+        [(ngModel)]="formFktp"
+        name="formFktp"
+      ></bpjs-input>
+    </form>
+
+    <div modal-footer style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+      <bpjs-button variant="secondary" (onClick)="closeModal()">Batal</bpjs-button>
+      <bpjs-button type="submit" (onClick)="savePatient()">Simpan Data</bpjs-button>
+    </div>
+  </bpjs-modal>
+</div>
