@@ -1,0 +1,793 @@
+/* ==========================================================================
+   AdminLTE BPJS Kesehatan Edition — Layout & Component System
+   Inspirasi Layout: ColorlibHQ/AdminLTE (Admin Dashboard Architecture)
+   Komponen & Token UI: 100% Menggunakan Desain BPJS Kesehatan (bpjs.css)
+   Framework-Agnostic, Zero Third-Party Dependencies (No Bootstrap, No FontAwesome)
+   ========================================================================== */
+
+/* 1. Root & Layout Container */
+:root {
+  --bpjs-sidebar-width: 260px;
+  --bpjs-sidebar-collapsed-width: 68px;
+  --bpjs-header-height: 60px;
+  --bpjs-footer-height: 48px;
+}
+
+.bpjs-admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bpjs-color-surface-muted, #f8fafc);
+  color: var(--bpjs-color-text-main, #1a1a2e);
+  font-family: var(--bpjs-font-family-sans, 'Open Sans', system-ui, sans-serif);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 2. Top Header / Navbar */
+.bpjs-admin-navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: var(--bpjs-sidebar-width);
+  height: var(--bpjs-header-height);
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--bpjs-color-border, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  z-index: 1000;
+  transition: left 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 51, 102, 0.05);
+}
+
+[data-theme="dark"] .bpjs-admin-navbar {
+  background-color: #0f172a;
+  border-bottom-color: #334155;
+}
+
+.bpjs-navbar-left,
+.bpjs-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bpjs-nav-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--bpjs-radius-md, 8px);
+  color: var(--bpjs-color-text-main, #1a1a2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: background-color 0.15s ease;
+}
+
+.bpjs-nav-toggle-btn:hover {
+  background-color: var(--bpjs-color-surface-muted, #f1f5f9);
+  color: var(--bpjs-color-primary, #009b4d);
+}
+
+.bpjs-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bpjs-navbar-links a {
+  color: var(--bpjs-color-text-muted, #4a5568);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.bpjs-navbar-links a:hover {
+  color: var(--bpjs-brand-navy, #003366);
+}
+
+.bpjs-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+  background-color: var(--bpjs-color-surface-muted, #f1f5f9);
+  border: 1px solid var(--bpjs-color-border, #e2e8f0);
+  border-radius: var(--bpjs-radius-full, 9999px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bpjs-color-text-main, #1a1a2e);
+}
+
+.bpjs-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bpjs-brand-navy, #003366), var(--bpjs-brand-green, #009b4d));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* 3. Main Sidebar */
+.bpjs-admin-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--bpjs-sidebar-width);
+  background-color: #003366; /* BPJS Deep Corporate Navy */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1010;
+  transition: width 0.25s ease, transform 0.25s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .bpjs-admin-sidebar {
+  background-color: #0b1120;
+  border-right: 1px solid #1e293b;
+}
+
+.bpjs-sidebar-brand {
+  height: var(--bpjs-header-height);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  background-color: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  color: #ffffff;
+  shrink-0: 0;
+}
+
+.bpjs-sidebar-brand img {
+  width: 32px;
+  height: 32px;
+  object-contain: contain;
+}
+
+.bpjs-sidebar-brand-text {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bpjs-sidebar-brand-text span {
+  color: #4ade80;
+}
+
+/* Sidebar User Info */
+.bpjs-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bpjs-sidebar-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #4ade80;
+  shrink-0: 0;
+}
+
+.bpjs-sidebar-user-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bpjs-sidebar-user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.bpjs-sidebar-user-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffffff;
+}
+
+.bpjs-sidebar-user-status {
+  font-size: 0.6875rem;
+  color: #86efac;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+}
+
+.bpjs-sidebar-user-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+/* Sidebar Search */
+.bpjs-sidebar-search-box {
+  padding: 0.875rem 1.25rem 0.5rem;
+}
+
+.bpjs-sidebar-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--bpjs-radius-md, 8px);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.bpjs-sidebar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bpjs-sidebar-search-input:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.3);
+}
+
+/* Sidebar Nav Tree */
+.bpjs-sidebar-nav {
+  padding: 0.75rem 0.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.bpjs-nav-header {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  padding: 0.75rem 0.75rem 0.25rem;
+  white-space: nowrap;
+}
+
+.bpjs-nav-item {
+  position: relative;
+}
+
+.bpjs-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--bpjs-radius-md, 8px);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.bpjs-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.bpjs-nav-link.active,
+.bpjs-nav-link[aria-current="page"] {
+  background-color: var(--bpjs-brand-green, #009b4d);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 155, 77, 0.35);
+}
+
+.bpjs-nav-link-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.bpjs-nav-icon {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+  shrink-0: 0;
+}
+
+.bpjs-nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bpjs-nav-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--bpjs-radius-full, 9999px);
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.bpjs-nav-badge--green {
+  background-color: #22c55e;
+  color: #052e16;
+}
+
+.bpjs-nav-badge--amber {
+  background-color: #f59e0b;
+  color: #451a03;
+}
+
+/* Submenu Treeview */
+.bpjs-treeview-menu {
+  list-style: none;
+  padding: 0.25rem 0 0.25rem 1.75rem;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bpjs-treeview.open .bpjs-treeview-menu {
+  display: flex;
+}
+
+.bpjs-treeview-arrow {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+
+.bpjs-treeview.open .bpjs-treeview-arrow {
+  transform: rotate(90deg);
+}
+
+.bpjs-treeview-link {
+  display: block;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-radius: var(--bpjs-radius-sm, 4px);
+  transition: all 0.15s ease;
+}
+
+.bpjs-treeview-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 4. Content Wrapper */
+.bpjs-admin-content-wrapper {
+  margin-left: var(--bpjs-sidebar-width);
+  margin-top: var(--bpjs-header-height);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--bpjs-header-height));
+  transition: margin-left 0.25s ease;
+  padding-bottom: var(--bpjs-footer-height);
+}
+
+/* Content Header */
+.bpjs-admin-content-header {
+  padding: 1.25rem 1.75rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bpjs-content-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--bpjs-brand-navy, #003366);
+  margin: 0;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .bpjs-content-title {
+  color: #38bdf8;
+}
+
+.bpjs-content-subtitle {
+  font-size: 0.8125rem;
+  color: var(--bpjs-color-text-muted, #64748b);
+  margin-top: 0.25rem;
+}
+
+/* Main Content Body */
+.bpjs-admin-content-body {
+  padding: 0.75rem 1.75rem 2rem;
+  flex: 1;
+}
+
+/* 5. AdminLTE Style Info Boxes (Metric Cards) */
+.bpjs-info-box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.bpjs-info-box {
+  background-color: var(--bpjs-color-surface, #ffffff);
+  border: 1px solid var(--bpjs-color-border, #e2e8f0);
+  border-radius: var(--bpjs-radius-lg, 16px);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--bpjs-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bpjs-info-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 51, 102, 0.1);
+}
+
+.bpjs-info-box__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--bpjs-radius-md, 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  shrink-0: 0;
+}
+
+.bpjs-info-box--green .bpjs-info-box__icon {
+  background-color: #ecfdf5;
+  color: #009b4d;
+}
+
+.bpjs-info-box--blue .bpjs-info-box__icon {
+  background-color: #eff6ff;
+  color: #003366;
+}
+
+.bpjs-info-box--teal .bpjs-info-box__icon {
+  background-color: #f0fdfa;
+  color: #0078c8;
+}
+
+.bpjs-info-box--amber .bpjs-info-box__icon {
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+.bpjs-info-box__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bpjs-info-box__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bpjs-color-text-subtle, #64748b);
+  margin-bottom: 0.25rem;
+}
+
+.bpjs-info-box__number {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--bpjs-color-text-main, #0f172a);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.bpjs-info-box__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* 6. AdminLTE 2-Column Dashboard Grid */
+.bpjs-dashboard-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .bpjs-dashboard-row {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+/* Card Tools in AdminLTE Style */
+.bpjs-card-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bpjs-color-border, #e2e8f0);
+}
+
+.bpjs-card-tools-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bpjs-tool-btn {
+  background: transparent;
+  border: 1px solid var(--bpjs-color-border, #e2e8f0);
+  border-radius: var(--bpjs-radius-sm, 6px);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--bpjs-color-text-muted, #64748b);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bpjs-tool-btn:hover {
+  background-color: var(--bpjs-color-surface-muted, #f1f5f9);
+  color: var(--bpjs-brand-navy, #003366);
+}
+
+/* 7. Footer */
+.bpjs-admin-footer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: var(--bpjs-sidebar-width);
+  height: var(--bpjs-footer-height);
+  background-color: #ffffff;
+  border-top: 1px solid var(--bpjs-color-border, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.75rem;
+  font-size: 0.75rem;
+  color: var(--bpjs-color-text-muted, #64748b);
+  transition: left 0.25s ease;
+}
+
+[data-theme="dark"] .bpjs-admin-footer {
+  background-color: #0f172a;
+  border-top-color: #334155;
+}
+
+/* 8. Collapsed State (Desktop & Mobile) */
+.bpjs-admin-layout.sidebar-collapsed .bpjs-admin-sidebar {
+  width: var(--bpjs-sidebar-collapsed-width);
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-sidebar-brand-text,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-sidebar-user-info,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-sidebar-search-box,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-nav-header,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-nav-text,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-nav-badge,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-treeview-arrow,
+.bpjs-admin-layout.sidebar-collapsed .bpjs-treeview-menu {
+  display: none !important;
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-sidebar-user {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-nav-link {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-admin-navbar {
+  left: var(--bpjs-sidebar-collapsed-width);
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-admin-content-wrapper {
+  margin-left: var(--bpjs-sidebar-collapsed-width);
+}
+
+.bpjs-admin-layout.sidebar-collapsed .bpjs-admin-footer {
+  left: var(--bpjs-sidebar-collapsed-width);
+}
+
+/* Mobile Responsiveness */
+.bpjs-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1005;
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .bpjs-admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .bpjs-admin-navbar {
+    left: 0;
+  }
+
+  .bpjs-admin-content-wrapper {
+    margin-left: 0;
+  }
+
+  .bpjs-admin-footer {
+    left: 0;
+  }
+
+  /* When mobile sidebar is open */
+  .bpjs-admin-layout.mobile-sidebar-open .bpjs-admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .bpjs-admin-layout.mobile-sidebar-open .bpjs-sidebar-backdrop {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   11. Modal Dialog System (.bpjs-modal) — BPJS Design System
+   Disembunyikan secara default agar tidak muncul di bawah footer layout
+   ========================================================================== */
+.bpjs-modal {
+  display: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.bpjs-modal.bpjs-modal--open,
+.bpjs-modal[aria-hidden="false"].bpjs-modal--open {
+  display: flex !important;
+}
+
+.bpjs-modal__overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1;
+  cursor: pointer;
+}
+
+.bpjs-modal__dialog {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  color: var(--bpjs-color-text-main, #1a1a2e);
+  border-radius: var(--bpjs-radius-lg, 12px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bpjs-color-border, #e2e8f0);
+  animation: bpjsModalZoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="dark"] .bpjs-modal__dialog {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+@keyframes bpjsModalZoomIn {
+  from {
+    transform: scale(0.96) translateY(-12px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.bpjs-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--bpjs-color-border, #e2e8f0);
+  background-color: #ffffff;
+}
+
+[data-theme="dark"] .bpjs-modal__header {
+  background-color: #1e293b;
+  border-bottom-color: #334155;
+}
+
+.bpjs-modal__header .bpjs-heading-2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bpjs-color-text-main, #1a1a2e);
+  margin: 0;
+}
+
+[data-theme="dark"] .bpjs-modal__header .bpjs-heading-2 {
+  color: #f8fafc;
+}
+
+.bpjs-modal__body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.bpjs-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--bpjs-color-surface-muted, #f8fafc);
+  border-top: 1px solid var(--bpjs-color-border, #e2e8f0);
+}
+
+[data-theme="dark"] .bpjs-modal__footer {
+  background-color: #0f172a;
+  border-top-color: #334155;
+}

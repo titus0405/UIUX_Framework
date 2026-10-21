@@ -1,115 +1,257 @@
-<div class="bpjs-body" style="min-height: 100vh;">
-  <!-- App Bar -->
-  <header class="bpjs-app-bar">
-    <div style="display: flex; align-items: center; gap: 0.75rem;">
-      <span class="bpjs-app-bar__brand" style="font-weight: 800;">
-        BPJS <span style="color:#4ade80;">Kesehatan</span> — Angular Standalone
-      </span>
+<div
+  class="bpjs-admin-layout"
+  [class.sidebar-collapsed]="sidebarCollapsed"
+  [attr.data-theme]="theme"
+  [attr.data-density]="density"
+>
+  <!-- 1. TOP NAVBAR ADMINLTE -->
+  <header class="bpjs-admin-navbar" role="banner">
+    <div class="bpjs-navbar-left">
+      <button
+        type="button"
+        class="bpjs-nav-toggle-btn"
+        (click)="toggleSidebar()"
+        aria-label="Toggle Sidebar Menu"
+      >
+        ☰
+      </button>
+      <ul class="bpjs-navbar-links">
+        <li><a href="#" style="color:#009b4d;font-weight:700;">Beranda</a></li>
+        <li><a href="#tabel-antrean">Pelayanan Pasien</a></li>
+        <li><a href="#verifikasi-kilat">Verifikasi SEP</a></li>
+      </ul>
     </div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;">
-      <bpjs-badge variant="success">Stack 5: Angular 17/18</bpjs-badge>
+
+    <div class="bpjs-navbar-right">
+      <button
+        type="button"
+        class="bpjs-button bpjs-button--outline"
+        style="padding:0.3rem 0.65rem;font-size:0.75rem;"
+        (click)="toggleTheme()"
+      >
+        {{ theme === 'light' ? '🌙 Gelap' : '☀️ Terang' }}
+      </button>
+      <button
+        type="button"
+        class="bpjs-button bpjs-button--outline"
+        style="padding:0.3rem 0.65rem;font-size:0.75rem;"
+        (click)="toggleDensity()"
+      >
+        ⚡ {{ density === 'comfortable' ? 'Ringkas' : 'Nyaman' }}
+      </button>
+
+      <span class="bpjs-badge bpjs-badge--success">● VClaim Online</span>
+
+      <div class="bpjs-user-pill">
+        <div class="bpjs-user-avatar">DR</div>
+        <span>dr. Hendra (FKTP 0124)</span>
+      </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="bpjs-container" style="padding-top: 2rem; padding-bottom: 3rem;">
-    <bpjs-alert
-      *ngIf="showAlert"
-      type="info"
-      title="Integrasi Angular Standalone Components"
-      [dismissible]="true"
-      (onClose)="showAlert = false"
-      style="margin-bottom: 1.5rem; display: block;"
-    >
-      Komponen Angular ini merupakan Standalone Components (bebas dari NgModule) yang langsung memakai stylesheet resmi <code>bpjs.css</code>.
-    </bpjs-alert>
+  <!-- 2. MAIN SIDEBAR ADMINLTE -->
+  <aside class="bpjs-admin-sidebar" role="navigation" aria-label="Menu Utama Faskes">
+    <a href="#" class="bpjs-sidebar-brand">
+      <div class="bpjs-sidebar-brand-text">
+        BPJS <span>Kesehatan</span> — Angular
+      </div>
+    </a>
 
-    <bpjs-card
-      title="Pelayanan Pasien JKN (Angular 17/18)"
-      subtitle="Manajemen data kepesertaan menggunakan sintaks Angular modern."
-    >
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
-        <div style="width: 280px;">
-          <input
-            type="search"
-            class="bpjs-input"
-            placeholder="Cari nama atau NIK..."
-            [(ngModel)]="searchQuery"
-          />
+    <div class="bpjs-sidebar-user">
+      <div class="bpjs-sidebar-user-avatar">DR</div>
+      <div class="bpjs-sidebar-user-info">
+        <div class="bpjs-sidebar-user-name">dr. Hendra, Sp.PD</div>
+        <div class="bpjs-sidebar-user-status">Petugas Medis Aktif</div>
+      </div>
+    </div>
+
+    <nav class="bpjs-sidebar-nav">
+      <div class="bpjs-nav-header">Modul Utama Faskes</div>
+      <div class="bpjs-nav-item">
+        <a href="#" class="bpjs-nav-link active">
+          <div class="bpjs-nav-link-content">
+            <span class="bpjs-nav-icon">📊</span>
+            <span class="bpjs-nav-text">Dashboard Pelayanan</span>
+          </div>
+          <span class="bpjs-nav-badge bpjs-nav-badge--green">Live</span>
+        </a>
+      </div>
+      <div class="bpjs-nav-item bpjs-treeview open">
+        <a href="#" class="bpjs-nav-link">
+          <div class="bpjs-nav-link-content">
+            <span class="bpjs-nav-icon">👥</span>
+            <span class="bpjs-nav-text">Pelayanan Pasien</span>
+          </div>
+          <span class="bpjs-treeview-arrow">▼</span>
+        </a>
+        <ul class="bpjs-treeview-menu">
+          <li><a href="#tabel-antrean" class="bpjs-treeview-link">● Antrean Pasien Hari Ini</a></li>
+          <li><a href="#" (click)="openModal()" class="bpjs-treeview-link">● Registrasi Pasien Baru</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- 3. CONTENT WRAPPER ADMINLTE -->
+  <main class="bpjs-admin-content-wrapper" role="main">
+    <section class="bpjs-admin-content-header">
+      <div>
+        <h1 class="bpjs-content-title">Dashboard Faskes & Verifikasi Pasien JKN</h1>
+        <p class="bpjs-content-subtitle">
+          Template AdminLTE BPJS Edition berbasis Angular 17/18 Standalone Components.
+        </p>
+      </div>
+      <nav aria-label="Breadcrumb">
+        <ol class="bpjs-breadcrumb">
+          <li><a href="#" class="bpjs-link">Beranda</a></li>
+          <li aria-current="page">Dashboard Angular</li>
+        </ol>
+      </nav>
+    </section>
+
+    <div class="bpjs-admin-content-body">
+      <bpjs-alert
+        *ngIf="showAlert"
+        type="info"
+        title="Integrasi Angular AdminLTE BPJS Edition"
+        [dismissible]="true"
+        (onClose)="showAlert = false"
+        style="margin-bottom:1.5rem; display:block;"
+      >
+        Dashboard administratif ini mengadopsi struktur AdminLTE ColorlibHQ dan 100% menggunakan komponen baku <code>bpjs.css</code> tanpa dependensi Bootstrap maupun FontAwesome eksternal.
+      </bpjs-alert>
+
+      <!-- 4 METRIC INFO BOXES -->
+      <section class="bpjs-info-box-grid" aria-label="Metrik Faskes">
+        <div class="bpjs-info-box bpjs-info-box--green">
+          <div class="bpjs-info-box__icon">👥</div>
+          <div class="bpjs-info-box__content">
+            <div class="bpjs-info-box__label">Pasien Hari Ini</div>
+            <div class="bpjs-info-box__number">1.284</div>
+          </div>
         </div>
-        <bpjs-button (onClick)="openModal()">
-          + Daftarkan Pasien Baru
-        </bpjs-button>
-      </div>
+        <div class="bpjs-info-box bpjs-info-box--amber">
+          <div class="bpjs-info-box__icon">💳</div>
+          <div class="bpjs-info-box__content">
+            <div class="bpjs-info-box__label">Klaim SEP Berjalan</div>
+            <div class="bpjs-info-box__number">342</div>
+          </div>
+        </div>
+        <div class="bpjs-info-box bpjs-info-box--blue">
+          <div class="bpjs-info-box__icon">⏱️</div>
+          <div class="bpjs-info-box__content">
+            <div class="bpjs-info-box__label">Kepatuhan SLA Faskes</div>
+            <div class="bpjs-info-box__number">99.8%</div>
+          </div>
+        </div>
+        <div class="bpjs-info-box bpjs-info-box--teal">
+          <div class="bpjs-info-box__icon">🏥</div>
+          <div class="bpjs-info-box__content">
+            <div class="bpjs-info-box__label">Sisa Kuota Bed</div>
+            <div class="bpjs-info-box__number">48</div>
+          </div>
+        </div>
+      </section>
 
-      <div style="overflow-x: auto; width: 100%;">
-        <table class="bpjs-table">
-          <thead>
-            <tr>
-              <th>No. Kartu JKN</th>
-              <th>Nama Pasien</th>
-              <th>NIK (Disensor UU PDP)</th>
-              <th>Faskes Terdaftar</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let p of filteredPatients">
-              <td style="font-weight: 600;">{{ p.jknNumber }}</td>
-              <td>{{ p.name }}</td>
-              <td style="font-family: monospace;">{{ p.maskedNik }}</td>
-              <td>{{ p.fktp }}</td>
-              <td>
-                <bpjs-badge [variant]="p.status === 'Aktif' ? 'success' : 'warning'">
-                  {{ p.status }}
-                </bpjs-badge>
-              </td>
-              <td>
-                <bpjs-button variant="outline" size="sm">
-                  Detail
-                </bpjs-button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- DASHBOARD ROW: TABLE & ACTION -->
+      <div class="bpjs-dashboard-row">
+        <section id="tabel-antrean" class="bpjs-card">
+          <div class="bpjs-card-header-tools">
+            <div>
+              <h2 class="bpjs-heading-2" style="font-size:1.15rem;margin:0;">Antrean Pasien & Verifikasi SEP</h2>
+              <p class="bpjs-text-body" style="font-size:0.75rem;color:#64748b;margin:0.25rem 0 0;">
+                Daftar antrean pasien faskes Angular Standalone.
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+            <div style="width:280px;">
+              <input
+                type="search"
+                class="bpjs-input"
+                placeholder="Cari nama atau NIK..."
+                [(ngModel)]="searchQuery"
+              />
+            </div>
+            <bpjs-button (onClick)="openModal()">
+              + Registrasi Pasien Baru
+            </bpjs-button>
+          </div>
+
+          <table class="bpjs-table">
+            <thead>
+              <tr>
+                <th>No. Antrean</th>
+                <th>No. Kartu JKN</th>
+                <th>Nama Lengkap</th>
+                <th>NIK</th>
+                <th>Poliklinik</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of filteredPatients">
+                <td style="font-weight:700;color:#009b4d;">{{ p.queueNo }}</td>
+                <td style="font-family:monospace;font-weight:600;">{{ p.jknNumber }}</td>
+                <td style="font-weight:600;">{{ p.name }}</td>
+                <td style="font-family:monospace;color:#64748b;">{{ p.maskedNik }}</td>
+                <td>{{ p.poli }}</td>
+                <td>
+                  <bpjs-badge [variant]="p.status.includes('Terverifikasi') ? 'success' : 'warning'">
+                    {{ p.status }}
+                  </bpjs-badge>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="space-y-4" style="display:flex;flex-direction:column;gap:1.25rem;">
+          <bpjs-card title="🔍 Cek NIK Cepat" subtitle="Validasi eligibilitas faskes">
+            <form (ngSubmit)="savePatient()">
+              <div style="margin-bottom:0.75rem;">
+                <bpjs-input label="NIK (16 Digit)" placeholder="317101******0001" [(ngModel)]="formNik" name="checkNik" [required]="true"></bpjs-input>
+              </div>
+              <bpjs-button type="submit" style="width:100%;">Verifikasi Data</bpjs-button>
+            </form>
+          </bpjs-card>
+        </div>
       </div>
-    </bpjs-card>
+    </div>
+
+    <!-- 4. FOOTER ADMINLTE -->
+    <footer class="bpjs-admin-footer">
+      <div>Hak Cipta © 2026 <strong>BPJS Kesehatan</strong>. Seluruh hak cipta dilindungi.</div>
+      <div><strong>AdminLTE BPJS Edition</strong> • Angular 17/18 Standalone</div>
+    </footer>
   </main>
 
-  <!-- Modal Registrasi Pasien -->
+  <!-- 5. MODAL REGISTRASI PASIEN -->
   <bpjs-modal
     [isOpen]="isModalOpen"
-    title="Form Registrasi Pasien (Angular)"
+    title="Registrasi Pasien Faskes JKN"
     (onClose)="closeModal()"
   >
-    <form (ngSubmit)="savePatient()" id="ng-form-patient" style="display: flex; flex-direction: column; gap: 1rem;">
+    <form (ngSubmit)="savePatient()" style="display:flex;flex-direction:column;gap:1rem;">
       <bpjs-input
-        label="Nomor Induk Kependudukan (NIK)"
-        placeholder="16 digit angka KTP"
+        label="NIK (16 Digit KTP) *"
+        placeholder="Contoh: 3171012304900001"
         [(ngModel)]="formNik"
-        name="formNik"
+        name="modalNik"
         [required]="true"
-        helperText="Data NIK dilindungi oleh UU PDP No. 27/2022"
       ></bpjs-input>
       <bpjs-input
-        label="Nama Lengkap Pasien"
-        placeholder="Sesuai kartu identitas resmi"
+        label="Nama Lengkap Pasien *"
+        placeholder="Masukkan nama sesuai KTP"
         [(ngModel)]="formName"
-        name="formName"
+        name="modalName"
         [required]="true"
       ></bpjs-input>
-      <bpjs-input
-        label="Faskes Tingkat Pertama (FKTP)"
-        placeholder="Contoh: Puskesmas Menteng"
-        [(ngModel)]="formFktp"
-        name="formFktp"
-      ></bpjs-input>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;">
+        <bpjs-button variant="secondary" (onClick)="closeModal()">Batal</bpjs-button>
+        <bpjs-button type="submit">Simpan & Terbitkan Antrean</bpjs-button>
+      </div>
     </form>
-
-    <div modal-footer style="display: flex; justify-content: flex-end; gap: 0.5rem;">
-      <bpjs-button variant="secondary" (onClick)="closeModal()">Batal</bpjs-button>
-      <bpjs-button type="submit" (onClick)="savePatient()">Simpan Data</bpjs-button>
-    </div>
   </bpjs-modal>
 </div>

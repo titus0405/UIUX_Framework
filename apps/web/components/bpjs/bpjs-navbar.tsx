@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 interface NavLinkItem {
   id?: string;
   href?: string;
+  target?: string;
   label: string;
   isAction?: boolean;
   tooltip?: string;
@@ -68,6 +69,12 @@ export function BpjsNavbar() {
     }
   };
 
+  const openMobPersonaModal = () => {
+    if (typeof window !== "undefined") {
+      window.open("/mobpersona", "_blank");
+    }
+  };
+
   // Primary interactive deliverables that trigger in-UI modals
   const primaryNavItems: NavLinkItem[] = [
     {
@@ -104,6 +111,14 @@ export function BpjsNavbar() {
       isAction: true,
       tooltip: "Buka Audit Kepatuhan Aksesibilitas WCAG 2.1 AA",
       onClick: openAccessibilityModal,
+    },
+    {
+      id: "mobpersona",
+      label: "MobPersona",
+      href: "/mobpersona",
+      target: "_blank",
+      tooltip: "Buka Modul MobPersona & Arketipe Mobile JKN BPJS di Tab Baru",
+      onClick: openMobPersonaModal,
     },
   ];
 
@@ -145,15 +160,29 @@ export function BpjsNavbar() {
         {/* Clean Desktop Navigation Menu */}
         <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-[13px] font-semibold text-slate-600">
           {primaryNavItems.map((link) => (
-            <button
-              key={link.id || link.label}
-              type="button"
-              onClick={link.onClick}
-              title={link.tooltip}
-              className="px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 hover:text-[#003366] hover:bg-slate-100/90 transition-all whitespace-nowrap cursor-pointer font-semibold"
-            >
-              <span>{link.label}</span>
-            </button>
+            link.href ? (
+              <a
+                key={link.id || link.label}
+                href={link.href}
+                target={link.target || "_blank"}
+                rel="noopener noreferrer"
+                title={link.tooltip}
+                className="px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 hover:text-[#003366] hover:bg-slate-100/90 transition-all whitespace-nowrap cursor-pointer font-semibold inline-flex items-center gap-1"
+              >
+                <span>{link.label}</span>
+                <span className="text-emerald-500 text-[10px]">↗</span>
+              </a>
+            ) : (
+              <button
+                key={link.id || link.label}
+                type="button"
+                onClick={link.onClick}
+                title={link.tooltip}
+                className="px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 hover:text-[#003366] hover:bg-slate-100/90 transition-all whitespace-nowrap cursor-pointer font-semibold"
+              >
+                <span>{link.label}</span>
+              </button>
+            )
           ))}
 
           {/* Panduan & Dokumentasi Dropdown */}
@@ -290,18 +319,32 @@ export function BpjsNavbar() {
               Modul Deliverables (Interaktif)
             </div>
             {primaryNavItems.map((link) => (
-              <button
-                key={link.id || link.label}
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (link.onClick) link.onClick();
-                }}
-                className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#003366] hover:bg-slate-100 flex items-center justify-between transition cursor-pointer"
-              >
-                <span>{link.label}</span>
-                <span className="text-[#009b4d] text-xs font-bold">Buka Dialog ↗</span>
-              </button>
+              link.href ? (
+                <a
+                  key={link.id || link.label}
+                  href={link.href}
+                  target={link.target || "_blank"}
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#003366] hover:bg-slate-100 flex items-center justify-between transition cursor-pointer"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-[#009b4d] text-xs font-bold">Buka Tab Baru ↗</span>
+                </a>
+              ) : (
+                <button
+                  key={link.id || link.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (link.onClick) link.onClick();
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#003366] hover:bg-slate-100 flex items-center justify-between transition cursor-pointer"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-[#009b4d] text-xs font-bold">Buka Dialog ↗</span>
+                </button>
+              )
             ))}
           </div>
 

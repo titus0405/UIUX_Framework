@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Terminal,
   Download,
+  Monitor,
 } from "lucide-react";
 
 type FrameworkTab = "html" | "react" | "vue" | "laravel" | "angular";
@@ -37,216 +38,372 @@ interface FrameworkDetail {
 const FRAMEWORK_DATA: Record<FrameworkTab, FrameworkDetail> = {
   html: {
     id: "html",
-    label: "HTML5 Statis",
+    label: "HTML5 Statis (AdminLTE)",
     icon: "🌐",
     tag: "Stack 1",
-    badge: "Zero Build Tools",
+    badge: "Template AdminLTE Baku",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     description:
-      "Aset CSS murni tanpa Node.js/bundler. Sangat ideal untuk aplikasi warisan (legacy), PHP Native, CodeIgniter, atau integrasi cepat.",
+      "Template dashboard administratif mengadopsi arsitektur ColorlibHQ/AdminLTE (Sidebar collapsible, top navbar, small info boxes, card tools, data table, dan modal), namun 100% menggunakan komponen resmi BPJS Kesehatan (bpjs.css) tanpa dependensi Bootstrap maupun FontAwesome eksternal.",
     folderPath: "examples/01-html-static/",
     command: "npx serve examples/01-html-static",
     liveDemoUrl: "/examples/01-html-static/index.html",
     componentsProvided: [
-      "App Bar Baku (.bpjs-app-bar)",
-      "Kartu Informasi (.bpjs-card)",
-      "Tabel Data Pasien (.bpjs-table)",
-      "Modal Dialog Aksesibel (.bpjs-modal)",
-      "Paginasi & Badge Status",
-      "Tema Gelap & Density Switcher",
+      "AdminLTE Pushmenu Sidebar (.bpjs-admin-sidebar)",
+      "Top Navbar & User Pill (.bpjs-admin-navbar)",
+      "Small Info-Boxes Metrik (.bpjs-info-box)",
+      "Card Header Tools (.bpjs-card-header-tools)",
+      "Tabel Antrean Pasien BEM (.bpjs-table)",
+      "Modal Registrasi Pasien (.bpjs-modal)",
+      "Treeview Submenu Navigasi",
+      "Beralih Mode Gelap & Kerapatan UI",
     ],
     snippetFile: "examples/01-html-static/index.html",
-    code: `<!-- 1. Sisipkan bpjs.css pada elemen <head> -->
-<link rel="stylesheet" href="/css/bpjs.css">
+    code: `<!-- 1. Panggil Stylesheet Resmi BPJS Kesehatan & Layout AdminLTE BPJS -->
+<link rel="stylesheet" href="css/bpjs.css">
+<link rel="stylesheet" href="css/bpjs-adminlte.css">
 
-<!-- 2. Gunakan komponen standar BEM BPJS Kesehatan langsung -->
-<header class="bpjs-app-bar">
-  <a href="#" class="bpjs-app-bar__brand">BPJS Kesehatan</a>
-</header>
+<!-- 2. Struktur Dashboard AdminLTE BPJS Edition (HTML5 Murni) -->
+<div class="bpjs-admin-layout">
+  <!-- Top Navbar -->
+  <header class="bpjs-admin-navbar">
+    <button type="button" class="bpjs-nav-toggle-btn" data-action="toggle-sidebar">☰</button>
+    <div class="bpjs-user-pill">dr. Hendra (FKTP 0124)</div>
+  </header>
 
-<main class="bpjs-container">
-  <button type="button" class="bpjs-button">Simpan Data Peserta</button>
-  <button type="button" class="bpjs-button bpjs-button--secondary">Batal</button>
-  
-  <div class="bpjs-alert bpjs-alert--success" role="alert">
-    <strong>Sukses:</strong> Pengajuan klaim JKN berhasil diverifikasi.
-  </div>
-</main>`,
+  <!-- Collapsible Main Sidebar -->
+  <aside class="bpjs-admin-sidebar">
+    <a href="#" class="bpjs-sidebar-brand">BPJS <span>Kesehatan</span></a>
+    <nav class="bpjs-sidebar-nav">
+      <div class="bpjs-nav-item"><a href="#" class="bpjs-nav-link active">📊 Dashboard Pelayanan</a></div>
+      <div class="bpjs-nav-item bpjs-treeview open">
+        <a href="#" class="bpjs-nav-link">👥 Pelayanan Pasien ▶</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <main class="bpjs-admin-content-wrapper">
+    <!-- Small Info Boxes (Metric Cards) -->
+    <div class="bpjs-info-box-grid">
+      <div class="bpjs-info-box bpjs-info-box--green">
+        <div class="bpjs-info-box__icon">👥</div>
+        <div class="bpjs-info-box__content">
+          <div class="bpjs-info-box__label">Pasien Hari Ini</div>
+          <div class="bpjs-info-box__number">1.284</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table Card dengan Card Tools -->
+    <section class="bpjs-card" id="tabel-antrean">
+      <table class="bpjs-table" id="bpjs-patient-table">...</table>
+    </section>
+  </main>
+</div>`,
   },
   react: {
     id: "react",
-    label: "React / Next.js",
+    label: "React / Next.js (AdminLTE)",
     icon: "⚛️",
     tag: "Stack 2",
-    badge: "TypeScript TSX",
+    badge: "Template AdminLTE TSX",
     badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
     description:
-      "Pustaka komponen wrapper TSX siap pakai untuk React (Vite/CRA) dan Next.js App Router dengan pengetikan prop strict dan client hooks.",
+      "Dashboard administratif mengadopsi arsitektur ColorlibHQ/AdminLTE berbasis komponen TSX reaktif murni untuk React dan Next.js App Router. 100% menggunakan komponen resmi BPJS Kesehatan (bpjs.css & bpjs-adminlte.css) tanpa dependensi Bootstrap maupun FontAwesome eksternal.",
     folderPath: "examples/02-react-nextjs/",
     command: "cd examples/02-react-nextjs && npm install && npm run dev",
+    liveDemoUrl: "/examples/01-html-static/index.html",
     componentsProvided: [
-      "<BpjsButton /> (primary, secondary, outline, danger)",
-      "<BpjsCard /> (header, title, subtitle, footer)",
-      "<BpjsInput /> (auto-id, helperText, errorMessage)",
-      "<BpjsAlert /> (info, success, warning, danger)",
-      "<BpjsBadge /> (indikator kepesertaan aktif)",
-      "<BpjsModal /> (keyboard trap, Escape key dismiss)",
+      "AdminLTE Pushmenu Sidebar (<AdminLteSidebar />)",
+      "Top Navbar & User Pill (<AdminLteNavbar />)",
+      "Small Info-Boxes Metrik (<BpjsInfoBox />)",
+      "Card Header Tools (<BpjsCardHeaderTools />)",
+      "Tabel Antrean Pasien BEM (<BpjsTable />)",
+      "Modal Registrasi Pasien (<BpjsModal />)",
+      "Treeview Submenu Accordion Reaktif",
+      "Hooks Tema Gelap & Kerapatan UI",
     ],
     snippetFile: "examples/02-react-nextjs/src/App.tsx",
-    code: `// 1. Impor stylesheet resmi BPJS di level Root
+    code: `import { useState } from "react";
+// 1. Panggil Stylesheet Resmi BPJS Kesehatan & Layout AdminLTE BPJS
 import "@uif/design-system/dist/bpjs.css";
-import { useState } from "react";
-import { BpjsButton, BpjsCard, BpjsInput, BpjsBadge } from "./components/bpjs";
+import "@uif/design-system/dist/bpjs-adminlte.css";
 
-// 2. Gunakan wrapper components TSX dengan type-safety lengkap
-export function PatientProfile() {
-  const [nik, setNik] = useState("");
-  
+export function AdminLteDashboard() {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
-    <BpjsCard title="Informasi Peserta JKN">
-      <BpjsInput 
-        label="Nomor Induk Kependudukan (NIK)" 
-        value={nik} 
-        onChange={(e) => setNik(e.target.value)} 
-        placeholder="16 digit NIK" 
-      />
-      <div className="bpjs-flex bpjs-gap-sm bpjs-mt-md">
-        <BpjsButton variant="primary" onClick={() => alert("Cek NIK: " + nik)}>
-          Verifikasi Peserta
-        </BpjsButton>
-        <BpjsBadge variant="success">Status: Aktif</BpjsBadge>
-      </div>
-    </BpjsCard>
+    <div className={\`bpjs-admin-layout \${sidebarCollapsed ? "sidebar-collapsed" : ""}\`} data-theme={theme}>
+      {/* 1. Top Navbar AdminLTE */}
+      <header className="bpjs-admin-navbar">
+        <button type="button" className="bpjs-nav-toggle-btn" onClick={() => setSidebarCollapsed(!sidebarCollapsed)}>
+          ☰
+        </button>
+        <div className="bpjs-navbar-right">
+          <button className="bpjs-button bpjs-button--outline" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? "🌙 Gelap" : "☀️ Terang"}
+          </button>
+          <span className="bpjs-badge bpjs-badge--success">● VClaim Online</span>
+          <div className="bpjs-user-pill">dr. Hendra (FKTP 0124)</div>
+        </div>
+      </header>
+
+      {/* 2. Collapsible Main Sidebar */}
+      <aside className="bpjs-admin-sidebar">
+        <a href="#" className="bpjs-sidebar-brand">BPJS <span>Kesehatan</span></a>
+        <nav className="bpjs-sidebar-nav">
+          <div className="bpjs-nav-item"><a href="#" className="bpjs-nav-link active">📊 Dashboard Pelayanan</a></div>
+          <div className="bpjs-nav-item bpjs-treeview open">
+            <a href="#" className="bpjs-nav-link">👥 Pelayanan Pasien ▶</a>
+          </div>
+        </nav>
+      </aside>
+
+      {/* 3. Content Wrapper */}
+      <main className="bpjs-admin-content-wrapper">
+        <div className="bpjs-info-box-grid">
+          <div className="bpjs-info-box bpjs-info-box--green">
+            <div className="bpjs-info-box__icon">👥</div>
+            <div className="bpjs-info-box__content">
+              <div className="bpjs-info-box__label">Pasien Hari Ini</div>
+              <div className="bpjs-info-box__number">1.284</div>
+            </div>
+          </div>
+          <div className="bpjs-info-box bpjs-info-box--amber">
+            <div className="bpjs-info-box__icon">💳</div>
+            <div className="bpjs-info-box__content">
+              <div className="bpjs-info-box__label">Klaim Berjalan</div>
+              <div className="bpjs-info-box__number">342</div>
+            </div>
+          </div>
+        </div>
+
+        <section className="bpjs-card">
+          <div className="bpjs-card-header-tools">
+            <h2>Antrean Pasien & Verifikasi SEP</h2>
+            <button className="bpjs-button" onClick={() => setIsModalOpen(true)}>+ Registrasi Baru</button>
+          </div>
+          <table className="bpjs-table">...</table>
+        </section>
+      </main>
+    </div>
   );
 }`,
   },
   vue: {
     id: "vue",
-    label: "Vue 3 / Vite",
+    label: "Vue 3 / Vite (AdminLTE)",
     icon: "💚",
     tag: "Stack 3",
-    badge: "Composition API",
+    badge: "Template AdminLTE SFC",
     badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
     description:
-      "Komponen Vue 3 Single File Component (.vue) dengan TypeScript, dukungan v-model dua arah, emit bawaan, dan Vite HMR.",
+      "Template dashboard administratif mengadopsi arsitektur ColorlibHQ/AdminLTE berbasis Vue 3 Composition API & Single File Component (SFC) reaktif. 100% menggunakan komponen resmi BPJS Kesehatan (bpjs.css & bpjs-adminlte.css) tanpa dependensi Bootstrap maupun FontAwesome eksternal.",
     folderPath: "examples/03-vue-vite/",
     command: "cd examples/03-vue-vite && npm install && npm run dev",
+    liveDemoUrl: "/examples/01-html-static/index.html",
     componentsProvided: [
-      "<BpjsButton> (props variant, disabled, icon)",
-      "<BpjsInput> (v-model support, errorMessage, helperText)",
-      "<BpjsCard> (title, subtitle, slot body & footer)",
-      "<BpjsAlert> (alert message, dismissible)",
-      "<BpjsModal> (v-model show, teleport body)",
+      "AdminLTE Pushmenu Sidebar (v-model:collapsed)",
+      "Top Navbar & User Pill (reaktif tema & kerapatan)",
+      "Small Info-Boxes Metrik (<BpjsInfoBox />)",
+      "Card Header Tools (slot #tools & refresh emit)",
+      "Tabel Antrean Pasien BEM (v-model pencarian)",
+      "Modal Registrasi Pasien (Teleport & v-model)",
+      "Treeview Submenu Accordion Reaktif",
+      "Dukungan Kerapatan UI (Comfortable/Compact)",
     ],
     snippetFile: "examples/03-vue-vite/src/App.vue",
-    code: `<!-- 1. Komponen Vue 3 dengan v-model dua arah -->
-<script setup lang="ts">
-import { ref } from 'vue';
-import { BpjsButton, BpjsCard, BpjsInput } from './components/bpjs';
+    code: `<script setup lang="ts">
+import { ref } from "vue";
+// 1. Impor stylesheet resmi BPJS Kesehatan & AdminLTE BPJS
+import "@uif/design-system/dist/bpjs.css";
+import "@uif/design-system/dist/bpjs-adminlte.css";
 
-const nomorBpjs = ref('');
-const submitFaskes = () => {
-  console.log('Mendaftarkan faskes nomor:', nomorBpjs.value);
+const isSidebarCollapsed = ref(false);
+const theme = ref<"light" | "dark">("light");
+const isModalOpen = ref(false);
+
+const toggleSidebar = () => {
+  isSidebarCollapsed.value = !isSidebarCollapsed.value;
+};
+
+const toggleTheme = () => {
+  theme.value = theme.value === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", theme.value);
 };
 </script>
 
 <template>
-  <BpjsCard title="Portal Pendaftaran FKTP">
-    <BpjsInput
-      v-model="nomorBpjs"
-      label="Nomor Kartu BPJS"
-      placeholder="13 Digit Nomor Kartu"
-    />
-    <BpjsButton class="bpjs-mt-md" @click="submitFaskes">
-      Daftarkan Peserta
-    </BpjsButton>
-  </BpjsCard>
+  <div class="bpjs-admin-layout" :class="{ 'sidebar-collapsed': isSidebarCollapsed }">
+    <!-- 1. Top Navbar AdminLTE -->
+    <header class="bpjs-admin-navbar">
+      <button type="button" class="bpjs-nav-toggle-btn" @click="toggleSidebar">☰</button>
+      <div class="bpjs-navbar-right">
+        <button type="button" class="bpjs-button bpjs-button--outline" @click="toggleTheme">
+          {{ theme === 'light' ? '🌙 Gelap' : '☀️ Terang' }}
+        </button>
+        <span class="bpjs-badge bpjs-badge--success">● VClaim Online</span>
+        <div class="bpjs-user-pill">dr. Hendra (FKTP 0124)</div>
+      </div>
+    </header>
+
+    <!-- 2. Collapsible Sidebar -->
+    <aside class="bpjs-admin-sidebar">
+      <a href="#" class="bpjs-sidebar-brand">BPJS <span>Kesehatan</span></a>
+      <nav class="bpjs-sidebar-nav">
+        <div class="bpjs-nav-item"><a href="#" class="bpjs-nav-link active">📊 Dashboard Pelayanan</a></div>
+        <div class="bpjs-nav-item bpjs-treeview open">
+          <a href="#" class="bpjs-nav-link">👥 Pelayanan Pasien ▶</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 3. Content Wrapper -->
+    <main class="bpjs-admin-content-wrapper">
+      <div class="bpjs-info-box-grid">
+        <div class="bpjs-info-box bpjs-info-box--green">
+          <div class="bpjs-info-box__icon">👥</div>
+          <div class="bpjs-info-box__content">
+            <div class="bpjs-info-box__label">Pasien Hari Ini</div>
+            <div class="bpjs-info-box__number">1.284</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="bpjs-card">
+        <div class="bpjs-card-header-tools">
+          <h2>Antrean Pasien & Verifikasi SEP</h2>
+          <button class="bpjs-button" @click="isModalOpen = true">+ Registrasi Baru</button>
+        </div>
+        <table class="bpjs-table">...</table>
+      </section>
+    </main>
+  </div>
 </template>`,
   },
   laravel: {
     id: "laravel",
-    label: "Laravel Blade",
+    label: "Laravel Blade (AdminLTE)",
     icon: "🔴",
     tag: "Stack 4",
-    badge: "Blade Components",
+    badge: "Template AdminLTE Blade",
     badgeColor: "bg-rose-50 text-rose-800 border-rose-200",
     description:
-      "Komponen Blade kustom <x-bpjs.*> terintegrasi dengan layout master, Vite compiler, helper asset(), dan proteksi CSRF.",
+      "Template dashboard administratif mengadopsi arsitektur ColorlibHQ/AdminLTE untuk ekosistem Laravel Blade Components (<x-bpjs-adminlte-...>). 100% menggunakan komponen resmi BPJS Kesehatan (bpjs.css & bpjs-adminlte.css) tanpa dependensi Bootstrap maupun FontAwesome eksternal.",
     folderPath: "examples/04-laravel-blade/",
     command: "cd examples/04-laravel-blade && composer install && npm install && npm run dev",
+    liveDemoUrl: "/examples/01-html-static/index.html",
     componentsProvided: [
-      "<x-bpjs.button> (primary, secondary, danger, outline)",
-      "<x-bpjs.card> (title, slot default & footer)",
-      "<x-bpjs.input> (name, label, value, required, error)",
-      "<x-bpjs.alert> (success, warning, danger, info)",
-      "<x-bpjs.badge> (status kepesertaan)",
+      "AdminLTE Master Layout (<x-bpjs-adminlte-layout>)",
+      "Pushmenu Sidebar Blade (<x-bpjs-adminlte-sidebar>)",
+      "Top Navbar & User Pill (<x-bpjs-adminlte-navbar>)",
+      "Small Info-Boxes Metrik (<x-bpjs-info-box>)",
+      "Card Header Tools (<x-bpjs-card> slot tools)",
+      "Tabel Antrean Pasien Blade (<x-bpjs-table>)",
+      "Modal Registrasi Pasien (<x-bpjs-modal>)",
+      "CSRF & Laravel Validation ($errors)",
     ],
-    snippetFile: "resources/views/demo.blade.php",
-    code: `{{-- Gunakan Tag Blade Komponen Kustom BPJS --}}
-@extends('layouts.app')
+    snippetFile: "resources/views/peserta/index.blade.php",
+    code: `<x-bpjs-adminlte-layout title="Dashboard Faskes BPJS Kesehatan">
+    {{-- 1. Top Navbar Slot (Pushmenu, User Pill & Dark Mode) --}}
+    <x-slot:navbar>
+        <x-bpjs-adminlte-navbar user="dr. Hendra (FKTP 0124)" status="VClaim Online" />
+    </x-slot:navbar>
 
-@section('content')
-  <x-bpjs.card title="Pengajuan Klaim Faskes Tingkat Lanjut">
-    <form action="{{ route('klaim.store') }}" method="POST">
-      @csrf
-      <x-bpjs.input 
-        name="no_sep" 
-        label="Nomor Surat Eligibilitas Peserta (SEP)" 
-        placeholder="SEP-2026-XXXX" 
-        required 
-      />
-      <div class="bpjs-flex bpjs-gap-sm bpjs-mt-md">
-        <x-bpjs.button type="submit" variant="primary">
-          Kirim Berkas Klaim
-        </x-bpjs.button>
-        <x-bpjs.button type="reset" variant="secondary">
-          Batal
-        </x-bpjs.button>
-      </div>
-    </form>
-  </x-bpjs.card>
-@endsection`,
+    {{-- 2. Sidebar Navigation Slot --}}
+    <x-slot:sidebar>
+        <x-bpjs-adminlte-sidebar active="dashboard" />
+    </x-slot:sidebar>
+
+    {{-- 3. Content Wrapper: Info Boxes & Data Table --}}
+    <div class="bpjs-info-box-grid">
+        <x-bpjs-info-box color="green" icon="👥" label="Pasien Hari Ini" number="1.284" badge="Terlayani" />
+        <x-bpjs-info-box color="amber" icon="💳" label="Klaim SEP Berjalan" number="342" badge="Verifikasi" />
+        <x-bpjs-info-box color="blue" icon="⏱️" label="Kepatuhan SLA" number="99.8%" badge="Sesuai BRD" />
+        <x-bpjs-info-box color="teal" icon="🏥" label="Sisa Kuota Bed" number="48" badge="Tersedia" />
+    </div>
+
+    {{-- Dashboard Row: Col-8 Tabel Antrean & Col-4 Quick Action --}}
+    <div class="bpjs-dashboard-row">
+        <x-bpjs-card title="Antrean Pasien & Verifikasi SEP">
+            <x-slot:tools>
+                <button type="button" class="bpjs-tool-btn" data-card-tool="refresh">🔄 Refresh</button>
+                <button type="button" class="bpjs-tool-btn" data-card-tool="collapse">−</button>
+            </x-slot:tools>
+
+            <table class="bpjs-table">
+                <thead>...</thead>
+                <tbody>...</tbody>
+            </table>
+        </x-bpjs-card>
+
+        <x-bpjs-card title="🔍 Verifikasi NIK Kilat">
+            <form method="POST" action="{{ route('peserta.verifikasi') }}">
+                @csrf
+                <x-bpjs-input name="nik" label="NIK (16 Digit)" required />
+                <x-bpjs-button type="submit">Verifikasi Data</x-bpjs-button>
+            </form>
+        </x-bpjs-card>
+    </div>
+</x-bpjs-adminlte-layout>`,
   },
   angular: {
     id: "angular",
-    label: "Angular 17+",
+    label: "Angular 17+ (AdminLTE)",
     icon: "🅰️",
     tag: "Stack 5",
-    badge: "Standalone Signals",
+    badge: "Template AdminLTE Standalone",
     badgeColor: "bg-red-50 text-red-800 border-red-200",
     description:
-      "Arsitektur modern Angular Standalone Components, dukungan ControlValueAccessor untuk [(ngModel)], Signals, dan SCSS/CSS bundle.",
+      "Dashboard administratif mengadopsi arsitektur ColorlibHQ/AdminLTE menggunakan Angular Standalone Components dan Signals reaktif. 100% menggunakan komponen resmi BPJS Kesehatan (bpjs.css & bpjs-adminlte.css) tanpa dependensi Bootstrap maupun FontAwesome eksternal.",
     folderPath: "examples/05-angular/",
     command: "cd examples/05-angular && npm install && ng serve",
+    liveDemoUrl: "/examples/01-html-static/index.html",
     componentsProvided: [
-      "<bpjs-button> (input variant, type, (clicked) output)",
-      "<bpjs-card> (input title, subtitle, ng-content slots)",
-      "<bpjs-input> (ControlValueAccessor, [(ngModel)] 2-way)",
-      "<bpjs-alert> (input type, dismissible, (closed))",
-      "<bpjs-badge> (input variant, label)",
+      "AdminLTE Pushmenu (Signal sidebarCollapsed)",
+      "Top Navbar & User Pill (<bpjs-adminlte-navbar>)",
+      "Small Info-Boxes Metrik (<bpjs-info-box>)",
+      "Card Header Tools (Collapse & Refresh Output)",
+      "Tabel Antrean Pasien (<bpjs-table>)",
+      "Modal Registrasi Pasien (<bpjs-modal>)",
+      "Treeview Submenu Accordion Reaktif",
+      "Reactive Forms & [(ngModel)] BPJS Input",
     ],
     snippetFile: "src/app/app.component.ts",
-    code: `// Komponen Standalone Angular 17+
+    code: `// app.component.ts (Angular 17/18 Standalone Component)
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BpjsButtonComponent, BpjsCardComponent, BpjsInputComponent } from './components/bpjs';
+import {
+  AdminLteSidebarComponent,
+  AdminLteNavbarComponent,
+  BpjsInfoBoxComponent,
+  BpjsCardComponent,
+  BpjsTableComponent,
+  BpjsModalComponent
+} from './components/bpjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, BpjsButtonComponent, BpjsCardComponent, BpjsInputComponent],
-  template: \`
-    <bpjs-card title="Verifikasi Kepesertaan JKN">
-      <bpjs-input label="Nomor Rujukan FKTP" [(ngModel)]="noRujukan"></bpjs-input>
-      <bpjs-button variant="primary" (clicked)="verifikasi()">Cek Rujukan</bpjs-button>
-    </bpjs-card>
-  \`
+  imports: [CommonModule, FormsModule, AdminLteSidebarComponent, AdminLteNavbarComponent, BpjsInfoBoxComponent, BpjsCardComponent, BpjsTableComponent, BpjsModalComponent],
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
-  noRujukan = signal('');
-  verifikasi() {
-    console.log('Verifikasi:', this.noRujukan());
+  sidebarCollapsed = signal(false);
+  isModalOpen = signal(false);
+  theme = signal<'light' | 'dark'>('light');
+
+  toggleSidebar() {
+    this.sidebarCollapsed.update(v => !v);
+  }
+
+  toggleTheme() {
+    this.theme.update(t => t === 'light' ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', this.theme());
   }
 }`,
   },
@@ -257,6 +414,7 @@ export function BpjsPillars() {
   const [activeTab, setActiveTab] = useState<FrameworkTab>("html");
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const [viewMode, setViewMode] = useState<"preview" | "code">("preview");
 
   // Listen for global open modal events (from Navbar or any other component)
   useEffect(() => {
@@ -634,24 +792,88 @@ export function BpjsPillars() {
                   </div>
                 </div>
 
-                {/* Code Block with Copy Button */}
-                <div className="relative rounded-2xl border border-slate-800 bg-[#0f172a] p-4 font-mono text-xs text-emerald-300 leading-relaxed overflow-auto max-h-[260px] shadow-inner">
-                  <button
-                    type="button"
-                    onClick={() => copySnippet(current.code)}
-                    className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition z-10 cursor-pointer"
-                    title="Salin cuplikan kode"
-                  >
-                    {copiedCode ? (
-                      <Check size={13} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={13} />
-                    )}
-                    <span>{copiedCode ? "Tersalin!" : "Salin Kode"}</span>
-                  </button>
-                  <pre className="pr-24">
-                    <code>{current.code}</code>
-                  </pre>
+                {/* Code Block / Live Preview Selector for ALL 5 Stacks */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-1.5 font-bold text-slate-700">
+                      <Monitor size={14} className="text-[#009b4d]" />
+                      <span>Pratinjau Dashboard AdminLTE BPJS ({current.label}):</span>
+                    </div>
+                    <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-200 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("preview")}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                          viewMode === "preview"
+                            ? "bg-white text-[#003366] shadow-xs"
+                            : "text-slate-600 hover:text-slate-950"
+                        }`}
+                      >
+                        🖥️ Pratinjau Interaktif
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("code")}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                          viewMode === "code"
+                            ? "bg-white text-[#003366] shadow-xs"
+                            : "text-slate-600 hover:text-slate-950"
+                        }`}
+                      >
+                        💻 Kode {current.tag}
+                      </button>
+                    </div>
+                  </div>
+
+                  {viewMode === "preview" ? (
+                    <div className="rounded-2xl border border-slate-300 overflow-hidden bg-slate-100 shadow-md">
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-200/90 border-b border-slate-300 text-xs">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                          <span className="font-mono text-[11px] text-slate-600 ml-1">
+                            AdminLTE BPJS Edition • {current.label} (100% bpjs.css)
+                          </span>
+                        </div>
+                        <a
+                          href="/examples/01-html-static/index.html"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] font-bold text-[#003366] hover:underline flex items-center gap-1"
+                          title="Buka pratinjau penuh"
+                        >
+                          <span>Layar Penuh</span>
+                          <ExternalLink size={11} />
+                        </a>
+                      </div>
+                      <iframe
+                        src="/examples/01-html-static/index.html"
+                        title="AdminLTE BPJS Edition Live Interactive Dashboard"
+                        className="w-full h-[380px] bg-white border-0"
+                      />
+                    </div>
+                  ) : (
+                    /* Code Block with Copy Button */
+                    <div className="relative rounded-2xl border border-slate-800 bg-[#0f172a] p-4 font-mono text-xs text-emerald-300 leading-relaxed overflow-auto max-h-[260px] shadow-inner">
+                      <button
+                        type="button"
+                        onClick={() => copySnippet(current.code)}
+                        className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition z-10 cursor-pointer"
+                        title="Salin cuplikan kode"
+                      >
+                        {copiedCode ? (
+                          <Check size={13} className="text-emerald-400" />
+                        ) : (
+                          <Copy size={13} />
+                        )}
+                        <span>{copiedCode ? "Tersalin!" : "Salin Kode"}</span>
+                      </button>
+                      <pre className="pr-24">
+                        <code>{current.code}</code>
+                      </pre>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

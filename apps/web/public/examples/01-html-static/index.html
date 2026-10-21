@@ -3,157 +3,454 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Faskes & Verifikasi Klaim — BPJS Kesehatan (HTML Statis)</title>
-  <meta name="description" content="Contoh implementasi komplit BPJS Design System pada stack HTML Statis / Vanilla JS tanpa dependensi runtime.">
+  <title>AdminLTE BPJS Edition — Portal Faskes & Verifikasi Klaim (HTML5 Statis)</title>
+  <meta name="description" content="Template Dashboard AdminLTE resmi BPJS Kesehatan berbasis HTML5 statis murni dengan komponen BEM bpjs.css tanpa framework JS pihak ketiga.">
   <link rel="icon" type="image/svg+xml" href="BPJS_Kesehatan.svg">
+  
+  <!-- 1. CSS Resmi BPJS Kesehatan & Layout AdminLTE BPJS Edition -->
   <link rel="stylesheet" href="css/bpjs.css">
+  <link rel="stylesheet" href="css/bpjs-adminlte.css">
+
+  <!-- 2. Font Resmi BPJS Kesehatan -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* Styling pembantu khusus demo halaman */
-    .demo-header-actions { display: flex; align-items: center; gap: 0.75rem; }
-    .demo-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-    .demo-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="bpjs-body">
 
-  <!-- App Bar Utama BPJS Kesehatan -->
-  <header class="bpjs-app-bar" role="banner">
-    <div style="display:flex;align-items:center;gap:0.75rem;">
-      <img src="BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="30" height="30">
-      <span class="bpjs-app-bar__brand" style="font-weight:800;font-size:1.15rem;">
-        BPJS <span style="color:#4ade80;">Kesehatan</span> — <span style="font-size:0.875rem;font-weight:400;opacity:0.9;">Kanal HTML Statis</span>
-      </span>
-    </div>
-    <div class="demo-header-actions">
-      <button type="button" class="bpjs-button bpjs-button--outline" style="color:#fff;border-color:rgba(255,255,255,0.4);" data-action="toggle-theme">🌙 Mode Gelap</button>
-      <button type="button" class="bpjs-button bpjs-button--secondary" data-action="toggle-density">Kerapatan: Nyaman</button>
-      <span class="bpjs-badge bpjs-badge--success">FKTP Online</span>
-    </div>
-  </header>
+  <div class="bpjs-admin-layout">
+    <!-- Backdrop overlay untuk tampilan mobile -->
+    <div class="bpjs-sidebar-backdrop"></div>
 
-  <!-- Kontainer Utama -->
-  <main class="bpjs-container" style="padding-top:2rem;padding-bottom:3rem;">
-
-    <!-- Alert Status -->
-    <div class="bpjs-alert bpjs-alert--info" role="status" style="margin-bottom:1.5rem;">
-      <strong>Informasi Integrasi:</strong> Halaman ini berjalan 100% menggunakan HTML murni dan CSS BEM <code>bpjs.css</code> tanpa kompilasi build tools atau framework JavaScript pihak ketiga.
-    </div>
-
-    <!-- KPI Metric Cards -->
-    <section class="demo-kpi-grid" aria-label="Metrik Ringkasan">
-      <div class="bpjs-card">
-        <h3 class="bpjs-heading-3" style="font-size:0.875rem;color:#64748b;margin-bottom:0.25rem;">Total Peserta Terdaftar</h3>
-        <p style="font-size:1.75rem;font-weight:800;color:#003366;margin:0;">24.810</p>
-        <span class="bpjs-badge bpjs-badge--success" style="margin-top:0.5rem;">+12% Bulan Ini</span>
+    <!-- =========================================================================
+         1. TOP NAVBAR / HEADER ADMINLTE
+         ========================================================================= -->
+    <header class="bpjs-admin-navbar" role="banner">
+      <div class="bpjs-navbar-left">
+        <!-- Pushmenu Hamburger Button -->
+        <button type="button" class="bpjs-nav-toggle-btn" data-action="toggle-sidebar" aria-label="Buka/Tutup Sidebar Menu" title="Sembunyikan/Tampilkan Menu Sidebar">
+          ☰
+        </button>
+        <ul class="bpjs-navbar-links">
+          <li><a href="#" style="color:#009b4d;font-weight:700;">Beranda</a></li>
+          <li><a href="#tabel-antrean">Pelayanan Pasien</a></li>
+          <li><a href="#verifikasi-kilat">Verifikasi SEP</a></li>
+        </ul>
       </div>
-      <div class="bpjs-card">
-        <h3 class="bpjs-heading-3" style="font-size:0.875rem;color:#64748b;margin-bottom:0.25rem;">Klaim Pelayanan Aktif</h3>
-        <p style="font-size:1.75rem;font-weight:800;color:#0078c8;margin:0;">1.420</p>
-        <span class="bpjs-badge bpjs-badge--warning" style="margin-top:0.5rem;">Dalam Verifikasi</span>
-      </div>
-      <div class="bpjs-card">
-        <h3 class="bpjs-heading-3" style="font-size:0.875rem;color:#64748b;margin-bottom:0.25rem;">Kepatuhan SLA Faskes</h3>
-        <p style="font-size:1.75rem;font-weight:800;color:#009e7f;margin:0;">99.4%</p>
-        <span class="bpjs-badge bpjs-badge--success" style="margin-top:0.5rem;">Target Tercapai</span>
-      </div>
-    </section>
 
-    <!-- Section Data Peserta & Toolbar -->
-    <section class="bpjs-card" aria-label="Tabel Data Peserta">
-      <div class="demo-toolbar">
-        <div>
-          <h2 class="bpjs-heading-2" style="margin-bottom:0.25rem;">Daftar Pelayanan Pasien JKN</h2>
-          <p class="bpjs-text-body" style="color:#64748b;margin:0;">Kelola data kepesertaan, mutasi faskes, dan status eligibilitas peserta.</p>
-        </div>
-        <div style="display:flex;gap:0.5rem;align-items:center;">
-          <input type="search" id="bpjs-table-search" class="bpjs-input" placeholder="Cari nama atau NIK..." style="width:240px;" aria-label="Cari peserta">
-          <button type="button" class="bpjs-button" data-modal-target="modal-tambah-peserta">
-            + Tambah Pasien
-          </button>
+      <div class="bpjs-navbar-right">
+        <!-- Quick Control Buttons -->
+        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.3rem 0.65rem;font-size:0.75rem;" data-action="toggle-theme" title="Beralih Tema Terang/Gelap">
+          🌙 <span>Gelap</span>
+        </button>
+        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.3rem 0.65rem;font-size:0.75rem;" data-action="toggle-density" title="Beralih Kerapatan Antarmuka">
+          ⚡ <span>Ringkas</span>
+        </button>
+
+        <!-- Badge Notifikasi Layanan -->
+        <span class="bpjs-badge bpjs-badge--success" title="Bridging VClaim v2.0 Aktif">
+          ● VClaim Online
+        </span>
+
+        <!-- User Profile Pill -->
+        <div class="bpjs-user-pill">
+          <div class="bpjs-user-avatar">DR</div>
+          <span>dr. Hendra (FKTP 0124)</span>
         </div>
       </div>
+    </header>
 
-      <!-- Tabel Komponen Standar BPJS -->
-      <div style="overflow-x:auto;">
-        <table class="bpjs-table" id="bpjs-patient-table">
-          <thead>
-            <tr>
-              <th scope="col">No. Kartu JKN</th>
-              <th scope="col">Nama Lengkap</th>
-              <th scope="col">NIK (Disensor)</th>
-              <th scope="col">Kelas Rawat</th>
-              <th scope="col">Status Kepesertaan</th>
-              <th scope="col">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="font-weight:600;">0001234567890</td>
-              <td>Ahmad Dahlan</td>
-              <td style="font-family:monospace;">317101******0001</td>
-              <td>Kelas 1</td>
-              <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>
-              <td>
-                <div class="bpjs-button-group">
-                  <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
-                  <button type="button" class="bpjs-button bpjs-button--secondary" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Klaim</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:600;">0001987654321</td>
-              <td>Siti Nurhaliza</td>
-              <td style="font-family:monospace;">320114******0008</td>
-              <td>Kelas 2</td>
-              <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>
-              <td>
-                <div class="bpjs-button-group">
-                  <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
-                  <button type="button" class="bpjs-button bpjs-button--secondary" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Klaim</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-weight:600;">0002135468792</td>
-              <td>Bambang Pamungkas</td>
-              <td style="font-family:monospace;">357801******0004</td>
-              <td>Kelas 3 (PBI)</td>
-              <td><span class="bpjs-badge bpjs-badge--warning">Mutasi FKTP</span></td>
-              <td>
-                <div class="bpjs-button-group">
-                  <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
-                  <button type="button" class="bpjs-button bpjs-button--secondary" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Klaim</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- =========================================================================
+         2. MAIN SIDEBAR ADMINLTE (BPJS CORPORATE NAVY THEME)
+         ========================================================================= -->
+    <aside class="bpjs-admin-sidebar" role="navigation" aria-label="Menu Utama Faskes">
+      <!-- Sidebar Brand Header -->
+      <a href="#" class="bpjs-sidebar-brand" title="Portal Faskes BPJS Kesehatan">
+        <img src="BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan">
+        <div class="bpjs-sidebar-brand-text">
+          BPJS <span>Kesehatan</span>
+        </div>
+      </a>
+
+      <!-- Sidebar User Panel -->
+      <div class="bpjs-sidebar-user">
+        <div class="bpjs-sidebar-user-avatar">
+          <img src="BPJS_Kesehatan.svg" alt="Avatar Petugas Medis">
+        </div>
+        <div class="bpjs-sidebar-user-info">
+          <div class="bpjs-sidebar-user-name">dr. Hendra, Sp.PD</div>
+          <div class="bpjs-sidebar-user-status">Petugas Medis Aktif</div>
+        </div>
       </div>
 
-      <!-- Pagination -->
-      <nav class="bpjs-pagination" aria-label="Navigasi Halaman" style="margin-top:1.5rem;">
-        <span class="bpjs-pagination__info">Menampilkan 1-3 dari 24.810 peserta</span>
-        <div class="bpjs-pagination__nav">
-          <button class="bpjs-pagination__btn" disabled aria-label="Sebelumnya">&laquo;</button>
-          <button class="bpjs-pagination__btn" aria-current="page">1</button>
-          <button class="bpjs-pagination__btn">2</button>
-          <button class="bpjs-pagination__btn">3</button>
-          <button class="bpjs-pagination__btn" aria-label="Berikutnya">&raquo;</button>
+      <!-- Sidebar Quick Search -->
+      <div class="bpjs-sidebar-search-box">
+        <input type="search" id="sidebar-search" class="bpjs-sidebar-search-input" placeholder="Cari menu layanan..." aria-label="Cari menu di sidebar">
+      </div>
+
+      <!-- Navigation Tree Menu -->
+      <nav class="bpjs-sidebar-nav">
+        <div class="bpjs-nav-header">Modul Utama Faskes</div>
+
+        <div class="bpjs-nav-item">
+          <a href="#" class="bpjs-nav-link active" aria-current="page">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">📊</span>
+              <span class="bpjs-nav-text">Dashboard Pelayanan</span>
+            </div>
+            <span class="bpjs-nav-badge bpjs-nav-badge--green">Live</span>
+          </a>
+        </div>
+
+        <!-- Treeview 1: Pelayanan Pasien -->
+        <div class="bpjs-nav-item bpjs-treeview open">
+          <a href="#" class="bpjs-nav-link">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">👥</span>
+              <span class="bpjs-nav-text">Pelayanan Pasien</span>
+            </div>
+            <span class="bpjs-treeview-arrow">▶</span>
+          </a>
+          <ul class="bpjs-treeview-menu">
+            <li><a href="#tabel-antrean" class="bpjs-treeview-link">● Antrean Pasien Hari Ini</a></li>
+            <li><a href="#" class="bpjs-treeview-link" data-modal-target="modal-tambah-peserta">● Registrasi Pasien Baru</a></li>
+            <li><a href="#" class="bpjs-treeview-link">● Rujukan FKTP & FKRTL</a></li>
+          </ul>
+        </div>
+
+        <!-- Treeview 2: Klaim & SEP -->
+        <div class="bpjs-nav-item bpjs-treeview">
+          <a href="#" class="bpjs-nav-link">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">💳</span>
+              <span class="bpjs-nav-text">Klaim & Verifikasi SEP</span>
+            </div>
+            <span class="bpjs-treeview-arrow">▶</span>
+          </a>
+          <ul class="bpjs-treeview-menu">
+            <li><a href="#verifikasi-kilat" class="bpjs-treeview-link">● Verifikasi Berkas SEP</a></li>
+            <li><a href="#" class="bpjs-treeview-link">● Pengajuan Klaim INA-CBG</a></li>
+            <li><a href="#" class="bpjs-treeview-link">● Rekonsiliasi Kapitasi</a></li>
+          </ul>
+        </div>
+
+        <div class="bpjs-nav-header">Master Data & Log</div>
+
+        <div class="bpjs-nav-item">
+          <a href="#" class="bpjs-nav-link">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">🏥</span>
+              <span class="bpjs-nav-text">Kapasitas Tempat Tidur</span>
+            </div>
+            <span class="bpjs-nav-badge bpjs-nav-badge--amber">48 Kosong</span>
+          </a>
+        </div>
+
+        <div class="bpjs-nav-item">
+          <a href="#" class="bpjs-nav-link">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">👨‍⚕️</span>
+              <span class="bpjs-nav-text">Jadwal Praktik Dokter</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="bpjs-nav-item">
+          <a href="#" class="bpjs-nav-link">
+            <div class="bpjs-nav-link-content">
+              <span class="bpjs-nav-icon">⚙️</span>
+              <span class="bpjs-nav-text">Konfigurasi Bridging API</span>
+            </div>
+          </a>
         </div>
       </nav>
-    </section>
+    </aside>
 
-  </main>
+    <!-- =========================================================================
+         3. CONTENT WRAPPER ADMINLTE
+         ========================================================================= -->
+    <main class="bpjs-admin-content-wrapper" role="main">
+      <!-- Content Header (Title & Breadcrumbs) -->
+      <section class="bpjs-admin-content-header" aria-label="Header Halaman">
+        <div>
+          <h1 class="bpjs-content-title">Dashboard Faskes & Verifikasi Pasien JKN</h1>
+          <p class="bpjs-content-subtitle">
+            Template antarmuka AdminLTE baku dengan stylesheet murni <code>bpjs.css</code> (HTML5 Framework-Agnostic).
+          </p>
+        </div>
 
-  <!-- Modal Dialog Tambah Pasien (WCAG Compliant) -->
-  <div id="modal-tambah-peserta" class="bpjs-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <nav aria-label="Breadcrumb">
+          <ol class="bpjs-breadcrumb">
+            <li><a href="#" class="bpjs-link">Beranda</a></li>
+            <li><a href="#" class="bpjs-link">Pelayanan FKTP</a></li>
+            <li aria-current="page">Dashboard</li>
+          </ol>
+        </nav>
+      </section>
+
+      <!-- Main Content Body -->
+      <div class="bpjs-admin-content-body">
+        <!-- Alert Sistem Integrasi -->
+        <div class="bpjs-alert bpjs-alert--info" role="status" style="margin-bottom:1.5rem;">
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+            <span style="font-size:1.25rem;">ℹ️</span>
+            <div>
+              <strong>Arsitektur Template AdminLTE BPJS:</strong> Layout dashboard ini mengadopsi struktur AdminLTE (Sidebar collapsible, top navbar, small info boxes, card tools, dan data table) dengan 100% komponen resmi BPJS Kesehatan tanpa dependensi Bootstrap maupun FontAwesome eksternal.
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             ADMINLTE SMALL INFO BOXES (4 METRIC BOXES)
+             ===================================================================== -->
+        <section class="bpjs-info-box-grid" aria-label="Metrik Ringkasan Faskes">
+          <!-- Box 1: Pasien Hari Ini (Green) -->
+          <div class="bpjs-info-box bpjs-info-box--green">
+            <div class="bpjs-info-box__icon">👥</div>
+            <div class="bpjs-info-box__content">
+              <div class="bpjs-info-box__label">Pasien Hari Ini</div>
+              <div class="bpjs-info-box__number">1.284</div>
+              <div class="bpjs-info-box__meta" style="color:#009b4d;">
+                <span>↑ +14.2%</span>
+                <span class="bpjs-badge bpjs-badge--success" style="font-size:0.65rem;">Terlayani</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box 2: Klaim Dalam Proses (Amber) -->
+          <div class="bpjs-info-box bpjs-info-box--amber">
+            <div class="bpjs-info-box__icon">💳</div>
+            <div class="bpjs-info-box__content">
+              <div class="bpjs-info-box__label">Klaim SEP Berjalan</div>
+              <div class="bpjs-info-box__number">342</div>
+              <div class="bpjs-info-box__meta" style="color:#d97706;">
+                <span>⏳ Prioritas Harian</span>
+                <span class="bpjs-badge bpjs-badge--warning" style="font-size:0.65rem;">Verifikasi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box 3: Kepatuhan SLA BPJS (Blue) -->
+          <div class="bpjs-info-box bpjs-info-box--blue">
+            <div class="bpjs-info-box__icon">⏱️</div>
+            <div class="bpjs-info-box__content">
+              <div class="bpjs-info-box__label">Kepatuhan SLA Faskes</div>
+              <div class="bpjs-info-box__number">99.8%</div>
+              <div class="bpjs-info-box__meta" style="color:#003366;">
+                <span>🎯 Target >98%</span>
+                <span class="bpjs-badge bpjs-badge--success" style="font-size:0.65rem;">Sesuai BRD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box 4: Tempat Tidur Tersedia (Teal) -->
+          <div class="bpjs-info-box bpjs-info-box--teal">
+            <div class="bpjs-info-box__icon">🏥</div>
+            <div class="bpjs-info-box__content">
+              <div class="bpjs-info-box__label">Sisa Kuota Kamar Bed</div>
+              <div class="bpjs-info-box__number">48</div>
+              <div class="bpjs-info-box__meta" style="color:#0078c8;">
+                <span>● Bed Rawat Inap</span>
+                <span class="bpjs-badge bpjs-badge--success" style="font-size:0.65rem;">Tersedia</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             ADMINLTE DASHBOARD GRID: COL-8 (TABLE) & COL-4 (SIDE PANEL)
+             ===================================================================== -->
+        <div class="bpjs-dashboard-row">
+          <!-- Kolom Kiri: Tabel Data Antrean & Card Tools (Col-8) -->
+          <section id="tabel-antrean" class="bpjs-card" aria-label="Tabel Antrean Pelayanan Pasien">
+            <!-- AdminLTE Card Header Tools -->
+            <div class="bpjs-card-header-tools">
+              <div>
+                <h2 class="bpjs-heading-2" style="font-size:1.15rem;margin:0;">Antrean Pasien & Verifikasi SEP</h2>
+                <p class="bpjs-text-body" style="font-size:0.75rem;color:#64748b;margin:0.25rem 0 0;">
+                  Daftar pasien aktif yang sedang mengantre di poliklinik dan membutuhkan validasi berkas BPJS.
+                </p>
+              </div>
+              <div class="bpjs-card-tools-actions">
+                <button type="button" class="bpjs-tool-btn" data-card-tool="refresh" title="Muat Ulang Data">🔄 Refresh</button>
+                <button type="button" class="bpjs-tool-btn" data-card-tool="collapse" title="Sembunyikan/Tampilkan Tabel">−</button>
+              </div>
+            </div>
+
+            <!-- Table Toolbar -->
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;">
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <input type="search" id="bpjs-table-search" class="bpjs-input" placeholder="Cari nama, NIK, atau no. kartu..." style="width:280px;font-size:0.8125rem;" aria-label="Cari pasien">
+              </div>
+              <button type="button" class="bpjs-button" data-modal-target="modal-tambah-peserta">
+                + Registrasi Pasien Baru
+              </button>
+            </div>
+
+            <!-- Tabel Komponen BPJS -->
+            <div style="overflow-x:auto;">
+              <table class="bpjs-table" id="bpjs-patient-table">
+                <thead>
+                  <tr>
+                    <th scope="col">No. Antrean</th>
+                    <th scope="col">No. Kartu JKN</th>
+                    <th scope="col">Nama Lengkap</th>
+                    <th scope="col">NIK (Disensor)</th>
+                    <th scope="col">Poliklinik</th>
+                    <th scope="col">Status Eligibilitas</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:700;color:#009b4d;">A-012</td>
+                    <td style="font-family:monospace;font-weight:600;">0001234567890</td>
+                    <td style="font-weight:600;">Ahmad Dahlan</td>
+                    <td style="font-family:monospace;color:#64748b;">317101******0001</td>
+                    <td>Poli Penyakit Dalam</td>
+                    <td><span class="bpjs-badge bpjs-badge--success">Terverifikasi (SEP Terbit)</span></td>
+                    <td>
+                      <div class="bpjs-button-group">
+                        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
+                        <button type="button" class="bpjs-button" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Panggil</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;color:#009b4d;">A-013</td>
+                    <td style="font-family:monospace;font-weight:600;">0001987654321</td>
+                    <td style="font-weight:600;">Siti Nurhaliza</td>
+                    <td style="font-family:monospace;color:#64748b;">320114******0008</td>
+                    <td>Poli Gigi & Mulut</td>
+                    <td><span class="bpjs-badge bpjs-badge--success">Terverifikasi (SEP Terbit)</span></td>
+                    <td>
+                      <div class="bpjs-button-group">
+                        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
+                        <button type="button" class="bpjs-button" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Panggil</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;color:#d97706;">B-004</td>
+                    <td style="font-family:monospace;font-weight:600;">0002135468792</td>
+                    <td style="font-weight:600;">Bambang Pamungkas</td>
+                    <td style="font-family:monospace;color:#64748b;">357801******0004</td>
+                    <td>Poli Jantung & Pembuluh</td>
+                    <td><span class="bpjs-badge bpjs-badge--warning">Menunggu Validasi Rujukan</span></td>
+                    <td>
+                      <div class="bpjs-button-group">
+                        <button type="button" class="bpjs-button bpjs-button--secondary" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Validasi</button>
+                        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Tolak</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;color:#0078c8;">C-021</td>
+                    <td style="font-family:monospace;font-weight:600;">0003456789123</td>
+                    <td style="font-weight:600;">Dewi Sartika</td>
+                    <td style="font-family:monospace;color:#64748b;">327305******0002</td>
+                    <td>Poli Anak</td>
+                    <td><span class="bpjs-badge bpjs-badge--success">Terverifikasi (SEP Terbit)</span></td>
+                    <td>
+                      <div class="bpjs-button-group">
+                        <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Detail</button>
+                        <button type="button" class="bpjs-button" style="padding:0.25rem 0.5rem;font-size:0.75rem;">Panggil</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Paginasi Tabel BPJS -->
+            <nav class="bpjs-pagination" aria-label="Navigasi Halaman" style="margin-top:1.25rem;">
+              <span class="bpjs-pagination__info">Menampilkan 1-4 dari 1.284 antrean pasien</span>
+              <div class="bpjs-pagination__nav">
+                <button class="bpjs-pagination__btn" disabled aria-label="Sebelumnya">&laquo;</button>
+                <button class="bpjs-pagination__btn" aria-current="page">1</button>
+                <button class="bpjs-pagination__btn">2</button>
+                <button class="bpjs-pagination__btn">3</button>
+                <button class="bpjs-pagination__btn" aria-label="Berikutnya">&raquo;</button>
+              </div>
+            </nav>
+          </section>
+
+          <!-- Kolom Kanan: Quick Form, Status Bridging & Log (Col-4) -->
+          <div class="space-y-4" style="display:flex;flex-direction:column;gap:1.25rem;">
+            <!-- Form Cek Eligibilitas Cepat -->
+            <section id="verifikasi-kilat" class="bpjs-card" aria-label="Verifikasi NIK Kilat">
+              <h3 class="bpjs-heading-3" style="font-size:1rem;margin:0 0 0.5rem;color:#003366;">
+                🔍 Verifikasi NIK & Hak Rawat
+              </h3>
+              <p class="bpjs-text-body" style="font-size:0.75rem;color:#64748b;margin:0 0 1rem;">
+                Pengecekan langsung status iuran dan hak kelas faskes peserta JKN.
+              </p>
+              <form id="form-cek-nik" onsubmit="event.preventDefault(); alert('Hasil Cek: NIK Terdaftar Aktif pada Kelas 1 (Hak Rawat FKTP Valid).');">
+                <div style="margin-bottom:0.75rem;">
+                  <label for="quick-nik" class="bpjs-label" style="font-size:0.75rem;">Nomor Induk Kependudukan (16 Digit)</label>
+                  <input type="text" id="quick-nik" class="bpjs-input" placeholder="Masukkan 16 digit NIK..." maxlength="16" required style="font-size:0.8125rem;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label for="quick-poli" class="bpjs-label" style="font-size:0.75rem;">Poliklinik Tujuan</label>
+                  <select id="quick-poli" class="bpjs-select" style="font-size:0.8125rem;">
+                    <option value="umum">Poli Umum</option>
+                    <option value="gigi">Poli Gigi</option>
+                    <option value="anak">Poli Anak</option>
+                    <option value="penyakit-dalam">Penyakit Dalam</option>
+                  </select>
+                </div>
+                <button type="submit" class="bpjs-button" style="width:100%;">
+                  Verifikasi Data Peserta
+                </button>
+              </form>
+            </section>
+
+            <!-- Card Status Server & Koneksi Bridging -->
+            <section class="bpjs-card" aria-label="Status Server & Bridging">
+              <h3 class="bpjs-heading-3" style="font-size:0.9375rem;margin:0 0 0.75rem;color:#003366;">
+                📡 Status Koneksi BPJS Trust
+              </h3>
+              <div style="display:flex;flex-direction:column;gap:0.625rem;font-size:0.8125rem;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem;background:#f8fafc;border-radius:8px;">
+                  <span>VClaim API v2.0</span>
+                  <span class="bpjs-badge bpjs-badge--success">Online (18ms)</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem;background:#f8fafc;border-radius:8px;">
+                  <span>P-Care Antrean Faskes</span>
+                  <span class="bpjs-badge bpjs-badge--success">Online (24ms)</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem;background:#f8fafc;border-radius:8px;">
+                  <span>I-Care JKN Integration</span>
+                  <span class="bpjs-badge bpjs-badge--success">Terhubung</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           4. STICKY / BOTTOM FOOTER ADMINLTE
+           ========================================================================= -->
+      <footer class="bpjs-admin-footer">
+        <div>
+          Hak Cipta © 2026 <strong>BPJS Kesehatan</strong>. Seluruh hak cipta dilindungi undang-undang.
+        </div>
+        <div>
+          <strong>AdminLTE BPJS Edition</strong> • Versi 3.2.0 (HTML5 Statis Agnostic)
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       5. MODAL DIALOG REGISTRASI PASIEN (WCAG 2.1 AA COMPLIANT)
+       ========================================================================= -->
+  <div id="modal-tambah-peserta" class="bpjs-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="bpjs-modal__overlay" data-modal-close></div>
     <div class="bpjs-modal__dialog" style="max-width:540px;width:100%;">
       <div class="bpjs-modal__header">
-        <h2 id="modal-title" class="bpjs-heading-2">Registrasi Peserta JKN</h2>
+        <h2 id="modal-title" class="bpjs-heading-2" style="font-size:1.25rem;margin:0;">Registrasi Pasien Faskes JKN</h2>
         <button type="button" class="bpjs-button bpjs-button--outline" style="padding:0.25rem 0.5rem;" data-modal-close aria-label="Tutup Dialog">✕</button>
       </div>
       <div class="bpjs-modal__body" style="padding:1.5rem 0;">
@@ -164,10 +461,10 @@
           </div>
           <div>
             <label for="input-nama" class="bpjs-label">Nama Lengkap Pasien *</label>
-            <input type="text" id="input-nama" class="bpjs-input" placeholder="Masukkan nama lengkap" required>
+            <input type="text" id="input-nama" class="bpjs-input" placeholder="Masukkan nama lengkap peserta" required>
           </div>
           <div>
-            <label for="input-kelas" class="bpjs-label">Kelas Pelayanan *</label>
+            <label for="input-kelas" class="bpjs-label">Hak Kelas Rawat *</label>
             <select id="input-kelas" class="bpjs-select" required>
               <option value="">Pilih Hak Kelas Rawat</option>
               <option value="1">Kelas 1</option>
@@ -175,15 +472,27 @@
               <option value="3">Kelas 3 / PBI</option>
             </select>
           </div>
+          <div>
+            <label for="input-poli" class="bpjs-label">Poliklinik Tujuan *</label>
+            <select id="input-poli" class="bpjs-select" required>
+              <option value="umum">Poliklinik Umum</option>
+              <option value="gigi">Poliklinik Gigi & Mulut</option>
+              <option value="anak">Poliklinik Anak</option>
+              <option value="penyakit-dalam">Poliklinik Penyakit Dalam</option>
+            </select>
+          </div>
         </form>
       </div>
       <div class="bpjs-modal__footer" style="display:flex;justify-content:flex-end;gap:0.75rem;">
         <button type="button" class="bpjs-button bpjs-button--secondary" data-modal-close>Batal</button>
-        <button type="submit" form="form-tambah-peserta" class="bpjs-button" onclick="alert('Data peserta berhasil disimpan!'); document.getElementById('modal-tambah-peserta').classList.remove('bpjs-modal--open');">Simpan Data</button>
+        <button type="submit" form="form-tambah-peserta" class="bpjs-button" onclick="alert('Data pasien berhasil didaftarkan dan antrean baru diterbitkan!'); const m = document.getElementById('modal-tambah-peserta'); if (m) { m.style.display='none'; m.classList.remove('bpjs-modal--open'); }">
+          Simpan & Terbitkan Antrean
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- JavaScript Interaktif Baku -->
   <script src="js/bpjs-interactive.js"></script>
 </body>
 </html>

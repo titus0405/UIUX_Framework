@@ -10,11 +10,12 @@ import { BpjsModalComponent } from "./components/bpjs/bpjs-modal.component";
 
 interface Patient {
   id: string;
+  queueNo: string;
   jknNumber: string;
   name: string;
   maskedNik: string;
-  fktp: string;
-  status: "Aktif" | "Nonaktif" | "Mutasi";
+  poli: string;
+  status: "Terverifikasi (SEP Terbit)" | "Menunggu Validasi";
 }
 
 @Component({
@@ -34,45 +35,68 @@ interface Patient {
 })
 export class AppComponent {
   searchQuery: string = "";
+  sidebarCollapsed: boolean = false;
+  theme: "light" | "dark" = "light";
+  density: "comfortable" | "compact" = "comfortable";
   isModalOpen: boolean = false;
   showAlert: boolean = true;
 
   formNik: string = "";
   formName: string = "";
-  formFktp: string = "";
+  formPoli: string = "Poli Umum";
 
   patients: Patient[] = [
     {
       id: "1",
+      queueNo: "A-012",
       jknNumber: "0001234567890",
       name: "Prof. Dr. Sardjito",
       maskedNik: "317101******0001",
-      fktp: "Klinik Pratama Sehat 1",
-      status: "Aktif",
+      poli: "Poli Penyakit Dalam",
+      status: "Terverifikasi (SEP Terbit)",
     },
     {
       id: "2",
+      queueNo: "A-013",
       jknNumber: "0001987654321",
       name: "Nyi Ageng Serang",
       maskedNik: "320114******0008",
-      fktp: "Puskesmas Kebayoran",
-      status: "Aktif",
+      poli: "Poli Gigi & Mulut",
+      status: "Terverifikasi (SEP Terbit)",
     },
     {
       id: "3",
+      queueNo: "B-004",
       jknNumber: "0002135468792",
       name: "Tan Malaka",
       maskedNik: "357801******0004",
-      fktp: "Klinik Medika Terpadu",
-      status: "Mutasi",
+      poli: "Poli Jantung",
+      status: "Menunggu Validasi",
     },
   ];
 
   get filteredPatients(): Patient[] {
     const q = this.searchQuery.toLowerCase();
     return this.patients.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.jknNumber.includes(q)
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.jknNumber.includes(q) ||
+        p.queueNo.toLowerCase().includes(q)
     );
+  }
+
+  toggleSidebar(): void {
+    this.sidebarCollapsed = !this.sidebarCollapsed;
+  }
+
+  toggleTheme(): void {
+    this.theme = this.theme === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", this.theme);
+  }
+
+  toggleDensity(): void {
+    this.density = this.density === "comfortable" ? "compact" : "comfortable";
+    document.documentElement.setAttribute("data-density", this.density);
   }
 
   openModal(): void {
@@ -88,16 +112,17 @@ export class AppComponent {
 
     this.patients.unshift({
       id: Date.now().toString(),
+      queueNo: `A-${Math.floor(100 + Math.random() * 900)}`,
       jknNumber: `000${Math.floor(1000000000 + Math.random() * 9000000000)}`,
       name: this.formName,
       maskedNik: `${this.formNik.slice(0, 6)}******${this.formNik.slice(12)}`,
-      fktp: this.formFktp || "Klinik Pratama BPJS",
-      status: "Aktif",
+      poli: this.formPoli,
+      status: "Terverifikasi (SEP Terbit)",
     });
 
     this.closeModal();
     this.formNik = "";
     this.formName = "";
-    this.formFktp = "";
+    alert("Pasien berhasil didaftarkan di sistem Angular 17+!");
   }
 }

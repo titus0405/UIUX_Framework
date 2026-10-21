@@ -8,6 +8,7 @@ import { BpjsUxWriting } from "@/components/bpjs/bpjs-ux-writing";
 import { BpjsStaticDocs } from "@/components/bpjs/bpjs-static-docs";
 import { BpjsPillars } from "@/components/bpjs/bpjs-pillars";
 import { BpjsNavbar } from "@/components/bpjs/bpjs-navbar";
+import { BpjsMobPersona } from "@/components/bpjs/bpjs-mob-persona";
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -190,6 +191,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <BpjsUxWriting />
         </div>
 
+        {/* SECTION 8: MOBPERSONA & OPENUX KIT INTEGRATION */}
+        <BpjsMobPersona />
+
         {/* Official Corporate Footer */}
         <footer className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16" aria-label="Footer Resmi">
           <div className="glass-panel rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-[0_10px_30px_rgba(0,51,102,0.05)] relative overflow-hidden">
@@ -233,6 +237,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
                   EYD V & Glosarium JKN
                 </span>
+                <span className="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200">
+                  MobPersona OpenUX Kit
+                </span>
               </div>
             </div>
             <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
@@ -249,6 +256,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <a href="#tokens-bpjs" className="hover:text-[#009b4d] transition">Design Tokens</a>
                 <a href="#aksesibilitas-bpjs" className="hover:text-[#009b4d] transition">Aksesibilitas</a>
                 <a href="#ux-writing" className="hover:text-[#009b4d] transition">UX Writing</a>
+                <a href="#mobpersona" className="hover:text-[#009b4d] transition font-bold text-[#003366]">MobPersona</a>
                 <a href="#builder" className="hover:text-[#009b4d] transition">Page Builder</a>
               </div>
             </div>
