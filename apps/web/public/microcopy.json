@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Pustaka Microcopy BPJS Kesehatan",
-  "version": "1.0.0",
-  "standard": "EYD V & KBBI",
+  "title": "Pustaka Microcopy & Glosarium Resmi JKN BPJS Kesehatan",
+  "version": "1.1.0",
+  "standard": "EYD V, KBBI, & Glosarium JKN Berbasis Sumber Resmi v1.1 (Perpres 82/2018 jo. Perpres 59/2024)",
   "items": [
     {
       "category": "Aksi",
@@ -115,6 +115,34 @@
       "context": "Gangguan Server",
       "text": "Sedang terjadi gangguan pada peladen BPJS Kesehatan. Tim teknis sedang menangani.",
       "notes": "Menjelaskan status secara transparan"
+    },
+    {
+      "category": "Kepesertaan & Iuran",
+      "component": "bpjs-alert",
+      "context": "Tunggakan Iuran vs Denda Pelayanan",
+      "text": "Lunasi Tunggakan Iuran atau ikuti Program Rencana Pembayaran Bertahap (REHAB) untuk mengaktifkan kembali Status Kepesertaan Anda. Denda Pelayanan hanya berlaku apabila menjalani Rawat Inap Tingkat Lanjutan (RITL) dalam 45 hari sejak status aktif kembali.",
+      "notes": "Membedakan secara tegas Tunggakan Iuran dengan Denda Pelayanan sesuai Perpres 82/2018 Pasal 42 jo. Perpres 59/2024"
+    },
+    {
+      "category": "Pelayanan FKTP",
+      "component": "bpjs-toast",
+      "context": "Prolanis & PRB",
+      "text": "Jadwal kontrol Program Pengelolaan Penyakit Kronis (Prolanis) dan pengambilan obat Program Rujuk Balik (PRB) di FKTP Anda telah terkonfirmasi.",
+      "notes": "Gunakan nama panjang pada penyebutan pertama diikuti singkatan"
+    },
+    {
+      "category": "Pelayanan & Skrining",
+      "component": "bpjs-alert",
+      "context": "Skrining Riwayat Kesehatan",
+      "text": "Silakan lengkapi Skrining Riwayat Kesehatan (SRK) tahunan Anda sebelum mengambil nomor Antrean Online di Fasilitas Kesehatan Tingkat Pertama (FKTP).",
+      "notes": "Sesuai Kepmenkes HK.01.07/MENKES/2090/2023"
+    },
+    {
+      "category": "Klaim & Integrasi",
+      "component": "bpjs-alert",
+      "context": "Verifikasi Klaim FKRTL",
+      "text": "Pengajuan klaim paket INA-CBG beserta Surat Eligibilitas Peserta (SEP) melalui VClaim berhasil dikirim dan sedang dalam tahap Verifikasi Klaim.",
+      "notes": "Bedakan VClaim (FKRTL) dari P-Care (FKTP)"
     }
   ]
 }

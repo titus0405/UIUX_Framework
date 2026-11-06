@@ -161,68 +161,71 @@ Membangun pengalaman Mobile JKN yang:
 
 ## 8. Persona Bisnis
 
-### 8.1 Persona P1 — Peserta Umum
+> **Kaidah Nomenklatur:** Seluruh istilah kepesertaan, fasilitas kesehatan, rujukan, dan pembiayaan pada persona di bawah ini mengacu pada standar istilah di `docs/Glosarium_JKN_Berbasis_Sumber_Resmi_v1.0.md` (Perpres 82/2018 jo. Perpres 59/2024).
+
+### 8.1 Persona P1 — Peserta Umum (PPU / PBPU / PBI JK)
 
 **Tujuan:** menyelesaikan kebutuhan JKN sehari-hari dengan cepat.
 
 **Kebutuhan:**
-- melihat status kepesertaan;
-- kartu digital;
-- mencari faskes;
-- antrean/pendaftaran;
-- riwayat;
-- informasi JKN.
+- melihat Status Kepesertaan (aktif/nonaktif sementara);
+- Kartu Indonesia Sehat (KIS) Digital & identitas NIK;
+- mencari Fasilitas Kesehatan Tingkat Pertama (FKTP) & Fasilitas Kesehatan Rujukan Tingkat Lanjutan (FKRTL);
+- Antrean Online / pendaftaran pelayanan;
+- Skrining Riwayat Kesehatan (SRK) & riwayat pelayanan;
+- informasi Manfaat Jaminan Kesehatan & Standar KRIS.
 
 **UX:** standard, ringkas, fokus pada tugas yang sering dipakai.
 
-### 8.2 Persona P2 — Family Manager
+### 8.2 Persona P2 — Family Manager (Pengelola Anggota Keluarga yang Ditanggung)
 
-**Tujuan:** mengelola kebutuhan JKN anggota keluarga.
+**Tujuan:** mengelola kebutuhan JKN anggota keluarga serta kepastian pembayaran iuran/status aktif.
 
 **Kebutuhan:**
-- switch anggota keluarga;
-- melihat status tiap anggota;
-- antrean per anggota;
-- faskes dan histori per anggota;
-- notifikasi keluarga.
+- *switch* Anggota Keluarga yang Ditanggung;
+- melihat Status Kepesertaan tiap anggota;
+- informasi Iuran Jaminan Kesehatan, Virtual Account (VA), simulasi Program REHAB (Rencana Pembayaran Bertahap), serta edukasi perbedaan antara **Tunggakan Iuran** bulanan dan **Denda Pelayanan** (RITL 45 hari);
+- Antrean Online per anggota;
+- FKTP terdaftar, Mutasi Data Peserta, dan histori per anggota;
+- notifikasi jatuh tempo iuran & jadwal keluarga.
 
 **UX:** family-centric, member switcher terlihat jelas.
 
-### 8.3 Persona P3 — Senior / Low Digital Literacy
+### 8.3 Persona P3 — Senior / Low Digital Literacy (Peserta Lansia / Bukan Pekerja — Penerima Pensiun)
 
 **Tujuan:** menyelesaikan tindakan penting tanpa banyak navigasi.
 
 **Kebutuhan:**
-- antrean;
-- kartu JKN;
-- faskes;
-- bantuan;
-- notifikasi yang mudah dipahami.
+- Antrean Online FKTP/FKRTL;
+- Kartu Indonesia Sehat (KIS) Digital;
+- informasi Rujukan Berjenjang, Program Pengelolaan Penyakit Kronis (Prolanis), dan Program Rujuk Balik (PRB);
+- bantuan / Call Center 165;
+- notifikasi suara/haptik yang mudah dipahami.
 
 **UX:** typography lebih besar, touch target besar, bahasa sederhana, navigasi pendek, kontras tinggi.
 
-### 8.4 Persona P4 — Health Journey User
+### 8.4 Persona P4 — Health Journey User (Peserta Prolanis / PRB / Rawat Jalan Berulang)
 
-**Tujuan:** akses berulang ke informasi dan layanan kesehatan.
+**Tujuan:** akses berulang ke informasi dan layanan kesehatan berkelanjutan.
 
 **Kebutuhan:**
-- riwayat;
-- layanan yang sering dipakai;
-- informasi kesehatan;
-- pengingat;
-- akses cepat ke journey yang berulang.
+- riwayat pelayanan kesehatan (terintegrasi I-Care JKN) & Surat Eligibilitas Peserta (SEP);
+- layanan yang sering dipakai (RJTP, RJTL, pemantauan Prolanis/PRB);
+- informasi kesehatan promotif & preventif;
+- pengingat jadwal kontrol & pengambilan obat kronis;
+- akses cepat ke *journey* yang berulang.
 
 **UX:** health-journey shortcuts.
 
-### 8.5 Persona P5 — Digital Power User
+### 8.5 Persona P5 — Digital Power User & Clinical Companion (Operator FKTP / P-Care)
 
-**Tujuan:** mendapatkan akses layanan dengan cepat dan efisien.
+**Tujuan:** mendapatkan akses layanan dan verifikasi data secara cepat dan efisien.
 
 **Kebutuhan:**
-- search;
-- shortcuts;
-- quick actions;
-- minimal friction.
+- *search* instan faskes/peserta (NIK / QR KIS Digital);
+- *shortcuts* & pemantauan status *Bridging System* (P-Care di FKTP, VClaim di FKRTL, I-Care JKN, dan Antrean Online);
+- *quick actions* pengodean diagnosis (ICD-10);
+- *minimal friction* & tampilan padat informasi (*data-dense view*).
 
 **UX:** compact, shortcut-heavy, advanced interaction.
 
@@ -515,5 +518,6 @@ BRD dinyatakan siap masuk fase PRD apabila:
 
 1. GitHub — Medical-App-UI: https://github.com/aryamanshrivastava/Medical-App-UI
 2. Google Play — Mobile JKN: https://play.google.com/store/apps/details?id=app.bpjs.mobile
+3. Glosarium Istilah JKN Berbasis Sumber Resmi (`docs/Glosarium_JKN_Berbasis_Sumber_Resmi_v1.0.md`) — rujukan nomenklatur kepesertaan, pelayanan (FKTP/FKRTL, Prolanis, PRB, SRK), pembiayaan (Kapitasi, INA-CBG, Tunggakan Iuran vs. Denda Pelayanan, REHAB), dan integrasi sistem (P-Care, VClaim, I-Care JKN, Antrean Online).
 
 **Catatan sumber:** Informasi fitur Mobile JKN di atas diambil dari listing publik Google Play yang diperbarui 7 Juli 2026. Detail internal API, backend, data model dan integrasi resmi BPJS tidak diasumsikan tersedia dari sumber publik tersebut.

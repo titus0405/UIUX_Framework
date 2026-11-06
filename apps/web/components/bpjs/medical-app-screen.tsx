@@ -57,7 +57,7 @@ export const MEDICAL_SERVICES = [
   {
     id: "pill",
     title: "Obat & Resep",
-    label: "Apotek & Prolanis",
+    label: "Apotek, PRB & Prolanis",
     icon: "/medical-app/icons/noun-pill.svg",
     fallbackIcon: Pill,
     bg: "#FAF0DB",
@@ -68,7 +68,7 @@ export const MEDICAL_SERVICES = [
   {
     id: "lab",
     title: "Tes Medis",
-    label: "Lab & Skrining",
+    label: "Lab & Skrining (SRK)",
     icon: "/medical-app/icons/noun-medical-test.svg",
     fallbackIcon: Microscope,
     bg: "#D6F6FF",
@@ -525,7 +525,7 @@ export function MedicalAppScreen({
                   Jadwal & Janji Temu (Schedule)
                 </h3>
                 <p className="text-[11px] font-medium" style={{ color: textSecondary }}>
-                  Oktober 2026 • Faskes Tingkat I & Rujukan
+                  Oktober 2026 • FKTP & Rujukan Berjenjang FKRTL
                 </p>
               </div>
 
@@ -688,7 +688,7 @@ export function MedicalAppScreen({
               </div>
 
               <p className="text-[10px] border-t pt-1.5 transition-colors" style={{ color: textSecondary, borderTopColor: dividerColor }}>
-                Pembaruan terakhir: 10 menit lalu melalui Integrasi Smartband BPJS I-Care.
+                Pembaruan terakhir: 10 menit lalu melalui integrasi perangkat pintar & riwayat I-Care JKN.
               </p>
             </div>
 
@@ -805,7 +805,7 @@ export function MedicalAppScreen({
                     </div>
                     <div>
                       <h4 className="text-xs font-bold" style={{ color: textPrimary }}>
-                        Hasil Skrining Riwayat (Test Cases)
+                        Hasil Skrining Riwayat Kesehatan (SRK)
                       </h4>
                       <p className="text-[10px] font-medium" style={{ color: textSecondary }}>
                         2 Dokumen • Evaluasi Ginjal & Jantung
@@ -877,7 +877,7 @@ export function MedicalAppScreen({
               }}
             >
               {[
-                { title: "Edit Profile (Ubah Profil)", icon: "👤", note: "Faskes 1 Sleman" },
+                { title: "Edit Profile (Mutasi Data & FKTP)", icon: "👤", note: "FKTP Sleman" },
                 { title: "Favorite (Dokter & Faskes Favorit)", icon: "❤️", note: "3 Faskes Disimpan" },
                 { title: "Notifications (Notifikasi Pengingat)", icon: "🔔", note: "Aktif" },
                 { title: "Settings (Pengaturan Aksesibilitas)", icon: "⚙️", note: "Font Dinamis" },
