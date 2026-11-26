@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 interface NavLinkItem {
   id?: string;
@@ -17,6 +18,9 @@ export function BpjsNavbar() {
   const [guidesOpen, setGuidesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const guidesRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const localeMatch = pathname?.match(/^\/(en|id)(?:\/|$)/);
+  const mobPersonaHref = localeMatch ? `/${localeMatch[1]}/mobpersona` : "/mobpersona";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,12 +73,6 @@ export function BpjsNavbar() {
     }
   };
 
-  const openMobPersonaModal = () => {
-    if (typeof window !== "undefined") {
-      window.open("/mobpersona", "_blank");
-    }
-  };
-
   // Primary interactive deliverables that trigger in-UI modals
   const primaryNavItems: NavLinkItem[] = [
     {
@@ -115,10 +113,9 @@ export function BpjsNavbar() {
     {
       id: "mobpersona",
       label: "MobPersona",
-      href: "/mobpersona",
+      href: mobPersonaHref,
       target: "_blank",
-      tooltip: "Buka Modul MobPersona & Arketipe Mobile JKN BPJS di Tab Baru",
-      onClick: openMobPersonaModal,
+      tooltip: "Buka Modul MobPersona & Simulator MJKN Personalisasi di Tab Baru",
     },
   ];
 

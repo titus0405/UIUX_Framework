@@ -9,9 +9,9 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "UIUX Mobile JKN Persona BPJS Kesehatan",
+  title: "MobPersona • Simulator MJKN Personalisasi BPJS Kesehatan",
   description:
-    "Arsitektur antarmuka mobile berpusat pada kepesertaan JKN, 4 core personas, simulator ponsel cerdas, matriks empati, dan 10 pilar OpenUX Kit BPJS Kesehatan.",
+    "Simulator antarmuka Mobile JKN Personalisasi (6 skenario, BPJS Design System 1.1), 4 core personas, matriks empati, dan 10 pilar OpenUX Kit BPJS Kesehatan.",
 };
 
 export default async function MobPersonaPage({
@@ -99,22 +99,22 @@ export default async function MobPersonaPage({
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#003366] tracking-tight max-w-4xl mx-auto">
-            UIUX Mobile JKN Persona BPJS Kesehatan
+            UIUX Mobile JKN Persona & Personalisasi
           </h1>
 
           <p className="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-            Kerangka kerja antarmuka mobile berpusat pada pengguna yang menghadirkan 4 arketipe persona JKN, simulator layar ponsel cerdas interaktif, audit aksesibilitas WCAG 2.1 AA (target sentuh 48x48dp), dan 10 pilar OpenUX Kit BPJS Kesehatan.
+            Simulator interaktif Mobile JKN Personalisasi berbasis BPJS Design System 1.1 yang menggabungkan 6 skenario utama (Onboarding, Atur Menu Pilihan 3–6 layanan, Rujukan & Buat Antrean, Pilih Antrean, Info Iuran, dan Pengingat Kunjungan) dengan 4 arketipe persona serta kepatuhan WCAG 2.1 AA/AAA.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
             <span className="px-3 py-1 rounded-lg bg-emerald-100 text-[#00803f] text-xs font-bold flex items-center gap-1.5">
-              <Smartphone size={13} /> 4 Layar Mobile JKN
+              <Smartphone size={13} /> 6 Skenario MJKN Personalisasi
             </span>
             <span className="px-3 py-1 rounded-lg bg-blue-100 text-[#003366] text-xs font-bold flex items-center gap-1.5">
               <Users size={13} /> 4 Core MobPersonas
             </span>
             <span className="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1.5">
-              <ShieldCheck size={13} /> WCAG 2.1 AA Mobile
+              <ShieldCheck size={13} /> WCAG 2.1 AA/AAA Mobile
             </span>
           </div>
         </section>
