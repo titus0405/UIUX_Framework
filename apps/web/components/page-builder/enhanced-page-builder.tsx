@@ -16,7 +16,10 @@ import {
   Upload,
   Save,
   Check,
+  Code2,
 } from "lucide-react";
+import { generateCodeFromLayoutItems } from "@/lib/puck/code-generator";
+import { CodeGeneratorModal } from "@/components/puck/code-generator-modal";
 import {
   loadLayout,
   saveLayout,
@@ -46,6 +49,7 @@ export function EnhancedPageBuilderUI() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [showCodeGenModal, setShowCodeGenModal] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -281,6 +285,16 @@ export function EnhancedPageBuilderUI() {
           </button>
 
           <button
+            type="button"
+            onClick={() => setShowCodeGenModal(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#003366] hover:bg-[#002244] text-white shadow-sm transition cursor-pointer"
+            title="Generate Kode HTML5, React TSX, Vue 3, Laravel Blade & JSON"
+          >
+            <Code2 size={14} className="text-emerald-400" />
+            <span>Generate Kode</span>
+          </button>
+
+          <button
             onClick={handleExport}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 transition"
             title="Ekspor ke Berkas JSON"
@@ -450,6 +464,21 @@ export function EnhancedPageBuilderUI() {
           )}
         </div>
       </div>
+
+      {/* Multi-Framework Code Generator Modal */}
+      <CodeGeneratorModal
+        open={showCodeGenModal}
+        onClose={() => setShowCodeGenModal(false)}
+        title={layout.name || "Kanvas Page Builder"}
+        fileSlug="bpjs-page-builder"
+        generate={(fmt) =>
+          generateCodeFromLayoutItems(
+            layout.items,
+            fmt,
+            layout.name || "Tata Letak BPJS Kesehatan"
+          )
+        }
+      />
     </section>
   );
 }

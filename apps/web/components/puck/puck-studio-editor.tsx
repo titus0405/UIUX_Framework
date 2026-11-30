@@ -5,17 +5,22 @@ import { Puck, type Data } from "@measured/puck";
 import "@measured/puck/dist/index.css";
 import { bpjsPuckConfig, type BpjsPuckProps } from "@/lib/puck/puck-config";
 import { BPJS_PUCK_TEMPLATES } from "@/lib/puck/initial-data";
+import { generateCodeFromPuckData } from "@/lib/puck/code-generator";
+import {
+  AI_PROMPT_SUGGESTIONS,
+  loadAiProviderSettings,
+  type AiUiGenerationResult,
+} from "@/lib/ai/bpjs-ai-generator";
+import { CodeGeneratorModal } from "./code-generator-modal";
 import {
   ArrowLeft,
   Sparkles,
   Download,
-  Copy,
-  Check,
   RotateCcw,
-  ShieldCheck,
-  Layers,
-  FileCode,
-  ExternalLink,
+  Code2,
+  Wand2,
+  Loader2,
+  X,
 } from "lucide-react";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
@@ -25,9 +30,10 @@ export function PuckStudioEditor() {
   const [isMounted, setIsMounted] = useState(false);
   const [selectedTemplateKey, setSelectedTemplateKey] = useState<string>("dashboard");
   const [notice, setNotice] = useState<string | null>(null);
-  const [showExportModal, setShowExportModal] = useState(false);
-  const [exportedJson, setExportedJson] = useState<string>("");
-  const [copied, setCopied] = useState(false);
+  const [showCodeGenModal, setShowCodeGenModal] = useState(false);
+  const [showAiModal, setShowAiModal] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
   const [puckVersion, setPuckVersion] = useState(0);
 
@@ -74,10 +80,48 @@ export function PuckStudioEditor() {
     showNotification("Tata letak berhasil disimpan ke penyimpanan lokal!");
   };
 
-  // Open Export Modal
-  const handleOpenExport = () => {
-    setExportedJson(JSON.stringify(data, null, 2));
-    setShowExportModal(true);
+  // Open Multi-Framework Code Generator Modal
+  const handleOpenCodeGen = () => {
+    setShowCodeGenModal(true);
+  };
+
+  // Generate UI from prompt directly into Puck canvas
+  const handleAiGenerateIntoCanvas = async (overridePrompt?: string) => {
+    const promptText = (overridePrompt ?? aiPrompt).trim();
+    if (!promptText) return;
+    setAiLoading(true);
+    const savedAi = loadAiProviderSettings();
+    try {
+      const res = await fetch("/api/ai-ui", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: promptText,
+          style: savedAi?.stylePreset || "auto",
+          provider: savedAi?.provider || "auto",
+          model:
+            savedAi?.provider === "local-ai"
+              ? savedAi.localModel
+              : savedAi?.openRouterModel || undefined,
+          apiKey: savedAi?.openRouterKey || undefined,
+          localBaseUrl:
+            savedAi?.provider === "local-ai" ? savedAi.localBaseUrl : undefined,
+        }),
+      });
+      if (!res.ok) throw new Error("failed");
+      const generated = (await res.json()) as AiUiGenerationResult;
+      setData(generated.data);
+      setPuckVersion((v) => v + 1);
+      try {
+        localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(generated.data));
+      } catch {}
+      setShowAiModal(false);
+      showNotification(`AI UI "${generated.title}" dimuat ke kanvas!`);
+    } catch {
+      showNotification("Gagal menghasilkan UI dari prompt.");
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   // Download JSON file
@@ -105,12 +149,6 @@ export function PuckStudioEditor() {
       } catch {}
       showNotification(`Kanvas berhasil direset ke template ${tmpl.name}!`);
     }
-  };
-
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   if (!isMounted) {
@@ -219,21 +257,30 @@ export function PuckStudioEditor() {
           </button>
 
           <button
-            onClick={handleOpenExport}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition"
-            title="Ekspor Struktur JSON"
+            onClick={() => setShowAiModal(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            title="Buat Tata Letak Otomatis dengan AI UI Generator"
           >
-            <FileCode size={14} className="text-emerald-400" />
-            <span className="hidden sm:inline">Ekspor JSON</span>
+            <Wand2 size={14} />
+            <span className="hidden sm:inline">AI Generator</span>
+          </button>
+
+          <button
+            onClick={handleOpenCodeGen}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            title="Generate Kode HTML5, React TSX, Vue 3, Laravel Blade & JSON"
+          >
+            <Code2 size={14} />
+            <span className="hidden sm:inline">Generate Kode</span>
           </button>
 
           <button
             onClick={handleDownloadJson}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
             title="Unduh Berkas JSON"
           >
             <Download size={14} />
-            <span className="hidden sm:inline">Unduh</span>
+            <span className="hidden sm:inline">JSON</span>
           </button>
         </div>
       </header>
@@ -244,51 +291,94 @@ export function PuckStudioEditor() {
           key={`${selectedTemplateKey}-${puckVersion}`}
           config={bpjsPuckConfig}
           data={data}
+          onChange={(newData) => setData(newData as Data<BpjsPuckProps>)}
           onPublish={handlePublish}
           iframe={{ enabled: false }}
           headerTitle="BPJS Design System Editor"
         />
       </div>
 
-      {/* Export JSON Modal */}
-      {showExportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
+      {/* Multi-Framework Code Generator Modal */}
+      <CodeGeneratorModal
+        open={showCodeGenModal}
+        onClose={() => setShowCodeGenModal(false)}
+        title={BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas BPJS Studio"}
+        fileSlug={`bpjs-${selectedTemplateKey}`}
+        generate={(fmt) =>
+          generateCodeFromPuckData(
+            data,
+            fmt,
+            BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Halaman BPJS Kesehatan"
+          )
+        }
+      />
+
+      {/* AI UI Generator Modal inside BPJS Visual Studio */}
+      {showAiModal && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          onClick={() => setShowAiModal(false)}
+        >
+          <div
+            className="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <FileCode className="text-emerald-400" size={18} />
-                <h3 className="font-bold text-sm text-white">Struktur Data Tata Letak (BPJS JSON)</h3>
+                <Wand2 size={18} className="text-indigo-400" />
+                <h3 className="font-extrabold text-sm text-white">
+                  AI UI Generator → Kanvas BPJS Studio
+                </h3>
               </div>
               <button
-                onClick={() => setShowExportModal(false)}
-                className="text-slate-400 hover:text-white text-sm"
+                type="button"
+                onClick={() => setShowAiModal(false)}
+                className="p-1 text-slate-400 hover:text-white cursor-pointer"
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
 
-            <p className="text-xs text-slate-400">
-              Data JSON ini merepresentasikan hierarki seluruh komponen, zona drop, dan nilai properti yang telah disusun di kanvas BPJS Studio.
-            </p>
+            <textarea
+              rows={3}
+              value={aiPrompt}
+              onChange={(e) => setAiPrompt(e.target.value)}
+              placeholder="Deskripsikan halaman BPJS yang ingin dibuat (mis. Dashboard klaim FKRTL dengan 3 KPI dan tabel filter)..."
+              className="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-500 outline-none text-xs text-white"
+            />
 
-            <pre className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-300 max-h-72 overflow-y-auto">
-              {exportedJson}
-            </pre>
+            <div className="flex flex-wrap gap-1.5">
+              {AI_PROMPT_SUGGESTIONS.slice(0, 4).map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => {
+                    setAiPrompt(s.prompt);
+                    handleAiGenerateIntoCanvas(s.prompt);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer"
+                >
+                  ✨ {s.label}
+                </button>
+              ))}
+            </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex justify-end gap-2 pt-1">
               <button
-                onClick={() => copyToClipboard(exportedJson)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition"
+                type="button"
+                onClick={() => setShowAiModal(false)}
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
               >
-                {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                <span>{copied ? "Tersalin ke Clipboard!" : "Salin JSON"}</span>
+                Batal
               </button>
-
               <button
-                onClick={() => setShowExportModal(false)}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition"
+                type="button"
+                disabled={aiLoading || !aiPrompt.trim()}
+                onClick={() => handleAiGenerateIntoCanvas()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-bold text-white cursor-pointer"
               >
-                Tutup
+                {aiLoading ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
+                <span>{aiLoading ? "Menyusun..." : "Generate ke Kanvas"}</span>
               </button>
             </div>
           </div>
