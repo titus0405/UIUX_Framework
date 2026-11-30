@@ -5,13 +5,23 @@ import { Puck, type Data } from "@measured/puck";
 import "@measured/puck/dist/index.css";
 import { bpjsPuckConfig, type BpjsPuckProps } from "@/lib/puck/puck-config";
 import { BPJS_PUCK_TEMPLATES } from "@/lib/puck/initial-data";
-import { generateCodeFromPuckData } from "@/lib/puck/code-generator";
+import {
+  generateCodeFromFreeformNodes,
+  generateCodeFromPuckData,
+} from "@/lib/puck/code-generator";
+import {
+  convertPuckDataToFreeform,
+  loadFreeformCanvas,
+  saveFreeformCanvas,
+  type FreeformCanvasState,
+} from "@/lib/puck/freeform-utils";
 import {
   AI_PROMPT_SUGGESTIONS,
   loadAiProviderSettings,
   type AiUiGenerationResult,
 } from "@/lib/ai/bpjs-ai-generator";
 import { CodeGeneratorModal } from "./code-generator-modal";
+import { FreeformCanvasEditor } from "./freeform-canvas-editor";
 import {
   ArrowLeft,
   Sparkles,
@@ -21,6 +31,8 @@ import {
   Wand2,
   Loader2,
   X,
+  LayoutGrid,
+  Move,
 } from "lucide-react";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
@@ -28,6 +40,13 @@ const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
 export function PuckStudioEditor() {
   const [data, setData] = useState<Data<BpjsPuckProps>>(BPJS_PUCK_TEMPLATES.dashboard.data);
   const [isMounted, setIsMounted] = useState(false);
+  const [editorMode, setEditorMode] = useState<"block" | "freeform">("block");
+  const [freeformState, setFreeformState] = useState<FreeformCanvasState>({
+    canvasWidth: 1120,
+    canvasHeight: 900,
+    preset: "desktop",
+    nodes: [],
+  });
   const [selectedTemplateKey, setSelectedTemplateKey] = useState<string>("dashboard");
   const [notice, setNotice] = useState<string | null>(null);
   const [showCodeGenModal, setShowCodeGenModal] = useState(false);
@@ -40,18 +59,59 @@ export function PuckStudioEditor() {
   // Restore saved layout from localStorage if available
   useEffect(() => {
     setIsMounted(true);
+    let restoredPuck: Data<BpjsPuckProps> = BPJS_PUCK_TEMPLATES.dashboard.data;
     try {
       const saved = localStorage.getItem(PUCK_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed?.content) {
+          restoredPuck = parsed;
           setData(parsed);
         }
       }
     } catch {
       // Fallback to default
     }
+
+    const savedFreeform = loadFreeformCanvas();
+    if (savedFreeform && savedFreeform.nodes.length > 0) {
+      setFreeformState(savedFreeform);
+    } else {
+      const nodes = convertPuckDataToFreeform(restoredPuck, 1120);
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), 900);
+      setFreeformState({
+        canvasWidth: 1120,
+        canvasHeight: maxBottom,
+        preset: "desktop",
+        nodes,
+      });
+    }
   }, []);
+
+  const updateFreeform = useCallback((next: FreeformCanvasState) => {
+    setFreeformState(next);
+    saveFreeformCanvas(next);
+  }, []);
+
+  const syncPuckToFreeform = useCallback(
+    (sourceData: Data<BpjsPuckProps>, notify = true) => {
+      const w = freeformState.canvasWidth || 1120;
+      const nodes = convertPuckDataToFreeform(sourceData, w);
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), 900);
+      const next: FreeformCanvasState = {
+        ...freeformState,
+        canvasHeight: maxBottom,
+        nodes,
+      };
+      setFreeformState(next);
+      saveFreeformCanvas(next);
+      if (notify) {
+        setNotice(`${nodes.length} komponen disinkronkan ke Kanvas Bebas!`);
+        setTimeout(() => setNotice(null), 2600);
+      }
+    },
+    [freeformState]
+  );
 
   const showNotification = useCallback((msg: string) => {
     setNotice(msg);
@@ -68,6 +128,9 @@ export function PuckStudioEditor() {
     try {
       localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(tmpl.data));
     } catch {}
+    if (editorMode === "freeform") {
+      syncPuckToFreeform(tmpl.data, false);
+    }
     showNotification(`Template "${tmpl.name}" berhasil dimuat ke kanvas BPJS Studio!`);
   };
 
@@ -115,6 +178,9 @@ export function PuckStudioEditor() {
       try {
         localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(generated.data));
       } catch {}
+      if (editorMode === "freeform") {
+        syncPuckToFreeform(generated.data, false);
+      }
       setShowAiModal(false);
       showNotification(`AI UI "${generated.title}" dimuat ke kanvas!`);
     } catch {
@@ -207,9 +273,37 @@ export function PuckStudioEditor() {
           </div>
         </div>
 
-        {/* Center: Template Selector */}
+        {/* Center: Mode Switcher (Block vs Freeform) + Template Selector */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400 font-medium hidden sm:inline">Template:</span>
+          <div className="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700">
+            <button
+              type="button"
+              onClick={() => setEditorMode("block")}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                editorMode === "block"
+                  ? "bg-slate-700 text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+              title="Mode susun blok responsif (Puck)"
+            >
+              <LayoutGrid size={13} />
+              <span className="hidden md:inline">Block</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setEditorMode("freeform")}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                editorMode === "freeform"
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+              title="Mode Kanvas Bebas: geser X/Y & tarik sudut resize seperti Figma"
+            >
+              <Move size={13} />
+              <span className="hidden md:inline">Kanvas Bebas</span>
+            </button>
+          </div>
+
           <select
             value={selectedTemplateKey}
             onChange={(e) => handleSelectTemplate(e.target.value)}
@@ -285,31 +379,51 @@ export function PuckStudioEditor() {
         </div>
       </header>
 
-      {/* Puck Workspace (Full Height 100vh - header) */}
-      <div className="flex-1 overflow-hidden relative">
-        <Puck
-          key={`${selectedTemplateKey}-${puckVersion}`}
-          config={bpjsPuckConfig}
-          data={data}
-          onChange={(newData) => setData(newData as Data<BpjsPuckProps>)}
-          onPublish={handlePublish}
-          iframe={{ enabled: false }}
-          headerTitle="BPJS Design System Editor"
+      {/* Workspace: Block Editor (Puck) OR Freeform Canvas (Drag X/Y + 8-Way Resize) */}
+      {editorMode === "block" ? (
+        <div className="flex-1 overflow-hidden relative">
+          <Puck
+            key={`${selectedTemplateKey}-${puckVersion}`}
+            config={bpjsPuckConfig}
+            data={data}
+            onChange={(newData) => setData(newData as Data<BpjsPuckProps>)}
+            onPublish={handlePublish}
+            iframe={{ enabled: false }}
+            headerTitle="BPJS Design System Editor"
+          />
+        </div>
+      ) : (
+        <FreeformCanvasEditor
+          state={freeformState}
+          onChange={updateFreeform}
+          onSyncFromPuck={() => syncPuckToFreeform(data, true)}
         />
-      </div>
+      )}
 
       {/* Multi-Framework Code Generator Modal */}
       <CodeGeneratorModal
         open={showCodeGenModal}
         onClose={() => setShowCodeGenModal(false)}
-        title={BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas BPJS Studio"}
-        fileSlug={`bpjs-${selectedTemplateKey}`}
+        title={
+          editorMode === "freeform"
+            ? `Kanvas Bebas — ${BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "BPJS Studio"}`
+            : BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas BPJS Studio"
+        }
+        fileSlug={`bpjs-${editorMode}-${selectedTemplateKey}`}
         generate={(fmt) =>
-          generateCodeFromPuckData(
-            data,
-            fmt,
-            BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Halaman BPJS Kesehatan"
-          )
+          editorMode === "freeform"
+            ? generateCodeFromFreeformNodes(
+                freeformState.nodes,
+                freeformState.canvasWidth,
+                freeformState.canvasHeight,
+                fmt,
+                BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas Bebas BPJS Kesehatan"
+              )
+            : generateCodeFromPuckData(
+                data,
+                fmt,
+                BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Halaman BPJS Kesehatan"
+              )
         }
       />
 

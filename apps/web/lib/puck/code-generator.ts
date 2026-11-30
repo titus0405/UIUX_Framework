@@ -1,6 +1,7 @@
 import type { Data } from "@measured/puck";
 import type { BpjsPuckProps } from "./puck-config";
 import type { LayoutItem } from "@/lib/store/layout-store";
+import type { FreeformNode } from "./freeform-utils";
 import { BPJS_CATALOG_COMPONENTS } from "@/lib/bpjs-catalog";
 
 export type CodeGenFormat = "html" | "react" | "vue" | "blade" | "json";
@@ -463,6 +464,34 @@ export function generateCodeFromLayoutItems(
       : "<!-- Belum ada komponen di kanvas -->";
 
   return wrapMarkupByFormat(bodyHtml, format, pageTitle);
+}
+
+export function generateCodeFromFreeformNodes(
+  nodes: FreeformNode[],
+  canvasWidth: number,
+  canvasHeight: number,
+  format: CodeGenFormat,
+  pageTitle = "Kanvas Bebas BPJS Kesehatan"
+): string {
+  if (format === "json") {
+    return JSON.stringify({ canvasWidth, canvasHeight, nodes }, null, 2);
+  }
+
+  const positionedItems = nodes
+    .slice()
+    .sort((a, b) => a.z - b.z)
+    .map((node) => {
+      const innerHtml = renderPuckItemToHtml({
+        type: node.type,
+        props: node.props,
+      });
+      return `<div data-node-id="${escHtml(node.id)}" style="position: absolute; left: ${Math.round(node.x)}px; top: ${Math.round(node.y)}px; width: ${Math.round(node.w)}px; height: ${Math.round(node.h)}px; z-index: ${node.z}; overflow: auto;">\n${indent(innerHtml, 2)}\n</div>`;
+    })
+    .join("\n\n");
+
+  const canvasHtml = `<div class="bpjs-freeform-canvas" style="position: relative; width: ${canvasWidth}px; min-height: ${canvasHeight}px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">\n${indent(positionedItems || "<!-- Kanvas kosong -->", 2)}\n</div>`;
+
+  return wrapMarkupByFormat(canvasHtml, format, pageTitle);
 }
 
 function wrapMarkupByFormat(
