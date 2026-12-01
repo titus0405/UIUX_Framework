@@ -1,5 +1,4 @@
-import type { Data } from "@measured/puck";
-import type { BpjsPuckProps } from "./puck-config";
+import type { BpjsPuckData } from "./puck-config";
 
 // ============================================================================
 // 15 TEMPLATE SKELETON RESMI BPJS KESEHATAN (PRD §4) + KANVAS KOSONG
@@ -7,7 +6,7 @@ import type { BpjsPuckProps } from "./puck-config";
 
 export const BPJS_PUCK_TEMPLATES: Record<
   string,
-  { name: string; category: string; description: string; data: Data<BpjsPuckProps> }
+  { name: string; category: string; description: string; data: BpjsPuckData }
 > = {
   // --------------------------------------------------------------------------
   // 1. AUTENTIKASI
@@ -1139,7 +1138,441 @@ export const BPJS_PUCK_TEMPLATES: Record<
   },
 
   // --------------------------------------------------------------------------
-  // 7. KANVAS KOSONG (BLANK CANVAS)
+  // 7. MOBPERSONA • MJKN PERSONALISASI (6 SKENARIO — 1:1 MOBPERSONA BERANDA)
+  // --------------------------------------------------------------------------
+  "mjkn-skenario-1": {
+    name: "MJKN 1: Onboarding & Masuk Akun",
+    category: "MobPersona (MJKN)",
+    description: "Layar Mobile JKN personalisasi Skenario 1: Beranda awal & masuk akun NIK.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Bpk. Slamet",
+            badgeText: "1.240 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t1-hdr",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "NIK / Nomor Kartu JKN",
+            placeholder: "Masukkan 16 digit NIK atau 13 digit No. JKN...",
+            helperText: "Data dilindungi enkripsi BPJS Kesehatan",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "mjkn-t1-nik",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Masuk ke Mobile JKN",
+            variant: "primary",
+            size: "normal",
+            fullWidth: true,
+            id: "mjkn-t1-btn",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t1-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t1-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  "mjkn-skenario-2": {
+    name: "MJKN 2: Atur Menu Pilihan (3–6)",
+    category: "MobPersona (MJKN)",
+    description: "Layar Beranda Mobile JKN Skenario 2 identik dengan MobPersona: Header, Menu Pilihan Anda (6 menu) + Aktivitas Anda, Media dan Informasi, AppBottomMenu.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Rina Kartika",
+            badgeText: "1.480 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t2-hdr",
+          },
+        },
+        {
+          type: "MjknMenuGrid",
+          props: {
+            sectionTitle: "Menu Pilihan Anda",
+            item1: "Antrean Faskes",
+            item2: "Info Riwayat Pelayanan",
+            item3: "Info Iuran",
+            item4: "Ubah Data",
+            item5: "Tambah Peserta",
+            item6: "Info Peserta",
+            showCustomizeBtn: true,
+            showActivity: true,
+            calories: "365 kkal",
+            steps: "7.850",
+            heartRate: "72",
+            largeFont: false,
+            id: "mjkn-t2-grid",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t2-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t2-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  "mjkn-skenario-3": {
+    name: "MJKN 3: Rujukan Aktif → Antrean",
+    category: "MobPersona (MJKN)",
+    description: "Layar Beranda Mobile JKN Skenario 3 identik dengan MobPersona: InfoPadCard Rujukan Aktif, Menu Pilihan Anda + Aktivitas Anda, Media dan Informasi, AppBottomMenu.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Bpk. Slamet",
+            badgeText: "1.240 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t3-hdr",
+          },
+        },
+        {
+          type: "MjknBanner",
+          props: {
+            bannerType: "rujukanAktif",
+            badgeLabel: "Rujukan Aktif",
+            title: "Anda memiliki rujukan aktif",
+            subtitle: "Poli Jantung — RSUP Dr. Cipto Mangunkusumo",
+            ctaLabel: "Buat antrean sekarang",
+            id: "mjkn-t3-ban",
+          },
+        },
+        {
+          type: "MjknMenuGrid",
+          props: {
+            sectionTitle: "Menu Pilihan Anda",
+            item1: "Antrean Faskes",
+            item2: "Info Riwayat Pelayanan",
+            item3: "Info Iuran",
+            item4: "Ubah Data",
+            item5: "Tambah Peserta",
+            item6: "Info Peserta",
+            showCustomizeBtn: true,
+            showActivity: true,
+            calories: "240 kkal",
+            steps: "3.240",
+            heartRate: "76",
+            largeFont: false,
+            id: "mjkn-t3-grid",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t3-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t3-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  "mjkn-skenario-4": {
+    name: "MJKN 4: Antrean Aktif Multi-Peserta",
+    category: "MobPersona (MJKN)",
+    description: "Layar Beranda Mobile JKN Skenario 4 identik dengan MobPersona: InfoPadCard Antrean Aktif, Menu Pilihan Anda + Aktivitas Anda, Media dan Informasi, AppBottomMenu.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Ibu Dewi",
+            badgeText: "980 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t4-hdr",
+          },
+        },
+        {
+          type: "MjknBanner",
+          props: {
+            bannerType: "antreanAktif",
+            badgeLabel: "Antrean Aktif",
+            title: "Anda memiliki antrean aktif",
+            subtitle: "Pantau antrean keluarga dalam satu layar",
+            ctaLabel: "Lihat antrean",
+            id: "mjkn-t4-ban",
+          },
+        },
+        {
+          type: "MjknMenuGrid",
+          props: {
+            sectionTitle: "Menu Pilihan Anda",
+            item1: "Antrean Faskes",
+            item2: "Info Riwayat Pelayanan",
+            item3: "Info Iuran",
+            item4: "Ubah Data",
+            item5: "Tambah Peserta",
+            item6: "Info Peserta",
+            showCustomizeBtn: true,
+            showActivity: true,
+            calories: "260 kkal",
+            steps: "5.210",
+            heartRate: "78",
+            largeFont: false,
+            id: "mjkn-t4-grid",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t4-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t4-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  "mjkn-skenario-5": {
+    name: "MJKN 5: Tunggakan & Info Iuran",
+    category: "MobPersona (MJKN)",
+    description: "Layar Beranda Mobile JKN Skenario 5 identik dengan MobPersona: InfoPadCard Tunggakan Iuran, Menu Pilihan Anda + Aktivitas Anda, Media dan Informasi, AppBottomMenu.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Hendra",
+            badgeText: "640 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t5-hdr",
+          },
+        },
+        {
+          type: "MjknBanner",
+          props: {
+            bannerType: "tunggakanIuran",
+            badgeLabel: "Tunggakan Iuran",
+            title: "Anda memiliki tunggakan iuran",
+            subtitle: "Segera bayar atau gunakan Program REHAB",
+            ctaLabel: "Bayar sekarang",
+            id: "mjkn-t5-ban",
+          },
+        },
+        {
+          type: "MjknMenuGrid",
+          props: {
+            sectionTitle: "Menu Pilihan Anda",
+            item1: "Antrean Faskes",
+            item2: "Info Riwayat Pelayanan",
+            item3: "Info Iuran",
+            item4: "Ubah Data",
+            item5: "Tambah Peserta",
+            item6: "Info Peserta",
+            showCustomizeBtn: true,
+            showActivity: true,
+            calories: "290 kkal",
+            steps: "4.620",
+            heartRate: "75",
+            largeFont: false,
+            id: "mjkn-t5-grid",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t5-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t5-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  "mjkn-skenario-6": {
+    name: "MJKN 6: Pengingat Jadwal Kunjungan",
+    category: "MobPersona (MJKN)",
+    description: "Layar Beranda Mobile JKN Skenario 6 identik dengan MobPersona: InfoPadCard Jadwal Kunjungan, Menu Pilihan Anda + Aktivitas Anda, Media dan Informasi, AppBottomMenu.",
+    data: {
+      root: { props: { deviceMode: "mobile" } },
+      content: [
+        {
+          type: "MjknHeader",
+          props: {
+            greeting: "Selamat pagi",
+            userName: "Ibu Sri",
+            badgeText: "1.620 poin",
+            contrast: "light",
+            largeFont: false,
+            id: "mjkn-t6-hdr",
+          },
+        },
+        {
+          type: "MjknBanner",
+          props: {
+            bannerType: "jadwalKunjungan",
+            badgeLabel: "Jadwal Kunjungan",
+            title: "Jadwal kunjungan Anda segera tiba",
+            subtitle: "Poli Penyakit Dalam • RSUD Tarakan",
+            ctaLabel: "Lihat jadwal",
+            id: "mjkn-t6-ban",
+          },
+        },
+        {
+          type: "MjknMenuGrid",
+          props: {
+            sectionTitle: "Menu Pilihan Anda",
+            item1: "Antrean Faskes",
+            item2: "Info Riwayat Pelayanan",
+            item3: "Info Iuran",
+            item4: "Ubah Data",
+            item5: "Tambah Peserta",
+            item6: "Info Peserta",
+            showCustomizeBtn: true,
+            showActivity: true,
+            calories: "240 kkal",
+            steps: "4.890",
+            heartRate: "74",
+            largeFont: false,
+            id: "mjkn-t6-grid",
+          },
+        },
+        {
+          type: "MjknMediaSection",
+          props: {
+            sectionTitle: "Media dan Informasi",
+            actionLink: "Pilih Skenario",
+            badge1: "Edukasi JKN",
+            title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+            badge2: "Program REHAB",
+            title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+            id: "mjkn-t6-media",
+          },
+        },
+        {
+          type: "MjknBottomNav",
+          props: {
+            tab1: "Beranda",
+            tab2: "Layanan",
+            tab3: "Notifikasi",
+            tab4: "Profil",
+            activeTab: "1",
+            id: "mjkn-t6-nav",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 8. KANVAS KOSONG (BLANK CANVAS)
   // --------------------------------------------------------------------------
   blank: {
     name: "Kanvas Kosong (Mulai dari Nol)",

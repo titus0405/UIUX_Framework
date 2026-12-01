@@ -1,5 +1,34 @@
 import React from "react";
-import { type Config, DropZone } from "@measured/puck";
+import { type Config, type Data, DropZone } from "@measured/puck";
+import {
+  AlertTriangle,
+  BadgeCheck,
+  BatteryMedium,
+  Bell,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
+  Coins,
+  CreditCard,
+  FileEdit,
+  Flame,
+  Footprints,
+  Heart,
+  History,
+  Home,
+  Info,
+  LayoutGrid,
+  Receipt,
+  Search,
+  SlidersHorizontal,
+  Ticket,
+  User,
+  UserPlus,
+  Video,
+  Wifi,
+} from "lucide-react";
 
 // ============================================================================
 // KOMPONEN BPJS KESEHATAN — KONFIGURASI PUCK VISUAL EDITOR (PRD §3 & §4)
@@ -286,13 +315,89 @@ export type BpjsPuckProps = {
     ctaText: string;
     type: "info" | "success";
   };
+
+  // --- 5. MOBPERSONA • MJKN PERSONALISASI (DS 1.1 • 7 Komponen) ---
+  MjknHeader: {
+    greeting: string;
+    userName: string;
+    badgeText: string;
+    contrast: "light" | "high-contrast" | "dark";
+    largeFont: boolean;
+  };
+  MjknBanner: {
+    bannerType: "umum" | "rujukanAktif" | "antreanAktif" | "tunggakanIuran" | "jadwalKunjungan";
+    badgeLabel: string;
+    title: string;
+    subtitle: string;
+    ctaLabel: string;
+  };
+  MjknMenuGrid: {
+    sectionTitle: string;
+    item1: string;
+    item2: string;
+    item3: string;
+    item4: string;
+    item5: string;
+    item6: string;
+    showCustomizeBtn: boolean;
+    showActivity?: boolean;
+    calories?: string;
+    steps?: string;
+    heartRate?: string;
+    largeFont?: boolean;
+  };
+  MjknMediaSection: {
+    sectionTitle: string;
+    actionLink: string;
+    badge1: string;
+    title1: string;
+    badge2: string;
+    title2: string;
+  };
+  MjknHealthCard: {
+    title: string;
+    points: string;
+    steps: string;
+    calories: string;
+    heartRate: string;
+  };
+  MjknTicketCard: {
+    poliName: string;
+    faskesName: string;
+    doctorName: string;
+    queueNumber: string;
+    bookingCode: string;
+    remainingQueue: string;
+    waitEstimate: string;
+  };
+  MjknInvoiceCard: {
+    memberName: string;
+    period: string;
+    amount: string;
+    status: "menunggak" | "lunas";
+    ctaLabel: string;
+  };
+  MjknBottomNav: {
+    tab1: string;
+    tab2: string;
+    tab3: string;
+    tab4: string;
+    activeTab: "1" | "2" | "3" | "4";
+  };
 };
+
+export type BpjsRootProps = {
+  title?: string;
+  deviceMode?: "desktop" | "mobile";
+};
+
+export type BpjsPuckData = Data<BpjsPuckProps, BpjsRootProps>;
 
 // ============================================================================
 // CONFIGURATION PUCK EDITOR
 // ============================================================================
 
-export const bpjsPuckConfig: Config<BpjsPuckProps> = {
+export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
   categories: {
     "tata-letak": {
       title: "Tata Letak & Kontainer",
@@ -358,15 +463,91 @@ export const bpjsPuckConfig: Config<BpjsPuckProps> = {
       title: "Umpan Balik & Notifikasi (PRD §3.4 • 5 Komponen)",
       components: ["Alert", "Toast", "ModalDialog", "Drawer", "Banner"],
     },
+    "mobpersona": {
+      title: "MobPersona • MJKN Personalisasi (DS 1.1 • 8 Komponen)",
+      components: [
+        "MjknHeader",
+        "MjknBanner",
+        "MjknMenuGrid",
+        "MjknMediaSection",
+        "MjknHealthCard",
+        "MjknTicketCard",
+        "MjknInvoiceCard",
+        "MjknBottomNav",
+      ],
+    },
   },
 
   root: {
-    render: ({ children }) => (
-      <div className="bpjs-canvas font-sans antialiased bg-slate-50 min-h-screen text-slate-800 p-4 sm:p-6">
-        <link rel="stylesheet" href="/dist/bpjs.css" />
-        <div className="space-y-4 max-w-7xl mx-auto">{children}</div>
-      </div>
-    ),
+    fields: {
+      deviceMode: {
+        type: "radio",
+        label: "Tampilan Kanvas",
+        options: [
+          { label: "Desktop (Web)", value: "desktop" },
+          { label: "Mobile 390px (MJKN)", value: "mobile" },
+        ],
+      },
+    },
+    defaultProps: {
+      deviceMode: "desktop",
+    },
+    render: ({ children, deviceMode }) => {
+      const isMobile = deviceMode === "mobile";
+      if (isMobile) {
+        return (
+          <div className="bpjs-canvas font-sans antialiased bg-slate-200/80 min-h-screen text-[#090A0A] py-6 px-3 flex flex-col items-center">
+            <link rel="stylesheet" href="/dist/bpjs.css" />
+            {/* Exact MobPersona Phone Bezel (375x812 proportion, Dynamic Island + Hardware Buttons) */}
+            <div className="relative w-[372px] max-w-full bg-slate-900 rounded-[48px] p-3.5 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] border-4 border-slate-800">
+              {/* Hardware buttons */}
+              <div className="absolute -left-2 top-28 w-1 h-12 bg-slate-700 rounded-l-md" />
+              <div className="absolute -left-2 top-44 w-1 h-12 bg-slate-700 rounded-l-md" />
+              <div className="absolute -right-2 top-32 w-1 h-16 bg-slate-700 rounded-r-md" />
+
+              {/* Screen Glass */}
+              <div className="w-full rounded-[38px] overflow-hidden flex flex-col relative bg-[#F2F9FF]">
+                {/* Dynamic Island */}
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-950 rounded-full z-30 flex items-center justify-center pointer-events-none">
+                  <div className="w-2 h-2 rounded-full bg-slate-800 mr-2" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-900/60" />
+                </div>
+
+                {/* Mobile Status Bar (exact MobPersona) */}
+                <div className="pt-2 px-5 pb-1.5 flex items-center justify-between text-[10px] font-bold text-[#090A0A] bg-[#F2F9FF] z-20 shrink-0 select-none">
+                  <span>09:41</span>
+                  <div className="flex items-center gap-1">
+                    <Wifi size={11} />
+                    <span>5G</span>
+                    <BatteryMedium size={13} />
+                  </div>
+                </div>
+
+                {/* Mobile Artboard Body (exact DS 1.1 gradient) */}
+                <div
+                  className="bpjs-ff-mobile px-4 py-3 space-y-3 min-h-[670px]"
+                  style={{ background: "linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)" }}
+                >
+                  {children}
+                </div>
+
+                {/* Home Indicator */}
+                <div className="h-5 bg-white flex items-center justify-center shrink-0">
+                  <div className="w-28 h-1 rounded-full bg-slate-900/25" />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      return (
+        <div className="bpjs-canvas font-sans antialiased bg-slate-50 min-h-screen text-slate-800 p-4 sm:p-6">
+          <link rel="stylesheet" href="/dist/bpjs.css" />
+          <div className="space-y-4 max-w-7xl mx-auto">{children}</div>
+        </div>
+      );
+    },
   },
 
   components: {
@@ -2358,6 +2539,799 @@ export const bpjsPuckConfig: Config<BpjsPuckProps> = {
               </button>
             )}
           </div>
+        );
+      },
+    },
+
+    // ------------------------------------------------------------------------
+    // 5. MOBPERSONA • MJKN PERSONALISASI (DESIGN SYSTEM 1.1 — 1:1 MOBPERSONA)
+    // ------------------------------------------------------------------------
+    MjknHeader: {
+      label: "MJKN Header Beranda + Pencarian",
+      fields: {
+        greeting: { type: "text", label: "Sapaan" },
+        userName: { type: "text", label: "Nama Peserta" },
+        badgeText: { type: "text", label: "Poin / Status" },
+        contrast: {
+          type: "select",
+          label: "Mode Kontras",
+          options: [
+            { label: "Light (DS 1.1)", value: "light" },
+            { label: "High Contrast (AAA)", value: "high-contrast" },
+            { label: "Dark Mode", value: "dark" },
+          ],
+        },
+        largeFont: {
+          type: "radio",
+          label: "Mode Font Besar (Lansia)",
+          options: [
+            { label: "Normal", value: false },
+            { label: "Besar", value: true },
+          ],
+        },
+      },
+      defaultProps: {
+        greeting: "Selamat pagi",
+        userName: "Bpk. Slamet Riyadi",
+        badgeText: "1.240 poin",
+        contrast: "light",
+        largeFont: false,
+      },
+      render: ({ greeting, userName, badgeText, contrast, largeFont }) => {
+        const isDark = contrast === "dark";
+        const isHc = contrast === "high-contrast";
+        const textHigh = isDark ? "#F8FAFC" : isHc ? "#000000" : "#090A0A";
+        const textMid = isDark ? "#CBD5E1" : isHc ? "#1E293B" : "#737373";
+        const surface = isDark ? "#111827" : "#FFFFFF";
+        const subtle = isDark ? "#1E293B" : isHc ? "#E2E8F0" : "#F4F4F4";
+        const border = isDark ? "#334155" : isHc ? "#0F172A" : "#D6D6D6";
+        const brand = isDark ? "#60A5FA" : isHc ? "#073270" : "#0E64DF";
+        const initials = String(userName || "JK")
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+        return (
+          <div
+            className="mjkn-native space-y-3 rounded-2xl p-1"
+            style={{
+              background: isDark
+                ? "linear-gradient(180deg, #0F2342 0%, #0B1120 100%)"
+                : isHc
+                ? "linear-gradient(180deg, #E6F0FF 0%, #FFFFFF 100%)"
+                : "transparent",
+            }}
+          >
+            {/* Row 1: Logo Mobile JKN (Figma) + Beranda + Bantuan Pill */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <img
+                  src="/mjkn-icons/mobile-jkn-logo.svg"
+                  alt="Logo Mobile JKN"
+                  className="w-7 h-7 object-contain"
+                />
+                <span
+                  className="font-semibold"
+                  style={{ fontSize: largeFont ? 18 : 16, color: textHigh }}
+                >
+                  Beranda
+                </span>
+              </div>
+              <span
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold"
+                style={{
+                  backgroundColor: subtle,
+                  color: textHigh,
+                  fontSize: largeFont ? 13 : 12,
+                }}
+              >
+                <span>Bantuan</span>
+                <ChevronRight size={14} />
+              </span>
+            </div>
+
+            {/* Row 2: Avatar + Verified Badge + Greeting + Poin Anda with Figma Progress Ring */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative shrink-0">
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-bold border"
+                    style={{
+                      backgroundColor: subtle,
+                      borderColor: border,
+                      color: textHigh,
+                      fontSize: 13,
+                    }}
+                  >
+                    {initials}
+                  </div>
+                  <span
+                    className="absolute -right-0.5 -bottom-0.5 rounded-full p-0.5"
+                    style={{ backgroundColor: surface }}
+                  >
+                    <BadgeCheck size={13} style={{ color: brand }} />
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <div style={{ fontSize: largeFont ? 12 : 11, color: textMid }}>
+                    {greeting}
+                  </div>
+                  <div
+                    className="font-semibold truncate"
+                    style={{ fontSize: largeFont ? 16 : 14, color: textHigh }}
+                  >
+                    {userName}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <div className="text-right">
+                  <div style={{ fontSize: 11, color: textMid }}>Poin Anda</div>
+                  <div
+                    className="font-bold"
+                    style={{ fontSize: largeFont ? 14 : 13, color: textHigh }}
+                  >
+                    {badgeText}
+                  </div>
+                </div>
+                <div
+                  className="w-8 h-8 rounded-full p-[2.5px] flex items-center justify-center shrink-0"
+                  style={{
+                    background:
+                      "conic-gradient(#0E64DF 0deg 105deg, #009736 105deg 235deg, #D6D6D6 235deg 360deg)",
+                  }}
+                >
+                  <div
+                    className="w-full h-full rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: surface }}
+                  >
+                    <Coins size={15} style={{ color: "#F0A131" }} />
+                  </div>
+                </div>
+                <ChevronRight size={13} style={{ color: textMid }} />
+              </div>
+            </div>
+
+            {/* Row 3: AppSearchBar */}
+            <div className="relative">
+              <div
+                className="w-full h-[40px] pl-3 pr-9 rounded-[10px] border flex items-center"
+                style={{
+                  backgroundColor: surface,
+                  borderColor: border,
+                  color: textMid,
+                  fontSize: largeFont ? 14 : 13,
+                }}
+              >
+                Apa yang Anda butuhkan?
+              </div>
+              <Search
+                size={16}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                style={{ color: textMid }}
+              />
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknBanner: {
+      label: "MJKN InfoPadCard (Banner Kontekstual)",
+      fields: {
+        bannerType: {
+          type: "select",
+          label: "Jenis Skenario Banner",
+          options: [
+            { label: "Umum (Layanan Cepat)", value: "umum" },
+            { label: "Rujukan Aktif (Skenario 3)", value: "rujukanAktif" },
+            { label: "Antrean Aktif (Skenario 4)", value: "antreanAktif" },
+            { label: "Tunggakan Iuran (Skenario 5)", value: "tunggakanIuran" },
+            { label: "Jadwal Kunjungan (Skenario 6)", value: "jadwalKunjungan" },
+          ],
+        },
+        badgeLabel: { type: "text", label: "Label Skenario (Opsional)" },
+        title: { type: "text", label: "Pesan Utama (Baris 1)" },
+        subtitle: { type: "textarea", label: "Catatan Tambahan" },
+        ctaLabel: { type: "text", label: "Teks Aksi Biru (Baris 2)" },
+      },
+      defaultProps: {
+        bannerType: "rujukanAktif",
+        badgeLabel: "Rujukan Aktif",
+        title: "Anda memiliki rujukan aktif",
+        subtitle: "Poli Jantung • Berlaku s.d. 14 Des 2026",
+        ctaLabel: "Buat antrean sekarang",
+      },
+      render: ({ bannerType, title, ctaLabel }) => {
+        const iconColor = bannerType === "tunggakanIuran" ? "#F0A131" : "#0E64DF";
+        const IconComp =
+          bannerType === "tunggakanIuran"
+            ? AlertTriangle
+            : bannerType === "jadwalKunjungan"
+            ? Calendar
+            : Info;
+
+        return (
+          <div className="mjkn-native space-y-2">
+            <div className="flex items-stretch gap-2 overflow-hidden">
+              <div
+                className="flex-1 min-w-0 text-left p-3 rounded-[14px] border flex items-center gap-2.5 bg-white"
+                style={{ borderColor: "#ADADAD" }}
+              >
+                <span
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-white shrink-0"
+                  style={{ backgroundColor: iconColor }}
+                >
+                  <IconComp size={12} />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="truncate text-[12px] text-[#090A0A]">{title}</div>
+                  <div className="font-semibold text-[13px] text-[#0E64DF]">
+                    {ctaLabel || "Lihat selengkapnya"}
+                  </div>
+                </div>
+                <ChevronRight size={16} className="shrink-0 text-[#090A0A]" />
+              </div>
+              <div
+                className="w-4 rounded-l-[14px] border border-r-0 shrink-0 bg-white flex items-center pl-1"
+                style={{ borderColor: "#D6D6D6" }}
+              >
+                <span className="w-3 h-3 rounded-full bg-[#0E64DF] block" />
+              </div>
+            </div>
+            {/* 5 PaginationDots (exact Figma Main.png) */}
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0E64DF]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6D6D6]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6D6D6]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6D6D6]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6D6D6]" />
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknMenuGrid: {
+      label: "MJKN Menu Pilihan & Aktivitas Anda",
+      fields: {
+        sectionTitle: { type: "text", label: "Judul Bagian" },
+        item1: { type: "text", label: "Menu 1" },
+        item2: { type: "text", label: "Menu 2" },
+        item3: { type: "text", label: "Menu 3" },
+        item4: { type: "text", label: "Menu 4" },
+        item5: { type: "text", label: "Menu 5" },
+        item6: { type: "text", label: "Menu 6" },
+        showCustomizeBtn: {
+          type: "radio",
+          label: "Tampilkan Tombol Atur",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+        showActivity: {
+          type: "radio",
+          label: "Tampilkan Aktivitas Anda (Bugar)",
+          options: [
+            { label: "Ya (Sama Persis MobPersona)", value: true },
+            { label: "Sembunyikan", value: false },
+          ],
+        },
+        calories: { type: "text", label: "Kalori" },
+        steps: { type: "text", label: "Langkah" },
+        heartRate: { type: "text", label: "Jantung (angka)" },
+        largeFont: {
+          type: "radio",
+          label: "Mode Font Besar (2 Kolom)",
+          options: [
+            { label: "Normal (3 Kolom)", value: false },
+            { label: "Besar (2 Kolom)", value: true },
+          ],
+        },
+      },
+      defaultProps: {
+        sectionTitle: "Menu Pilihan Anda",
+        item1: "Antrean Faskes",
+        item2: "Info Riwayat Pelayanan",
+        item3: "Info Iuran",
+        item4: "Ubah Data",
+        item5: "Tambah Peserta",
+        item6: "Info Peserta",
+        showCustomizeBtn: true,
+        showActivity: true,
+        calories: "240 kkal",
+        steps: "3.240",
+        heartRate: "76",
+        largeFont: false,
+      },
+      render: ({
+        sectionTitle,
+        item1,
+        item2,
+        item3,
+        item4,
+        item5,
+        item6,
+        showCustomizeBtn,
+        showActivity = true,
+        calories = "240 kkal",
+        steps = "3.240",
+        heartRate = "76",
+        largeFont = false,
+      }) => {
+        const resolveServiceSvg = (label: string, idx: number): string => {
+          const lower = label.toLowerCase();
+          if (lower.includes("antrean")) return "/mjkn-icons/antrean-faskes.svg";
+          if (lower.includes("riwayat")) return "/mjkn-icons/riwayat-pelayanan.svg";
+          if (lower.includes("iuran") || lower.includes("rehab")) return "/mjkn-icons/info-iuran.svg";
+          if (lower.includes("ubah")) return "/mjkn-icons/ubah-data.svg";
+          if (lower.includes("tambah")) return "/mjkn-icons/tambah-peserta.svg";
+          if (lower.includes("peserta")) return "/mjkn-icons/info-peserta.svg";
+          if (lower.includes("faskes")) return "/mjkn-icons/cari-faskes.svg";
+          if (lower.includes("telehealth")) return "/mjkn-icons/telehealth.svg";
+          const fallback = [
+            "/mjkn-icons/antrean-faskes.svg",
+            "/mjkn-icons/riwayat-pelayanan.svg",
+            "/mjkn-icons/info-iuran.svg",
+            "/mjkn-icons/ubah-data.svg",
+            "/mjkn-icons/tambah-peserta.svg",
+            "/mjkn-icons/info-peserta.svg",
+          ];
+          return fallback[idx % fallback.length];
+        };
+        const items = [item1, item2, item3, item4, item5, item6].filter(Boolean);
+        return (
+          <div
+            className="mjkn-native p-[2px] rounded-[16px]"
+            style={{ background: "linear-gradient(90deg, #367EE4 0%, #2BC161 100%)" }}
+          >
+            {/* Gradient Header Bar (exact QuickAccessService) */}
+            <div className="flex items-center justify-between px-3 py-2">
+              <span className="font-semibold text-white text-[13px]">{sectionTitle}</span>
+              {showCustomizeBtn && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white font-semibold text-[#0E64DF] text-[12px]">
+                  <SlidersHorizontal size={13} />
+                  <span>Atur</span>
+                </span>
+              )}
+            </div>
+
+            {/* Inner White Card */}
+            <div className="rounded-[14px] p-4 bg-white space-y-3">
+              <div
+                className={`grid gap-y-3.5 gap-x-2 ${
+                  largeFont ? "grid-cols-2" : "grid-cols-3"
+                }`}
+              >
+                {items.map((label, idx) => {
+                  const svgSrc = resolveServiceSvg(label, idx);
+                  const isNew = /iuran|tambah/i.test(label);
+                  return (
+                    <div
+                      key={`${label}-${idx}`}
+                      className="flex flex-col items-center gap-1 p-1 rounded-lg"
+                    >
+                      <div className="relative flex items-center justify-center w-11 h-11">
+                        <img
+                          src={svgSrc}
+                          alt={label}
+                          className="w-11 h-11 object-contain"
+                        />
+                        {isNew && (
+                          <span className="absolute -top-1 -right-2.5 px-1.5 py-0.5 rounded-full font-semibold leading-none bg-[#FDEDED] text-[#E60400] text-[10px]">
+                            Baru
+                          </span>
+                        )}
+                      </div>
+                      <span
+                        className="text-center leading-tight font-medium line-clamp-2 text-[#090A0A]"
+                        style={{ fontSize: largeFont ? 13 : 11 }}
+                      >
+                        {label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {showActivity !== false && (
+                <>
+                  {/* Divider */}
+                  <div className="h-px w-full bg-[#D6D6D6]" />
+
+                  {/* Aktivitas Anda (Bugar) — exact Figma Main.png */}
+                  <div className="space-y-2">
+                    <div className="w-full flex items-center justify-between">
+                      <span
+                        className="font-semibold text-[#090A0A]"
+                        style={{ fontSize: largeFont ? 15 : 13 }}
+                      >
+                        Aktivitas Anda
+                      </span>
+                      <ChevronRight size={16} className="text-[#090A0A]" />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div>
+                        <div className="flex items-center gap-1">
+                          <span className="text-[11px] text-[#737373]">Kalori</span>
+                          <Flame size={12} style={{ color: "#F0A131" }} />
+                        </div>
+                        <div className="font-bold text-[15px] text-[#090A0A]">{calories}</div>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1">
+                          <span className="text-[11px] text-[#737373]">Langkah</span>
+                          <Footprints size={12} style={{ color: "#009736" }} />
+                        </div>
+                        <div className="font-bold text-[15px] text-[#090A0A]">{steps}</div>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1">
+                          <span className="text-[11px] text-[#737373] truncate">Detak Jantung</span>
+                          <Heart size={12} style={{ color: "#E60400" }} />
+                        </div>
+                        <div className="flex items-baseline gap-0.5">
+                          <span className="font-bold text-[15px] text-[#090A0A]">
+                            {String(heartRate).replace(/\s*bpm$/i, "")}
+                          </span>
+                          <span className="text-[10px] text-[#737373]">bpm</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknMediaSection: {
+      label: "MJKN Media dan Informasi",
+      fields: {
+        sectionTitle: { type: "text", label: "Judul Bagian" },
+        actionLink: { type: "text", label: "Tautan Kanan" },
+        badge1: { type: "text", label: "Badge Kartu 1" },
+        title1: { type: "text", label: "Judul Kartu 1" },
+        badge2: { type: "text", label: "Badge Kartu 2" },
+        title2: { type: "text", label: "Judul Kartu 2" },
+      },
+      defaultProps: {
+        sectionTitle: "Media dan Informasi",
+        actionLink: "Pilih Skenario",
+        badge1: "Edukasi JKN",
+        title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+        badge2: "Program REHAB",
+        title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+      },
+      render: ({ sectionTitle, actionLink, badge1, title1, badge2, title2 }) => (
+        <div className="mjkn-native space-y-2 pt-0.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-[14px] text-[#090A0A]">{sectionTitle}</span>
+            <span className="font-semibold text-[11px] text-[#0E64DF]">{actionLink}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div
+              className="p-2.5 rounded-[12px] border bg-white text-left space-y-1"
+              style={{ borderColor: "#D6D6D6" }}
+            >
+              <span className="inline-block px-1.5 py-0.5 rounded font-semibold bg-[#EAF7EF] text-[#009736] text-[10px]">
+                {badge1}
+              </span>
+              <div className="font-semibold leading-snug line-clamp-2 text-[12px] text-[#090A0A]">
+                {title1}
+              </div>
+            </div>
+            <div
+              className="p-2.5 rounded-[12px] border bg-white text-left space-y-1"
+              style={{ borderColor: "#D6D6D6" }}
+            >
+              <span className="inline-block px-1.5 py-0.5 rounded font-semibold bg-[#F3F8FF] text-[#0E64DF] text-[10px]">
+                {badge2}
+              </span>
+              <div className="font-semibold leading-snug line-clamp-2 text-[12px] text-[#090A0A]">
+                {title2}
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+
+    MjknHealthCard: {
+      label: "MJKN Aktivitas Anda (Bugar)",
+      fields: {
+        title: { type: "text", label: "Judul Bagian" },
+        points: { type: "text", label: "Poin Bugar" },
+        steps: { type: "text", label: "Langkah" },
+        calories: { type: "text", label: "Kalori" },
+        heartRate: { type: "text", label: "Jantung" },
+      },
+      defaultProps: {
+        title: "Aktivitas Anda",
+        points: "1.240 poin",
+        steps: "6.420",
+        calories: "310 kkal",
+        heartRate: "76 bpm",
+      },
+      render: ({ title, steps, calories, heartRate }) => (
+        <div
+          className="mjkn-native bg-white rounded-[14px] border p-4 space-y-2.5"
+          style={{ borderColor: "#D6D6D6" }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-[13px] text-[#090A0A]">{title}</span>
+            <ChevronRight size={16} className="text-[#090A0A]" />
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <div>
+              <div className="flex items-center gap-1">
+                <span className="text-[11px] text-[#737373]">Kalori</span>
+                <Flame size={12} style={{ color: "#F0A131" }} />
+              </div>
+              <div className="font-bold text-[15px] text-[#090A0A]">{calories}</div>
+            </div>
+            <div>
+              <div className="flex items-center gap-1">
+                <span className="text-[11px] text-[#737373]">Langkah</span>
+                <Footprints size={12} style={{ color: "#009736" }} />
+              </div>
+              <div className="font-bold text-[15px] text-[#090A0A]">{steps}</div>
+            </div>
+            <div>
+              <div className="flex items-center gap-1">
+                <span className="text-[11px] text-[#737373] truncate">Jantung</span>
+                <Heart size={12} style={{ color: "#E60400" }} />
+              </div>
+              <div className="font-bold text-[15px] text-[#090A0A]">{heartRate}</div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+
+    MjknTicketCard: {
+      label: "MJKN Tiket Antrean Faskes",
+      fields: {
+        poliName: { type: "text", label: "Nama Poli" },
+        faskesName: { type: "text", label: "Nama Faskes" },
+        doctorName: { type: "text", label: "Nama Dokter" },
+        queueNumber: { type: "text", label: "Nomor Antrean" },
+        bookingCode: { type: "text", label: "Kode Booking" },
+        remainingQueue: { type: "text", label: "Antrean Tersisa" },
+        waitEstimate: { type: "text", label: "Estimasi Waktu Tunggu" },
+      },
+      defaultProps: {
+        poliName: "Poli Jantung & Pembuluh Darah",
+        faskesName: "RSUP Dr. Cipto Mangunkusumo",
+        doctorName: "dr. Hendra Wijaya, Sp.JP",
+        queueNumber: "A-14",
+        bookingCode: "MJKN-88291A",
+        remainingQueue: "3",
+        waitEstimate: "~15 Menit",
+      },
+      render: ({ poliName, faskesName, queueNumber, bookingCode, remainingQueue, waitEstimate }) => (
+        <div
+          className="mjkn-native bg-white rounded-[16px] border p-4 space-y-3"
+          style={{ borderColor: "#D6D6D6" }}
+        >
+          <div className="text-center">
+            <div className="text-[12px] text-[#737373]">
+              Nomor Antrean Fasilitas Kesehatan
+            </div>
+            <div className="font-bold leading-tight mt-0.5 text-[36px] text-[#0E64DF]">
+              {queueNumber}
+            </div>
+            <div className="text-[11px] font-semibold text-[#090A0A] truncate">
+              {poliName} • {faskesName}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-center">
+            <div>
+              <div className="text-[11px] text-[#737373]">Kode Booking</div>
+              <div className="font-semibold text-[13px] text-[#090A0A]">{bookingCode}</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#737373]">Antrean tersisa</div>
+              <div className="font-semibold text-[13px] text-[#090A0A]">{remainingQueue}</div>
+            </div>
+          </div>
+
+          <div className="p-2.5 rounded-[10px] text-center bg-[#F4F4F4]">
+            <div className="text-[11px] text-[#737373]">Estimasi waktu tunggu</div>
+            <div className="font-semibold text-[13px] text-[#090A0A]">{waitEstimate}</div>
+          </div>
+
+          <div className="p-3 rounded-[10px] bg-[#F4F4F4] space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] text-[#737373]">Status Check-In</span>
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F0A131]" />
+                <span className="font-semibold text-[12px] text-[#090A0A]">Belum check-in</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="w-full py-2 rounded-[10px] font-semibold text-white bg-[#0E64DF] text-[13px]"
+            >
+              Check-in sekarang
+            </button>
+          </div>
+        </div>
+      ),
+    },
+
+    MjknInvoiceCard: {
+      label: "MJKN Kartu Info Iuran",
+      fields: {
+        memberName: { type: "text", label: "Nama Peserta" },
+        period: { type: "text", label: "Periode Tagihan" },
+        amount: { type: "text", label: "Total Tagihan" },
+        status: {
+          type: "select",
+          label: "Status Pembayaran",
+          options: [
+            { label: "Menunggak", value: "menunggak" },
+            { label: "Lunas", value: "lunas" },
+          ],
+        },
+        ctaLabel: { type: "text", label: "Teks Tautan Detail" },
+      },
+      defaultProps: {
+        memberName: "Bpk. Slamet Riyadi",
+        period: "Tunggakan 2 Bulan (Okt–Nov 2026)",
+        amount: "Rp 210.000",
+        status: "menunggak",
+        ctaLabel: "Detail",
+      },
+      render: ({ memberName, amount, status, ctaLabel }) => {
+        const overdue = status === "menunggak";
+        return (
+          <div
+            className="mjkn-native relative overflow-hidden p-3.5 rounded-[16px] border space-y-2 bg-white"
+            style={{ borderColor: overdue ? "#E60400" : "#D6D6D6" }}
+          >
+            <div
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center -rotate-12 opacity-[0.06] font-mono text-[10px] font-bold tracking-widest whitespace-nowrap text-[#090A0A]"
+              aria-hidden="true"
+            >
+              0001234567890 • 25-05-2026 21:42:41
+            </div>
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <span className="font-bold truncate text-[13px] text-[#090A0A]">
+                {memberName}
+              </span>
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-semibold shrink-0 bg-white text-[11px]"
+                style={{
+                  borderColor: overdue ? "#FDEDED" : "#EAF7EF",
+                  color: overdue ? "#E60400" : "#009736",
+                }}
+              >
+                {overdue ? (
+                  <AlertTriangle size={12} style={{ color: "#E60400" }} />
+                ) : (
+                  <CheckCircle2 size={12} style={{ color: "#009736" }} />
+                )}
+                <span>{overdue ? "Belum bayar" : "Sudah bayar"}</span>
+              </span>
+            </div>
+
+            <div className="relative z-10 flex items-center justify-between">
+              <div>
+                <div className="text-[11px] text-[#737373]">Tagihan bulan ini</div>
+                <div
+                  className="font-bold text-[13px]"
+                  style={{ color: overdue ? "#090A0A" : "#009736" }}
+                >
+                  {overdue ? amount : "Lunas"}
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-0.5 font-semibold text-[#0E64DF] text-[12px]">
+                <span>{ctaLabel || "Detail"}</span>
+                <ChevronRight size={15} />
+              </span>
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknBottomNav: {
+      label: "MJKN AppBottomMenu (5 Slot + KIS FAB)",
+      fields: {
+        tab1: { type: "text", label: "Tab 1" },
+        tab2: { type: "text", label: "Tab 2" },
+        tab3: { type: "text", label: "Tab 3" },
+        tab4: { type: "text", label: "Tab 4" },
+        activeTab: {
+          type: "select",
+          label: "Tab Aktif",
+          options: [
+            { label: "Beranda (1)", value: "1" },
+            { label: "Layanan (2)", value: "2" },
+            { label: "Notifikasi (3)", value: "3" },
+            { label: "Profil (4)", value: "4" },
+          ],
+        },
+      },
+      defaultProps: {
+        tab1: "Beranda",
+        tab2: "Layanan",
+        tab3: "Notifikasi",
+        tab4: "Profil",
+        activeTab: "1",
+      },
+      render: ({ tab1, tab2, tab3, tab4, activeTab }) => {
+        const cur = String(activeTab || "1");
+        return (
+          <nav
+            className="mjkn-native px-3 py-2 border-t bg-white flex items-center justify-between rounded-b-2xl"
+            style={{ borderColor: "#D6D6D6" }}
+          >
+            <div
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1"
+              style={{ color: cur === "1" ? "#0E64DF" : "#737373" }}
+            >
+              <Home size={20} />
+              <span className={`text-[10px] ${cur === "1" ? "font-semibold" : "font-normal"}`}>
+                {tab1}
+              </span>
+            </div>
+
+            <div
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1"
+              style={{ color: cur === "2" ? "#0E64DF" : "#737373" }}
+            >
+              <LayoutGrid size={20} />
+              <span className={`text-[10px] ${cur === "2" ? "font-semibold" : "font-normal"}`}>
+                {tab2}
+              </span>
+            </div>
+
+            {/* Center FAB: Cincin 46px + Lingkaran Gradasi Biru 38px (KIS Digital) */}
+            <div
+              className="w-[46px] h-[46px] rounded-full flex items-center justify-center shrink-0 border bg-white"
+              style={{ borderColor: "#D6D6D6" }}
+            >
+              <div
+                className="w-[38px] h-[38px] rounded-full flex items-center justify-center text-white"
+                style={{ background: "linear-gradient(180deg, #367EE4 0%, #0C53BA 100%)" }}
+              >
+                <CreditCard size={18} />
+              </div>
+            </div>
+
+            <div
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1"
+              style={{ color: cur === "3" ? "#0E64DF" : "#737373" }}
+            >
+              <div className="relative">
+                <Bell size={20} />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#E60400]" />
+              </div>
+              <span className={`text-[10px] ${cur === "3" ? "font-semibold" : "font-normal"}`}>
+                {tab3}
+              </span>
+            </div>
+
+            <div
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1"
+              style={{ color: cur === "4" ? "#0E64DF" : "#737373" }}
+            >
+              <User size={20} />
+              <span className={`text-[10px] ${cur === "4" ? "font-semibold" : "font-normal"}`}>
+                {tab4}
+              </span>
+            </div>
+          </nav>
         );
       },
     },

@@ -71,7 +71,7 @@ export function CodeGeneratorModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
+        className="w-full max-w-6xl max-h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -161,7 +161,7 @@ export function CodeGeneratorModal({
         {/* Body */}
         <div className="flex-1 overflow-hidden p-4 bg-slate-950/70">
           {viewTab === "code" ? (
-            <pre className="w-full h-full max-h-[55vh] overflow-auto p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 leading-relaxed whitespace-pre">
+            <pre className="w-full h-full max-h-[64vh] overflow-auto p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 leading-relaxed whitespace-pre">
               {code}
             </pre>
           ) : (
@@ -169,7 +169,7 @@ export function CodeGeneratorModal({
               title="Pratinjau Hasil Code Generator"
               srcDoc={htmlPreview}
               sandbox="allow-same-origin"
-              className="w-full h-[55vh] rounded-xl border border-slate-700 bg-white"
+              className="w-full h-[64vh] rounded-xl border border-slate-700 bg-[#f8fafc]"
             />
           )}
         </div>

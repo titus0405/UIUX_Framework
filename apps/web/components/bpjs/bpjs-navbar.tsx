@@ -33,7 +33,7 @@ export function BpjsNavbar() {
   const localeMatch = pathname?.match(/^\/(en|id)(?:\/|$)/);
   const localePrefix = localeMatch ? `/${localeMatch[1]}` : "";
   const builderHref = `${localePrefix}/builder`;
-  const mobPersonaHref = `${localePrefix}/mobpersona`;
+  const mobPersonaHref = `${builderHref}?mode=mobpersona`;
   const prototypeHref = `${localePrefix}/prototype`;
   const aiGeneratorHref = `${localePrefix}/ai-generator`;
 
@@ -111,7 +111,7 @@ export function BpjsNavbar() {
   const studioToolsItems = [
     {
       label: "BPJS Visual Studio",
-      desc: "Drag & Drop Builder + Code Generator 5 format",
+      desc: "Block, Kanvas Bebas, MobPersona MJKN & Code Generator",
       href: builderHref,
       icon: Layers,
       accent: "bg-emerald-50 text-[#009b4d]",
@@ -131,9 +131,9 @@ export function BpjsNavbar() {
       accent: "bg-blue-50 text-[#0E64DF]",
     },
     {
-      label: "MobPersona (MJKN)",
-      desc: "Simulator 6 skenario personalisasi & 4 persona",
-      href: mobPersonaHref,
+      label: "MobPersona (MJKN Studio)",
+      desc: "Simulator 6 skenario personalisasi & Kanvas Bebas 390px",
+      href: `${builderHref}?mode=mobpersona`,
       icon: Smartphone,
       accent: "bg-teal-50 text-teal-700",
     },

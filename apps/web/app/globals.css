@@ -13,6 +13,34 @@
   --color-border: #e2e8f0;
 }
 
+/* Official Figma DS 1.1 Tokens (Prototoype Personalisasi MJKN) */
+:root {
+  --mjkn-blue-10: #F3F8FF;
+  --mjkn-blue-50: #CFE0F9;
+  --mjkn-blue-100: #AFCBF4;
+  --mjkn-blue-300: #5E98EA;
+  --mjkn-blue-400: #367EE4;
+  --mjkn-blue-500: #0E64DF;
+  --mjkn-blue-600: #0C53BA;
+  --mjkn-blue-700: #094395;
+  --mjkn-blue-800: #073270;
+  --mjkn-green-600: #009736;
+  --mjkn-green-700: #00792B;
+  --mjkn-green-1000: #00240D;
+  --mjkn-gray-dark-600: #1F2022;
+  --mjkn-text-high: #090A0A;
+  --mjkn-text-danger: #E60400;
+  --mjkn-text-white: #FFFFFF;
+  --mjkn-bg-brand-primary: var(--mjkn-blue-500);
+  --mjkn-bg-white-static: #FFFFFF;
+  --mjkn-bg-danger-soft: #FDEDED;
+  --mjkn-border-white-static: #FFFFFF;
+  --mjkn-font-base: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mjkn-text-xs-semibold-size: 12px;
+  --mjkn-text-xs-semibold-line: 18px;
+  --mjkn-text-xs-semibold-weight: 600;
+}
+
 html {
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
@@ -104,4 +132,94 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* ==========================================================================
+   Freeform Canvas — Mobile (390px) Adaptive Typography, Layout & Atomics
+   Overrides desktop Tailwind viewport breakpoints inside the 390px artboard,
+   while preserving native Mobile JKN (.mjkn-native) grids & layouts 1:1.
+   ========================================================================== */
+.bpjs-ff-mobile {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.bpjs-ff-mobile :where(h1, h2):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  word-break: break-word;
+}
+
+.bpjs-ff-mobile :where(h3, h4):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  word-break: break-word;
+}
+
+.bpjs-ff-mobile :where(p, span, label, a, li):not(.mjkn-native):not(.mjkn-native *) {
+  word-break: break-word;
+}
+
+.bpjs-ff-mobile p:not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+}
+
+.bpjs-ff-mobile :where(.text-3xl, .text-4xl):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+}
+
+.bpjs-ff-mobile .text-2xl:not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 17px !important;
+  line-height: 1.25 !important;
+}
+
+.bpjs-ff-mobile :where(.text-xl, .text-lg):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+.bpjs-ff-mobile .grid:not(.mjkn-native):not(.mjkn-native *) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+}
+
+.bpjs-ff-mobile :where(header, nav, .flex):not(.mjkn-native):not(.mjkn-native *) {
+  flex-wrap: wrap !important;
+}
+
+.bpjs-ff-mobile .bpjs-app-bar {
+  padding: 10px 12px !important;
+  gap: 6px !important;
+}
+
+.bpjs-ff-mobile :where(.bpjs-button, button):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 11.5px !important;
+  padding: 6px 10px !important;
+  white-space: normal !important;
+}
+
+.bpjs-ff-mobile :where(input, select, textarea):not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 12px !important;
+  padding: 7px 10px !important;
+  max-width: 100% !important;
+}
+
+.bpjs-ff-mobile table:not(.mjkn-native):not(.mjkn-native *) {
+  font-size: 11px !important;
+}
+
+.bpjs-ff-mobile :where(th, td):not(.mjkn-native):not(.mjkn-native *) {
+  padding: 6px 8px !important;
+  white-space: nowrap;
+}
+
+.bpjs-ff-mobile :where(.p-6, .p-5, .p-8):not(.mjkn-native):not(.mjkn-native *) {
+  padding: 12px !important;
+}
+
+.bpjs-ff-mobile :where(.px-6, .px-5):not(.mjkn-native):not(.mjkn-native *) {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
 }

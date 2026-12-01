@@ -101,3 +101,58 @@ Pustaka CSS wajib divalidasi melalui purwarupa fungsional pada minimal **3 (tiga
   * Terintegrasi pada berkas Figma dan situs dokumentasi.
   * Disediakan dalam format terstruktur (**JSON / CSV**).
   * Mencakup *microcopy* per komponen dan pesan validasi/galat.
+
+---
+
+### 7. Spesifikasi Modul Platform Studio & Fitur Interaktif (`apps/web`)
+
+Selain pustaka CSS BEM dan situs dokumentasi utama, platform web *BPJS Design System & UI/UX Framework* menyediakan rangkaian modul studio interaktif yang dapat diakses melalui bilah navigasi utama (*Navbar* terkelompok: **Design System**, **Studio & Tools**, **Panduan & Referensi**):
+
+#### 7.1. BPJS Visual Studio (`/builder`) — Ruang Kerja Terpadu (Block, Kanvas Bebas & MobPersona)
+* **Mode Block (*Puck Drag & Drop Builder*):** Penyusunan halaman berbasis komponen resmi BPJS BEM + **8 komponen MobPersona MJKN (DS 1.1)** dengan 15 template web + **6 template MJKN Personalisasi** + kanvas kosong, edit properti langsung, simpan lokal (`localStorage`), dan ekspor JSON.
+* **Mode Kanvas Bebas (*Freeform Canvas*):**
+  * **Antarmuka Mode Terang Kontras Tinggi (*Light Mode*):** Panel palet komponen, toolbar, latar artboard, dan panel Inspector menggunakan tema terang ber-kontras tinggi (termasuk default kontras terang saat membuka layar MobPersona).
+  * Mendukung pergeseran posisi bebas (`X`/`Y`), pengaturan ukuran 8 arah (*8-way resize handles*), pengurutan lapisan (*z-index / layers*), duplikasi, hapus, serta *zoom* kanvas.
+  * **Palet Komponen Terpadu:** Mencakup seluruh komponen BEM web serta grup khusus **MobPersona • MJKN (DS 1.1)** (`MjknHeader`, `MjknBanner`, `MjknMenuGrid`, `MjknMediaSection`, `MjknHealthCard`, `MjknTicketCard`, `MjknInvoiceCard`, `MjknBottomNav`).
+  * **Snap 8px:** Penyelarasan posisi dan ukuran otomatis ke grid kelipatan 8 piksel (dapat diaktifkan/nonaktifkan).
+  * **Sinkron dari Puck:** Sinkronisasi satu klik dari struktur blok Puck ke kanvas bebas sesuai *preset* layar aktif.
+  * **Preset Desktop (`1120px`) & Mobile (`390px`) Adaptif:** Perpindahan ke mode Mobile menjalankan *auto-reflow* tata letak menjadi 1 kolom secara otomatis, tombol **Auto-Rapikan**, serta skala tipografi, tombol, tabel, dan kartu adaptif (`.bpjs-ff-mobile`).
+* **Auto-Adaptif Mobile `390px` untuk Pilihan MJKN:** Memilih template **MJKN 1–6**, menyeret/menambah komponen `Mjkn*` di Mode Block maupun Mode Kanvas Bebas, melakukan **Sinkron dari Puck**, atau mengekspor kode MJKN secara otomatis menyesuaikan bingkai tampilan menjadi **Mobile `390px`** (zoom `100%` + `.bpjs-ff-mobile`), dan kembali ke Desktop saat memilih template web non-MJKN.
+* **Mode MobPersona Terintegrasi (`/builder?mode=mobpersona`):**
+  * Menyatukan simulator interaktif **MJKN Personalisasi** (6 skenario, 4 persona, Font Besar, Mode Kontras Light/High-Contrast/Dark) langsung di dalam header **BPJS Visual Studio**.
+  * Dilengkapi tombol 1-klik **"Edit di Kanvas Bebas (390px)"** untuk mengonversi layar Persona + Skenario + Mode Kontras + Font Besar yang sedang aktif ke Mode Kanvas Bebas Mobile `390px` agar dapat di-drag, di-resize, dan diekspor lewat Code Generator.
+
+#### 7.2. Code Generator Multi-Framework & Pratinjau HTML 1:1
+* Terintegrasi di `/builder` (baik Mode Block maupun Mode Kanvas Bebas) dan `/ai-generator`.
+* Mendukung 5 format keluaran siap pakai: **HTML5 + CSS mandiri**, **React / Next.js (TSX)**, **Vue 3 (SFC)**, **Laravel Blade**, dan **JSON Layout**.
+* Dilengkapi **Pratinjau HTML (`iframe`)** dengan stylesheet BEM & aturan `.bpjs-ff-mobile` tertanam agar hasil pratinjau konsisten 1:1 dengan tampilan kanvas, serta tombol **Salin Kode** dan **Unduh Berkas**.
+
+#### 7.3. BPJS AI UI Generator (`/ai-generator` & Modal di `/builder`)
+* **Prompt-to-UI:** Menghasilkan tata letak komponen BPJS BEM secara otomatis dari deskripsi teks bahasa Indonesia/Inggris, lengkap dengan *Live Preview* (Desktop/Tablet/Mobile), ekspor kode 5 format, riwayat generasi, dan tombol **Edit di BPJS Studio**.
+* **Multi-Provider AI (`/api/ai-ui`):** Mendukung **OpenRouter** (default `openrouter/free` dengan fallback otomatis pada error kuota/model), **AI Lokal** (*Ollama* `:11434` / *LM Studio* `:1234` OpenAI-compatible), **Gemini / OpenAI** via `.env.local`, serta **BPJS Smart Engine** (deterministik instan tanpa API key).
+* **Modal Pengaturan Model AI Tersendiri:** Dapat diakses melalui tombol **⚙️ Pengaturan AI** di header `/ai-generator` maupun kartu ringkas **Model AI Aktif** di sidebar; pengaturan provider, model, base URL, dan API key tersimpan otomatis di `localStorage` browser dan ikut disinkronkan ke fitur AI Generator di `/builder`.
+
+#### 7.4. Prototype Flow Builder (`/prototype`)
+* Editor alur interaktif multi-layar dengan dukungan pembuatan *hotspot* klik antar layar, koneksi alur navigasi, dan **Mode Play** untuk simulasi prototipe langsung di browser.
+* Dilengkapi **7 preset skenario MJKN Personalisasi resmi Figma** (**Hub Semua 6 Skenario** mulai dari layar `Scenario Selection` + **Skenario 1–6** terpisah dengan hotspot siap klik, plus preset Web BPJS) beserta 16 template layar Mobile JKN (termasuk *Welcome*, *Atur Menu Pilihanmu*, *Pilih Peserta*, *Pengingat Kunjungan*, *Loading*, *Info Iuran*, dan *Tiket Antrean*).
+
+#### 7.5. Simulator MobPersona — MJKN Personalisasi (`/builder?mode=mobpersona` & `/mobpersona`)
+* Simulator interaktif berbasis Design System 1.1 untuk **6 skenario personalisasi Mobile JKN** dan **4 profil persona peserta**, dilengkapi audit kontras/aksesibilitas WCAG, navigasi interaktif, serta integrasi langsung ke **Kanvas Bebas Mobile `390px`** di dalam **BPJS Visual Studio** (rute `/mobpersona` tetap tersedia untuk kompatibilitas tautan langsung).
+
+---
+
+### 8. Riwayat Pembaruan PRD & Aplikasi (*Changelog*)
+
+| Tanggal | Ringkasan Perubahan Aplikasi | Modul / Berkas Terkait |
+| :--- | :--- | :--- |
+| **2026-11-29** | Penyelarasan simulator **MobPersona (MJKN Personalisasi)** ke 6 skenario resmi & Design System 1.1 serta perbaikan aksesibilitas WCAG. | `/mobpersona`, `mjkn-personalisasi-screen.tsx`, `mob-persona-data.ts` |
+| **2026-11-30** | Penambahan **Code Generator Multi-Framework**, **Prototype Flow Builder** (`/prototype`), **AI UI Generator** (`/ai-generator` + OpenRouter & AI Lokal + simpan pengaturan `localStorage`), dan perapihan menu header (**Navbar** terkelompok). | `code-generator.ts`, `/prototype`, `/ai-generator`, `/api/ai-ui`, `bpjs-navbar.tsx` |
+| **2026-11-30** | Penambahan **Mode Kanvas Bebas** di `/builder` (drag `X`/`Y`, resize 8 arah, Snap 8px, Layers, Sinkron dari Puck, ekspor kode berkoordinat). | `freeform-canvas-editor.tsx`, `freeform-utils.ts`, `puck-studio-editor.tsx` |
+| **2026-11-30** | Penambahan **Auto-Reflow & Tipografi Adaptif Mode Mobile (`390px`)** pada Kanvas Bebas serta penyelarasan **Pratinjau HTML Code Generator 1:1** (stylesheet tertanam, dukungan `.bpjs-ff-mobile`, dan modal pratinjau `max-w-6xl`). | `freeform-utils.ts`, `globals.css`, `code-generator.ts`, `code-generator-modal.tsx` |
+| **2026-12-01** | Pemisahan konfigurasi **Provider Model AI** di `/ai-generator` ke dalam **Modal Pengaturan AI (`⚙️ Pengaturan AI`)** tersendiri di header serta penyederhanaan sidebar menjadi kartu ringkas **Model AI Aktif**. | `ai-ui-generator-studio.tsx` |
+| **2026-12-01** | Penyatuan **MobPersona (MJKN Personalisasi)** ke dalam **BPJS Visual Studio (`/builder`)** dengan 3 mode terpadu (`Block` / `Kanvas Bebas` / `MobPersona`), **7 komponen MJKN DS 1.1**, **6 template MJKN Mobile 390px**, tombol 1-klik **"Edit di Kanvas Bebas (390px)"**, serta dukungan **Generate Kode 1:1** untuk komponen MJKN. | `puck-config.tsx`, `initial-data.ts`, `freeform-utils.ts`, `code-generator.ts`, `puck-studio-editor.tsx`, `freeform-canvas-editor.tsx`, `bpjs-mob-persona.tsx`, `bpjs-navbar.tsx` |
+| **2026-12-01** | Penyesuaian otomatis tampilan **Mobile `390px`** di `/builder` setiap kali memilih template **MJKN 1–6** atau menambahkan komponen `Mjkn*` (baik pada Mode Block dengan bingkai ponsel `390px`, Mode Kanvas Bebas dengan zoom `100%` & auto-reflow, Sinkron dari Puck, maupun Pratinjau HTML Code Generator). | `puck-config.tsx`, `initial-data.ts`, `freeform-utils.ts`, `freeform-canvas-editor.tsx`, `puck-studio-editor.tsx`, `code-generator.ts` |
+| **2026-12-01** | Penyelarasan visual & susunan menu 1:1 komponen `Mjkn*` (8 komponen termasuk `MjknMediaSection`) serta template **MJKN 1–6** di `/builder` agar sama persis dengan Beranda simulator **MobPersona**: gradien `#F2F9FF→#FFFFFF`, bingkai ponsel Dynamic Island + tombol samping, proteksi kelas `.mjkn-native` di `globals.css` agar grid 3 kolom *Menu Pilihan Anda* (urutan 6 menu resmi + *Aktivitas Anda* terintegrasi), 2 kolom *Media dan Informasi*, dan *AppBottomMenu* 5 slot dengan FAB KIS Digital tidak tertimpa aturan stack 1 kolom `.bpjs-ff-mobile`. | `globals.css`, `puck-config.tsx`, `initial-data.ts`, `freeform-canvas-editor.tsx`, `freeform-utils.ts`, `bpjs-mob-persona.tsx`, `puck-studio-editor.tsx`, `code-generator.ts` |
+| **2026-12-01** | Pengubahan tampilan antarmuka **Mode Kanvas Bebas** di `/builder` ke **Mode Terang Kontras Tinggi (Light Mode)** untuk panel palet komponen, toolbar, latar artboard, dan panel Inspector (termasuk dukungan field `radio`), serta default kontras terang saat membuka layar MobPersona di Kanvas Bebas. | `freeform-canvas-editor.tsx`, `freeform-utils.ts` |
+| **2026-12-01** | Integrasi aset resmi **Figma `mjkn-assets-bundle`** ke aplikasi web: penyalinan **27 ikon SVG warna penuh resmi** (terpetakan semantik ke `public/mjkn-icons/` + logo `mobile-jkn-logo.svg`, mengabaikan `icon-11.svg` 0 byte), sinkronisasi 20 color tokens + typography tokens Figma DS 1.1 ke `globals.css`, serta peningkatan visual 1:1 sesuai referensi PNG Figma untuk **Beranda** (cincin progres `Poin Anda`, *peek carousel* InfoPadCard 5 dots, ikon SVG resmi Menu Pilihan Anda, `Detak Jantung`), **Rujukan**, **Buat Antrean**, **Info Iuran** (ringkasan total tagihan, banner tanggal 10, kartu detail ber-watermark & border merah), **Tiket Antrean** (perforasi tiket + stepper vertikal status), dan Bottom Sheet **Atur Menu Pilihanmu** (lencana minus merah, pencarian, & filter kategori) di MobPersona, `/builder`, `/prototype`, dan Code Generator. | `public/mjkn-icons/*`, `globals.css`, `mjkn-personalisasi-screen.tsx`, `puck-config.tsx`, `prototype-screen-canvas.tsx`, `code-generator.ts` |
+| **2026-12-01** | Penambahan lengkap **6 Skenario MJKN Personalisasi** + **Hub Semua 6 Skenario (`Scenario Selection` Figma)** beserta layar *Welcome*, *Atur Menu Pilihanmu*, *Pilih Peserta*, *Pengingat Jadwal Kunjungan*, *Loading*, dan varian Beranda per skenario di **Prototype Flow Builder (`/prototype`)** lengkap dengan hotspot interaktif siap dijalankan di Mode Play. | `prototype-store.ts`, `prototype-screen-canvas.tsx`, `prototype-flow-builder.tsx` |

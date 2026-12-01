@@ -26,6 +26,7 @@ import {
 import { bpjsPuckConfig, type BpjsPuckProps } from "@/lib/puck/puck-config";
 import {
   getDefaultNodeSize,
+  reflowFreeformNodes,
   type FreeformCanvasState,
   type FreeformNode,
 } from "@/lib/puck/freeform-utils";
@@ -52,6 +53,19 @@ const RESIZE_HANDLES: { dir: ResizeDir; className: string }[] = [
 // Exclude containers that rely strictly on Puck DropZone context from palette defaults,
 // while still rendering them safely if converted from Puck.
 const PALETTE_GROUPS = [
+  {
+    title: "MobPersona • MJKN (DS 1.1)",
+    items: [
+      "MjknHeader",
+      "MjknBanner",
+      "MjknMenuGrid",
+      "MjknMediaSection",
+      "MjknHealthCard",
+      "MjknTicketCard",
+      "MjknInvoiceCard",
+      "MjknBottomNav",
+    ] as (keyof BpjsPuckProps)[],
+  },
   {
     title: "Aksi & Navigasi",
     items: [
@@ -182,8 +196,13 @@ export function FreeformCanvasEditor({
   const [leftTab, setLeftTab] = useState<"components" | "layers">("components");
   const [search, setSearch] = useState("");
   const [snapGrid, setSnapGrid] = useState(true);
-  const [zoom, setZoom] = useState(0.9);
+  const [zoom, setZoom] = useState(state.preset === "mobile" ? 1 : 0.9);
   const [interactionLabel, setInteractionLabel] = useState<string | null>(null);
+
+  // Sync comfortable zoom whenever canvas preset switches externally (e.g., MJKN template or MobPersona)
+  useEffect(() => {
+    setZoom(state.preset === "mobile" ? 1 : 0.9);
+  }, [state.preset]);
 
   const canvasRef = useRef<HTMLDivElement>(null);
 
@@ -222,14 +241,34 @@ export function FreeformCanvasEditor({
     const compDef = bpjsPuckConfig.components[type] as
       | { defaultProps?: Record<string, unknown> }
       | undefined;
-    const defSize = getDefaultNodeSize(type, state.canvasWidth);
-    const maxZ = state.nodes.reduce((acc, n) => Math.max(acc, n.z), 0);
-    const offset = (state.nodes.length % 6) * 20;
+    const isMjknComponent = String(type).startsWith("Mjkn");
+
+    // Automatically switch to Mobile 390px when user adds an MJKN component in Desktop mode
+    let baseState = state;
+    if (isMjknComponent && state.preset !== "mobile") {
+      const reflowed = reflowFreeformNodes(state.nodes, "mobile");
+      baseState = {
+        preset: "mobile",
+        canvasWidth: reflowed.canvasWidth,
+        canvasHeight: reflowed.canvasHeight,
+        nodes: reflowed.nodes,
+      };
+      setZoom(1);
+    }
+
+    const defSize = getDefaultNodeSize(type, baseState.canvasWidth, baseState.preset);
+    const maxZ = baseState.nodes.reduce((acc, n) => Math.max(acc, n.z), 0);
+    const padX = baseState.preset === "mobile" ? 16 : 24;
+    const offset = baseState.preset === "mobile" ? 0 : (baseState.nodes.length % 6) * 20;
+    const bottomMost = baseState.nodes.reduce((m, n) => Math.max(m, n.y + n.h + 12), padX);
     const posX = snapValue(
-      Math.max(0, Math.min(state.canvasWidth - defSize.w, x ?? 24 + offset)),
+      Math.max(0, Math.min(baseState.canvasWidth - defSize.w, x ?? padX + offset)),
       snapGrid
     );
-    const posY = snapValue(Math.max(0, y ?? 24 + offset), snapGrid);
+    const posY = snapValue(
+      Math.max(0, y ?? (baseState.preset === "mobile" ? bottomMost : 24 + offset)),
+      snapGrid
+    );
 
     const newNode: FreeformNode = {
       id: `ff-${type.toLowerCase()}-${Date.now().toString(36)}`,
@@ -242,13 +281,34 @@ export function FreeformCanvasEditor({
       z: maxZ + 1,
     };
 
-    const requiredH = Math.max(state.canvasHeight, posY + defSize.h + 80);
+    const requiredH = Math.max(baseState.canvasHeight, posY + defSize.h + 80);
     onChange({
-      ...state,
+      ...baseState,
       canvasHeight: requiredH,
-      nodes: [...state.nodes, newNode],
+      nodes: [...baseState.nodes, newNode],
     });
     setSelectedId(newNode.id);
+  };
+
+  const handleSwitchPreset = (targetPreset: "desktop" | "mobile") => {
+    const reflowed = reflowFreeformNodes(state.nodes, targetPreset);
+    onChange({
+      preset: targetPreset,
+      canvasWidth: reflowed.canvasWidth,
+      canvasHeight: reflowed.canvasHeight,
+      nodes: reflowed.nodes,
+    });
+    setZoom(targetPreset === "mobile" ? 1 : 0.9);
+  };
+
+  const handleAutoTidy = () => {
+    const reflowed = reflowFreeformNodes(state.nodes, state.preset);
+    onChange({
+      ...state,
+      canvasWidth: reflowed.canvasWidth,
+      canvasHeight: reflowed.canvasHeight,
+      nodes: reflowed.nodes,
+    });
   };
 
   const duplicateSelected = () => {
@@ -447,7 +507,7 @@ export function FreeformCanvasEditor({
     const rect = canvasRef.current.getBoundingClientRect();
     const dropX = (e.clientX - rect.left) / zoom;
     const dropY = (e.clientY - rect.top) / zoom;
-    const defSize = getDefaultNodeSize(type, state.canvasWidth);
+    const defSize = getDefaultNodeSize(type, state.canvasWidth, state.preset);
     addComponentAt(type, dropX - defSize.w / 2, dropY - defSize.h / 2);
   };
 
@@ -462,17 +522,17 @@ export function FreeformCanvasEditor({
   }, [selectedNode]);
 
   return (
-    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-slate-950 text-slate-100 h-[calc(100vh-3.5rem)]">
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-slate-100 text-slate-900 h-[calc(100vh-3.5rem)]">
       {/* LEFT PANEL: Components Palette & Layers */}
-      <aside className="lg:col-span-3 xl:col-span-2 border-r border-slate-800 bg-slate-900/80 flex flex-col overflow-hidden">
-        <div className="p-2.5 border-b border-slate-800 grid grid-cols-2 gap-1">
+      <aside className="lg:col-span-3 xl:col-span-2 border-r border-slate-200 bg-white flex flex-col overflow-hidden">
+        <div className="p-2.5 border-b border-slate-200 grid grid-cols-2 gap-1 bg-slate-50/70">
           <button
             type="button"
             onClick={() => setLeftTab("components")}
-            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 ${
+            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 transition ${
               leftTab === "components"
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:text-white"
+                ? "bg-[#009b4d] text-white shadow-xs"
+                : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             <Plus size={13} /> Komponen
@@ -480,10 +540,10 @@ export function FreeformCanvasEditor({
           <button
             type="button"
             onClick={() => setLeftTab("layers")}
-            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 ${
+            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 transition ${
               leftTab === "layers"
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:text-white"
+                ? "bg-[#009b4d] text-white shadow-xs"
+                : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             <Layers size={13} /> Layers ({state.nodes.length})
@@ -499,12 +559,12 @@ export function FreeformCanvasEditor({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari komponen BPJS..."
-                className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500"
+                className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#0E64DF] focus:bg-white"
               />
             </div>
 
-            <p className="text-[10px] text-slate-400">
-              Klik atau <strong>seret langsung</strong> komponen ke kanvas bebas.
+            <p className="text-[10px] text-slate-500">
+              Klik atau <strong className="text-slate-700">seret langsung</strong> komponen ke kanvas bebas.
             </p>
 
             {PALETTE_GROUPS.map((grp) => {
@@ -522,7 +582,7 @@ export function FreeformCanvasEditor({
 
               return (
                 <div key={grp.title} className="space-y-1.5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#009b4d]">
                     {grp.title}
                   </div>
                   <div className="space-y-1">
@@ -539,10 +599,10 @@ export function FreeformCanvasEditor({
                             e.dataTransfer.effectAllowed = "copy";
                           }}
                           onClick={() => addComponentAt(type)}
-                          className="px-2.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/60 text-xs font-semibold text-slate-200 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing transition"
+                          className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-[#009b4d]/60 text-xs font-semibold text-slate-800 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing transition"
                         >
                           <span className="truncate">{label}</span>
-                          <Plus size={12} className="text-emerald-400 shrink-0" />
+                          <Plus size={12} className="text-[#009b4d] shrink-0" />
                         </div>
                       );
                     })}
@@ -560,27 +620,27 @@ export function FreeformCanvasEditor({
                 <div
                   key={n.id}
                   onClick={() => setSelectedId(n.id)}
-                  className={`p-2 rounded-lg border text-xs cursor-pointer flex items-center justify-between gap-2 ${
+                  className={`p-2 rounded-lg border text-xs cursor-pointer flex items-center justify-between gap-2 transition ${
                     selectedId === n.id
-                      ? "bg-blue-600/20 border-blue-500 text-white"
-                      : "bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800"
+                      ? "bg-[#F3F8FF] border-[#0E64DF] text-[#003366]"
+                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="font-bold truncate">{n.type}</div>
-                    <div className="text-[10px] font-mono text-slate-400">
+                    <div className="text-[10px] font-mono text-slate-500">
                       X:{n.x} Y:{n.y} • {n.w}×{n.h}
                     </div>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    {n.locked && <Lock size={11} className="text-amber-400" />}
+                    {n.locked && <Lock size={11} className="text-amber-600" />}
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteNode(n.id);
                       }}
-                      className="p-1 text-slate-400 hover:text-rose-400 cursor-pointer"
+                      className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
                     >
                       <Trash2 size={12} />
                     </button>
@@ -591,44 +651,30 @@ export function FreeformCanvasEditor({
         )}
       </aside>
 
-      {/* CENTER STAGE: Freeform Canvas */}
-      <main className="lg:col-span-6 xl:col-span-7 flex flex-col overflow-hidden bg-slate-950">
+      {/* CENTER STAGE: Freeform Canvas (Bright Light Mode) */}
+      <main className="lg:col-span-6 xl:col-span-7 flex flex-col overflow-hidden bg-slate-100">
         {/* Freeform Sub-Toolbar */}
-        <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-2 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+            <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
               <button
                 type="button"
-                onClick={() =>
-                  onChange({
-                    ...state,
-                    preset: "desktop",
-                    canvasWidth: 1120,
-                    canvasHeight: Math.max(820, state.canvasHeight),
-                  })
-                }
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                onClick={() => handleSwitchPreset("desktop")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
                   state.preset === "desktop"
-                    ? "bg-blue-600 text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#0E64DF] text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Monitor size={12} /> Desktop (1120px)
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  onChange({
-                    ...state,
-                    preset: "mobile",
-                    canvasWidth: 390,
-                    canvasHeight: Math.max(844, state.canvasHeight),
-                  })
-                }
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                onClick={() => handleSwitchPreset("mobile")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
                   state.preset === "mobile"
-                    ? "bg-blue-600 text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#0E64DF] text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Smartphone size={12} /> Mobile (390px)
@@ -637,11 +683,21 @@ export function FreeformCanvasEditor({
 
             <button
               type="button"
+              onClick={handleAutoTidy}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer"
+              title="Susun ulang posisi & ukuran semua komponen agar rapi mengikuti ukuran layar aktif"
+            >
+              <Maximize2 size={12} />
+              <span>Auto-Rapikan</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setSnapGrid((v) => !v)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                 snapGrid
-                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                  : "bg-slate-800 text-slate-400 border-slate-700"
+                  ? "bg-emerald-50 text-[#00803f] border-emerald-300"
+                  : "bg-slate-100 text-slate-600 border-slate-300"
               }`}
               title="Tempel posisi & ukuran ke kelipatan 8px"
             >
@@ -652,7 +708,7 @@ export function FreeformCanvasEditor({
             <button
               type="button"
               onClick={onSyncFromPuck}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer"
               title="Muat ulang seluruh komponen dari Block Editor (Puck) ke Kanvas Bebas"
             >
               <RefreshCw size={12} />
@@ -663,25 +719,25 @@ export function FreeformCanvasEditor({
           {/* Zoom Controls */}
           <div className="flex items-center gap-1.5">
             {interactionLabel && (
-              <span className="px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-mono font-bold">
+              <span className="px-2 py-0.5 rounded bg-[#0E64DF] text-white text-[10px] font-mono font-bold">
                 {interactionLabel}
               </span>
             )}
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.1).toFixed(2))))}
-              className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+              className="p-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 cursor-pointer"
               title="Perkecil Zoom"
             >
               <ZoomOut size={13} />
             </button>
-            <span className="text-[11px] font-mono text-slate-300 w-10 text-center">
+            <span className="text-[11px] font-mono font-bold text-slate-700 w-10 text-center">
               {Math.round(zoom * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(1.25, Number((z + 0.1).toFixed(2))))}
-              className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+              className="p-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 cursor-pointer"
               title="Perbesar Zoom"
             >
               <ZoomIn size={13} />
@@ -689,9 +745,9 @@ export function FreeformCanvasEditor({
           </div>
         </div>
 
-        {/* Scrollable Artboard Viewport */}
+        {/* Scrollable Artboard Viewport (Bright High-Contrast Canvas Backdrop) */}
         <div
-          className="flex-1 overflow-auto p-6 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:18px_18px]"
+          className="flex-1 overflow-auto p-6 bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px]"
           onClick={() => setSelectedId(null)}
         >
           <div
@@ -710,12 +766,24 @@ export function FreeformCanvasEditor({
                 height: state.canvasHeight,
                 transform: `scale(${zoom})`,
                 transformOrigin: "top left",
-                backgroundImage: snapGrid
-                  ? "radial-gradient(#cbd5e1 1px, transparent 1px)"
-                  : undefined,
-                backgroundSize: snapGrid ? "16px 16px" : undefined,
+                background:
+                  state.preset === "mobile"
+                    ? snapGrid
+                      ? "radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
+                      : "linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
+                    : undefined,
+                backgroundImage:
+                  state.preset !== "mobile" && snapGrid
+                    ? "radial-gradient(#cbd5e1 1px, transparent 1px)"
+                    : undefined,
+                backgroundSize:
+                  state.preset !== "mobile" && snapGrid ? "16px 16px" : undefined,
               }}
-              className="relative bg-white rounded-2xl shadow-2xl border border-slate-300 text-slate-900"
+              className={`relative bg-white shadow-2xl border text-[#090A0A] ${
+                state.preset === "mobile"
+                  ? "bpjs-ff-mobile rounded-[38px] border-[6px] border-slate-900"
+                  : "rounded-2xl border-slate-300"
+              }`}
             >
               {state.nodes.length === 0 && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 pointer-events-none gap-2">
@@ -766,7 +834,7 @@ export function FreeformCanvasEditor({
                     )}
 
                     {/* Inner Component Visual (pointer-events-none so drag is buttery smooth) */}
-                    <div className="w-full h-full overflow-hidden pointer-events-none rounded-lg">
+                    <div className="w-full h-full overflow-y-auto overflow-x-hidden pointer-events-none rounded-lg">
                       <FreeformNodePreview node={node} />
                     </div>
 
@@ -788,16 +856,16 @@ export function FreeformCanvasEditor({
         </div>
       </main>
 
-      {/* RIGHT PANEL: Position, Size, Align & Component Props Inspector */}
-      <aside className="lg:col-span-3 border-l border-slate-800 bg-slate-900/80 p-4 overflow-y-auto space-y-5">
+      {/* RIGHT PANEL: Position, Size, Align & Component Props Inspector (Bright Light Mode) */}
+      <aside className="lg:col-span-3 border-l border-slate-200 bg-white p-4 overflow-y-auto space-y-5 text-slate-900">
         {selectedNode ? (
           <>
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <div className="text-xs font-extrabold text-white">
+                <div className="text-xs font-extrabold text-[#003366]">
                   {selectedNode.type}
                 </div>
-                <div className="text-[10px] font-mono text-slate-400">
+                <div className="text-[10px] font-mono text-slate-500">
                   {selectedNode.id}
                 </div>
               </div>
@@ -805,11 +873,11 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   onClick={() => updateNode(selectedNode.id, { locked: !selectedNode.locked })}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
                   title={selectedNode.locked ? "Buka Kunci" : "Kunci Posisi & Ukuran"}
                 >
                   {selectedNode.locked ? (
-                    <Lock size={13} className="text-amber-400" />
+                    <Lock size={13} className="text-amber-600" />
                   ) : (
                     <Unlock size={13} />
                   )}
@@ -817,7 +885,7 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   onClick={duplicateSelected}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
                   title="Duplikat (Ctrl/Cmd + D)"
                 >
                   <Copy size={13} />
@@ -825,7 +893,7 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   onClick={() => deleteNode(selectedNode.id)}
-                  className="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
                   title="Hapus (Del)"
                 >
                   <Trash2 size={13} />
@@ -835,7 +903,7 @@ export function FreeformCanvasEditor({
 
             {/* Position & Size Numeric Controls */}
             <div className="space-y-2.5">
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#009b4d]">
                 Posisi & Ukuran (px)
               </h4>
 
@@ -849,7 +917,7 @@ export function FreeformCanvasEditor({
                   ] as const
                 ).map(([key, label]) => (
                   <div key={key} className="space-y-1">
-                    <label className="text-[10px] text-slate-400 font-semibold block">
+                    <label className="text-[10px] text-slate-600 font-semibold block">
                       {label}
                     </label>
                     <input
@@ -861,7 +929,7 @@ export function FreeformCanvasEditor({
                         const min = key === "w" ? 80 : key === "h" ? 40 : 0;
                         updateNode(selectedNode.id, { [key]: Math.max(min, val) });
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white disabled:opacity-50"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none disabled:opacity-50"
                     />
                   </div>
                 ))}
@@ -872,8 +940,8 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   disabled={selectedNode.locked}
-                  onClick={() => updateNode(selectedNode.id, { x: 24 })}
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
+                  onClick={() => updateNode(selectedNode.id, { x: state.preset === "mobile" ? 16 : 24 })}
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
                   title="Rata Kiri"
                 >
                   <AlignHorizontalJustifyStart size={14} />
@@ -886,7 +954,7 @@ export function FreeformCanvasEditor({
                       x: Math.max(0, Math.round((state.canvasWidth - selectedNode.w) / 2)),
                     })
                   }
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
                   title="Tengah Horizontal"
                 >
                   <AlignCenterHorizontal size={14} />
@@ -896,10 +964,10 @@ export function FreeformCanvasEditor({
                   disabled={selectedNode.locked}
                   onClick={() =>
                     updateNode(selectedNode.id, {
-                      x: Math.max(0, state.canvasWidth - selectedNode.w - 24),
+                      x: Math.max(0, state.canvasWidth - selectedNode.w - (state.preset === "mobile" ? 16 : 24)),
                     })
                   }
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
                   title="Rata Kanan"
                 >
                   <AlignHorizontalJustifyEnd size={14} />
@@ -907,13 +975,14 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   disabled={selectedNode.locked}
-                  onClick={() =>
+                  onClick={() => {
+                    const pad = state.preset === "mobile" ? 16 : 24;
                     updateNode(selectedNode.id, {
-                      x: 24,
-                      w: Math.max(120, state.canvasWidth - 48),
-                    })
-                  }
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
+                      x: pad,
+                      w: Math.max(120, state.canvasWidth - pad * 2),
+                    });
+                  }}
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
                   title="Lebar Penuh Kanvas"
                 >
                   <Maximize2 size={14} />
@@ -924,14 +993,14 @@ export function FreeformCanvasEditor({
                 <button
                   type="button"
                   onClick={() => bringToFront(selectedNode.id)}
-                  className="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <ArrowUpToLine size={12} /> Paling Depan
                 </button>
                 <button
                   type="button"
                   onClick={() => sendToBack(selectedNode.id)}
-                  className="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <ArrowDownToLine size={12} /> Paling Belakang
                 </button>
@@ -940,16 +1009,16 @@ export function FreeformCanvasEditor({
 
             {/* Component Properties Inspector */}
             {selectedFields.length > 0 && (
-              <div className="space-y-2.5 pt-3 border-t border-slate-800">
-                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-blue-400">
+              <div className="space-y-2.5 pt-3 border-t border-slate-200">
+                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0E64DF]">
                   Properti Komponen
                 </h4>
                 {selectedFields.map(([fieldKey, fieldDef]) => {
                   const currentVal = selectedNode.props[fieldKey];
-                  if (fieldDef.type === "select" && fieldDef.options) {
+                  if ((fieldDef.type === "select" || fieldDef.type === "radio") && fieldDef.options) {
                     return (
                       <div key={fieldKey} className="space-y-1">
-                        <label className="text-[11px] text-slate-400 font-semibold block">
+                        <label className="text-[11px] text-slate-600 font-semibold block">
                           {fieldDef.label || fieldKey}
                         </label>
                         <select
@@ -964,7 +1033,7 @@ export function FreeformCanvasEditor({
                               matched ? matched.value : e.target.value
                             );
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
                         >
                           {fieldDef.options.map((o) => (
                             <option key={String(o.value)} value={String(o.value)}>
@@ -979,7 +1048,7 @@ export function FreeformCanvasEditor({
                   if (fieldDef.type === "textarea") {
                     return (
                       <div key={fieldKey} className="space-y-1">
-                        <label className="text-[11px] text-slate-400 font-semibold block">
+                        <label className="text-[11px] text-slate-600 font-semibold block">
                           {fieldDef.label || fieldKey}
                         </label>
                         <textarea
@@ -988,7 +1057,7 @@ export function FreeformCanvasEditor({
                           onChange={(e) =>
                             updateNodeProp(selectedNode.id, fieldKey, e.target.value)
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
                         />
                       </div>
                     );
@@ -997,7 +1066,7 @@ export function FreeformCanvasEditor({
                   if (fieldDef.type === "number") {
                     return (
                       <div key={fieldKey} className="space-y-1">
-                        <label className="text-[11px] text-slate-400 font-semibold block">
+                        <label className="text-[11px] text-slate-600 font-semibold block">
                           {fieldDef.label || fieldKey}
                         </label>
                         <input
@@ -1006,7 +1075,7 @@ export function FreeformCanvasEditor({
                           onChange={(e) =>
                             updateNodeProp(selectedNode.id, fieldKey, Number(e.target.value))
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
                         />
                       </div>
                     );
@@ -1014,7 +1083,7 @@ export function FreeformCanvasEditor({
 
                   return (
                     <div key={fieldKey} className="space-y-1">
-                      <label className="text-[11px] text-slate-400 font-semibold block">
+                      <label className="text-[11px] text-slate-600 font-semibold block">
                         {fieldDef.label || fieldKey}
                       </label>
                       <input
@@ -1023,7 +1092,7 @@ export function FreeformCanvasEditor({
                         onChange={(e) =>
                           updateNodeProp(selectedNode.id, fieldKey, e.target.value)
                         }
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
                       />
                     </div>
                   );
@@ -1032,9 +1101,9 @@ export function FreeformCanvasEditor({
             )}
           </>
         ) : (
-          <div className="p-5 rounded-xl bg-slate-950 border border-dashed border-slate-800 text-center space-y-2 mt-4">
-            <Move size={22} className="mx-auto text-slate-500" />
-            <p className="text-xs font-bold text-slate-300">
+          <div className="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2 mt-4">
+            <Move size={22} className="mx-auto text-slate-400" />
+            <p className="text-xs font-bold text-slate-700">
               Pilih Elemen di Kanvas
             </p>
             <p className="text-[11px] text-slate-500 leading-relaxed">

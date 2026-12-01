@@ -21,10 +21,12 @@ import {
   RotateCcw,
   Save,
   Server,
+  Settings,
   Smartphone,
   Sparkles,
   Tablet,
   Wand2,
+  X,
 } from "lucide-react";
 import {
   AI_PROMPT_SUGGESTIONS,
@@ -76,6 +78,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
   const [serverStatus, setServerStatus] = useState<ServerProvidersStatus | null>(null);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [settingsSavedBadge, setSettingsSavedBadge] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   const [result, setResult] = useState<AiUiGenerationResult>(() =>
     generateBpjsUiFromPrompt(AI_PROMPT_SUGGESTIONS[0].prompt, "auto")
@@ -144,7 +147,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
     stylePreset,
   ]);
 
-  const handleSaveSettingsManual = () => {
+  const handleSaveSettingsManual = (closeAfter = false) => {
     saveAiProviderSettings({
       provider,
       openRouterModel,
@@ -157,7 +160,29 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
     setNotice("Pengaturan Provider Model AI berhasil disimpan di browser!");
     setTimeout(() => setSettingsSavedBadge(false), 2000);
     setTimeout(() => setNotice(null), 2800);
+    if (closeAfter) {
+      setShowSettingsModal(false);
+    }
   };
+
+  // Close settings modal on Escape
+  useEffect(() => {
+    if (!showSettingsModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowSettingsModal(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showSettingsModal]);
+
+  const activeProviderLabel =
+    provider === "openrouter"
+      ? `OpenRouter • ${openRouterModel || "openrouter/free"}`
+      : provider === "local-ai"
+      ? `AI Lokal • ${localModel || "qwen2.5:7b"}`
+      : provider === "auto"
+      ? "Otomatis (Server / Fallback)"
+      : "BPJS Smart Engine (Instant)";
 
   const handleResetSettings = () => {
     clearAiProviderSettings();
@@ -340,6 +365,17 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            onClick={() => setShowSettingsModal(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 hover:border-blue-500/60 text-xs font-bold transition cursor-pointer"
+            title={`Pengaturan Model AI (${activeProviderLabel})`}
+          >
+            <Settings size={14} className="text-blue-400" />
+            <span className="hidden sm:inline">Pengaturan AI</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          </button>
+
+          <button
+            type="button"
             onClick={handleOpenInPuckStudio}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#009b4d] to-[#0E64DF] hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer"
           >
@@ -351,192 +387,40 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
       {/* Main Split Workspace */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-        {/* LEFT PANEL: Provider Config + Prompt Composer */}
+        {/* LEFT PANEL: Active AI Pill + Prompt Composer */}
         <aside className="lg:col-span-4 border-r border-slate-800 bg-slate-900/70 p-4 sm:p-5 flex flex-col gap-4 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
-          {/* Provider & Model Selector Box */}
-          <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
-                <Cpu size={13} />
-                <span>Provider Model AI</span>
-              </span>
-              {serverStatus?.openrouter.configured && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
-                  .env.local aktif
-                </span>
-              )}
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5">
-              {(
-                [
-                  { id: "openrouter", label: "OpenRouter" },
-                  { id: "local-ai", label: "AI Lokal" },
-                  { id: "auto", label: "Otomatis" },
-                  { id: "bpjs-smart-engine", label: "Smart Engine" },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setProvider(opt.id)}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
-                    provider === opt.id
-                      ? "bg-blue-600 border-blue-500 text-white"
-                      : "bg-slate-900 border-slate-800 text-slate-300 hover:text-white"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            {/* OpenRouter Settings */}
-            {provider === "openrouter" && (
-              <div className="space-y-2 pt-1">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-semibold text-slate-400 block">
-                    Pilih Model OpenRouter:
-                  </label>
-                  <select
-                    value={
-                      OPENROUTER_MODEL_PRESETS.some((m) => m.id === openRouterModel)
-                        ? openRouterModel
-                        : "__custom__"
-                    }
-                    onChange={(e) => {
-                      if (e.target.value !== "__custom__") {
-                        setOpenRouterModel(e.target.value);
-                      }
-                    }}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                  >
-                    {OPENROUTER_MODEL_PRESETS.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                    <option value="__custom__">Model Kustom (ketik slug di bawah)</option>
-                  </select>
-                </div>
-
-                <input
-                  type="text"
-                  value={openRouterModel}
-                  onChange={(e) => setOpenRouterModel(e.target.value)}
-                  placeholder="Slug model, mis. google/gemini-2.5-flash"
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-emerald-300 outline-none focus:border-blue-500"
-                />
-
-                <div className="space-y-1">
-                  <label className="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
-                    <KeyRound size={11} />
-                    <span>
-                      OpenRouter API Key{" "}
-                      {serverStatus?.openrouter.configured
-                        ? "(opsional — sudah ada di .env.local)"
-                        : "(atau simpan di apps/web/.env.local)"}
+          {/* Compact Active Provider Summary Bar (Click to open Settings Modal) */}
+          <button
+            type="button"
+            onClick={() => setShowSettingsModal(true)}
+            className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition text-left cursor-pointer group"
+            title="Klik untuk membuka Pengaturan Provider Model AI"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                <Cpu size={14} />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Model AI Aktif
+                  </span>
+                  {serverStatus?.openrouter.configured && provider === "openrouter" && (
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                      .env.local
                     </span>
-                  </label>
-                  <input
-                    type="password"
-                    value={openRouterKey}
-                    onChange={(e) => setOpenRouterKey(e.target.value)}
-                    placeholder={
-                      serverStatus?.openrouter.configured
-                        ? "Kosongkan untuk pakai OPENROUTER_API_KEY .env.local"
-                        : "sk-or-v1-..."
-                    }
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
-                  />
+                  )}
                 </div>
-              </div>
-            )}
-
-            {/* Local AI (Ollama / LM Studio) Settings */}
-            {provider === "local-ai" && (
-              <div className="space-y-2 pt-1">
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setLocalBaseUrl("http://127.0.0.1:11434/v1")}
-                    className="flex-1 py-1 px-2 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1"
-                  >
-                    <Server size={11} /> Ollama (:11434)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLocalBaseUrl("http://127.0.0.1:1234/v1")}
-                    className="flex-1 py-1 px-2 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1"
-                  >
-                    <Server size={11} /> LM Studio (:1234)
-                  </button>
+                <div className="text-xs font-bold text-slate-100 truncate">
+                  {activeProviderLabel}
                 </div>
-
-                <input
-                  type="text"
-                  value={localBaseUrl}
-                  onChange={(e) => setLocalBaseUrl(e.target.value)}
-                  placeholder="http://127.0.0.1:11434/v1"
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200"
-                />
-
-                <div className="space-y-1">
-                  <select
-                    value={
-                      LOCAL_AI_MODEL_PRESETS.some((m) => m.id === localModel)
-                        ? localModel
-                        : "__custom__"
-                    }
-                    onChange={(e) => {
-                      if (e.target.value !== "__custom__") setLocalModel(e.target.value);
-                    }}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                  >
-                    {LOCAL_AI_MODEL_PRESETS.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                    <option value="__custom__">Model Lokal Kustom</option>
-                  </select>
-                  <input
-                    type="text"
-                    value={localModel}
-                    onChange={(e) => setLocalModel(e.target.value)}
-                    placeholder="Nama model lokal, mis. qwen2.5:7b"
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-emerald-300"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Save & Reset Settings Actions */}
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-              <span className="text-[10px] text-slate-400">
-                Tersimpan otomatis di browser
-              </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleResetSettings}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300 cursor-pointer"
-                  title="Hapus pengaturan & API key tersimpan"
-                >
-                  <RotateCcw size={11} />
-                  <span>Reset</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveSettingsManual}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold text-white cursor-pointer"
-                >
-                  {settingsSavedBadge ? <Check size={11} /> : <Save size={11} />}
-                  <span>{settingsSavedBadge ? "Tersimpan" : "Simpan"}</span>
-                </button>
               </div>
             </div>
-          </div>
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 group-hover:bg-blue-600 text-[10px] font-bold text-slate-200 group-hover:text-white transition shrink-0">
+              <Settings size={11} />
+              <span>Atur</span>
+            </span>
+          </button>
 
           {/* Prompt Box */}
           <div className="space-y-2">
@@ -813,6 +697,282 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           </div>
         </main>
       </div>
+
+      {/* Modal Pengaturan Provider Model AI */}
+      {showSettingsModal && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ai-settings-modal-title"
+          onClick={() => setShowSettingsModal(false)}
+        >
+          <div
+            className="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                  <Cpu size={18} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h2
+                      id="ai-settings-modal-title"
+                      className="font-extrabold text-sm sm:text-base text-white truncate"
+                    >
+                      Pengaturan Provider Model AI
+                    </h2>
+                    {serverStatus?.openrouter.configured && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold shrink-0">
+                        .env.local aktif
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-400 truncate">
+                    Konfigurasi OpenRouter, AI Lokal (Ollama/LM Studio), & penyimpanan browser
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSettingsModal(false)}
+                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+                aria-label="Tutup Pengaturan AI"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 space-y-4 overflow-y-auto">
+              {/* Provider Selector */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
+                  Pilih Provider AI
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      {
+                        id: "openrouter",
+                        label: "OpenRouter",
+                        desc: "Model gratis & premium via API",
+                      },
+                      {
+                        id: "local-ai",
+                        label: "AI Lokal",
+                        desc: "Ollama (:11434) / LM Studio (:1234)",
+                      },
+                      {
+                        id: "auto",
+                        label: "Otomatis",
+                        desc: "Coba server AI lalu fallback",
+                      },
+                      {
+                        id: "bpjs-smart-engine",
+                        label: "Smart Engine",
+                        desc: "Instan lokal tanpa API key",
+                      },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setProvider(opt.id)}
+                      className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                        provider === opt.id
+                          ? "bg-blue-600/20 border-blue-500 text-white shadow-xs"
+                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white"
+                      }`}
+                    >
+                      <div className="text-xs font-extrabold">{opt.label}</div>
+                      <div className="text-[10px] text-slate-400 mt-0.5">{opt.desc}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* OpenRouter Config */}
+              {provider === "openrouter" && (
+                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 block">
+                      Preset Model OpenRouter
+                    </label>
+                    <select
+                      value={
+                        OPENROUTER_MODEL_PRESETS.some((m) => m.id === openRouterModel)
+                          ? openRouterModel
+                          : "__custom__"
+                      }
+                      onChange={(e) => {
+                        if (e.target.value !== "__custom__") {
+                          setOpenRouterModel(e.target.value);
+                        }
+                      }}
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                    >
+                      {OPENROUTER_MODEL_PRESETS.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                      <option value="__custom__">Model Kustom (ketik slug di bawah)</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 block">
+                      Slug Model Aktif
+                    </label>
+                    <input
+                      type="text"
+                      value={openRouterModel}
+                      onChange={(e) => setOpenRouterModel(e.target.value)}
+                      placeholder="Slug model, mis. openrouter/free atau google/gemini-2.5-flash"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-300 outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                      <KeyRound size={12} className="text-amber-400" />
+                      <span>
+                        OpenRouter API Key{" "}
+                        <span className="text-slate-400 font-normal">
+                          {serverStatus?.openrouter.configured
+                            ? "(opsional — sudah aktif di .env.local)"
+                            : "(atau simpan di apps/web/.env.local)"}
+                        </span>
+                      </span>
+                    </label>
+                    <input
+                      type="password"
+                      value={openRouterKey}
+                      onChange={(e) => setOpenRouterKey(e.target.value)}
+                      placeholder={
+                        serverStatus?.openrouter.configured
+                          ? "Kosongkan untuk pakai OPENROUTER_API_KEY .env.local"
+                          : "sk-or-v1-..."
+                      }
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Local AI (Ollama / LM Studio) Config */}
+              {provider === "local-ai" && (
+                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                  <div className="space-y-1.5">
+                    <span className="text-[11px] font-bold text-slate-300 block">
+                      Preset Server AI Lokal
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setLocalBaseUrl("http://127.0.0.1:11434/v1")}
+                        className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <Server size={13} /> Ollama (:11434)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLocalBaseUrl("http://127.0.0.1:1234/v1")}
+                        className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <Server size={13} /> LM Studio (:1234)
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 block">
+                      Base URL OpenAI-Compatible
+                    </label>
+                    <input
+                      type="text"
+                      value={localBaseUrl}
+                      onChange={(e) => setLocalBaseUrl(e.target.value)}
+                      placeholder="http://127.0.0.1:11434/v1"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 block">
+                      Model AI Lokal
+                    </label>
+                    <select
+                      value={
+                        LOCAL_AI_MODEL_PRESETS.some((m) => m.id === localModel)
+                          ? localModel
+                          : "__custom__"
+                      }
+                      onChange={(e) => {
+                        if (e.target.value !== "__custom__") setLocalModel(e.target.value);
+                      }}
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                    >
+                      {LOCAL_AI_MODEL_PRESETS.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                      <option value="__custom__">Model Lokal Kustom</option>
+                    </select>
+                    <input
+                      type="text"
+                      value={localModel}
+                      onChange={(e) => setLocalModel(e.target.value)}
+                      placeholder="Nama model lokal, mis. qwen2.5:7b"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-300 outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Info box for Auto / Smart Engine */}
+              {(provider === "auto" || provider === "bpjs-smart-engine") && (
+                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                  {provider === "auto"
+                    ? "Mode Otomatis akan mencoba OpenRouter / Gemini / OpenAI / AI Lokal yang terkonfigurasi di server (.env.local), lalu otomatis fallback ke BPJS Smart Engine jika tidak tersedia."
+                    : "BPJS Smart Engine menyusun tata letak komponen BEM BPJS secara instan dan deterministik tanpa memerlukan koneksi API eksternal atau API key."}
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-slate-800 bg-slate-950/80 shrink-0">
+              <span className="text-[11px] text-slate-400">
+                Pengaturan otomatis tersimpan & ikut dipakai di BPJS Studio
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetSettings}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+                  title="Hapus pengaturan & API key tersimpan"
+                >
+                  <RotateCcw size={13} />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSaveSettingsManual(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer"
+                >
+                  {settingsSavedBadge ? <Check size={14} /> : <Save size={14} />}
+                  <span>Simpan &amp; Tutup</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

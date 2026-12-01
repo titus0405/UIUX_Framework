@@ -23,9 +23,14 @@ import {
   Contrast,
   Maximize2,
   Minimize2,
+  Move,
   GitBranch,
   RotateCcw,
 } from "lucide-react";
+import {
+  buildFreeformStateFromMobPersona,
+  saveFreeformCanvas,
+} from "@/lib/puck/freeform-utils";
 import {
   MOB_PERSONAS,
   MJKN_SCENARIOS,
@@ -45,9 +50,20 @@ import {
 export { MOB_PERSONAS, OPEN_UX_PILLARS, MJKN_SCENARIOS };
 export type { MobPersona, MjknScenarioId, MjknContrastMode };
 
+export interface MobPersonaFreeformPayload {
+  persona: MobPersona;
+  scenarioId: MjknScenarioId;
+  contrastMode: MjknContrastMode;
+  largeFont: boolean;
+  selectedServiceNames?: string[];
+  activeRoute?: MjknRouteScreen;
+}
+
 export interface BpjsMobPersonaProps {
   defaultOpen?: boolean;
   standalone?: boolean;
+  studioEmbedded?: boolean;
+  onEditInFreeform?: (payload: MobPersonaFreeformPayload) => void;
 }
 
 const QUICK_ROUTES: { id: MjknRouteScreen; label: string }[] = [
@@ -64,6 +80,8 @@ const QUICK_ROUTES: { id: MjknRouteScreen; label: string }[] = [
 export function BpjsMobPersona({
   defaultOpen = false,
   standalone = false,
+  studioEmbedded = false,
+  onEditInFreeform,
 }: BpjsMobPersonaProps = {}) {
   const [isOpen, setIsOpen] = useState(defaultOpen || standalone);
   const [activeTab, setActiveTab] = useState<
@@ -169,6 +187,40 @@ export function BpjsMobPersona({
     navigator.clipboard.writeText(JSON.stringify(persona, null, 2));
     setCopiedId(persona.id);
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleOpenInFreeformCanvas = () => {
+    const selectedServiceNames = selectedServices
+      .map((id) => MJKN_ALL_SERVICES.find((s) => s.id === id)?.name)
+      .filter((name): name is string => Boolean(name));
+    const payload: MobPersonaFreeformPayload = {
+      persona: currentPersona,
+      scenarioId,
+      contrastMode,
+      largeFont: simLargeFont,
+      selectedServiceNames,
+      activeRoute,
+    };
+    if (onEditInFreeform) {
+      onEditInFreeform(payload);
+      return;
+    }
+    // Standalone / modal fallback: persist Freeform Mobile 390px canvas & open BPJS Visual Studio
+    const { data, freeform } = buildFreeformStateFromMobPersona(
+      currentPersona,
+      scenarioId,
+      contrastMode,
+      simLargeFont,
+      selectedServiceNames,
+      activeRoute
+    );
+    saveFreeformCanvas(freeform);
+    try {
+      localStorage.setItem("bpjs-puck-studio-data-v1", JSON.stringify(data));
+    } catch {
+      // ignore storage errors
+    }
+    window.location.href = "/builder?mode=freeform";
   };
 
   // ===========================================================================
@@ -340,24 +392,36 @@ export function BpjsMobPersona({
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setViewMode(viewMode === "phone" ? "expanded" : "phone")
-                }
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#009736] hover:bg-[#00792B] text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
-              >
-                {viewMode === "phone" ? (
-                  <Maximize2 size={14} />
-                ) : (
-                  <Minimize2 size={14} />
-                )}
-                <span>
-                  {viewMode === "phone"
-                    ? "Bandingkan 2 Layar"
-                    : "Kembali ke Mode HP"}
-                </span>
-              </button>
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  type="button"
+                  onClick={handleOpenInFreeformCanvas}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#0E64DF] to-[#003366] hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+                  title="Kirim layar Persona & Skenario aktif ke Mode Kanvas Bebas Mobile (390px) untuk drag X/Y, resize & Generate Kode"
+                >
+                  <Move size={14} />
+                  <span>Edit di Kanvas Bebas (390px)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setViewMode(viewMode === "phone" ? "expanded" : "phone")
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#009736] hover:bg-[#00792B] text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+                >
+                  {viewMode === "phone" ? (
+                    <Maximize2 size={14} />
+                  ) : (
+                    <Minimize2 size={14} />
+                  )}
+                  <span>
+                    {viewMode === "phone"
+                      ? "Bandingkan 2 Layar"
+                      : "Kembali ke Mode HP"}
+                  </span>
+                </button>
+              </div>
             </div>
 
             {viewMode === "phone" ? (

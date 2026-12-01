@@ -346,13 +346,23 @@ export function PrototypeFlowBuilder({ locale = "id" }: { locale?: string }) {
           <select
             value={PROTOTYPE_PRESETS[project.id] ? project.id : ""}
             onChange={(e) => handleSelectPreset(e.target.value)}
-            className="hidden lg:block px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 max-w-[230px]"
+            className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 max-w-[190px] sm:max-w-[260px]"
           >
             <option value="" disabled>
-              Muat Preset Alur...
+              Muat Preset Skenario...
             </option>
-            <option value="mjkn-rujukan">Preset: Mobile JKN Rujukan → Tiket</option>
-            <option value="web-portal-flow">Preset: Web BPJS Login → Detail</option>
+            <optgroup label="MJKN Personalisasi (Figma 6 Skenario)">
+              <option value="mjkn-all-scenarios">★ Hub Semua 6 Skenario (Figma)</option>
+              <option value="mjkn-skenario-1">Skenario 1: Onboarding → Login</option>
+              <option value="mjkn-skenario-2">Skenario 2: Atur Menu Pilihanmu</option>
+              <option value="mjkn-rujukan">Skenario 3: Rujukan → Tiket</option>
+              <option value="mjkn-skenario-4">Skenario 4: Antrean Multi-Peserta</option>
+              <option value="mjkn-skenario-5">Skenario 5: Tunggakan &amp; Info Iuran</option>
+              <option value="mjkn-skenario-6">Skenario 6: Pengingat Kunjungan</option>
+            </optgroup>
+            <optgroup label="Web Portal BPJS">
+              <option value="web-portal-flow">Web BPJS: Login → Dashboard → Detail</option>
+            </optgroup>
           </select>
 
           <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
@@ -441,6 +451,41 @@ export function PrototypeFlowBuilder({ locale = "id" }: { locale?: string }) {
           </label>
         </div>
       </header>
+
+      {/* Quick Scenario Bar (6 Skenario MJKN Personalisasi Figma + Hub) */}
+      <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/90 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
+          Skenario MJKN:
+        </span>
+        {(
+          [
+            { key: "mjkn-all-scenarios", label: "★ Semua 6 Skenario (Hub)" },
+            { key: "mjkn-skenario-1", label: "Skenario 1: Onboarding" },
+            { key: "mjkn-skenario-2", label: "Skenario 2: Atur Menu" },
+            { key: "mjkn-rujukan", label: "Skenario 3: Rujukan" },
+            { key: "mjkn-skenario-4", label: "Skenario 4: Antrean Keluarga" },
+            { key: "mjkn-skenario-5", label: "Skenario 5: Info Iuran" },
+            { key: "mjkn-skenario-6", label: "Skenario 6: Jadwal Kunjungan" },
+            { key: "web-portal-flow", label: "Web Portal BPJS" },
+          ] as const
+        ).map((item) => {
+          const active = project.id === item.key;
+          return (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => handleSelectPreset(item.key)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap cursor-pointer shrink-0 border ${
+                active
+                  ? "bg-[#0E64DF] text-white border-blue-400 shadow-xs"
+                  : "bg-slate-950 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
 
       {/* Main 3-Column Workspace */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">

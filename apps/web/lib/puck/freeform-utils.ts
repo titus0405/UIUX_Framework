@@ -1,5 +1,9 @@
-import type { Data } from "@measured/puck";
-import { bpjsPuckConfig, type BpjsPuckProps } from "./puck-config";
+import { bpjsPuckConfig, type BpjsPuckData, type BpjsPuckProps } from "./puck-config";
+import type {
+  MjknContrastMode,
+  MjknScenarioId,
+  MobPersona,
+} from "@/components/bpjs/mob-persona-data";
 
 export interface FreeformNode {
   id: string;
@@ -22,12 +26,100 @@ export interface FreeformCanvasState {
 
 export const FREEFORM_STORAGE_KEY = "bpjs-freeform-canvas-v1";
 
-/** Sensible default dimensions per BPJS component type */
+/** Sensible default dimensions per BPJS component type for Desktop or Mobile */
 export function getDefaultNodeSize(
   type: keyof BpjsPuckProps,
-  canvasWidth = 1120
+  canvasWidth = 1120,
+  preset: "desktop" | "mobile" = canvasWidth <= 480 ? "mobile" : "desktop"
 ): { w: number; h: number } {
-  const fullW = Math.max(300, canvasWidth - 48);
+  const isMobile = preset === "mobile" || canvasWidth <= 480;
+  const padX = isMobile ? 16 : 24;
+  const fullW = Math.max(240, canvasWidth - padX * 2);
+
+  if (isMobile) {
+    switch (type) {
+      case "AppBar":
+        return { w: fullW, h: 104 };
+      case "Banner":
+        return { w: fullW, h: 96 };
+      case "Breadcrumb":
+        return { w: fullW, h: 48 };
+      case "Divider":
+        return { w: fullW, h: 28 };
+      case "SectionHeading":
+        return { w: fullW, h: 120 };
+      case "Badge":
+      case "Tooltip":
+      case "IconButton":
+        return { w: 168, h: 48 };
+      case "Button":
+      case "Link":
+        return { w: fullW, h: 52 };
+      case "ButtonGroup":
+        return { w: fullW, h: 88 };
+      case "Tabs":
+      case "Pagination":
+        return { w: fullW, h: 72 };
+      case "Stepper":
+        return { w: fullW, h: 92 };
+      case "SearchField":
+        return { w: fullW, h: 76 };
+      case "StatCard":
+        return { w: fullW, h: 128 };
+      case "Card":
+      case "ModalDialog":
+      case "EmptyState":
+        return { w: fullW, h: 196 };
+      case "Table":
+        return { w: fullW, h: 248 };
+      case "TextField":
+      case "Select":
+      case "Combobox":
+      case "DatePicker":
+      case "DateTimePicker":
+      case "TimePicker":
+      case "Checkbox":
+      case "Switch":
+        return { w: fullW, h: 96 };
+      case "Textarea":
+      case "FileUpload":
+      case "RadioGroup":
+      case "MultiSelect":
+      case "DatePickerRange":
+        return { w: fullW, h: 140 };
+      case "Alert":
+      case "Toast":
+      case "ValidationMessage":
+      case "ProgressBar":
+        return { w: fullW, h: 108 };
+      case "Accordion":
+      case "Timeline":
+      case "List":
+        return { w: fullW, h: 224 };
+      case "SidebarMenu":
+      case "Drawer":
+        return { w: fullW, h: 260 };
+      case "MjknHeader":
+        return { w: fullW, h: 156 };
+      case "MjknBanner":
+        return { w: fullW, h: 80 };
+      case "MjknMenuGrid":
+        return { w: fullW, h: 332 };
+      case "MjknMediaSection":
+        return { w: fullW, h: 112 };
+      case "MjknHealthCard":
+        return { w: fullW, h: 108 };
+      case "MjknTicketCard":
+        return { w: fullW, h: 288 };
+      case "MjknInvoiceCard":
+        return { w: fullW, h: 112 };
+      case "MjknBottomNav":
+        return { w: fullW, h: 68 };
+      default:
+        return { w: fullW, h: 124 };
+    }
+  }
+
   switch (type) {
     case "AppBar":
     case "Banner":
@@ -89,15 +181,100 @@ export function getDefaultNodeSize(
     case "Container":
     case "Grid2Col":
       return { w: fullW, h: 240 };
+    case "MjknHeader":
+      return { w: Math.min(420, fullW), h: 168 };
+    case "MjknBanner":
+      return { w: Math.min(420, fullW), h: 88 };
+    case "MjknMenuGrid":
+      return { w: Math.min(420, fullW), h: 364 };
+    case "MjknMediaSection":
+      return { w: Math.min(420, fullW), h: 130 };
+    case "MjknHealthCard":
+      return { w: Math.min(420, fullW), h: 112 };
+    case "MjknTicketCard":
+      return { w: Math.min(420, fullW), h: 292 };
+    case "MjknInvoiceCard":
+      return { w: Math.min(420, fullW), h: 116 };
+    case "MjknBottomNav":
+      return { w: Math.min(420, fullW), h: 72 };
     default:
       return { w: Math.min(360, fullW), h: 120 };
   }
 }
 
+/**
+ * Automatically reflows all Freeform nodes (positions X/Y and sizes W/H)
+ * to cleanly fit Desktop (1120px) or Mobile (390px) without overflow or overlapping.
+ */
+export function reflowFreeformNodes(
+  nodes: FreeformNode[],
+  preset: "desktop" | "mobile"
+): { canvasWidth: number; canvasHeight: number; nodes: FreeformNode[] } {
+  const isMobile = preset === "mobile";
+  const canvasWidth = isMobile ? 390 : 1120;
+  const paddingX = isMobile ? 16 : 24;
+  const gapX = isMobile ? 8 : 16;
+  const gapY = isMobile ? 12 : 16;
+
+  // Preserve visual reading order (top-to-bottom, left-to-right)
+  const ordered = nodes.slice().sort((a, b) => {
+    const rowA = Math.round(a.y / 36);
+    const rowB = Math.round(b.y / 36);
+    if (rowA !== rowB) return rowA - rowB;
+    return a.x - b.x;
+  });
+
+  let curX = paddingX;
+  let curY = isMobile ? 16 : 24;
+  let rowMaxH = 0;
+
+  const reflowed = ordered.map((node, idx) => {
+    const def = getDefaultNodeSize(node.type, canvasWidth, preset);
+
+    if (isMobile) {
+      // On mobile: wrap horizontally only if two compact badges/chips fit, otherwise full stack
+      if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
+        curX = paddingX;
+        curY += rowMaxH + gapY;
+        rowMaxH = 0;
+      }
+    } else {
+      if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
+        curX = paddingX;
+        curY += rowMaxH + gapY;
+        rowMaxH = 0;
+      }
+    }
+
+    const updated: FreeformNode = {
+      ...node,
+      x: curX,
+      y: curY,
+      w: def.w,
+      h: def.h,
+      z: idx + 1,
+    };
+
+    curX += def.w + gapX;
+    rowMaxH = Math.max(rowMaxH, def.h);
+    return updated;
+  });
+
+  const minHeight = isMobile ? 844 : 900;
+  const contentBottom = curY + rowMaxH + 64;
+
+  return {
+    canvasWidth,
+    canvasHeight: Math.max(minHeight, contentBottom),
+    nodes: reflowed,
+  };
+}
+
 /** Convert existing Puck block layout into positioned Freeform nodes */
 export function convertPuckDataToFreeform(
-  data: Data<BpjsPuckProps>,
-  canvasWidth = 1120
+  data: BpjsPuckData,
+  canvasWidth = 1120,
+  preset: "desktop" | "mobile" = canvasWidth <= 480 ? "mobile" : "desktop"
 ): FreeformNode[] {
   const flatItems: { type: keyof BpjsPuckProps; props: Record<string, unknown> }[] = [];
   const rawContent = (data.content || []) as {
@@ -151,14 +328,15 @@ export function convertPuckDataToFreeform(
   }
 
   // Place items neatly in a flow layout with auto-wrapping columns for small cards/fields
-  const paddingX = 24;
-  const gap = 16;
+  const isMobile = preset === "mobile" || canvasWidth <= 480;
+  const paddingX = isMobile ? 16 : 24;
+  const gap = isMobile ? 12 : 16;
   let curX = paddingX;
-  let curY = 24;
+  let curY = isMobile ? 16 : 24;
   let rowMaxH = 0;
 
   return flatItems.map((item, idx) => {
-    const def = getDefaultNodeSize(item.type, canvasWidth);
+    const def = getDefaultNodeSize(item.type, canvasWidth, preset);
     if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
       curX = paddingX;
       curY += rowMaxH + gap;
@@ -202,4 +380,264 @@ export function saveFreeformCanvas(state: FreeformCanvasState): void {
   } catch {
     // ignore storage errors
   }
+}
+
+/**
+ * Builds Puck block data reflecting the active MobPersona + MJKN Scenario + Contrast + LargeFont
+ * so it can be edited directly in Block mode or Freeform Mobile (390px) mode.
+ */
+export function buildMobPersonaPuckData(
+  persona: MobPersona,
+  scenarioId: MjknScenarioId,
+  contrastMode: MjknContrastMode,
+  largeFont: boolean,
+  selectedServiceNames?: string[],
+  activeRoute?: string
+): BpjsPuckData {
+  const sim = persona.sim;
+  // Always default Kanvas Bebas screen contrast to bright Light mode (never dark unless changed in Inspector)
+  const effectiveContrast: MjknContrastMode =
+    contrastMode === "dark" ? "light" : contrastMode;
+  const menuNames =
+    selectedServiceNames && selectedServiceNames.length >= 3
+      ? selectedServiceNames
+      : [
+          "Antrean Faskes",
+          "Info Riwayat Pelayanan",
+          "Info Iuran",
+          "Ubah Data",
+          "Tambah Peserta",
+          "Info Peserta",
+        ];
+
+  const content: { type: keyof BpjsPuckProps; props: Record<string, unknown> }[] = [];
+
+  if (activeRoute === "ticket") {
+    content.push(
+      {
+        type: "MjknHeader",
+        props: {
+          id: `mjkn-hdr-${persona.id}`,
+          greeting: "Selamat pagi",
+          userName: sim.shortName,
+          badgeText: `${sim.points} poin`,
+          contrast: effectiveContrast,
+          largeFont,
+        },
+      },
+      {
+        type: "MjknTicketCard",
+        props: {
+          id: `mjkn-tkt-${scenarioId}`,
+          poliName: sim.poliName,
+          faskesName: sim.fkrtlName,
+          doctorName: sim.doctorName,
+          queueNumber: sim.queueNumber,
+          bookingCode: sim.bookingCode,
+          remainingQueue: sim.remainingQueue,
+          waitEstimate: sim.waitEstimate,
+        },
+      },
+      {
+        type: "MjknBottomNav",
+        props: {
+          id: `mjkn-bnav-${scenarioId}`,
+          tab1: "Beranda",
+          tab2: "Layanan",
+          tab3: "Notifikasi",
+          tab4: "Profil",
+          activeTab: "1",
+        },
+      }
+    );
+    return {
+      root: { props: { deviceMode: "mobile" } },
+      content: content as unknown as BpjsPuckData["content"],
+    };
+  }
+
+  if (activeRoute === "invoice") {
+    content.push({
+      type: "MjknHeader",
+      props: {
+        id: `mjkn-hdr-${persona.id}`,
+        greeting: "Selamat pagi",
+        userName: sim.shortName,
+        badgeText: `${sim.points} poin`,
+        contrast: effectiveContrast,
+        largeFont,
+      },
+    });
+    sim.invoices.slice(0, 3).forEach((inv, idx) => {
+      content.push({
+        type: "MjknInvoiceCard",
+        props: {
+          id: `mjkn-inv-${idx + 1}`,
+          memberName: inv.name,
+          period: inv.period,
+          amount: inv.amount,
+          status: inv.overdue ? "menunggak" : "lunas",
+          ctaLabel: "Detail",
+        },
+      });
+    });
+    content.push({
+      type: "MjknBottomNav",
+      props: {
+        id: `mjkn-bnav-${scenarioId}`,
+        tab1: "Beranda",
+        tab2: "Layanan",
+        tab3: "Notifikasi",
+        tab4: "Profil",
+        activeTab: "1",
+      },
+    });
+    return {
+      root: { props: { deviceMode: "mobile" } },
+      content: content as unknown as BpjsPuckData["content"],
+    };
+  }
+
+  // Exact MobPersona Beranda screen structure (Header + Scenario InfoPadCard + QuickAccessService with Aktivitas Anda + Media dan Informasi + AppBottomMenu)
+  content.push({
+    type: "MjknHeader",
+    props: {
+      id: `mjkn-hdr-${persona.id}`,
+      greeting: "Selamat pagi",
+      userName: sim.shortName,
+      badgeText: `${sim.points} poin`,
+      contrast: effectiveContrast,
+      largeFont,
+    },
+  });
+
+  if (scenarioId === 3) {
+    content.push({
+      type: "MjknBanner",
+      props: {
+        id: "mjkn-banner-s3",
+        bannerType: "rujukanAktif",
+        badgeLabel: "Rujukan Aktif",
+        title: "Anda memiliki rujukan aktif",
+        subtitle: `${sim.poliName} — ${sim.fkrtlName}`,
+        ctaLabel: "Buat antrean sekarang",
+      },
+    });
+  } else if (scenarioId === 4) {
+    content.push({
+      type: "MjknBanner",
+      props: {
+        id: "mjkn-banner-s4",
+        bannerType: "antreanAktif",
+        badgeLabel: "Antrean Aktif",
+        title: "Anda memiliki antrean aktif",
+        subtitle: `${sim.familyQueues.length} antrean keluarga aktif`,
+        ctaLabel: "Lihat antrean",
+      },
+    });
+  } else if (scenarioId === 5) {
+    content.push({
+      type: "MjknBanner",
+      props: {
+        id: "mjkn-banner-s5",
+        bannerType: "tunggakanIuran",
+        badgeLabel: "Tunggakan Iuran",
+        title: "Anda memiliki tunggakan iuran",
+        subtitle: "Program REHAB tersedia untuk cicilan bertahap",
+        ctaLabel: "Bayar sekarang",
+      },
+    });
+  } else if (scenarioId === 6) {
+    content.push({
+      type: "MjknBanner",
+      props: {
+        id: "mjkn-banner-s6",
+        bannerType: "jadwalKunjungan",
+        badgeLabel: "Jadwal Kunjungan",
+        title: "Jadwal kunjungan Anda segera tiba",
+        subtitle: `${sim.poliName} • ${sim.visitDate}`,
+        ctaLabel: "Lihat jadwal",
+      },
+    });
+  }
+
+  content.push(
+    {
+      type: "MjknMenuGrid",
+      props: {
+        id: `mjkn-menu-${scenarioId}`,
+        sectionTitle: "Menu Pilihan Anda",
+        item1: menuNames[0] || "Antrean Faskes",
+        item2: menuNames[1] || "Info Riwayat Pelayanan",
+        item3: menuNames[2] || "Info Iuran",
+        item4: menuNames[3] || "",
+        item5: menuNames[4] || "",
+        item6: menuNames[5] || "",
+        showCustomizeBtn: true,
+        showActivity: true,
+        calories: sim.calories,
+        steps: sim.steps,
+        heartRate: sim.heartRate,
+        largeFont,
+      },
+    },
+    {
+      type: "MjknMediaSection",
+      props: {
+        id: `mjkn-media-${scenarioId}`,
+        sectionTitle: "Media dan Informasi",
+        actionLink: "Pilih Skenario",
+        badge1: "Edukasi JKN",
+        title1: "Cek Skrining Riwayat Kesehatan Tahunan",
+        badge2: "Program REHAB",
+        title2: "Cicilan Tunggakan Iuran Lebih Ringan",
+      },
+    },
+    {
+      type: "MjknBottomNav",
+      props: {
+        id: `mjkn-bnav-${scenarioId}`,
+        tab1: "Beranda",
+        tab2: "Layanan",
+        tab3: "Notifikasi",
+        tab4: "Profil",
+        activeTab: "1",
+      },
+    }
+  );
+
+  return {
+    root: { props: { deviceMode: "mobile" } },
+    content: content as unknown as BpjsPuckData["content"],
+  };
+}
+
+/** Converts active MobPersona configuration directly into a Mobile 390px Freeform Canvas state */
+export function buildFreeformStateFromMobPersona(
+  persona: MobPersona,
+  scenarioId: MjknScenarioId,
+  contrastMode: MjknContrastMode,
+  largeFont: boolean,
+  selectedServiceNames?: string[],
+  activeRoute?: string
+): { data: BpjsPuckData; freeform: FreeformCanvasState } {
+  const data = buildMobPersonaPuckData(
+    persona,
+    scenarioId,
+    contrastMode,
+    largeFont,
+    selectedServiceNames,
+    activeRoute
+  );
+  const nodes = convertPuckDataToFreeform(data, 390, "mobile");
+  const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 24), 844);
+  return {
+    data,
+    freeform: {
+      canvasWidth: 390,
+      canvasHeight: maxBottom,
+      preset: "mobile",
+      nodes,
+    },
+  };
 }

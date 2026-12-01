@@ -69,18 +69,20 @@ export interface MjknServiceItem {
   name: string;
   badgeLabel?: string;
   icon: typeof Ticket;
+  svgSrc: string;
+  category: "kesehatan" | "kepesertaan";
   targetScreen?: MjknRouteScreen;
 }
 
 export const MJKN_ALL_SERVICES: MjknServiceItem[] = [
-  { id: "antrean", name: "Antrean Faskes", icon: Ticket, targetScreen: "ticket" },
-  { id: "riwayat", name: "Info Riwayat Pelayanan", icon: History },
-  { id: "iuran", name: "Info Iuran", badgeLabel: "Baru", icon: Receipt, targetScreen: "invoice" },
-  { id: "ubah-data", name: "Ubah Data", icon: FileEdit },
-  { id: "tambah-peserta", name: "Tambah Peserta", badgeLabel: "Baru", icon: UserPlus },
-  { id: "info-peserta", name: "Info Peserta", icon: ClipboardCheck },
-  { id: "cari-faskes", name: "Cari Faskes", icon: Building2 },
-  { id: "telehealth", name: "Telehealth", icon: Video },
+  { id: "antrean", name: "Antrean Faskes", icon: Ticket, svgSrc: "/mjkn-icons/antrean-faskes.svg", category: "kesehatan", targetScreen: "ticket" },
+  { id: "riwayat", name: "Info Riwayat Pelayanan", icon: History, svgSrc: "/mjkn-icons/riwayat-pelayanan.svg", category: "kesehatan" },
+  { id: "iuran", name: "Info Iuran", badgeLabel: "Baru", icon: Receipt, svgSrc: "/mjkn-icons/info-iuran.svg", category: "kepesertaan", targetScreen: "invoice" },
+  { id: "ubah-data", name: "Ubah Data", icon: FileEdit, svgSrc: "/mjkn-icons/ubah-data.svg", category: "kepesertaan" },
+  { id: "tambah-peserta", name: "Tambah Peserta", badgeLabel: "Baru", icon: UserPlus, svgSrc: "/mjkn-icons/tambah-peserta.svg", category: "kepesertaan" },
+  { id: "info-peserta", name: "Info Peserta", icon: ClipboardCheck, svgSrc: "/mjkn-icons/info-peserta.svg", category: "kepesertaan" },
+  { id: "cari-faskes", name: "Cari Faskes", icon: Building2, svgSrc: "/mjkn-icons/cari-faskes.svg", category: "kesehatan" },
+  { id: "telehealth", name: "Telehealth", icon: Video, svgSrc: "/mjkn-icons/telehealth.svg", category: "kesehatan" },
 ];
 
 const ONBOARDING_SLIDES = [
@@ -280,6 +282,8 @@ export function MjknPersonalisasiScreen({
     null | "menu-settings" | "select-queue" | "visit-reminder" | "kis-card" | "help"
   >(null);
   const [draftServiceIds, setDraftServiceIds] = useState<string[]>(activeServiceIds);
+  const [menuSheetQuery, setMenuSheetQuery] = useState("");
+  const [menuSheetCategory, setMenuSheetCategory] = useState<"all" | "kesehatan" | "kepesertaan">("all");
   const [snackbar, setSnackbar] = useState<string | null>(null);
 
   // Sync external routeOverride changes (fixes the sync bug from old MedicalAppScreen!)
@@ -937,9 +941,9 @@ export function MjknPersonalisasiScreen({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <img
-                        src="/BPJS_Kesehatan.svg"
+                        src="/mjkn-icons/mobile-jkn-logo.svg"
                         alt="Logo Mobile JKN"
-                        className="w-5 h-5 object-contain"
+                        className="w-7 h-7 object-contain"
                       />
                       <span
                         className="font-semibold"
@@ -1003,14 +1007,31 @@ export function MjknPersonalisasiScreen({
                         <div style={{ fontSize: fs(11), color: palette.textMedium }}>
                           Poin Anda
                         </div>
-                        <div
-                          className="font-semibold"
-                          style={{ fontSize: fs(13), color: palette.textHigh }}
-                        >
-                          {currentPersona.sim.points} poin
+                        <div className="flex items-baseline justify-end gap-1">
+                          <span
+                            className="font-bold"
+                            style={{ fontSize: fs(13), color: palette.textHigh }}
+                          >
+                            {currentPersona.sim.points}
+                          </span>
+                          <span style={{ fontSize: fs(11), color: palette.textMedium }}>poin</span>
                         </div>
                       </div>
-                      <Coins size={20} style={{ color: palette.warning }} />
+                      {/* Circular progress ring around gold coin (exact Figma Main.png) */}
+                      <div
+                        className="w-8 h-8 rounded-full p-[2.5px] flex items-center justify-center shrink-0"
+                        style={{
+                          background: "conic-gradient(#0E64DF 0deg 105deg, #009736 105deg 235deg, #D6D6D6 235deg 360deg)",
+                        }}
+                      >
+                        <div
+                          className="w-full h-full rounded-full flex items-center justify-center"
+                          style={{ backgroundColor: palette.surface }}
+                        >
+                          <Coins size={15} style={{ color: palette.warning }} />
+                        </div>
+                      </div>
+                      <ChevronRight size={13} style={{ color: palette.textMedium }} />
                     </div>
                   </div>
                 </div>
@@ -1037,50 +1058,69 @@ export function MjknPersonalisasiScreen({
                   />
                 </div>
 
-                {/* InfoPadCard (Contextual Banner per Scenario) */}
+                {/* InfoPadCard (Contextual Banner Carousel per Figma Main.png) */}
                 {bannerConfig && (
-                  <div className="space-y-1.5">
-                    <button
-                      type="button"
-                      onClick={bannerConfig.onTap}
-                      className="w-full text-left p-3 rounded-[12px] border flex items-center gap-2.5 cursor-pointer transition hover:opacity-95"
-                      style={{
-                        backgroundColor: palette.surface,
-                        borderColor: palette.borderStrong,
-                      }}
-                    >
-                      <bannerConfig.icon
-                        size={18}
-                        className="shrink-0"
-                        style={{ color: bannerConfig.iconColor }}
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div
-                          className="truncate"
-                          style={{ fontSize: fs(12), color: palette.textHigh }}
+                  <div className="space-y-2">
+                    <div className="flex items-stretch gap-2 overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={bannerConfig.onTap}
+                        className="flex-1 min-w-0 text-left p-3 rounded-[14px] border flex items-center gap-2.5 cursor-pointer transition hover:opacity-95"
+                        style={{
+                          backgroundColor: palette.surface,
+                          borderColor: palette.borderStrong,
+                        }}
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full flex items-center justify-center text-white shrink-0"
+                          style={{ backgroundColor: bannerConfig.iconColor }}
                         >
-                          {bannerConfig.message}
+                          <bannerConfig.icon size={12} />
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div
+                            className="truncate"
+                            style={{ fontSize: fs(12), color: palette.textHigh }}
+                          >
+                            {bannerConfig.message}
+                          </div>
+                          <div
+                            className="font-semibold"
+                            style={{ fontSize: fs(13), color: palette.brand }}
+                          >
+                            {bannerConfig.action}
+                          </div>
                         </div>
-                        <div
-                          className="font-semibold"
-                          style={{ fontSize: fs(13), color: palette.brand }}
-                        >
-                          {bannerConfig.action}
-                        </div>
-                      </div>
-                      <ChevronRight size={18} style={{ color: palette.textHigh }} />
-                    </button>
+                        <ChevronRight size={16} style={{ color: palette.textHigh }} />
+                      </button>
 
-                    {/* PaginationDots */}
+                      {/* Peeking 2nd carousel card (exact Figma Main.png) */}
+                      <div
+                        className="w-5 rounded-l-[14px] border border-r-0 shrink-0 flex items-center justify-start pl-1.5"
+                        style={{
+                          backgroundColor: palette.surface,
+                          borderColor: palette.border,
+                        }}
+                        aria-hidden="true"
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full block"
+                          style={{ backgroundColor: palette.brand }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* 5 PaginationDots (exact Figma Main.png) */}
                     <div className="flex items-center justify-center gap-1.5">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: palette.brand }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: palette.border }}
-                      />
+                      {[0, 1, 2, 3, 4].map((dotIdx) => (
+                        <span
+                          key={dotIdx}
+                          className="w-1.5 h-1.5 rounded-full"
+                          style={{
+                            backgroundColor: dotIdx === 0 ? palette.brand : palette.border,
+                          }}
+                        />
+                      ))}
                     </div>
                   </div>
                 )}
@@ -1129,19 +1169,22 @@ export function MjknPersonalisasiScreen({
                         }`}
                       >
                         {displayedServices.map((srv) => {
-                          const SrvIcon = srv.icon;
                           return (
                             <button
                               key={srv.id}
                               type="button"
                               onClick={() => handleServiceTap(srv)}
-                              className="flex flex-col items-center gap-1.5 p-1 rounded-lg cursor-pointer transition hover:opacity-85"
+                              className="flex flex-col items-center gap-1 p-1 rounded-lg cursor-pointer transition hover:opacity-85"
                             >
-                              <div className="relative flex items-center justify-center w-10 h-10 rounded-xl" style={{ backgroundColor: palette.brandSoft }}>
-                                <SrvIcon size={22} style={{ color: palette.brand }} />
+                              <div className="relative flex items-center justify-center w-11 h-11">
+                                <img
+                                  src={srv.svgSrc}
+                                  alt={srv.name}
+                                  className="w-11 h-11 object-contain"
+                                />
                                 {srv.badgeLabel && (
                                   <span
-                                    className="absolute -top-1.5 -right-3 px-1.5 py-0.5 rounded-full font-semibold leading-none"
+                                    className="absolute -top-1 -right-2.5 px-1.5 py-0.5 rounded-full font-semibold leading-none"
                                     style={{
                                       backgroundColor: palette.dangerSoft,
                                       color: palette.danger,
@@ -1153,7 +1196,7 @@ export function MjknPersonalisasiScreen({
                                 )}
                               </div>
                               <span
-                                className="text-center leading-tight line-clamp-2"
+                                className="text-center leading-tight font-medium line-clamp-2"
                                 style={{ fontSize: fs(11), color: palette.textHigh }}
                               >
                                 {srv.name}
@@ -1218,7 +1261,7 @@ export function MjknPersonalisasiScreen({
                               className="truncate"
                               style={{ fontSize: fs(11), color: palette.textMedium }}
                             >
-                              Jantung
+                              Detak Jantung
                             </span>
                             <Heart size={12} style={{ color: palette.danger }} />
                           </div>
@@ -1828,9 +1871,30 @@ export function MjknPersonalisasiScreen({
 
           <div className="flex-1 overflow-y-auto p-3.5">
             <div
-              className="p-4 rounded-[16px] border space-y-3"
+              className="p-2.5 rounded-[12px] border flex items-center gap-2"
               style={{ backgroundColor: palette.surface, borderColor: palette.border }}
             >
+              <CheckCircle2 size={16} className="shrink-0" style={{ color: palette.green }} />
+              <span className="font-medium" style={{ fontSize: fs(12), color: palette.textHigh }}>
+                Selamat! antrean Anda berhasil dibuat.
+              </span>
+            </div>
+
+            <div
+              className="relative p-4 rounded-[16px] border space-y-3"
+              style={{ backgroundColor: palette.surface, borderColor: palette.border }}
+            >
+              {/* Ticket perforation cutout notches (exact Figma Sub-13.png) */}
+              <span
+                className="w-4 h-4 rounded-full border absolute -left-2.5 top-[150px]"
+                style={{ backgroundColor: palette.bg, borderColor: palette.border }}
+                aria-hidden="true"
+              />
+              <span
+                className="w-4 h-4 rounded-full border absolute -right-2.5 top-[150px]"
+                style={{ backgroundColor: palette.bg, borderColor: palette.border }}
+                aria-hidden="true"
+              />
               <div className="text-center">
                 <div style={{ fontSize: fs(12), color: palette.textMedium }}>
                   Nomor Antrean Fasilitas Kesehatan
@@ -1843,6 +1907,20 @@ export function MjknPersonalisasiScreen({
                 </div>
               </div>
 
+              <div
+                className="p-2.5 rounded-[10px] text-center"
+                style={{ backgroundColor: palette.surfaceSubtle }}
+              >
+                <div style={{ fontSize: fs(11), color: palette.textMedium }}>
+                  Anda mengambil antrean untuk
+                </div>
+                <div className="font-semibold" style={{ fontSize: fs(12), color: palette.textHigh }}>
+                  {currentPersona.sim.visitDate} • {currentPersona.sim.practiceHours}
+                </div>
+              </div>
+
+              <div className="border-t border-dashed" style={{ borderColor: palette.border }} />
+
               <div className="grid grid-cols-2 gap-2 text-center">
                 <div>
                   <div style={{ fontSize: fs(11), color: palette.textMedium }}>Sedang dilayani</div>
@@ -1854,6 +1932,64 @@ export function MjknPersonalisasiScreen({
                   <div style={{ fontSize: fs(11), color: palette.textMedium }}>Antrean tersisa</div>
                   <div className="font-semibold" style={{ fontSize: fs(14), color: palette.textHigh }}>
                     {currentPersona.sim.remainingQueue}
+                  </div>
+                </div>
+              </div>
+
+              {/* 3-Step Vertical Queue Status Stepper (exact Figma Sub-13.png) */}
+              <div className="pt-2 border-t space-y-2" style={{ borderColor: palette.border }}>
+                <div className="flex items-start gap-2.5">
+                  <div className="flex flex-col items-center">
+                    <span
+                      className="w-5 h-5 rounded-full flex items-center justify-center text-white shrink-0"
+                      style={{ backgroundColor: palette.brand }}
+                    >
+                      <Check size={11} />
+                    </span>
+                    <span className="w-0.5 h-5 mt-0.5" style={{ backgroundColor: palette.brand }} />
+                  </div>
+                  <div>
+                    <div className="font-semibold" style={{ fontSize: fs(12), color: palette.textHigh }}>
+                      Ruang Tunggu
+                    </div>
+                    <div style={{ fontSize: fs(11), color: palette.textMedium }}>
+                      Anda sedang menunggu giliran dilayani di Poli.
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="flex flex-col items-center">
+                    <span
+                      className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0"
+                      style={{ borderColor: palette.border }}
+                    >
+                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: palette.borderStrong }} />
+                    </span>
+                    <span className="w-0.5 h-5 mt-0.5" style={{ backgroundColor: palette.border }} />
+                  </div>
+                  <div>
+                    <div className="font-semibold" style={{ fontSize: fs(12), color: palette.textMedium }}>
+                      {currentPersona.sim.poliName}
+                    </div>
+                    <div style={{ fontSize: fs(11), color: palette.textLow }}>
+                      Pemeriksaan sedang berlangsung.
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span
+                    className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0"
+                    style={{ borderColor: palette.border }}
+                  >
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: palette.borderStrong }} />
+                  </span>
+                  <div>
+                    <div className="font-semibold" style={{ fontSize: fs(12), color: palette.textMedium }}>
+                      Selesai
+                    </div>
+                    <div style={{ fontSize: fs(11), color: palette.textLow }}>
+                      Pelayanan kesehatan Anda telah selesai.
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2014,61 +2150,168 @@ export function MjknPersonalisasiScreen({
             <div className="w-9" />
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+            {/* Total Tagihan Summary Card (exact Figma Sub-7.png) */}
+            {(() => {
+              const totalCount = currentPersona.sim.invoices.length;
+              const unpaidCount = currentPersona.sim.invoices.filter(
+                (inv) => inv.overdue && !paidInvoiceNames.includes(inv.name)
+              ).length;
+              const paidCount = totalCount - unpaidCount;
+              const firstOverdue = currentPersona.sim.invoices.find(
+                (inv) => inv.overdue && !paidInvoiceNames.includes(inv.name)
+              );
+              return (
+                <div
+                  className="rounded-[16px] border overflow-hidden"
+                  style={{ backgroundColor: palette.surfaceSubtle, borderColor: palette.border }}
+                >
+                  <div className="p-3.5 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div style={{ fontSize: fs(11), color: palette.textMedium }}>Total tagihan</div>
+                        <div className="font-bold" style={{ fontSize: fs(20), color: palette.textHigh }}>
+                          {unpaidCount > 0 ? firstOverdue?.amount || "Rp 300.000" : "Rp 0"}
+                        </div>
+                      </div>
+                      <span
+                        className="inline-flex items-center gap-1 font-semibold"
+                        style={{ fontSize: fs(11), color: palette.textHigh }}
+                      >
+                        <Calendar size={12} />
+                        <span>Juni 2026</span>
+                      </span>
+                    </div>
+
+                    <div
+                      className="rounded-[12px] p-2.5 grid grid-cols-3 divide-x text-center"
+                      style={{ backgroundColor: palette.surface, borderColor: palette.border }}
+                    >
+                      <div className="px-1">
+                        <div style={{ fontSize: fs(10), color: palette.textMedium }}>Jumlah peserta</div>
+                        <div className="font-bold mt-0.5" style={{ fontSize: fs(15), color: palette.textHigh }}>
+                          {totalCount}
+                        </div>
+                      </div>
+                      <div className="px-1">
+                        <div style={{ fontSize: fs(10), color: palette.textMedium }}>Sudah bayar</div>
+                        <div className="font-bold mt-0.5" style={{ fontSize: fs(15), color: palette.textHigh }}>
+                          {paidCount}
+                        </div>
+                      </div>
+                      <div className="px-1">
+                        <div style={{ fontSize: fs(10), color: palette.textMedium }}>Belum bayar</div>
+                        <div className="font-bold mt-0.5" style={{ fontSize: fs(15), color: palette.danger }}>
+                          {unpaidCount}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="px-3 py-2 flex items-center gap-2 text-white"
+                    style={{ backgroundColor: palette.brand, fontSize: fs(11) }}
+                  >
+                    <Info size={13} className="shrink-0" />
+                    <span>Bayar sebelum tanggal 10 setiap bulannya.</span>
+                  </div>
+                </div>
+              );
+            })()}
+
+            <div>
+              <div className="font-bold" style={{ fontSize: fs(14), color: palette.textHigh }}>
+                Detail Peserta
+              </div>
+              <div style={{ fontSize: fs(11), color: palette.textMedium }}>
+                Berikut rincian status dan nominal tagihan tiap anggota.
+              </div>
+            </div>
+
             {currentPersona.sim.invoices.map((inv) => {
               const isOverdue = inv.overdue && !paidInvoiceNames.includes(inv.name);
               return (
                 <div
                   key={inv.name}
-                  className="p-3.5 rounded-[16px] border space-y-2"
-                  style={{ backgroundColor: palette.surface, borderColor: palette.border }}
+                  className="relative overflow-hidden p-3.5 rounded-[16px] border space-y-2.5"
+                  style={{
+                    backgroundColor: palette.surface,
+                    borderColor: isOverdue ? palette.danger : palette.border,
+                  }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="font-semibold truncate"
-                      style={{ fontSize: fs(13), color: palette.textHigh }}
-                    >
-                      {inv.name}
-                    </span>
-                    <span
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-semibold shrink-0"
-                      style={{
-                        backgroundColor: palette.surface,
-                        borderColor: palette.border,
-                        color: palette.textHigh,
-                        fontSize: fs(11),
-                      }}
-                    >
-                      {isOverdue ? (
-                        <AlertTriangle size={12} style={{ color: palette.danger }} />
-                      ) : (
-                        <CheckCircle2 size={12} style={{ color: palette.green }} />
-                      )}
-                      <span>{isOverdue ? "Menunggak" : "Lunas"}</span>
-                    </span>
+                  {/* Subtle security watermark (exact Figma Sub-7.png) */}
+                  <div
+                    className="pointer-events-none select-none absolute inset-0 flex items-center justify-center -rotate-25 opacity-[0.06] font-mono text-[11px] font-bold tracking-widest whitespace-nowrap"
+                    style={{ color: palette.textHigh }}
+                    aria-hidden="true"
+                  >
+                    {currentPersona.sim.cardNumber} • 25-05-2026 21:42:41
                   </div>
 
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div style={{ fontSize: fs(11), color: palette.textLow }}>Total tagihan</div>
-                      <div
-                        className="font-semibold"
-                        style={{ fontSize: fs(13), color: palette.textHigh }}
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    <div className="space-y-1 min-w-0">
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-semibold"
+                        style={{
+                          backgroundColor: palette.surface,
+                          borderColor: isOverdue ? palette.dangerSoft : palette.greenSoft,
+                          color: isOverdue ? palette.danger : palette.green,
+                          fontSize: fs(11),
+                        }}
                       >
-                        {isOverdue ? inv.amount : "Rp 0"}
+                        {isOverdue ? (
+                          <AlertTriangle size={12} style={{ color: palette.danger }} />
+                        ) : (
+                          <CheckCircle2 size={12} style={{ color: palette.green }} />
+                        )}
+                        <span>{isOverdue ? "Belum bayar" : "Sudah bayar"}</span>
+                      </span>
+                      <div
+                        className="font-bold truncate"
+                        style={{ fontSize: fs(14), color: palette.textHigh }}
+                      >
+                        {inv.name}
+                      </div>
+                      <div className="flex items-center gap-1.5" style={{ fontSize: fs(11), color: palette.textMedium }}>
+                        <span>{currentPersona.sim.cardNumber}</span>
+                        <button
+                          type="button"
+                          onClick={() => copyText("Nomor Kartu", currentPersona.sim.cardNumber)}
+                          className="cursor-pointer"
+                          style={{ color: palette.brand }}
+                          aria-label="Salin nomor kartu"
+                        >
+                          <Copy size={12} />
+                        </button>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        showSnackbar(`Detail iuran ${inv.name}: ${inv.period}`)
-                      }
-                      className="inline-flex items-center gap-0.5 font-semibold cursor-pointer"
-                      style={{ color: palette.brand, fontSize: fs(12) }}
+
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: palette.surfaceSubtle, color: palette.textLow }}
                     >
-                      <span>Detail</span>
-                      <ChevronRight size={15} />
-                    </button>
+                      <User size={18} />
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 grid grid-cols-2 gap-2 pt-1">
+                    <div>
+                      <div style={{ fontSize: fs(11), color: palette.textLow }}>Sisa saldo</div>
+                      <div className="font-bold" style={{ fontSize: fs(13), color: palette.textHigh }}>
+                        {isOverdue ? "Rp 50.000" : "Rp 0"}
+                      </div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: fs(11), color: palette.textLow }}>Tagihan bulan ini</div>
+                      <div
+                        className="font-bold"
+                        style={{
+                          fontSize: fs(13),
+                          color: isOverdue ? palette.textHigh : palette.green,
+                        }}
+                      >
+                        {isOverdue ? inv.amount : "Lunas"}
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
@@ -2111,18 +2354,13 @@ export function MjknPersonalisasiScreen({
               style={{ backgroundColor: palette.borderStrong }}
             />
 
-            {/* SHEET 1: ATUR MENU PILIHAN (Skenario 2: min 3, maks 6) */}
+            {/* SHEET 1: ATUR MENU PILIHANMU (exact Figma Bottom Sheet Overlay.png) */}
             {activeSheet === "menu-settings" && (
               <>
-                <div className="flex items-start justify-between gap-2 mb-3 shrink-0">
-                  <div>
-                    <h4 className="font-semibold" style={{ fontSize: fs(15), color: palette.textHigh }}>
-                      Atur Menu Pilihan
-                    </h4>
-                    <p style={{ fontSize: fs(12), color: palette.textLow }}>
-                      Pilih 3 sampai 6 layanan favorit Anda.
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
+                  <h4 className="font-bold" style={{ fontSize: fs(16), color: palette.textHigh }}>
+                    Atur Menu Pilihanmu
+                  </h4>
                   <button
                     type="button"
                     onClick={() => setActiveSheet(null)}
@@ -2136,36 +2374,55 @@ export function MjknPersonalisasiScreen({
 
                 <div className="flex-1 overflow-y-auto space-y-3 pr-0.5">
                   <div>
-                    <div className="font-semibold mb-2" style={{ fontSize: fs(12), color: palette.textHigh }}>
-                      Menu terpilih ({draftServiceIds.length}/6)
+                    <div className="font-bold" style={{ fontSize: fs(13), color: palette.textHigh }}>
+                      Pengaturan Layanan Pilihan
                     </div>
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <p className="mt-0.5 mb-2.5 leading-snug" style={{ fontSize: fs(11), color: palette.textLow }}>
+                      Hapus layanan terlebih dahulu sebelum menambahkan. Anda bisa menambahkan hingga{" "}
+                      <strong style={{ color: palette.textHigh }}>6 Layanan</strong> dan minimal{" "}
+                      <strong style={{ color: palette.textHigh }}>3 layanan</strong>.
+                    </p>
+                    <div className="grid grid-cols-3 gap-2">
                       {Array.from({ length: 6 }).map((_, idx) => {
                         const srvId = draftServiceIds[idx];
                         const srv = srvId
                           ? MJKN_ALL_SERVICES.find((s) => s.id === srvId)
                           : null;
-                        const SrvIcon = srv?.icon;
                         return (
                           <button
                             key={idx}
                             type="button"
                             disabled={!srv}
                             onClick={() => srv && toggleDraftService(srv.id)}
-                            className="p-2 rounded-[10px] border flex flex-col items-center gap-1 text-center cursor-pointer disabled:cursor-default"
+                            className="p-1.5 rounded-[12px] flex flex-col items-center gap-1 text-center cursor-pointer disabled:cursor-default"
                             style={{
-                              backgroundColor: srv ? palette.surface : palette.surfaceSubtle,
-                              borderColor: palette.border,
+                              backgroundColor: srv ? "transparent" : palette.surfaceSubtle,
+                              border: srv ? "none" : `1px dashed ${palette.border}`,
                             }}
                             title={srv ? "Ketuk untuk melepas" : "Slot kosong"}
                           >
-                            {SrvIcon ? (
-                              <SrvIcon size={16} style={{ color: palette.brand }} />
+                            {srv ? (
+                              <div className="relative w-11 h-11 flex items-center justify-center">
+                                <img
+                                  src={srv.svgSrc}
+                                  alt={srv.name}
+                                  className="w-11 h-11 object-contain"
+                                />
+                                {/* Red circular minus badge (exact Figma Bottom Sheet Overlay.png) */}
+                                <span
+                                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center text-white font-black text-[11px] leading-none shadow-xs"
+                                  style={{ backgroundColor: "#EA2E2B" }}
+                                >
+                                  −
+                                </span>
+                              </div>
                             ) : (
-                              <span style={{ color: palette.textLow, fontSize: fs(14) }}>+</span>
+                              <div className="w-11 h-11 flex items-center justify-center">
+                                <span style={{ color: palette.textLow, fontSize: fs(16) }}>+</span>
+                              </div>
                             )}
                             <span
-                              className="line-clamp-1 leading-tight"
+                              className="line-clamp-2 leading-tight font-medium"
                               style={{
                                 fontSize: fs(10),
                                 color: srv ? palette.textHigh : palette.textLow,
@@ -2179,15 +2436,97 @@ export function MjknPersonalisasiScreen({
                     </div>
                   </div>
 
-                  <div>
-                    <div className="font-semibold mb-1.5" style={{ fontSize: fs(12), color: palette.textHigh }}>
-                      Semua layanan
+                  <div className="h-1.5 -mx-4" style={{ backgroundColor: palette.surfaceSubtle }} />
+
+                  <div className="space-y-2.5">
+                    <div>
+                      <div className="font-bold" style={{ fontSize: fs(13), color: palette.textHigh }}>
+                        Pilih Layanan
+                      </div>
+                      <p style={{ fontSize: fs(11), color: palette.textLow }}>
+                        Pilih minimal <strong style={{ color: palette.textHigh }}>3 layanan</strong> yang akan ditampilkan di Beranda.
+                      </p>
                     </div>
+
+                    {/* Search Input */}
+                    <div className="relative">
+                      <Search
+                        size={14}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                        style={{ color: palette.textMedium }}
+                      />
+                      <input
+                        type="text"
+                        value={menuSheetQuery}
+                        onChange={(e) => setMenuSheetQuery(e.target.value)}
+                        placeholder="Cari layanan"
+                        className="w-full h-9 pl-8 pr-3 rounded-[10px] border outline-none"
+                        style={{
+                          backgroundColor: palette.surface,
+                          borderColor: palette.border,
+                          color: palette.textHigh,
+                          fontSize: fs(12),
+                        }}
+                      />
+                    </div>
+
+                    {/* Category Filter Chips (exact Figma Bottom Sheet Overlay.png) */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                      {(
+                        [
+                          { id: "all", label: "Semua", count: MJKN_ALL_SERVICES.length },
+                          {
+                            id: "kesehatan",
+                            label: "Kesehatan",
+                            count: MJKN_ALL_SERVICES.filter((s) => s.category === "kesehatan").length,
+                          },
+                          {
+                            id: "kepesertaan",
+                            label: "Kepesertaan",
+                            count: MJKN_ALL_SERVICES.filter((s) => s.category === "kepesertaan").length,
+                          },
+                        ] as const
+                      ).map((cat) => {
+                        const active = menuSheetCategory === cat.id;
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => setMenuSheetCategory(cat.id)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-semibold cursor-pointer shrink-0"
+                            style={{
+                              borderColor: active ? palette.brand : palette.border,
+                              backgroundColor: active ? palette.brandSoft : palette.surface,
+                              color: active ? palette.brand : palette.textMedium,
+                              fontSize: fs(11),
+                            }}
+                          >
+                            <span>{cat.label}</span>
+                            <span
+                              className="px-1.5 py-0.2 rounded-full text-[10px] font-bold"
+                              style={{
+                                backgroundColor: active ? palette.brand : palette.surfaceSubtle,
+                                color: active ? "#FFFFFF" : palette.textHigh,
+                              }}
+                            >
+                              {cat.count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
                     <div className="divide-y" style={{ borderColor: palette.border }}>
-                      {MJKN_ALL_SERVICES.map((srv) => {
+                      {MJKN_ALL_SERVICES.filter((srv) => {
+                        const matchCat =
+                          menuSheetCategory === "all" || srv.category === menuSheetCategory;
+                        const matchQ =
+                          !menuSheetQuery.trim() ||
+                          srv.name.toLowerCase().includes(menuSheetQuery.toLowerCase());
+                        return matchCat && matchQ;
+                      }).map((srv) => {
                         const checked = draftServiceIds.includes(srv.id);
                         const disabled = !checked && draftServiceIds.length >= 6;
-                        const SrvIcon = srv.icon;
                         return (
                           <button
                             key={srv.id}
@@ -2197,9 +2536,13 @@ export function MjknPersonalisasiScreen({
                             className="w-full py-2 flex items-center justify-between gap-2 text-left cursor-pointer disabled:opacity-40"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <SrvIcon size={17} style={{ color: palette.brand }} />
+                              <img
+                                src={srv.svgSrc}
+                                alt={srv.name}
+                                className="w-7 h-7 object-contain shrink-0"
+                              />
                               <span
-                                className="truncate"
+                                className="truncate font-medium"
                                 style={{ fontSize: fs(13), color: palette.textHigh }}
                               >
                                 {srv.name}

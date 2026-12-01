@@ -1,5 +1,5 @@
 import type { Data } from "@measured/puck";
-import type { BpjsPuckProps } from "./puck-config";
+import type { BpjsPuckData, BpjsPuckProps } from "./puck-config";
 import type { LayoutItem } from "@/lib/store/layout-store";
 import type { FreeformNode } from "./freeform-utils";
 import { BPJS_CATALOG_COMPONENTS } from "@/lib/bpjs-catalog";
@@ -161,7 +161,7 @@ function renderPuckItemToHtml(
     }
 
     case "SectionHeading":
-      return `<header class="bpjs-section-heading" style="margin-bottom: 12px;">\n  ${p.badge ? `<span class="bpjs-badge bpjs-badge--success">${escHtml(p.badge)}</span>\n  ` : ""}<h2 class="bpjs-heading">${escHtml(p.title || "Judul Bagian")}</h2>\n  ${p.description ? `<p class="bpjs-text-muted">${escHtml(p.description)}</p>` : ""}\n</header>`;
+      return `<header class="bpjs-section-heading">\n  ${p.badge ? `<span class="bpjs-pill-badge"><span class="bpjs-pill-dot"></span>${escHtml(p.badge)}</span>\n  ` : ""}<h2 class="bpjs-heading">${escHtml(p.title || "Judul Bagian")}</h2>\n  ${p.description ? `<p class="bpjs-text-muted">${escHtml(p.description)}</p>` : ""}\n</header>`;
 
     case "Divider": {
       const spMap: Record<string, string> = { sm: "8px", md: "16px", lg: "28px" };
@@ -217,12 +217,21 @@ function renderPuckItemToHtml(
       const cur = Number(p.currentStep || 1);
       const steps = [p.step1 || "Langkah 1", p.step2 || "Langkah 2", p.step3 || "Langkah 3"];
       const items = steps
-        .map(
-          (s, i) =>
-            `  <li class="bpjs-stepper__item" aria-current="${i + 1 === cur ? "step" : "false"}">${i + 1}. ${escHtml(s)}</li>`
-        )
+        .map((s, i) => {
+          const num = i + 1;
+          const stateCls =
+            num < cur
+              ? "bpjs-step-circle--done"
+              : num === cur
+              ? "bpjs-step-circle--active"
+              : "bpjs-step-circle--idle";
+          const mark = num < cur ? "✓" : String(num);
+          const line =
+            i < steps.length - 1 ? `\n  <span class="bpjs-step-line" aria-hidden="true"></span>` : "";
+          return `  <div class="bpjs-step-node">\n    <span class="bpjs-step-circle ${stateCls}">${mark}</span>\n    <span class="bpjs-step-label${num === cur ? " bpjs-step-label--active" : ""}">${escHtml(s)}</span>\n  </div>${line}`;
+        })
         .join("\n");
-      return `<ol class="bpjs-stepper" style="display: flex; gap: 16px; list-style: none; padding: 0;">\n${items}\n</ol>`;
+      return `<div class="bpjs-stepper-box" role="list">\n${items}\n</div>`;
     }
 
     case "SidebarMenu": {
@@ -313,10 +322,14 @@ function renderPuckItemToHtml(
 
     // ---- 3. PENYAJIAN DATA ----
     case "Table":
-      return `<div class="bpjs-table-wrapper">\n  <table class="bpjs-table">\n    <caption>${escHtml(p.title || "Daftar Data JKN")}</caption>\n    <thead>\n      <tr>\n        <th>${escHtml(p.col1 || "No. Kartu")}</th>\n        <th>${escHtml(p.col2 || "Nama Peserta")}</th>\n        <th>${escHtml(p.col3 || "Faskes Tk. 1")}</th>\n        <th>${escHtml(p.col4 || "Status")}</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>0001428910032</td>\n        <td>Budi Santoso</td>\n        <td>Puskesmas Depok II</td>\n        <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>\n      </tr>\n    </tbody>\n  </table>\n</div>`;
+      return `<div class="bpjs-table-card">\n  ${p.title ? `<div class="bpjs-table-card__header">${escHtml(p.title)}</div>\n  ` : ""}<div class="bpjs-table-scroll">\n    <table class="bpjs-table">\n      <thead>\n        <tr>\n          <th>${escHtml(p.col1 || "Nomor Kartu JKN")}</th>\n          <th>${escHtml(p.col2 || "Nama Lengkap")}</th>\n          <th>${escHtml(p.col3 || "Faskes Terdaftar (FKTP)")}</th>\n          <th>${escHtml(p.col4 || "Status Kepesertaan")}</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td class="bpjs-mono-link">0001234567891</td>\n          <td><strong>Ahmad Fauzi</strong></td>\n          <td>Puskesmas Kec. Gambir</td>\n          <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>\n        </tr>\n        <tr>\n          <td class="bpjs-mono-link">0009876543210</td>\n          <td><strong>Siti Nurhaliza</strong></td>\n          <td>Klinik Pratama Sehat Sejahtera</td>\n          <td><span class="bpjs-badge bpjs-badge--success">Aktif</span></td>\n        </tr>\n        <tr>\n          <td class="bpjs-mono-link">0005544332211</td>\n          <td><strong>Budi Santoso</strong></td>\n          <td>Puskesmas Menteng</td>\n          <td><span class="bpjs-badge bpjs-badge--warning">Tertunda</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
 
-    case "StatCard":
-      return `<div class="bpjs-card bpjs-stat-card" style="padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff;">\n  <div style="font-size: 12px; color: #64748b;">${escHtml(p.title || "Metrik")}</div>\n  <div style="font-size: 28px; font-weight: 800; color: #003366;">${escHtml(p.value || "0")}</div>\n  ${p.trendText ? `<div style="font-size: 12px; color: #009b4d;">${escHtml(p.trendText)}</div>` : ""}\n</div>`;
+    case "StatCard": {
+      const theme = String(p.theme || "green");
+      const accent =
+        theme === "navy" ? "#003366" : theme === "blue" ? "#0078c8" : "#009b4d";
+      return `<div class="bpjs-stat-card-box" style="border-left: 4px solid ${accent};">\n  <span class="bpjs-stat-card-box__label">${escHtml(p.title || "Metrik")}</span>\n  <div class="bpjs-stat-card-box__value" style="color: ${accent};">${escHtml(p.value || "0")}</div>\n  ${p.trendText ? `<div class="bpjs-stat-card-box__trend"><span>${escHtml(p.trendText)}</span></div>` : ""}\n</div>`;
+    }
 
     case "List": {
       const tag = p.numbered ? "ol" : "ul";
@@ -360,8 +373,11 @@ function renderPuckItemToHtml(
       return `<div class="bpjs-spinner" role="status" aria-live="polite">${escHtml(p.label || "Memuat...")}</div>`;
 
     // ---- 4. UMPAN BALIK & NOTIFIKASI ----
-    case "Alert":
-      return `<div class="bpjs-alert bpjs-alert--${escHtml(p.type || "info")}" role="alert" style="padding: 14px 16px; border-radius: 10px; border-left: 4px solid #009b4d; background: #f8fafc;">\n  <strong>${escHtml(p.title || "Informasi")}</strong>\n  <p style="margin: 4px 0 0;">${escHtml(p.message || "")}</p>\n</div>`;
+    case "Alert": {
+      const t = String(p.type || "info");
+      const icon = t === "success" ? "✓" : t === "warning" ? "⚠️" : t === "danger" ? "✕" : "ℹ️";
+      return `<div class="bpjs-alert-box bpjs-alert-box--${escHtml(t)}" role="alert">\n  <span class="bpjs-alert-box__icon">${icon}</span>\n  <div>\n    <strong class="bpjs-alert-box__title">${escHtml(p.title || "Informasi")}</strong>\n    <p class="bpjs-alert-box__msg">${escHtml(p.message || "")}</p>\n  </div>\n</div>`;
+    }
 
     case "Toast":
       return `<div class="bpjs-toast bpjs-toast--${escHtml(p.type || "success")}" role="status" aria-live="polite">${escHtml(p.message || "Berhasil disimpan")}</div>`;
@@ -374,6 +390,87 @@ function renderPuckItemToHtml(
 
     case "Banner":
       return `<div class="bpjs-banner bpjs-banner--${escHtml(p.type || "info")}" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 10px; background: #003366; color: #ffffff;">\n  <span>${escHtml(p.text || "Pengumuman BPJS Kesehatan")}</span>\n  ${p.ctaText ? `<button type="button" class="bpjs-button">${escHtml(p.ctaText)}</button>` : ""}\n</div>`;
+
+    // ---- 5. MOBPERSONA • MJKN PERSONALISASI (DS 1.1 — 1:1 MOBPERSONA) ----
+    case "MjknHeader": {
+      const contrast = String(p.contrast || "light");
+      const initials = escHtml(
+        String(p.userName || "JK")
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase()
+      );
+      return `<header class="mjkn-header mjkn-header--${escHtml(contrast)}${p.largeFont ? " mjkn-large-font" : ""}">\n  <div class="mjkn-header__top">\n    <div class="mjkn-header__brand"><img src="/mjkn-icons/mobile-jkn-logo.svg" alt="Mobile JKN" class="mjkn-logo" /><strong>Beranda</strong></div>\n    <span class="mjkn-help-pill">Bantuan &rsaquo;</span>\n  </div>\n  <div class="mjkn-header__user">\n    <div class="mjkn-header__left">\n      <span class="mjkn-avatar">${initials}</span>\n      <div>\n        <div class="mjkn-header__greeting">${escHtml(p.greeting || "Selamat pagi")}</div>\n        <strong class="mjkn-header__name">${escHtml(p.userName || "Peserta JKN")}</strong>\n      </div>\n    </div>\n    <div class="mjkn-points-box">\n      <div><small>Poin Anda</small><strong>${escHtml(p.badgeText || "1.240 poin")}</strong></div>\n      <span class="mjkn-coin-ring"><span>🪙</span></span>\n    </div>\n  </div>\n  <div class="mjkn-search-bar"><span>Apa yang Anda butuhkan?</span><span>🔍</span></div>\n</header>`;
+    }
+
+    case "MjknBanner": {
+      const bType = String(p.bannerType || "rujukanAktif");
+      const icon =
+        bType === "tunggakanIuran"
+          ? "!"
+          : bType === "jadwalKunjungan"
+          ? "📅"
+          : "i";
+      return `<div class="mjkn-infopad-wrap">\n  <div class="mjkn-infopad mjkn-infopad--${escHtml(bType)}">\n    <span class="mjkn-infopad__icon">${icon}</span>\n    <div class="mjkn-infopad__body">\n      <div class="mjkn-infopad__msg">${escHtml(p.title || "Informasi Layanan")}</div>\n      <div class="mjkn-infopad__action">${escHtml(p.ctaLabel || "Lihat selengkapnya")}</div>\n    </div>\n    <span class="mjkn-infopad__chev">&rsaquo;</span>\n  </div>\n  <div class="mjkn-dots"><span class="mjkn-dot mjkn-dot--active"></span><span class="mjkn-dot"></span><span class="mjkn-dot"></span><span class="mjkn-dot"></span><span class="mjkn-dot"></span></div>\n</div>`;
+    }
+
+    case "MjknMenuGrid": {
+      const resolveSvg = (label: string, idx: number) => {
+        const lower = label.toLowerCase();
+        if (lower.includes("antrean")) return "/mjkn-icons/antrean-faskes.svg";
+        if (lower.includes("riwayat")) return "/mjkn-icons/riwayat-pelayanan.svg";
+        if (lower.includes("iuran") || lower.includes("rehab")) return "/mjkn-icons/info-iuran.svg";
+        if (lower.includes("ubah")) return "/mjkn-icons/ubah-data.svg";
+        if (lower.includes("tambah")) return "/mjkn-icons/tambah-peserta.svg";
+        if (lower.includes("peserta")) return "/mjkn-icons/info-peserta.svg";
+        if (lower.includes("faskes")) return "/mjkn-icons/cari-faskes.svg";
+        if (lower.includes("telehealth")) return "/mjkn-icons/telehealth.svg";
+        const fb = [
+          "/mjkn-icons/antrean-faskes.svg",
+          "/mjkn-icons/riwayat-pelayanan.svg",
+          "/mjkn-icons/info-iuran.svg",
+          "/mjkn-icons/ubah-data.svg",
+          "/mjkn-icons/tambah-peserta.svg",
+          "/mjkn-icons/info-peserta.svg",
+        ];
+        return fb[idx % fb.length];
+      };
+      const items = [p.item1, p.item2, p.item3, p.item4, p.item5, p.item6].filter(Boolean);
+      const gridHtml = items
+        .map((label, idx) => {
+          const isNew = /iuran|tambah/i.test(String(label));
+          const svgPath = resolveSvg(String(label), idx);
+          return `    <div class="mjkn-menu-tile">\n      <span class="mjkn-menu-tile__icon"><img src="${svgPath}" alt="${escHtml(label)}" />${isNew ? `<em class="mjkn-new-badge">Baru</em>` : ""}</span>\n      <span class="mjkn-menu-tile__label">${escHtml(label)}</span>\n    </div>`;
+        })
+        .join("\n");
+      const activityHtml =
+        p.showActivity !== false
+          ? `\n    <hr class="mjkn-quick-divider" />\n    <div class="mjkn-card__top">\n      <strong class="mjkn-card__heading">Aktivitas Anda</strong>\n      <span>&rsaquo;</span>\n    </div>\n    <div class="mjkn-health-grid">\n      <div class="mjkn-health-col"><span>Kalori 🔥</span><strong>${escHtml(p.calories || "240 kkal")}</strong></div>\n      <div class="mjkn-health-col"><span>Langkah 👣</span><strong>${escHtml(p.steps || "3.240")}</strong></div>\n      <div class="mjkn-health-col"><span>Detak Jantung ❤️</span><strong>${escHtml(String(p.heartRate || "76").replace(/\s*bpm$/i, ""))} <small>bpm</small></strong></div>\n    </div>`
+          : "";
+      return `<section class="mjkn-quick-outer">\n  <div class="mjkn-quick-head">\n    <strong>${escHtml(p.sectionTitle || "Menu Pilihan Anda")}</strong>\n    ${p.showCustomizeBtn !== false ? `<span class="mjkn-quick-btn">⚙ Atur</span>` : ""}\n  </div>\n  <div class="mjkn-quick-inner">\n    <div class="mjkn-menu-grid">\n${gridHtml}\n    </div>${activityHtml}\n  </div>\n</section>`;
+    }
+
+    case "MjknMediaSection":
+      return `<section class="mjkn-media">\n  <div class="mjkn-card__top">\n    <strong class="mjkn-media__title">${escHtml(p.sectionTitle || "Media dan Informasi")}</strong>\n    <span class="mjkn-media__link">${escHtml(p.actionLink || "Pilih Skenario")}</span>\n  </div>\n  <div class="mjkn-media__grid">\n    <article class="mjkn-media__card">\n      <span class="mjkn-media__badge mjkn-media__badge--green">${escHtml(p.badge1 || "Edukasi JKN")}</span>\n      <strong>${escHtml(p.title1 || "Cek Skrining Riwayat Kesehatan Tahunan")}</strong>\n    </article>\n    <article class="mjkn-media__card">\n      <span class="mjkn-media__badge mjkn-media__badge--blue">${escHtml(p.badge2 || "Program REHAB")}</span>\n      <strong>${escHtml(p.title2 || "Cicilan Tunggakan Iuran Lebih Ringan")}</strong>\n    </article>\n  </div>\n</section>`;
+
+    case "MjknHealthCard":
+      return `<section class="mjkn-card">\n  <div class="mjkn-card__top">\n    <strong class="mjkn-card__heading">${escHtml(p.title || "Aktivitas Anda")}</strong>\n    <span>&rsaquo;</span>\n  </div>\n  <div class="mjkn-health-grid">\n    <div class="mjkn-health-col"><span>Kalori 🔥</span><strong>${escHtml(p.calories || "310 kkal")}</strong></div>\n    <div class="mjkn-health-col"><span>Langkah 👣</span><strong>${escHtml(p.steps || "6.420")}</strong></div>\n    <div class="mjkn-health-col"><span>Jantung ❤️</span><strong>${escHtml(p.heartRate || "76 bpm")}</strong></div>\n  </div>\n</section>`;
+
+    case "MjknTicketCard":
+      return `<article class="mjkn-ticket">\n  <div class="mjkn-ticket__center">\n    <div class="mjkn-ticket__eyebrow">Nomor Antrean Fasilitas Kesehatan</div>\n    <div class="mjkn-ticket__num">${escHtml(p.queueNumber || "A-14")}</div>\n    <div class="mjkn-ticket__sub">${escHtml(p.poliName || "Poli Jantung")} • ${escHtml(p.faskesName || "RSUP Dr. Cipto Mangunkusumo")}</div>\n  </div>\n  <div class="mjkn-ticket__two">\n    <div><span>Kode Booking</span><strong>${escHtml(p.bookingCode || "MJKN-88291A")}</strong></div>\n    <div><span>Antrean tersisa</span><strong>${escHtml(p.remainingQueue || "3")}</strong></div>\n  </div>\n  <div class="mjkn-ticket__wait"><span>Estimasi waktu tunggu</span><strong>${escHtml(p.waitEstimate || "~15 Menit")}</strong></div>\n  <div class="mjkn-ticket__checkin">\n    <div class="mjkn-ticket__checkin-row"><span>Status Check-In</span><strong>Belum check-in</strong></div>\n    <button type="button" class="mjkn-ticket__btn">Check-in sekarang</button>\n  </div>\n</article>`;
+
+    case "MjknInvoiceCard": {
+      const overdue = p.status !== "lunas";
+      return `<article class="mjkn-invoice">\n  <div class="mjkn-card__top">\n    <strong class="mjkn-invoice__name">${escHtml(p.memberName || "Peserta JKN")}</strong>\n    <span class="mjkn-inv-pill">${overdue ? "⚠️ Menunggak" : "✓ Lunas"}</span>\n  </div>\n  <div class="mjkn-invoice__foot">\n    <div><small>Total tagihan</small><strong class="mjkn-invoice__amount">${overdue ? escHtml(p.amount || "Rp 210.000") : "Rp 0"}</strong></div>\n    <span class="mjkn-invoice__link">${escHtml(p.ctaLabel || "Detail")} &rsaquo;</span>\n  </div>\n</article>`;
+    }
+
+    case "MjknBottomNav": {
+      const active = String(p.activeTab || "1");
+      return `<nav class="mjkn-bnav" aria-label="Navigasi Bawah Mobile JKN">\n  <div class="mjkn-bnav__item${active === "1" ? " mjkn-bnav__item--active" : ""}"><span>🏠</span><small>${escHtml(p.tab1 || "Beranda")}</small></div>\n  <div class="mjkn-bnav__item${active === "2" ? " mjkn-bnav__item--active" : ""}"><span>⊞</span><small>${escHtml(p.tab2 || "Layanan")}</small></div>\n  <div class="mjkn-bnav__fab"><span>💳</span></div>\n  <div class="mjkn-bnav__item${active === "3" ? " mjkn-bnav__item--active" : ""}"><span>🔔</span><small>${escHtml(p.tab3 || "Notifikasi")}</small></div>\n  <div class="mjkn-bnav__item${active === "4" ? " mjkn-bnav__item--active" : ""}"><span>👤</span><small>${escHtml(p.tab4 || "Profil")}</small></div>\n</nav>`;
+    }
 
     default:
       return `<div class="bpjs-component" data-component="${escHtml(item.type)}"><!-- Komponen ${escHtml(item.type)} --></div>`;
@@ -419,7 +516,7 @@ export function htmlToJsx(html: string): string {
 // ============================================================================
 
 export function generateCodeFromPuckData(
-  data: Data<BpjsPuckProps>,
+  data: BpjsPuckData | Data<BpjsPuckProps>,
   format: CodeGenFormat,
   pageTitle = "Halaman Portal BPJS Kesehatan"
 ): string {
@@ -429,12 +526,21 @@ export function generateCodeFromPuckData(
 
   const content = (data.content || []) as unknown as PuckItem[];
   const zones = data.zones as unknown as Record<string, PuckItem[]> | undefined;
-  const bodyHtml =
+  const rootDeviceMode = (data.root as { props?: { deviceMode?: string } } | undefined)?.props
+    ?.deviceMode;
+  const isMobile =
+    rootDeviceMode === "mobile" || content.some((item) => item.type.startsWith("Mjkn"));
+
+  const innerHtml =
     content.length > 0
       ? content.map((item) => renderPuckItemToHtml(item, zones)).join("\n\n")
       : "<!-- Kanvas kosong: tambahkan komponen BPJS di BPJS Visual Studio -->";
 
-  return wrapMarkupByFormat(bodyHtml, format, pageTitle);
+  const bodyHtml = isMobile
+    ? `<div class="bpjs-mobile-shell bpjs-ff-mobile" style="width: 390px; max-width: 100%; margin: 0 auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 28px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 30px rgba(0,51,102,0.10);">\n${indent(innerHtml, 2)}\n</div>`
+    : innerHtml;
+
+  return wrapMarkupByFormat(bodyHtml, format, pageTitle, isMobile ? 420 : 1200);
 }
 
 export function generateCodeFromLayoutItems(
@@ -477,6 +583,7 @@ export function generateCodeFromFreeformNodes(
     return JSON.stringify({ canvasWidth, canvasHeight, nodes }, null, 2);
   }
 
+  const isMobile = canvasWidth <= 480;
   const positionedItems = nodes
     .slice()
     .sort((a, b) => a.z - b.z)
@@ -485,19 +592,198 @@ export function generateCodeFromFreeformNodes(
         type: node.type,
         props: node.props,
       });
-      return `<div data-node-id="${escHtml(node.id)}" style="position: absolute; left: ${Math.round(node.x)}px; top: ${Math.round(node.y)}px; width: ${Math.round(node.w)}px; height: ${Math.round(node.h)}px; z-index: ${node.z}; overflow: auto;">\n${indent(innerHtml, 2)}\n</div>`;
+      return `<div class="bpjs-ff-node" data-node-id="${escHtml(node.id)}" style="position: absolute; left: ${Math.round(node.x)}px; top: ${Math.round(node.y)}px; width: ${Math.round(node.w)}px; height: ${Math.round(node.h)}px; z-index: ${node.z};">\n${indent(innerHtml, 2)}\n</div>`;
     })
     .join("\n\n");
 
-  const canvasHtml = `<div class="bpjs-freeform-canvas" style="position: relative; width: ${canvasWidth}px; min-height: ${canvasHeight}px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">\n${indent(positionedItems || "<!-- Kanvas kosong -->", 2)}\n</div>`;
+  const mobileClass = isMobile ? " bpjs-ff-mobile" : "";
+  const frameRadius = isMobile ? "28px" : "16px";
+  const canvasHtml = `<div class="bpjs-freeform-canvas${mobileClass}" style="position: relative; width: ${canvasWidth}px; min-height: ${canvasHeight}px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: ${frameRadius}; overflow: hidden; box-shadow: 0 12px 30px rgba(0,51,102,0.08);">\n${indent(positionedItems || "<!-- Kanvas kosong -->", 2)}\n</div>`;
 
-  return wrapMarkupByFormat(canvasHtml, format, pageTitle);
+  return wrapMarkupByFormat(canvasHtml, format, pageTitle, isMobile ? 420 : canvasWidth + 48);
 }
+
+const BPJS_GENERATED_STYLES = `    *, *::before, *::after { box-sizing: border-box; }
+    body.bpjs-page { margin: 0; background: #f8fafc; color: #0f172a; font-family: 'Plus Jakarta Sans', 'Open Sans', system-ui, sans-serif; padding: 20px; }
+    .bpjs-ff-node { overflow-y: auto; overflow-x: hidden; border-radius: 12px; }
+    .bpjs-section-heading { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
+    .bpjs-pill-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; background: #ecfdf5; color: #009b4d; border: 1px solid #a7f3d0; }
+    .bpjs-pill-dot { width: 6px; height: 6px; border-radius: 999px; background: #009b4d; display: inline-block; }
+    .bpjs-heading { margin: 0; font-size: 24px; font-weight: 800; color: #003366; letter-spacing: -0.02em; line-height: 1.25; }
+    .bpjs-text-muted { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+    .bpjs-stat-card-box { height: 100%; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    .bpjs-stat-card-box__label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .bpjs-stat-card-box__value { font-size: 28px; font-weight: 900; margin-top: 8px; letter-spacing: -0.02em; line-height: 1.15; }
+    .bpjs-stat-card-box__trend { margin-top: 10px; }
+    .bpjs-stat-card-box__trend span { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: #009b4d; }
+    .bpjs-table-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    .bpjs-table-card__header { padding: 12px 18px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; font-size: 12px; color: #003366; }
+    .bpjs-table-scroll { overflow-x: auto; }
+    .bpjs-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    .bpjs-table thead { background: #f1f5f9; color: #334155; border-bottom: 1px solid #e2e8f0; }
+    .bpjs-table th, .bpjs-table td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    .bpjs-mono-link { font-family: ui-monospace, monospace; color: #0078c8; font-weight: 700; }
+    .bpjs-alert-box { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 14px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 12px; }
+    .bpjs-alert-box--success { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .bpjs-alert-box--warning { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+    .bpjs-alert-box--danger { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+    .bpjs-alert-box__icon { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .bpjs-alert-box__title { display: block; font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .bpjs-alert-box__msg { margin: 0; font-size: 12px; line-height: 1.45; }
+    .bpjs-stepper-box { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; gap: 8px; }
+    .bpjs-step-node { display: flex; align-items: center; gap: 8px; }
+    .bpjs-step-circle { width: 26px; height: 26px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .bpjs-step-circle--done { background: #d1fae5; color: #009b4d; }
+    .bpjs-step-circle--active { background: #009b4d; color: #ffffff; }
+    .bpjs-step-circle--idle { background: #f1f5f9; color: #64748b; }
+    .bpjs-step-label { font-size: 12px; color: #64748b; font-weight: 500; }
+    .bpjs-step-label--active { color: #003366; font-weight: 700; }
+    .bpjs-step-line { flex: 1; height: 2px; background: #e2e8f0; min-width: 16px; }
+    .bpjs-form-group { display: flex; flex-direction: column; gap: 5px; background: #ffffff; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .bpjs-label { font-size: 12px; font-weight: 700; color: #1e293b; }
+    .bpjs-input, .bpjs-select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 12px; background: #ffffff; color: #0f172a; }
+    .bpjs-helper-text { font-size: 11px; color: #64748b; }
+    .bpjs-error-text { font-size: 11px; color: #dc2626; font-weight: 600; }
+    .bpjs-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 10px; border: 1px solid transparent; background: #009b4d; color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .bpjs-button--secondary { background: #003366; color: #ffffff; }
+    .bpjs-button--outline { background: #ffffff; color: #003366; border-color: #cbd5e1; }
+    .bpjs-button--danger { background: #dc2626; color: #ffffff; }
+    .bpjs-button-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bpjs-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #e2e8f0; color: #334155; }
+    .bpjs-badge--success { background: #d1fae5; color: #00803f; }
+    .bpjs-badge--warning { background: #fef3c7; color: #92400e; }
+    .bpjs-badge--danger { background: #ffe4e6; color: #be123c; }
+    .bpjs-badge--info { background: #dbeafe; color: #1d4ed8; }
+    .bpjs-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; }
+    .bpjs-card__title { margin: 0; font-size: 15px; font-weight: 700; color: #003366; }
+    .bpjs-card__subtitle { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+    .bpjs-link { color: #0078c8; font-weight: 600; text-decoration: none; font-size: 13px; }
+    .bpjs-link:hover { text-decoration: underline; }
+    .bpjs-app-bar .bpjs-input { width: 180px; padding: 6px 10px; font-size: 12px; }
+    .bpjs-sidebar-nav { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .bpjs-sidebar__brand { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid #e2e8f0; color: #003366; font-size: 13px; }
+    .bpjs-sidebar-nav a[aria-current="page"] { background: #ecfdf5; color: #009b4d; padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+    .bpjs-sidebar-nav a { padding: 6px 10px; border-radius: 8px; color: #334155; }
+    .bpjs-list { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 18px; font-size: 13px; }
+    .bpjs-list h4 { margin: 0 0 8px; color: #003366; font-size: 13px; font-weight: 700; }
+    .bpjs-list ul, .bpjs-list ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: #334155; }
+    .bpjs-avatar__circle { width: 36px; height: 36px; border-radius: 999px; background: #003366; color: #ffffff; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .bpjs-accordion details { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+    .bpjs-accordion summary { cursor: pointer; font-size: 13px; color: #003366; }
+    .bpjs-accordion p { margin: 8px 0 0; font-size: 12px; color: #475569; line-height: 1.5; }
+    .bpjs-timeline { margin: 0; padding-left: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 18px 14px 32px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #334155; }
+    .bpjs-empty-state { background: #ffffff; color: #334155; }
+    .bpjs-empty-state h3 { margin: 0 0 6px; font-size: 15px; color: #003366; }
+    .bpjs-empty-state p { margin: 0 0 12px; font-size: 12px; color: #64748b; }
+    .bpjs-progress { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #003366; }
+    .bpjs-progress progress { accent-color: #009b4d; height: 10px; }
+    .bpjs-spinner { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 12px; font-weight: 600; color: #003366; }
+    .bpjs-skeleton { height: 72px; border-radius: 12px; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); }
+    .bpjs-toast { padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; background: #0f172a; color: #ffffff; }
+    .bpjs-toast--success { background: #009b4d; }
+    .bpjs-toast--warning { background: #d97706; }
+    .bpjs-toast--danger { background: #dc2626; }
+    .bpjs-drawer { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+    .bpjs-drawer h3 { margin: 0 0 6px; font-size: 14px; color: #003366; }
+    .bpjs-drawer p { margin: 0; font-size: 12px; color: #475569; }
+    .bpjs-alert { padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .bpjs-alert--error, .bpjs-alert--danger { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .bpjs-alert--success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .bpjs-alert--warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .bpjs-ff-mobile { font-size: 12px; }
+    .bpjs-ff-mobile .bpjs-heading { font-size: 16px; }
+    .bpjs-ff-mobile .bpjs-stat-card-box { padding: 12px 14px; }
+    .bpjs-ff-mobile .bpjs-stat-card-box__value { font-size: 20px; }
+    .bpjs-ff-mobile .bpjs-app-bar { flex-wrap: wrap; gap: 6px; padding: 10px 12px !important; }
+    .bpjs-ff-mobile .bpjs-table th, .bpjs-ff-mobile .bpjs-table td { padding: 6px 8px; font-size: 11px; white-space: nowrap; }
+    .bpjs-ff-mobile .bpjs-stepper-box { flex-wrap: wrap; padding: 8px 10px; }
+    .bpjs-ff-mobile .bpjs-button { font-size: 12px; padding: 7px 12px; }
+    .bpjs-mobile-shell { background: linear-gradient(180deg, #f2f9ff 0%, #ffffff 45%) !important; }
+    .mjkn-header { display: flex; flex-direction: column; gap: 10px; color: #090a0a; }
+    .mjkn-header--dark { background: linear-gradient(180deg, #0f2342, #0b1120); color: #f8fafc; padding: 10px; border-radius: 14px; }
+    .mjkn-header--high-contrast { background: linear-gradient(180deg, #e6f0ff, #ffffff); color: #000000; padding: 10px; border-radius: 14px; }
+    .mjkn-header__top { display: flex; align-items: center; justify-content: space-between; }
+    .mjkn-header__brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+    .mjkn-logo { width: 26px; height: 26px; object-fit: contain; }
+    .mjkn-help-pill { padding: 4px 10px; border-radius: 999px; background: #f4f4f4; color: #090a0a; font-size: 12px; font-weight: 600; }
+    .mjkn-header__user { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mjkn-header__left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mjkn-avatar { width: 40px; height: 40px; border-radius: 999px; background: #f4f4f4; border: 1px solid #d6d6d6; color: #090a0a; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mjkn-header__greeting { font-size: 11px; color: #737373; }
+    .mjkn-header__name { font-size: 14px; font-weight: 600; display: block; }
+    .mjkn-points-box { display: flex; align-items: center; gap: 6px; text-align: right; }
+    .mjkn-points-box small { display: block; font-size: 11px; color: #737373; }
+    .mjkn-points-box strong { font-size: 13px; font-weight: 700; }
+    .mjkn-coin-ring { width: 32px; height: 32px; border-radius: 999px; padding: 2.5px; background: conic-gradient(#0e64df 0deg 105deg, #009736 105deg 235deg, #d6d6d6 235deg 360deg); display: inline-flex; align-items: center; justify-content: center; }
+    .mjkn-coin-ring span { width: 100%; height: 100%; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+    .mjkn-search-bar { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #d6d6d6; background: #ffffff; color: #737373; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
+    .mjkn-infopad-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .mjkn-infopad { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; border: 1px solid #adadad; background: #ffffff; }
+    .mjkn-infopad__icon { width: 20px; height: 20px; border-radius: 999px; background: #0e64df; color: #ffffff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mjkn-infopad--tunggakanIuran .mjkn-infopad__icon { background: #f0a131; }
+    .mjkn-infopad__body { flex: 1; min-width: 0; }
+    .mjkn-infopad__msg { font-size: 12px; color: #090a0a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mjkn-infopad__action { font-size: 13px; font-weight: 600; color: #0e64df; }
+    .mjkn-infopad__chev { font-size: 18px; color: #090a0a; }
+    .mjkn-dots { display: flex; justify-content: center; gap: 6px; }
+    .mjkn-dot { width: 6px; height: 6px; border-radius: 999px; background: #d6d6d6; }
+    .mjkn-dot--active { background: #0e64df; }
+    .mjkn-quick-outer { padding: 2px; border-radius: 16px; background: linear-gradient(90deg, #367ee4 0%, #2bc161 100%); }
+    .mjkn-quick-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #ffffff; font-size: 13px; }
+    .mjkn-quick-btn { padding: 4px 10px; border-radius: 999px; background: #ffffff; color: #0e64df; font-size: 12px; font-weight: 600; }
+    .mjkn-quick-inner { background: #ffffff; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .mjkn-quick-divider { border: 0; border-top: 1px solid #d6d6d6; margin: 0; }
+    .mjkn-media { display: flex; flex-direction: column; gap: 8px; }
+    .mjkn-media__title { font-size: 14px; font-weight: 600; color: #090a0a; }
+    .mjkn-media__link { font-size: 11px; font-weight: 600; color: #0e64df; }
+    .mjkn-media__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mjkn-media__card { background: #ffffff; border: 1px solid #d6d6d6; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .mjkn-media__card strong { font-size: 12px; font-weight: 600; color: #090a0a; line-height: 1.35; }
+    .mjkn-media__badge { width: fit-content; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+    .mjkn-media__badge--green { background: #eaf7ef; color: #009736; }
+    .mjkn-media__badge--blue { background: #f3f8ff; color: #0e64df; }
+    .mjkn-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+    .mjkn-menu-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+    .mjkn-menu-tile__icon { position: relative; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .mjkn-menu-tile__icon img { width: 44px; height: 44px; object-fit: contain; }
+    .mjkn-new-badge { position: absolute; top: -6px; right: -10px; padding: 2px 6px; border-radius: 999px; background: #fdeded; color: #e60400; font-style: normal; font-size: 9px; font-weight: 700; }
+    .mjkn-menu-tile__label { font-size: 11px; color: #090a0a; line-height: 1.25; }
+    .mjkn-card { background: #ffffff; border: 1px solid #d6d6d6; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mjkn-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mjkn-card__heading { font-size: 13px; font-weight: 600; color: #090a0a; }
+    .mjkn-health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mjkn-health-col span { display: block; font-size: 11px; color: #737373; }
+    .mjkn-health-col strong { font-size: 15px; font-weight: 700; color: #090a0a; }
+    .mjkn-ticket { background: #ffffff; border: 1px solid #d6d6d6; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mjkn-ticket__center { text-align: center; }
+    .mjkn-ticket__eyebrow { font-size: 12px; color: #737373; }
+    .mjkn-ticket__num { font-size: 36px; font-weight: 700; color: #0e64df; line-height: 1.15; }
+    .mjkn-ticket__sub { font-size: 11px; font-weight: 600; color: #090a0a; }
+    .mjkn-ticket__two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+    .mjkn-ticket__two span, .mjkn-ticket__wait span { display: block; font-size: 11px; color: #737373; }
+    .mjkn-ticket__two strong, .mjkn-ticket__wait strong { font-size: 13px; font-weight: 600; color: #090a0a; }
+    .mjkn-ticket__wait, .mjkn-ticket__checkin { background: #f4f4f4; border-radius: 10px; padding: 10px; text-align: center; }
+    .mjkn-ticket__checkin-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; }
+    .mjkn-ticket__btn { width: 100%; padding: 8px; border: 0; border-radius: 10px; background: #0e64df; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .mjkn-invoice { background: #ffffff; border: 1px solid #d6d6d6; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mjkn-invoice__name { font-size: 13px; font-weight: 600; color: #090a0a; }
+    .mjkn-inv-pill { padding: 3px 8px; border-radius: 999px; border: 1px solid #d6d6d6; font-size: 11px; font-weight: 600; color: #090a0a; }
+    .mjkn-invoice__foot { display: flex; align-items: center; justify-content: space-between; }
+    .mjkn-invoice__foot small { display: block; font-size: 11px; color: #737373; }
+    .mjkn-invoice__amount { font-size: 13px; font-weight: 600; color: #090a0a; }
+    .mjkn-invoice__link { font-size: 12px; font-weight: 600; color: #0e64df; }
+    .mjkn-bnav { background: #ffffff; border-top: 1px solid #d6d6d6; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; border-radius: 0 0 16px 16px; }
+    .mjkn-bnav__item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #737373; font-size: 16px; }
+    .mjkn-bnav__item small { font-size: 10px; }
+    .mjkn-bnav__item--active { color: #0e64df; font-weight: 600; }
+    .mjkn-bnav__fab { width: 46px; height: 46px; border-radius: 999px; border: 1px solid #d6d6d6; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
+    .mjkn-bnav__fab span { width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(180deg, #367ee4 0%, #0c53ba 100%); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }`;
 
 function wrapMarkupByFormat(
   bodyHtml: string,
   format: Exclude<CodeGenFormat, "json">,
-  pageTitle: string
+  pageTitle: string,
+  maxWidthPx = 1200
 ): string {
   if (format === "html") {
     return `<!DOCTYPE html>
@@ -506,11 +792,14 @@ function wrapMarkupByFormat(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escHtml(pageTitle)}</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="/bpjs.css" />
+  <style>
+${BPJS_GENERATED_STYLES}
+  </style>
 </head>
-<body class="bpjs-page" style="background: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; padding: 24px;">
-  <main style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<body class="bpjs-page">
+  <main style="max-width: ${maxWidthPx}px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
 ${indent(bodyHtml, 4)}
   </main>
 </body>

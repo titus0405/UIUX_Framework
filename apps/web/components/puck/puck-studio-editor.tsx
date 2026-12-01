@@ -1,20 +1,25 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Puck, type Data } from "@measured/puck";
+import { Puck } from "@measured/puck";
 import "@measured/puck/dist/index.css";
-import { bpjsPuckConfig, type BpjsPuckProps } from "@/lib/puck/puck-config";
+import { bpjsPuckConfig, type BpjsPuckData } from "@/lib/puck/puck-config";
 import { BPJS_PUCK_TEMPLATES } from "@/lib/puck/initial-data";
 import {
   generateCodeFromFreeformNodes,
   generateCodeFromPuckData,
 } from "@/lib/puck/code-generator";
 import {
+  buildFreeformStateFromMobPersona,
   convertPuckDataToFreeform,
   loadFreeformCanvas,
   saveFreeformCanvas,
   type FreeformCanvasState,
 } from "@/lib/puck/freeform-utils";
+import {
+  BpjsMobPersona,
+  type MobPersonaFreeformPayload,
+} from "@/components/bpjs/bpjs-mob-persona";
 import {
   AI_PROMPT_SUGGESTIONS,
   loadAiProviderSettings,
@@ -33,14 +38,15 @@ import {
   X,
   LayoutGrid,
   Move,
+  Smartphone,
 } from "lucide-react";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
 
 export function PuckStudioEditor() {
-  const [data, setData] = useState<Data<BpjsPuckProps>>(BPJS_PUCK_TEMPLATES.dashboard.data);
+  const [data, setData] = useState<BpjsPuckData>(BPJS_PUCK_TEMPLATES.dashboard.data);
   const [isMounted, setIsMounted] = useState(false);
-  const [editorMode, setEditorMode] = useState<"block" | "freeform">("block");
+  const [editorMode, setEditorMode] = useState<"block" | "freeform" | "mobpersona">("block");
   const [freeformState, setFreeformState] = useState<FreeformCanvasState>({
     canvasWidth: 1120,
     canvasHeight: 900,
@@ -56,10 +62,19 @@ export function PuckStudioEditor() {
 
   const [puckVersion, setPuckVersion] = useState(0);
 
-  // Restore saved layout from localStorage if available
+  // Restore saved layout from localStorage if available & honor ?mode= URL param
   useEffect(() => {
     setIsMounted(true);
-    let restoredPuck: Data<BpjsPuckProps> = BPJS_PUCK_TEMPLATES.dashboard.data;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const requestedMode = params.get("mode");
+      if (requestedMode === "freeform" || requestedMode === "mobpersona" || requestedMode === "block") {
+        setEditorMode(requestedMode);
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+    let restoredPuck: BpjsPuckData = BPJS_PUCK_TEMPLATES.dashboard.data;
     try {
       const saved = localStorage.getItem(PUCK_STORAGE_KEY);
       if (saved) {
@@ -94,19 +109,26 @@ export function PuckStudioEditor() {
   }, []);
 
   const syncPuckToFreeform = useCallback(
-    (sourceData: Data<BpjsPuckProps>, notify = true) => {
-      const w = freeformState.canvasWidth || 1120;
-      const nodes = convertPuckDataToFreeform(sourceData, w);
-      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), 900);
+    (sourceData: BpjsPuckData, notify = true) => {
+      const hasMjkn =
+        (sourceData.root as { props?: { deviceMode?: string } })?.props?.deviceMode ===
+          "mobile" ||
+        (sourceData.content || []).some((item) => String(item.type).startsWith("Mjkn"));
+      const targetPreset: "desktop" | "mobile" = hasMjkn ? "mobile" : freeformState.preset;
+      const w = targetPreset === "mobile" ? 390 : 1120;
+      const nodes = convertPuckDataToFreeform(sourceData, w, targetPreset);
+      const minH = targetPreset === "mobile" ? 844 : 900;
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), minH);
       const next: FreeformCanvasState = {
-        ...freeformState,
+        preset: targetPreset,
+        canvasWidth: w,
         canvasHeight: maxBottom,
         nodes,
       };
       setFreeformState(next);
       saveFreeformCanvas(next);
       if (notify) {
-        setNotice(`${nodes.length} komponen disinkronkan ke Kanvas Bebas!`);
+        setNotice(`${nodes.length} komponen disinkronkan ke Kanvas Bebas (${targetPreset === "mobile" ? "Mobile 390px" : "Desktop 1120px"})!`);
         setTimeout(() => setNotice(null), 2600);
       }
     },
@@ -122,20 +144,118 @@ export function PuckStudioEditor() {
   const handleSelectTemplate = (key: string) => {
     if (!BPJS_PUCK_TEMPLATES[key]) return;
     const tmpl = BPJS_PUCK_TEMPLATES[key];
+    const isMjknTemplate = key.startsWith("mjkn-");
+    const nextData: BpjsPuckData = {
+      ...tmpl.data,
+      root: {
+        ...(tmpl.data.root || {}),
+        props: {
+          ...((tmpl.data.root as { props?: Record<string, unknown> })?.props || {}),
+          deviceMode: isMjknTemplate ? "mobile" : "desktop",
+        },
+      },
+    };
     setSelectedTemplateKey(key);
-    setData(tmpl.data);
+    setData(nextData);
     setPuckVersion((v) => v + 1);
     try {
-      localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(tmpl.data));
+      localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(nextData));
     } catch {}
-    if (editorMode === "freeform") {
-      syncPuckToFreeform(tmpl.data, false);
+    if (isMjknTemplate) {
+      const nodes = convertPuckDataToFreeform(nextData, 390, "mobile");
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 48), 844);
+      const nextFf: FreeformCanvasState = {
+        canvasWidth: 390,
+        canvasHeight: maxBottom,
+        preset: "mobile",
+        nodes,
+      };
+      setFreeformState(nextFf);
+      saveFreeformCanvas(nextFf);
+      if (editorMode === "mobpersona") {
+        setEditorMode("freeform");
+      }
+    } else if (editorMode === "freeform") {
+      const nodes = convertPuckDataToFreeform(nextData, 1120, "desktop");
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), 900);
+      const nextFf: FreeformCanvasState = {
+        canvasWidth: 1120,
+        canvasHeight: maxBottom,
+        preset: "desktop",
+        nodes,
+      };
+      setFreeformState(nextFf);
+      saveFreeformCanvas(nextFf);
     }
-    showNotification(`Template "${tmpl.name}" berhasil dimuat ke kanvas BPJS Studio!`);
+    showNotification(
+      isMjknTemplate
+        ? `Template MJKN "${tmpl.name}" otomatis disesuaikan ke tampilan Mobile (390px)!`
+        : `Template "${tmpl.name}" berhasil dimuat ke kanvas BPJS Studio!`
+    );
   };
 
+  // Auto-adapt Block mode canvas to Mobile 390px whenever an MJKN component is dropped onto a Desktop canvas
+  const handlePuckDataChange = useCallback(
+    (newData: BpjsPuckData) => {
+      const prevHadMjkn = (data.content || []).some((item) =>
+        String(item.type).startsWith("Mjkn")
+      );
+      const nextHasMjkn = (newData.content || []).some((item) =>
+        String(item.type).startsWith("Mjkn")
+      );
+      const currentMode = newData.root?.props?.deviceMode;
+
+      if (!prevHadMjkn && nextHasMjkn && currentMode !== "mobile") {
+        const mobileData: BpjsPuckData = {
+          ...newData,
+          root: {
+            ...(newData.root || {}),
+            props: {
+              ...(newData.root?.props || {}),
+              deviceMode: "mobile",
+            },
+          },
+        };
+        setData(mobileData);
+        setPuckVersion((v) => v + 1);
+        showNotification("Komponen MJKN terdeteksi — kanvas otomatis disesuaikan ke Mobile (390px)!");
+        return;
+      }
+
+      setData(newData);
+    },
+    [data.content, showNotification]
+  );
+
+  // Convert active MobPersona Simulator state directly into Freeform Canvas (Mobile 390px)
+  const handleEditMobPersonaInFreeform = useCallback(
+    (payload: MobPersonaFreeformPayload) => {
+      const { data: nextData, freeform } = buildFreeformStateFromMobPersona(
+        payload.persona,
+        payload.scenarioId,
+        payload.contrastMode,
+        payload.largeFont,
+        payload.selectedServiceNames,
+        payload.activeRoute
+      );
+      setData(nextData);
+      setPuckVersion((v) => v + 1);
+      setSelectedTemplateKey(`mjkn-skenario-${payload.scenarioId}`);
+      setFreeformState(freeform);
+      saveFreeformCanvas(freeform);
+      try {
+        localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(nextData));
+      } catch {}
+      setEditorMode("freeform");
+      showNotification(
+        `MobPersona (${payload.persona.sim.shortName} • Skenario ${payload.scenarioId}) dibuka di Kanvas Bebas Mobile 390px!`
+      );
+    },
+    [showNotification]
+  );
+
   // Save changes
-  const handlePublish = async (newData: Data<BpjsPuckProps>) => {
+  const handlePublish = async (newData: BpjsPuckData) => {
     setData(newData);
     try {
       localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(newData));
@@ -302,13 +422,34 @@ export function PuckStudioEditor() {
               <Move size={13} />
               <span className="hidden md:inline">Kanvas Bebas</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setEditorMode("mobpersona")}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                editorMode === "mobpersona"
+                  ? "bg-emerald-600 text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+              title="Simulator MobPersona (MJKN Personalisasi 6 Skenario & 4 Persona)"
+            >
+              <Smartphone size={13} />
+              <span className="hidden md:inline">MobPersona</span>
+            </button>
           </div>
 
           <select
             value={selectedTemplateKey}
             onChange={(e) => handleSelectTemplate(e.target.value)}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 transition cursor-pointer max-w-[200px] sm:max-w-xs md:max-w-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 transition cursor-pointer max-w-[180px] sm:max-w-[230px] md:max-w-xs"
           >
+            <optgroup label="MobPersona • MJKN Personalisasi (6 Skenario)">
+              <option value="mjkn-skenario-1">MJKN 1: Onboarding & Masuk Akun</option>
+              <option value="mjkn-skenario-2">MJKN 2: Atur Menu Pilihan (3–6)</option>
+              <option value="mjkn-skenario-3">MJKN 3: Rujukan Aktif → Antrean</option>
+              <option value="mjkn-skenario-4">MJKN 4: Antrean Aktif Multi-Peserta</option>
+              <option value="mjkn-skenario-5">MJKN 5: Tunggakan & Info Iuran</option>
+              <option value="mjkn-skenario-6">MJKN 6: Pengingat Jadwal Kunjungan</option>
+            </optgroup>
             <optgroup label="Autentikasi (2 Template)">
               <option value="login">1. Halaman Masuk (Login)</option>
               <option value="lupa-password">2. Halaman Lupa Kata Sandi</option>
@@ -379,25 +520,35 @@ export function PuckStudioEditor() {
         </div>
       </header>
 
-      {/* Workspace: Block Editor (Puck) OR Freeform Canvas (Drag X/Y + 8-Way Resize) */}
+      {/* Workspace: Block Editor (Puck) OR Freeform Canvas OR MobPersona Simulator */}
       {editorMode === "block" ? (
         <div className="flex-1 overflow-hidden relative">
           <Puck
             key={`${selectedTemplateKey}-${puckVersion}`}
             config={bpjsPuckConfig}
             data={data}
-            onChange={(newData) => setData(newData as Data<BpjsPuckProps>)}
+            onChange={(newData) => handlePuckDataChange(newData as BpjsPuckData)}
             onPublish={handlePublish}
             iframe={{ enabled: false }}
             headerTitle="BPJS Design System Editor"
           />
         </div>
-      ) : (
+      ) : editorMode === "freeform" ? (
         <FreeformCanvasEditor
           state={freeformState}
           onChange={updateFreeform}
           onSyncFromPuck={() => syncPuckToFreeform(data, true)}
         />
+      ) : (
+        <div className="flex-1 overflow-y-auto bg-slate-100 p-3 sm:p-5 text-slate-900">
+          <div className="max-w-7xl mx-auto">
+            <BpjsMobPersona
+              standalone
+              studioEmbedded
+              onEditInFreeform={handleEditMobPersonaInFreeform}
+            />
+          </div>
+        </div>
       )}
 
       {/* Multi-Framework Code Generator Modal */}
