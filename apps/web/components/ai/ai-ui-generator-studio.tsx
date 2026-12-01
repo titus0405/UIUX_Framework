@@ -322,41 +322,41 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
     viewport === "mobile" ? "390px" : viewport === "tablet" ? "768px" : "100%";
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Toast Notice */}
       {notice && (
-        <div className="fixed top-16 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg">
+        <div className="fixed top-16 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#009b4d] text-white font-bold text-xs shadow-lg">
           <Sparkles size={15} />
           <span>{notice}</span>
         </div>
       )}
 
-      {/* Header */}
-      <header className="h-14 border-b border-slate-800 bg-slate-950/95 px-4 flex items-center justify-between gap-3 shrink-0 z-40">
+      {/* Header (Bright Light Mode) */}
+      <header className="h-14 border-b border-slate-200 bg-white/95 backdrop-blur px-4 flex items-center justify-between gap-3 shrink-0 z-40 shadow-2xs">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold transition shrink-0"
           >
             <ArrowLeft size={14} />
             <span className="hidden sm:inline">Portal</span>
           </Link>
 
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center text-white shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#009b4d] to-[#0E64DF] flex items-center justify-center text-white shrink-0 shadow-xs">
               <Wand2 size={16} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xs sm:text-sm text-white truncate">
+                <span className="font-extrabold text-xs sm:text-sm text-[#003366] truncate">
                   BPJS AI UI Generator
                 </span>
-                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold truncate max-w-[260px]">
+                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-[#00803f] border border-emerald-200 font-bold truncate max-w-[260px]">
                   {engineBadge}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 hidden md:block">
-                Mendukung OpenRouter, AI Lokal (Ollama / LM Studio), & BPJS Smart Engine
+              <span className="text-[10px] text-slate-500 hidden md:block">
+                Mendukung OpenRouter, AI Lokal (Ollama / LM Studio), &amp; BPJS Smart Engine
               </span>
             </div>
           </div>
@@ -366,12 +366,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           <button
             type="button"
             onClick={() => setShowSettingsModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 hover:border-blue-500/60 text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 hover:border-[#0E64DF] text-xs font-bold transition cursor-pointer"
             title={`Pengaturan Model AI (${activeProviderLabel})`}
           >
-            <Settings size={14} className="text-blue-400" />
+            <Settings size={14} className="text-[#0E64DF]" />
             <span className="hidden sm:inline">Pengaturan AI</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#009b4d] shrink-0" />
           </button>
 
           <button
@@ -387,36 +387,36 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
       {/* Main Split Workspace */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-        {/* LEFT PANEL: Active AI Pill + Prompt Composer */}
-        <aside className="lg:col-span-4 border-r border-slate-800 bg-slate-900/70 p-4 sm:p-5 flex flex-col gap-4 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
+        {/* LEFT PANEL: Active AI Pill + Prompt Composer (Bright Light Mode) */}
+        <aside className="lg:col-span-4 border-r border-slate-200 bg-white p-4 sm:p-5 flex flex-col gap-4 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
           {/* Compact Active Provider Summary Bar (Click to open Settings Modal) */}
           <button
             type="button"
             onClick={() => setShowSettingsModal(true)}
-            className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition text-left cursor-pointer group"
+            className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#F3F8FF] hover:bg-blue-50 border border-[#CFE0F9] hover:border-[#0E64DF] transition text-left cursor-pointer group"
             title="Klik untuk membuka Pengaturan Provider Model AI"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-white border border-[#CFE0F9] flex items-center justify-center text-[#0E64DF] shrink-0 shadow-2xs">
                 <Cpu size={14} />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                     Model AI Aktif
                   </span>
                   {serverStatus?.openrouter.configured && provider === "openrouter" && (
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-[#00803f] border border-emerald-200 font-bold">
                       .env.local
                     </span>
                   )}
                 </div>
-                <div className="text-xs font-bold text-slate-100 truncate">
+                <div className="text-xs font-bold text-[#003366] truncate">
                   {activeProviderLabel}
                 </div>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 group-hover:bg-blue-600 text-[10px] font-bold text-slate-200 group-hover:text-white transition shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 group-hover:bg-[#0E64DF] group-hover:border-[#0E64DF] text-[10px] font-bold text-slate-700 group-hover:text-white transition shrink-0">
               <Settings size={11} />
               <span>Atur</span>
             </span>
@@ -426,7 +426,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           <div className="space-y-2">
             <label
               htmlFor="ai-ui-prompt"
-              className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5"
+              className="text-xs font-extrabold uppercase tracking-wider text-[#009b4d] flex items-center gap-1.5"
             >
               <Sparkles size={14} />
               <span>Deskripsikan Halaman BPJS / JKN</span>
@@ -438,7 +438,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Contoh: Buatkan halaman pendaftaran peserta PBPU baru dengan stepper 3 tahap, upload KTP, pilihan kelas KRIS, dan tabel riwayat..."
-              className="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 outline-none text-xs text-white leading-relaxed resize-none"
+              className="w-full p-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#009b4d] focus:bg-white outline-none text-xs text-slate-900 placeholder:text-slate-400 leading-relaxed resize-none"
             />
 
             {/* Style Preset */}
@@ -457,8 +457,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                   onClick={() => setStylePreset(st.id)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                     stylePreset === st.id
-                      ? "bg-emerald-600 border-emerald-500 text-white"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white"
+                      ? "bg-[#009b4d] border-[#009b4d] text-white shadow-xs"
+                      : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
                   {st.label}
@@ -467,14 +467,14 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
             </div>
 
             {errorMsg && (
-              <div className="p-2.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs">
+              <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
                 {errorMsg}
               </div>
             )}
 
             {result.fallbackReason && (
-              <div className="p-2.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
-                <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-400" />
+              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
+                <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-600" />
                 <span>{result.fallbackReason}</span>
               </div>
             )}
@@ -483,7 +483,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
               type="button"
               disabled={loading || !prompt.trim()}
               onClick={() => handleGenerate()}
-              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-md"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#009b4d] hover:bg-[#00803f] disabled:opacity-50 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
             >
               {loading ? (
                 <>
@@ -500,8 +500,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           </div>
 
           {/* Prompt Suggestions */}
-          <div className="space-y-2 pt-2 border-t border-slate-800">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="space-y-2 pt-2 border-t border-slate-200">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
               Contoh Prompt Cepat BPJS:
             </span>
             <div className="grid grid-cols-1 gap-1.5">
@@ -513,12 +513,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                     setPrompt(item.prompt);
                     handleGenerate(item.prompt);
                   }}
-                  className="p-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 text-left transition cursor-pointer group"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-[#009b4d]/50 text-left transition cursor-pointer group"
                 >
-                  <div className="text-xs font-bold text-slate-100 group-hover:text-emerald-300">
+                  <div className="text-xs font-bold text-[#003366] group-hover:text-[#00803f]">
                     {item.label}
                   </div>
-                  <p className="text-[10px] text-slate-400 line-clamp-2 mt-0.5">
+                  <p className="text-[10px] text-slate-500 line-clamp-2 mt-0.5">
                     {item.prompt}
                   </p>
                 </button>
@@ -527,8 +527,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           </div>
 
           {/* Components Detected */}
-          <div className="space-y-2 pt-2 border-t border-slate-800">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <div className="space-y-2 pt-2 border-t border-slate-200">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <Layers size={12} />
               <span>Komponen BEM Terpakai ({result.componentsUsed.length})</span>
             </span>
@@ -536,7 +536,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
               {result.componentsUsed.map((comp) => (
                 <span
                   key={comp}
-                  className="px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/30 text-[10px] font-mono font-bold"
+                  className="px-2 py-0.5 rounded-md bg-[#F3F8FF] text-[#0E64DF] border border-[#CFE0F9] text-[10px] font-mono font-bold"
                 >
                   {comp}
                 </span>
@@ -546,8 +546,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
           {/* Generation History */}
           {history.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-slate-800">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <div className="space-y-2 pt-2 border-t border-slate-200">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                 <History size={12} />
                 <span>Riwayat Generasi ({history.length})</span>
               </span>
@@ -560,9 +560,9 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       setPrompt(h.prompt);
                       setResult(h.result);
                     }}
-                    className="w-full p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-left cursor-pointer"
+                    className="w-full p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left cursor-pointer"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-200">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-800">
                       <span className="truncate">{h.result.title}</span>
                       <span className="text-[10px] text-slate-500 shrink-0 ml-2">
                         {h.createdAt}
@@ -575,19 +575,19 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           )}
         </aside>
 
-        {/* RIGHT PANEL: Live Preview & Multi-Framework Code Output */}
-        <main className="lg:col-span-8 flex flex-col overflow-hidden bg-slate-950">
+        {/* RIGHT PANEL: Live Preview & Multi-Framework Code Output (Bright Light Mode) */}
+        <main className="lg:col-span-8 flex flex-col overflow-hidden bg-slate-100">
           {/* Output Toolbar */}
-          <div className="px-4 py-3 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2">
-              <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+              <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
                 <button
                   type="button"
                   onClick={() => setViewMode("preview")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                     viewMode === "preview"
-                      ? "bg-emerald-600 text-white"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-[#009b4d] text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <Eye size={13} />
@@ -598,8 +598,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                   onClick={() => setViewMode("code")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                     viewMode === "code"
-                      ? "bg-emerald-600 text-white"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-[#009b4d] text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <Code2 size={13} />
@@ -607,13 +607,13 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                 </button>
               </div>
 
-              <span className="hidden xl:inline text-xs text-slate-400 truncate max-w-sm">
+              <span className="hidden xl:inline text-xs text-slate-500 truncate max-w-sm">
                 {result.summary}
               </span>
             </div>
 
             {viewMode === "preview" ? (
-              <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
                 {(
                   [
                     { id: "desktop", icon: Laptop, title: "Desktop" },
@@ -630,8 +630,8 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       title={vp.title}
                       className={`p-1.5 rounded-lg cursor-pointer transition ${
                         viewport === vp.id
-                          ? "bg-blue-600 text-white"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-[#0E64DF] text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       <Icon size={14} />
@@ -646,10 +646,10 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                     key={f.id}
                     type="button"
                     onClick={() => setCodeFormat(f.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border ${
                       codeFormat === f.id
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        ? "bg-[#0E64DF] border-[#0E64DF] text-white"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                     }`}
                   >
                     {f.shortLabel}
@@ -658,15 +658,15 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 border border-slate-300 cursor-pointer"
                 >
-                  {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                  {copied ? <Check size={13} className="text-[#009b4d]" /> : <Copy size={13} />}
                   <span>{copied ? "Tersalin" : "Salin"}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadCode}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#009b4d] hover:bg-[#00803f] text-xs font-bold text-white cursor-pointer"
                 >
                   <Download size={13} />
                   <span>.{currentFormatMeta.extension}</span>
@@ -675,12 +675,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
             )}
           </div>
 
-          {/* Output Stage */}
-          <div className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
+          {/* Output Stage (Bright Subtle Dot Grid) */}
+          <div className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px]">
             {viewMode === "preview" ? (
               <div
                 style={{ width: viewportWidth, transition: "width 200ms ease" }}
-                className="max-w-full h-[calc(100vh-10rem)] rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-white"
+                className="max-w-full h-[calc(100vh-10rem)] rounded-2xl overflow-hidden border border-slate-300 shadow-lg bg-white"
               >
                 <iframe
                   title={`Pratinjau AI UI: ${result.title}`}
@@ -690,7 +690,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                 />
               </div>
             ) : (
-              <pre className="w-full h-[calc(100vh-10rem)] overflow-auto p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-300 leading-relaxed whitespace-pre">
+              <pre className="w-full h-[calc(100vh-10rem)] overflow-auto p-4 rounded-2xl bg-white border border-slate-300 text-xs font-mono text-slate-800 leading-relaxed whitespace-pre shadow-sm">
                 {generatedCode}
               </pre>
             )}
@@ -698,48 +698,48 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
         </main>
       </div>
 
-      {/* Modal Pengaturan Provider Model AI */}
+      {/* Modal Pengaturan Provider Model AI (Bright Light Mode) */}
       {showSettingsModal && (
         <div
-          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ai-settings-modal-title"
           onClick={() => setShowSettingsModal(false)}
         >
           <div
-            className="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#F3F8FF] border border-[#CFE0F9] flex items-center justify-center text-[#0E64DF] shrink-0">
                   <Cpu size={18} />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h2
                       id="ai-settings-modal-title"
-                      className="font-extrabold text-sm sm:text-base text-white truncate"
+                      className="font-extrabold text-sm sm:text-base text-[#003366] truncate"
                     >
                       Pengaturan Provider Model AI
                     </h2>
                     {serverStatus?.openrouter.configured && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold shrink-0">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-[#00803f] border border-emerald-200 font-bold shrink-0">
                         .env.local aktif
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-400 truncate">
-                    Konfigurasi OpenRouter, AI Lokal (Ollama/LM Studio), & penyimpanan browser
+                  <p className="text-[11px] text-slate-500 truncate">
+                    Konfigurasi OpenRouter, AI Lokal (Ollama/LM Studio), &amp; penyimpanan browser
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSettingsModal(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+                className="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition cursor-pointer"
                 aria-label="Tutup Pengaturan AI"
               >
                 <X size={18} />
@@ -750,7 +750,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
             <div className="p-5 space-y-4 overflow-y-auto">
               {/* Provider Selector */}
               <div className="space-y-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">
                   Pilih Provider AI
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -784,12 +784,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       onClick={() => setProvider(opt.id)}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         provider === opt.id
-                          ? "bg-blue-600/20 border-blue-500 text-white shadow-xs"
-                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white"
+                          ? "bg-[#F3F8FF] border-[#0E64DF] text-[#003366] ring-1 ring-[#0E64DF]/30"
+                          : "bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
                       }`}
                     >
                       <div className="text-xs font-extrabold">{opt.label}</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{opt.desc}</div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">{opt.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -797,9 +797,9 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
               {/* OpenRouter Config */}
               {provider === "openrouter" && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 block">
+                    <label className="text-[11px] font-bold text-slate-700 block">
                       Preset Model OpenRouter
                     </label>
                     <select
@@ -813,7 +813,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                           setOpenRouterModel(e.target.value);
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 outline-none focus:border-[#0E64DF]"
                     >
                       {OPENROUTER_MODEL_PRESETS.map((m) => (
                         <option key={m.id} value={m.id}>
@@ -825,7 +825,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 block">
+                    <label className="text-[11px] font-bold text-slate-700 block">
                       Slug Model Aktif
                     </label>
                     <input
@@ -833,16 +833,16 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       value={openRouterModel}
                       onChange={(e) => setOpenRouterModel(e.target.value)}
                       placeholder="Slug model, mis. openrouter/free atau google/gemini-2.5-flash"
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-300 outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-mono text-[#00803f] outline-none focus:border-[#0E64DF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-                      <KeyRound size={12} className="text-amber-400" />
+                    <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                      <KeyRound size={12} className="text-amber-600" />
                       <span>
                         OpenRouter API Key{" "}
-                        <span className="text-slate-400 font-normal">
+                        <span className="text-slate-500 font-normal">
                           {serverStatus?.openrouter.configured
                             ? "(opsional — sudah aktif di .env.local)"
                             : "(atau simpan di apps/web/.env.local)"}
@@ -858,7 +858,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                           ? "Kosongkan untuk pakai OPENROUTER_API_KEY .env.local"
                           : "sk-or-v1-..."
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 outline-none focus:border-[#0E64DF]"
                     />
                   </div>
                 </div>
@@ -866,23 +866,23 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
               {/* Local AI (Ollama / LM Studio) Config */}
               {provider === "local-ai" && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-bold text-slate-300 block">
+                    <span className="text-[11px] font-bold text-slate-700 block">
                       Preset Server AI Lokal
                     </span>
                     <div className="flex gap-2">
                       <button
                         type="button"
                         onClick={() => setLocalBaseUrl("http://127.0.0.1:11434/v1")}
-                        className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2 px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Server size={13} /> Ollama (:11434)
                       </button>
                       <button
                         type="button"
                         onClick={() => setLocalBaseUrl("http://127.0.0.1:1234/v1")}
-                        className="flex-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2 px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Server size={13} /> LM Studio (:1234)
                       </button>
@@ -890,7 +890,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 block">
+                    <label className="text-[11px] font-bold text-slate-700 block">
                       Base URL OpenAI-Compatible
                     </label>
                     <input
@@ -898,12 +898,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       value={localBaseUrl}
                       onChange={(e) => setLocalBaseUrl(e.target.value)}
                       placeholder="http://127.0.0.1:11434/v1"
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-mono text-slate-800 outline-none focus:border-[#0E64DF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 block">
+                    <label className="text-[11px] font-bold text-slate-700 block">
                       Model AI Lokal
                     </label>
                     <select
@@ -915,7 +915,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       onChange={(e) => {
                         if (e.target.value !== "__custom__") setLocalModel(e.target.value);
                       }}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 outline-none focus:border-[#0E64DF]"
                     >
                       {LOCAL_AI_MODEL_PRESETS.map((m) => (
                         <option key={m.id} value={m.id}>
@@ -929,7 +929,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
                       value={localModel}
                       onChange={(e) => setLocalModel(e.target.value)}
                       placeholder="Nama model lokal, mis. qwen2.5:7b"
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-300 outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-mono text-[#00803f] outline-none focus:border-[#0E64DF]"
                     />
                   </div>
                 </div>
@@ -937,7 +937,7 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
 
               {/* Info box for Auto / Smart Engine */}
               {(provider === "auto" || provider === "bpjs-smart-engine") && (
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
                   {provider === "auto"
                     ? "Mode Otomatis akan mencoba OpenRouter / Gemini / OpenAI / AI Lokal yang terkonfigurasi di server (.env.local), lalu otomatis fallback ke BPJS Smart Engine jika tidak tersedia."
                     : "BPJS Smart Engine menyusun tata letak komponen BEM BPJS secara instan dan deterministik tanpa memerlukan koneksi API eksternal atau API key."}
@@ -946,15 +946,15 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-slate-800 bg-slate-950/80 shrink-0">
-              <span className="text-[11px] text-slate-400">
-                Pengaturan otomatis tersimpan & ikut dipakai di BPJS Studio
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-slate-200 bg-slate-50 shrink-0">
+              <span className="text-[11px] text-slate-500">
+                Pengaturan otomatis tersimpan &amp; ikut dipakai di BPJS Studio
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleResetSettings}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer"
                   title="Hapus pengaturan & API key tersimpan"
                 >
                   <RotateCcw size={13} />
