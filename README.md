@@ -13,6 +13,7 @@ Pustaka antarmuka standar korporat untuk aplikasi web di lingkungan BPJS Kesehat
 - **Code Generator Multi-Framework (6 Format + Auto-Flutter) & Pratinjau HTML 1:1**: Ekspor hasil desain ke **Flutter (Dart / `.dart`)** *(otomatis terpilih saat berada di Mode MobPersona / Mobile `390px` / komponen `Mjkn*`)*, **HTML5 + CSS mandiri**, **React / Next.js (TSX)**, **Vue 3 (SFC)**, **Laravel Blade**, dan **JSON Layout** lengkap dengan pratinjau `iframe` 1:1.
 - **BPJS AI UI Generator (`/ai-generator` & `/api/ai-ui`)**: Antarmuka Mode Terang (*Light Mode*) dengan Prompt-to-UI multi-provider (**OpenRouter**, **AI Lokal Ollama/LM Studio**, **Gemini / OpenAI**, dan **BPJS Smart Engine**) serta **Modal Pengaturan Provider AI** tersimpan otomatis di `localStorage`.
 - **Prototype Flow Builder (`/prototype`)**: Editor alur interaktif multi-layar Mode Terang dengan hotspot klik, **Mode Play**, serta **Hub Semua 6 Skenario + 6 Preset Skenario MJKN Figma** dan 16 template layar.
+- **BPJS Storybook Workbench (`/storybook`)**: *Component workbench* terpadu Mode Terang yang otomatis memuat seluruh **58 komponen BPJS BEM & MobPersona MJKN DS 1.1** dengan **Live Controls**, **Docs (Autodocs)**, **Code 6 Format (Auto-Flutter Dart)**, **Grid 8px / Measure**, **Android/iOS Mobile 390px**, dan **Audit WCAG 2.1 AA**.
 - **Design Tokens W3C, WCAG 2.1 Level AA & UX Writing JKN**: Arsitektur 3 lapis token JSON (`--bpjs-*`), kontras warna ≥ 4.5:1, navigasi keyboard & ARIA, glosarium EYD V/KBBI (`microcopy.json` & `microcopy.csv`), serta situs dokumentasi statis mandiri (`/docs/index.html`).
 
 ---
@@ -119,6 +120,7 @@ import "@bpjs/design-system/dist/bpjs.css";
    - BPJS Visual Studio (Block, Kanvas Bebas & MobPersona): `http://localhost:3000/id/builder`
    - BPJS AI UI Generator: `http://localhost:3000/id/ai-generator`
    - Prototype Flow Builder (Hub & 6 Skenario MJKN): `http://localhost:3000/id/prototype`
+   - BPJS Storybook Workbench (58 Komponen + Live Controls): `http://localhost:3000/id/storybook`
    - Simulator MobPersona Langsung: `http://localhost:3000/id/mobpersona`
    - Situs Dokumentasi Statis: `http://localhost:3000/docs/index.html`
 

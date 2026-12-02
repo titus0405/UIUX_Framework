@@ -36,6 +36,7 @@ export function BpjsNavbar() {
   const mobPersonaHref = `${builderHref}?mode=mobpersona`;
   const prototypeHref = `${localePrefix}/prototype`;
   const aiGeneratorHref = `${localePrefix}/ai-generator`;
+  const storybookHref = `${localePrefix}/storybook`;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -108,7 +109,14 @@ export function BpjsNavbar() {
     },
   ];
 
-  const studioToolsItems = [
+  const studioToolsItems: {
+    label: string;
+    desc: string;
+    href: string;
+    icon: React.ComponentType<{ size?: number }>;
+    iconSrc?: string;
+    accent: string;
+  }[] = [
     {
       label: "BPJS Visual Studio",
       desc: "Block, Kanvas Bebas, MobPersona MJKN & Code Generator",
@@ -121,7 +129,8 @@ export function BpjsNavbar() {
       desc: "Prompt-to-UI (OpenRouter, AI Lokal & Smart Engine)",
       href: aiGeneratorHref,
       icon: Wand2,
-      accent: "bg-indigo-50 text-indigo-700",
+      iconSrc: "/BPJS_Kesehatan.svg",
+      accent: "bg-white border border-slate-200",
     },
     {
       label: "Prototype Flow Builder",
@@ -129,6 +138,14 @@ export function BpjsNavbar() {
       href: prototypeHref,
       icon: GitBranch,
       accent: "bg-blue-50 text-[#0E64DF]",
+    },
+    {
+      label: "Storybook Workbench",
+      desc: "Uji 58 komponen BPJS & MJKN dengan Live Controls, Docs & Auto-Flutter",
+      href: storybookHref,
+      icon: BookOpen,
+      iconSrc: "/BPJS_Kesehatan.svg",
+      accent: "bg-white border border-slate-200",
     },
     {
       label: "MobPersona (MJKN Studio)",
@@ -283,7 +300,15 @@ export function BpjsNavbar() {
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.accent}`}
                         >
-                          <Icon size={16} />
+                          {item.iconSrc ? (
+                            <img
+                              src={item.iconSrc}
+                              alt={item.label}
+                              className="w-5 h-5 object-contain"
+                            />
+                          ) : (
+                            <Icon size={16} />
+                          )}
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="text-xs font-bold text-slate-800 group-hover:text-[#003366] flex items-center justify-between">
@@ -471,7 +496,16 @@ export function BpjsNavbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#003366] hover:bg-slate-100 flex items-center justify-between transition"
               >
-                <span>{item.label}</span>
+                <span className="inline-flex items-center gap-2">
+                  {item.iconSrc && (
+                    <img
+                      src={item.iconSrc}
+                      alt=""
+                      className="w-4 h-4 object-contain shrink-0"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                </span>
                 <span className="text-emerald-600 text-xs font-bold">↗</span>
               </a>
             ))}

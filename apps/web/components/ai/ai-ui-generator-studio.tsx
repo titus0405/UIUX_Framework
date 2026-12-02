@@ -343,8 +343,12 @@ export function AiUiGeneratorStudio({ locale = "id" }: { locale?: string }) {
           </Link>
 
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#009b4d] to-[#0E64DF] flex items-center justify-center text-white shrink-0 shadow-xs">
-              <Wand2 size={16} />
+            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center shadow-2xs shrink-0 p-1">
+              <img
+                src="/BPJS_Kesehatan.svg"
+                alt="BPJS AI UI Generator"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
