@@ -59,4 +59,28 @@ Header Keamanan Standar BPJS: X-Cons-ID, X-Timestamp, X-Signature (HMAC-SHA256),
 
 ---
 
-*Dokumen Arsitektur Sistem, Relasi Basis Data, dan Spesifikasi API BPJS Kesehatan — Versi 1.0.0 (Tahun 2026).*
+## 5. Spesifikasi Endpoint API Aplikasi Web Studio (`apps/web`) & Persistensi Client-Side
+
+Selain katalog API operasional korporat pada Bagian 4, aplikasi web studio `apps/web` mengimplementasikan endpoint Next.js App Router aktif dan penyimpanan lokal browser (`localStorage`):
+
+### 5.1. Endpoint Aktif: `POST /api/ai-ui`
+Digunakan oleh **BPJS AI UI Generator** (`/ai-generator` dan modal AI pada `/builder`) untuk menghasilkan tata letak komponen BPJS BEM secara otomatis dari teks prompt.
+
+* **Request Body (JSON):**
+  * `prompt` *(string, wajib)*: Deskripsi antarmuka yang diinginkan pengguna.
+  * `provider` *(opsional)*: `"auto" | "openrouter" | "local" | "gemini" | "openai" | "smart"`.
+  * `model` *(opsional)*: ID model LLM (mis. `openrouter/free`, `qwen2.5:7b`, `llama3.2`).
+  * `baseUrl` *(opsional)*: Endpoint OpenAI-compatible lokal (mis. `http://localhost:11434/v1` untuk Ollama atau `http://localhost:1234/v1` untuk LM Studio).
+  * `apiKey` *(opsional)*: Kunci API kustom dari Modal Pengaturan AI (jika kosong, server membaca `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, atau `OPENAI_API_KEY` dari `.env.local`).
+* **Mekanisme Fallback:** Jika provider eksternal mengalami error kuota/rate-limit atau jaringan tidak tersedia, endpoint otomatis mencoba model cadangan OpenRouter atau beralih ke **BPJS Smart Engine** (deterministik offline) agar pengguna tetap memperoleh struktur layout valid.
+* **Response Body (JSON):** `{ data: BpjsPuckData, providerUsed: string, modelUsed: string, notes: string }`.
+
+### 5.2. Persistensi Client-Side (`localStorage`)
+Untuk mendukung kerja cepat tanpa ketergantungan basis data eksternal pada lingkungan studio lokal:
+* **BPJS Visual Studio (`/builder`):** Menyimpan pohon data kanvas **Mode Block** (`bpjs-puck-studio-data-v1`) dan koordinat elemen **Mode Kanvas Bebas** secara otomatis.
+* **Pengaturan Provider AI (`/ai-generator` & `/builder`):** Menyimpan preferensi provider, model, base URL lokal, dan API key kustom di browser lokal (`bpjs-ai-ui-settings-v1`) agar sinkron antar-halaman.
+* **Prototype Flow Builder (`/prototype`):** Menyimpan state layar, hotspot, dan koneksi alur aktif di `localStorage` serta mendukung **Ekspor / Impor JSON** untuk kolaborasi tim.
+
+---
+
+*Dokumen Arsitektur Sistem, Relasi Basis Data, dan Spesifikasi API BPJS Kesehatan — Versi 1.1.0 (Desember 2026).*

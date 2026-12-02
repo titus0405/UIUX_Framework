@@ -26,11 +26,14 @@ import {
   Move,
   GitBranch,
   RotateCcw,
+  Code2,
 } from "lucide-react";
 import {
   buildFreeformStateFromMobPersona,
   saveFreeformCanvas,
 } from "@/lib/puck/freeform-utils";
+import { generateCodeFromPuckData } from "@/lib/puck/code-generator";
+import { CodeGeneratorModal } from "@/components/puck/code-generator-modal";
 import {
   MOB_PERSONAS,
   MJKN_SCENARIOS,
@@ -64,6 +67,8 @@ export interface BpjsMobPersonaProps {
   standalone?: boolean;
   studioEmbedded?: boolean;
   onEditInFreeform?: (payload: MobPersonaFreeformPayload) => void;
+  onGenerateFlutter?: (payload: MobPersonaFreeformPayload) => void;
+  onStateChange?: (payload: MobPersonaFreeformPayload) => void;
 }
 
 const QUICK_ROUTES: { id: MjknRouteScreen; label: string }[] = [
@@ -82,6 +87,8 @@ export function BpjsMobPersona({
   standalone = false,
   studioEmbedded = false,
   onEditInFreeform,
+  onGenerateFlutter,
+  onStateChange,
 }: BpjsMobPersonaProps = {}) {
   const [isOpen, setIsOpen] = useState(defaultOpen || standalone);
   const [activeTab, setActiveTab] = useState<
@@ -109,11 +116,36 @@ export function BpjsMobPersona({
   const [selectedServices, setSelectedServices] = useState<string[]>(
     MJKN_ALL_SERVICES.slice(0, 6).map((s) => s.id)
   );
+  const [showLocalFlutterModal, setShowLocalFlutterModal] = useState(false);
 
   const currentPersona =
     MOB_PERSONAS.find((p) => p.id === selectedPersonaId) || MOB_PERSONAS[0];
   const currentScenario =
     MJKN_SCENARIOS.find((s) => s.id === scenarioId) || MJKN_SCENARIOS[2];
+
+  // Keep parent Studio synced with active MobPersona payload for instant Auto-Flutter Code Generation
+  useEffect(() => {
+    if (!onStateChange) return;
+    const selectedServiceNames = selectedServices
+      .map((id) => MJKN_ALL_SERVICES.find((s) => s.id === id)?.name)
+      .filter((name): name is string => Boolean(name));
+    onStateChange({
+      persona: currentPersona,
+      scenarioId,
+      contrastMode,
+      largeFont: simLargeFont,
+      selectedServiceNames,
+      activeRoute,
+    });
+  }, [
+    onStateChange,
+    currentPersona,
+    scenarioId,
+    contrastMode,
+    simLargeFont,
+    selectedServices,
+    activeRoute,
+  ]);
 
   // Phone bezel status bar colors (strictly matching WCAG-compliant discrete modes)
   const phoneStatusBg = contrastMode === "dark" ? "#0F2342" : "#F2F9FF";
@@ -187,6 +219,25 @@ export function BpjsMobPersona({
     navigator.clipboard.writeText(JSON.stringify(persona, null, 2));
     setCopiedId(persona.id);
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleGenerateFlutterCode = () => {
+    const selectedServiceNames = selectedServices
+      .map((id) => MJKN_ALL_SERVICES.find((s) => s.id === id)?.name)
+      .filter((name): name is string => Boolean(name));
+    const payload: MobPersonaFreeformPayload = {
+      persona: currentPersona,
+      scenarioId,
+      contrastMode,
+      largeFont: simLargeFont,
+      selectedServiceNames,
+      activeRoute,
+    };
+    if (onGenerateFlutter) {
+      onGenerateFlutter(payload);
+      return;
+    }
+    setShowLocalFlutterModal(true);
   };
 
   const handleOpenInFreeformCanvas = () => {
@@ -393,6 +444,16 @@ export function BpjsMobPersona({
               </div>
 
               <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  type="button"
+                  onClick={handleGenerateFlutterCode}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#027DFD] to-[#0553B1] hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+                  title="Otomatis menghasilkan kode Flutter (.dart) siap pakai dari layar MobPersona aktif"
+                >
+                  <Code2 size={14} />
+                  <span>Generate Flutter (.dart)</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={handleOpenInFreeformCanvas}
@@ -1209,13 +1270,47 @@ export function BpjsMobPersona({
     </div>
   );
 
+  const localFlutterModal = (
+    <CodeGeneratorModal
+      open={showLocalFlutterModal}
+      onClose={() => setShowLocalFlutterModal(false)}
+      defaultFormat="flutter"
+      title={`MobPersona — ${currentPersona.sim.shortName} (Skenario ${scenarioId})`}
+      fileSlug={`mjkn_${currentPersona.id}_skenario_${scenarioId}`}
+      generate={(fmt) => {
+        const selectedServiceNames = selectedServices
+          .map((id) => MJKN_ALL_SERVICES.find((s) => s.id === id)?.name)
+          .filter((name): name is string => Boolean(name));
+        const { data } = buildFreeformStateFromMobPersona(
+          currentPersona,
+          scenarioId,
+          contrastMode,
+          simLargeFont,
+          selectedServiceNames,
+          activeRoute
+        );
+        return generateCodeFromPuckData(
+          data,
+          fmt,
+          `MobPersona ${currentPersona.sim.shortName} Skenario ${scenarioId}`
+        );
+      }}
+    />
+  );
+
   // When standalone={true} (e.g. /mobpersona page), render inline without modal overlay or duplicate spotlight card
   if (standalone) {
-    return explorerWorkspace;
+    return (
+      <>
+        {explorerWorkspace}
+        {localFlutterModal}
+      </>
+    );
   }
 
   return (
     <>
+      {localFlutterModal}
       {/* HOMEPAGE SECTION: MobPersona Spotlight Card */}
       <section
         id="mobpersona"

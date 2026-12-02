@@ -56,6 +56,8 @@ export function PuckStudioEditor() {
   const [selectedTemplateKey, setSelectedTemplateKey] = useState<string>("dashboard");
   const [notice, setNotice] = useState<string | null>(null);
   const [showCodeGenModal, setShowCodeGenModal] = useState(false);
+  const [mobPersonaSnapshot, setMobPersonaSnapshot] =
+    useState<MobPersonaFreeformPayload | null>(null);
   const [showAiModal, setShowAiModal] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
@@ -262,6 +264,26 @@ export function PuckStudioEditor() {
     } catch {}
     showNotification("Tata letak berhasil disimpan ke penyimpanan lokal!");
   };
+
+  // Open Flutter Code Generator directly from MobPersona Simulator
+  const handleGenerateMobPersonaFlutter = useCallback(
+    (payload: MobPersonaFreeformPayload) => {
+      setMobPersonaSnapshot(payload);
+      setShowCodeGenModal(true);
+    },
+    []
+  );
+
+  // Detect whether current studio design targets MobPersona / Mobile (390px) -> auto-select Flutter Dart
+  const isMobileDesign =
+    editorMode === "mobpersona" ||
+    (editorMode === "freeform"
+      ? freeformState.preset === "mobile" ||
+        freeformState.canvasWidth <= 480 ||
+        freeformState.nodes.some((n) => n.type.startsWith("Mjkn"))
+      : selectedTemplateKey.startsWith("mjkn-") ||
+        data.root?.props?.deviceMode === "mobile" ||
+        (data.content || []).some((item) => String(item.type).startsWith("Mjkn")));
 
   // Open Multi-Framework Code Generator Modal
   const handleOpenCodeGen = () => {
@@ -502,11 +524,21 @@ export function PuckStudioEditor() {
 
           <button
             onClick={handleOpenCodeGen}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-            title="Generate Kode HTML5, React TSX, Vue 3, Laravel Blade & JSON"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-bold shadow-xs transition cursor-pointer ${
+              isMobileDesign
+                ? "bg-[#027DFD] hover:bg-[#0553B1]"
+                : "bg-emerald-600 hover:bg-emerald-500"
+            }`}
+            title={
+              isMobileDesign
+                ? "Otomatis Generate Kode Flutter (.dart) untuk MobPersona / Mobile JKN"
+                : "Generate Kode HTML5, React TSX, Vue 3, Laravel Blade, Flutter Dart & JSON"
+            }
           >
             <Code2 size={14} />
-            <span className="hidden sm:inline">Generate Kode</span>
+            <span className="hidden sm:inline">
+              {isMobileDesign ? "Generate Flutter" : "Generate Kode"}
+            </span>
           </button>
 
           <button
@@ -546,23 +578,49 @@ export function PuckStudioEditor() {
               standalone
               studioEmbedded
               onEditInFreeform={handleEditMobPersonaInFreeform}
+              onGenerateFlutter={handleGenerateMobPersonaFlutter}
+              onStateChange={setMobPersonaSnapshot}
             />
           </div>
         </div>
       )}
 
-      {/* Multi-Framework Code Generator Modal */}
+      {/* Multi-Framework Code Generator Modal (Auto-Flutter for MobPersona / Mobile) */}
       <CodeGeneratorModal
         open={showCodeGenModal}
         onClose={() => setShowCodeGenModal(false)}
+        defaultFormat={isMobileDesign ? "flutter" : "html"}
         title={
-          editorMode === "freeform"
-            ? `Kanvas Bebas — ${BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "BPJS Studio"}`
-            : BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas BPJS Studio"
+          editorMode === "mobpersona" && mobPersonaSnapshot
+            ? `MobPersona (${mobPersonaSnapshot.persona.sim.shortName} • Skenario ${mobPersonaSnapshot.scenarioId})`
+            : editorMode === "freeform"
+              ? `Kanvas Bebas — ${BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "BPJS Studio"}`
+              : BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Kanvas BPJS Studio"
         }
-        fileSlug={`bpjs-${editorMode}-${selectedTemplateKey}`}
-        generate={(fmt) =>
-          editorMode === "freeform"
+        fileSlug={
+          editorMode === "mobpersona" && mobPersonaSnapshot
+            ? `mjkn_${mobPersonaSnapshot.persona.id}_skenario_${mobPersonaSnapshot.scenarioId}`
+            : isMobileDesign
+              ? `mjkn_${selectedTemplateKey.replace(/-/g, "_")}`
+              : `bpjs-${editorMode}-${selectedTemplateKey}`
+        }
+        generate={(fmt) => {
+          if (editorMode === "mobpersona" && mobPersonaSnapshot) {
+            const { data: mpData } = buildFreeformStateFromMobPersona(
+              mobPersonaSnapshot.persona,
+              mobPersonaSnapshot.scenarioId,
+              mobPersonaSnapshot.contrastMode,
+              mobPersonaSnapshot.largeFont,
+              mobPersonaSnapshot.selectedServiceNames,
+              mobPersonaSnapshot.activeRoute
+            );
+            return generateCodeFromPuckData(
+              mpData,
+              fmt,
+              `MobPersona ${mobPersonaSnapshot.persona.sim.shortName} Skenario ${mobPersonaSnapshot.scenarioId}`
+            );
+          }
+          return editorMode === "freeform"
             ? generateCodeFromFreeformNodes(
                 freeformState.nodes,
                 freeformState.canvasWidth,
@@ -574,8 +632,8 @@ export function PuckStudioEditor() {
                 data,
                 fmt,
                 BPJS_PUCK_TEMPLATES[selectedTemplateKey]?.name || "Halaman BPJS Kesehatan"
-              )
-        }
+              );
+        }}
       />
 
       {/* AI UI Generator Modal inside BPJS Visual Studio */}

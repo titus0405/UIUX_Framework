@@ -13,6 +13,7 @@ export interface CodeGeneratorModalProps {
   title: string;
   generate: (format: CodeGenFormat) => string;
   fileSlug?: string;
+  defaultFormat?: CodeGenFormat;
 }
 
 export function CodeGeneratorModal({
@@ -21,10 +22,19 @@ export function CodeGeneratorModal({
   title,
   generate,
   fileSlug = "bpjs-page",
+  defaultFormat = "html",
 }: CodeGeneratorModalProps) {
-  const [format, setFormat] = useState<CodeGenFormat>("html");
+  const [format, setFormat] = useState<CodeGenFormat>(defaultFormat);
   const [viewTab, setViewTab] = useState<"code" | "preview">("code");
   const [copied, setCopied] = useState(false);
+
+  // Automatically select defaultFormat (e.g. "flutter" for MobPersona / Mobile) each time modal opens
+  useEffect(() => {
+    if (open) {
+      setFormat(defaultFormat);
+      setViewTab("code");
+    }
+  }, [open, defaultFormat]);
 
   const code = useMemo(() => (open ? generate(format) : ""), [open, format, generate]);
   const htmlPreview = useMemo(
@@ -81,12 +91,19 @@ export function CodeGeneratorModal({
               <Code2 size={18} />
             </div>
             <div className="min-w-0">
-              <h3
-                id="codegen-modal-title"
-                className="font-extrabold text-sm sm:text-base text-white truncate"
-              >
-                Code Generator Multi-Framework — {title}
-              </h3>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3
+                  id="codegen-modal-title"
+                  className="font-extrabold text-sm sm:text-base text-white truncate"
+                >
+                  Code Generator Multi-Framework — {title}
+                </h3>
+                {defaultFormat === "flutter" && (
+                  <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                    Auto: Flutter (MobPersona Mobile)
+                  </span>
+                )}
+              </div>
               <p className="text-[11px] text-slate-400 truncate">
                 {currentMeta.description}
               </p>
@@ -120,7 +137,9 @@ export function CodeGeneratorModal({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     active
-                      ? "bg-emerald-600 text-white shadow-xs"
+                      ? f.id === "flutter"
+                        ? "bg-[#027DFD] text-white shadow-xs"
+                        : "bg-emerald-600 text-white shadow-xs"
                       : "bg-slate-800 text-slate-300 hover:bg-slate-700"
                   }`}
                 >

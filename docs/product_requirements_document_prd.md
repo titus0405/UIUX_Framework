@@ -106,7 +106,7 @@ Pustaka CSS wajib divalidasi melalui purwarupa fungsional pada minimal **3 (tiga
 
 ### 7. Spesifikasi Modul Platform Studio & Fitur Interaktif (`apps/web`)
 
-Selain pustaka CSS BEM dan situs dokumentasi utama, platform web *BPJS Design System & UI/UX Framework* menyediakan rangkaian modul studio interaktif yang dapat diakses melalui bilah navigasi utama (*Navbar* terkelompok: **Design System**, **Studio & Tools**, **Panduan & Referensi**):
+Selain pustaka CSS BEM dan situs dokumentasi utama, platform web *BPJS Design System & UI/UX Framework* dibangun menggunakan **TypeScript (`^5.9`)**, **Next.js (`^15`, App Router)**, **React (`^19`)**, **Tailwind CSS (`^4`)**, **@measured/puck (`^0.20`)**, **Node.js `>= 20`**, dan **pnpm (`12.9.1`)**, serta menyediakan rangkaian modul studio interaktif yang dapat diakses melalui bilah navigasi utama (*Navbar* terkelompok: **Design System**, **Studio & Tools**, **Panduan & Referensi**):
 
 #### 7.1. BPJS Visual Studio (`/builder`) — Ruang Kerja Terpadu (Block, Kanvas Bebas & MobPersona)
 * **Mode Block (*Puck Drag & Drop Builder*):** Penyusunan halaman berbasis komponen resmi BPJS BEM + **8 komponen MobPersona MJKN (DS 1.1)** dengan 15 template web + **6 template MJKN Personalisasi** + kanvas kosong, edit properti langsung, simpan lokal (`localStorage`), dan ekspor JSON.
@@ -120,11 +120,12 @@ Selain pustaka CSS BEM dan situs dokumentasi utama, platform web *BPJS Design Sy
 * **Auto-Adaptif Mobile `390px` untuk Pilihan MJKN:** Memilih template **MJKN 1–6**, menyeret/menambah komponen `Mjkn*` di Mode Block maupun Mode Kanvas Bebas, melakukan **Sinkron dari Puck**, atau mengekspor kode MJKN secara otomatis menyesuaikan bingkai tampilan menjadi **Mobile `390px`** (zoom `100%` + `.bpjs-ff-mobile`), dan kembali ke Desktop saat memilih template web non-MJKN.
 * **Mode MobPersona Terintegrasi (`/builder?mode=mobpersona`):**
   * Menyatukan simulator interaktif **MJKN Personalisasi** (6 skenario, 4 persona, Font Besar, Mode Kontras Light/High-Contrast/Dark) langsung di dalam header **BPJS Visual Studio**.
-  * Dilengkapi tombol 1-klik **"Edit di Kanvas Bebas (390px)"** untuk mengonversi layar Persona + Skenario + Mode Kontras + Font Besar yang sedang aktif ke Mode Kanvas Bebas Mobile `390px` agar dapat di-drag, di-resize, dan diekspor lewat Code Generator.
+  * Dilengkapi tombol 1-klik **"Generate Flutter (.dart)"** (otomatis menghasilkan kode widget Flutter Material 3 dari layar Persona + Skenario aktif) serta **"Edit di Kanvas Bebas (390px)"** untuk mengonversi layar aktif ke Mode Kanvas Bebas Mobile `390px`.
 
-#### 7.2. Code Generator Multi-Framework & Pratinjau HTML 1:1
-* Terintegrasi di `/builder` (baik Mode Block maupun Mode Kanvas Bebas) dan `/ai-generator`.
-* Mendukung 5 format keluaran siap pakai: **HTML5 + CSS mandiri**, **React / Next.js (TSX)**, **Vue 3 (SFC)**, **Laravel Blade**, dan **JSON Layout**.
+#### 7.2. Code Generator Multi-Framework (6 Format + Auto-Flutter Mobile) & Pratinjau HTML 1:1
+* Terintegrasi di `/builder` (Mode Block, Kanvas Bebas, dan MobPersona), `/mobpersona`, serta `/ai-generator`.
+* Mendukung **6 format keluaran siap pakai**: **Flutter (Dart / `.dart`)**, **HTML5 + CSS mandiri**, **React / Next.js (TSX)**, **Vue 3 (SFC)**, **Laravel Blade**, dan **JSON Layout**.
+* **Auto-Flutter untuk MobPersona & Mobile (`390px`):** Saat berada di Mode MobPersona, memilih Template MJKN 1–6 / komponen `Mjkn*`, atau bekerja di viewport Mobile `390px`, tombol header berubah menjadi **Generate Flutter** dan otomatis membuka modal Code Generator langsung pada tab **Flutter Dart (`.dart`)** lengkap dengan `MjknTokens`, 8 widget MJKN DS 1.1, serta `Scaffold` + `BottomAppBar` + FAB KIS Digital.
 * Dilengkapi **Pratinjau HTML (`iframe`)** dengan stylesheet BEM & aturan `.bpjs-ff-mobile` tertanam agar hasil pratinjau konsisten 1:1 dengan tampilan kanvas, serta tombol **Salin Kode** dan **Unduh Berkas**.
 
 #### 7.3. BPJS AI UI Generator (`/ai-generator` & Modal di `/builder`)
@@ -159,3 +160,5 @@ Selain pustaka CSS BEM dan situs dokumentasi utama, platform web *BPJS Design Sy
 | **2026-12-01** | Penambahan lengkap **6 Skenario MJKN Personalisasi** + **Hub Semua 6 Skenario (`Scenario Selection` Figma)** beserta layar *Welcome*, *Atur Menu Pilihanmu*, *Pilih Peserta*, *Pengingat Jadwal Kunjungan*, *Loading*, dan varian Beranda per skenario di **Prototype Flow Builder (`/prototype`)** lengkap dengan hotspot interaktif siap dijalankan di Mode Play. | `prototype-store.ts`, `prototype-screen-canvas.tsx`, `prototype-flow-builder.tsx` |
 | **2026-12-01** | Pengubahan tampilan antarmuka **BPJS AI UI Generator (`/ai-generator` & `/en/ai-generator`)** beserta Modal Pengaturan Provider Model AI ke **Mode Terang Kontras Tinggi (*Light Mode*)** agar selaras dengan BPJS Visual Studio. | `ai-ui-generator-studio.tsx` |
 | **2026-12-01** | Pengubahan tampilan antarmuka **Prototype Flow Builder (`/prototype` & `/en/prototype`)** (header, bilah skenario cepat, daftar layar, panggung kanvas dot-grid terang, bingkai desktop terang, dan panel Inspektor) ke **Mode Terang Kontras Tinggi (*Light Mode*)**. | `prototype-flow-builder.tsx` |
+| **2026-12-01** | Sinkronisasi menyeluruh seluruh dokumentasi teknis & produk (`README.md`, arsitektur teknologi & bahasa pemrograman, alur aplikasi, spesifikasi API `/api/ai-ui` + `localStorage`, serta ringkasan *tech stack* pada PRD) agar 100% seragam dengan kondisi aplikasi terkini. | `README.md`, `docs/teknologi_bahasa_dan_core_uiux_framework.md`, `docs/alur_aplikasi_uiux_framework.md`, `docs/alur_sistem_database_dan_api.md`, `docs/product_requirements_document_prd.md` |
+| **2026-12-02** | Penambahan target **Flutter (Dart / `.dart`)** pada Code Generator Multi-Framework (6 format) dengan **Deteksi Otomatis Auto-Flutter** khusus **MobPersona / Mobile `390px` / komponen `Mjkn*`** di `/builder` & `/mobpersona`: tombol header otomatis berubah menjadi **Generate Flutter**, tombol 1-klik **"Generate Flutter (.dart)"** di Simulator MobPersona, serta pemetaan lengkap `MjknTokens`, 8 widget MJKN DS 1.1, `BottomAppBar` + FAB KIS Digital, dan komponen BPJS umum ke Flutter Material 3. | `code-generator.ts`, `code-generator-modal.tsx`, `puck-studio-editor.tsx`, `bpjs-mob-persona.tsx` |

@@ -30,10 +30,13 @@ graph TD
             Assets["assets/ (WOFF2 Fonts & Logos)"]
         end
 
-        subgraph AppsWeb["apps/web/ (Portal Web & Builder Next.js 15)"]
+        subgraph AppsWeb["apps/web/ (Portal Web & Ekosistem Studio Next.js 15)"]
             Landing["/[locale] (Landing Page & Dokumentasi)"]
             Catalog["/[locale]/catalog (Katalog 46 Komponen BEM)"]
-            Builder["/[locale]/builder (BPJS Visual Studio / Puck)"]
+            Builder["/[locale]/builder (BPJS Visual Studio: Block, Kanvas Bebas & MobPersona)"]
+            AiGen["/[locale]/ai-generator + /api/ai-ui (AI UI Generator)"]
+            Proto["/[locale]/prototype (Prototype Flow Builder 6 Skenario MJKN)"]
+            MjknIcons["public/mjkn-icons/ (27 Ikon SVG Resmi Figma DS 1.1)"]
             TemplatesHTML["public/bpjs-templates/ (15 Template HTML)"]
             StaticDocs["public/docs/index.html (Dokumentasi Statis)"]
             MicrocopyJSON["public/microcopy.json (Pustaka Copywriting)"]
@@ -68,10 +71,13 @@ graph TD
 | `design-system/tokens/` | Definisi *primitive*, *semantic*, dan *component tokens* dalam format JSON W3C. |
 | `design-system/src/` | Sumber SCSS komponen (tombol, formulir, navigasi, tabel, modal, dsb.) dengan metodologi BEM. |
 | `design-system/dist/` | Hasil kompilasi akhir CSS (`bpjs.css` dan `bpjs.min.css`) yang siap dikonsumsi publik/CDN. |
-| `apps/web/` | Portal web utama berbasis Next.js 15 (App Router, Tailwind CSS v4, TypeScript, Puck Visual Builder). |
+| `apps/web/` | Portal web utama berbasis Next.js 15 (App Router, Tailwind CSS v4, TypeScript, Puck, Kanvas Bebas, AI UI Generator, dan Prototype Flow Builder). |
+| `apps/web/app/api/ai-ui/` | Endpoint API multi-provider untuk **BPJS AI UI Generator** (OpenRouter, AI Lokal Ollama/LM Studio, Gemini/OpenAI, dan BPJS Smart Engine). |
+| `apps/web/public/mjkn-icons/` | 27 ikon SVG warna penuh resmi Figma `mjkn-assets-bundle` + logo Mobile JKN untuk komponen MJKN DS 1.1. |
 | `apps/web/public/bpjs-templates/` | 15 Berkas HTML mandiri yang mengimplementasikan kerangka halaman baku PRD §4. |
 | `apps/web/public/docs/` | Situs dokumentasi statis mandiri (memenuhi PRD §5.4). |
-| `apps/web/lib/puck/` | Konfigurasi 46 komponen BEM dan 15 template skeleton untuk editor visual drag-and-drop. |
+| `apps/web/lib/puck/` | Konfigurasi 46 komponen BEM + 8 komponen MJKN DS 1.1, 15 template web + 6 template MJKN, utilitas Kanvas Bebas (`freeform-utils.ts`), dan **Code Generator** 5 format (`code-generator.ts`). |
+| `apps/web/components/ai/` & `prototype/` | Studio **AI UI Generator** (Mode Terang + Modal Pengaturan Provider AI) dan **Prototype Flow Builder** (Mode Terang + Hub & 6 Skenario MJKN Figma). |
 | `packages/` | Core registry dan transformasi komponen lintas framework. |
 | `scripts/` | Skrip pembangun registri dan sinkronisasi metadata komponen. |
 | `docs/` | Dokumentasi formal proyek (BRD, PRD, Arsitektur Sistem, Relasi DB & API). |
@@ -149,16 +155,18 @@ Aplikasi portal web `apps/web` merupakan gerbang utama dokumentasi, demonstrasi 
 
 ```mermaid
 flowchart LR
-    User([Pengguna / Pengembang]) --> Navbar[Navbar Navigasi Utama]
-    Navbar --> PageLanding[Halaman Beranda /]
-    Navbar --> PageCatalog[Katalog 46 Komponen /catalog]
-    Navbar --> PageBuilder[BPJS Visual Studio /builder]
-    Navbar --> PageTemplates[15 Template Skeleton Resmi]
-    Navbar --> PageDocs[Situs Dokumentasi Statis /docs]
+    User([Pengguna / Pengembang]) --> Navbar["Navbar Terkelompok (Design System, Studio & Tools, Panduan)"]
+    Navbar --> PageLanding["Beranda /[locale]"]
+    Navbar --> PageCatalog["Katalog Komponen /catalog"]
+    Navbar --> PageBuilder["BPJS Visual Studio /builder (Block | Kanvas Bebas | MobPersona)"]
+    Navbar --> PageAI["AI UI Generator /ai-generator"]
+    Navbar --> PageProto["Prototype Flow Builder /prototype"]
+    Navbar --> PageDocs["Situs Dokumentasi Statis /docs"]
 
-    PageTemplates --> PreviewIframe[Pratinjau HTML Mandiri]
-    PageCatalog --> LiveInspector[Inspeksi BEM & Contoh Kode]
-    PageBuilder --> DragDropEditor[Kanvas WYSIWYG Puck Editor]
+    PageCatalog --> LiveInspector["Inspeksi BEM & Contoh Kode"]
+    PageBuilder --> CodeGen["Code Generator 5 Format & Pratinjau HTML 1:1"]
+    PageAI --> ApiAI["POST /api/ai-ui (OpenRouter / Lokal / Gemini / Smart)"]
+    PageProto --> PlayMode["Mode Play Multi-Layar (Hub + 6 Skenario MJKN)"]
 ```
 
 ### 5.1. Alur Halaman Beranda (*Landing Page*)
@@ -218,6 +226,12 @@ flowchart TD
 - **Formulir & Masukan (16 Komponen):** `TextField`, `Textarea`, `Select`, `MultiSelect`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `DatePicker`, `DateTimePicker`, `DatePickerRange`, `TimePicker`, `FileUpload`, `SearchField`, `FormLayout`, `ValidationMessage`.
 - **Penyajian Data (14 Komponen):** `Table`, `StatCard`, `Card`, `List`, `Badge`, `Avatar`, `Tooltip`, `Popover`, `Accordion`, `Timeline`, `EmptyState`, `SkeletonLoader`, `ProgressBar`, `Spinner`.
 - **Umpan Balik & Notifikasi (5 Komponen):** `Alert`, `Toast`, `ModalDialog`, `Drawer`, `Banner`.
+- **MobPersona • MJKN DS 1.1 (8 Komponen):** `MjknHeader`, `MjknBanner`, `MjknMenuGrid` (terintegrasi *Aktivitas Anda*), `MjknMediaSection`, `MjknHealthCard`, `MjknTicketCard`, `MjknInvoiceCard`, `MjknBottomNav`.
+
+#### 3 Mode Ruang Kerja Terpadu di `/builder`:
+1. **Mode Block (Puck Drag & Drop):** 15 Template Web BPJS + **6 Template MJKN Personalisasi** (otomatis menampilkan bingkai ponsel Mobile `390px` saat memilih template/komponen MJKN) + Kanvas Kosong.
+2. **Mode Kanvas Bebas (*Freeform Canvas* — Mode Terang):** Drag koordinat `X`/`Y`, resize 8 arah, **Snap 8px**, manajemen *Layers* (`z-index`), **Sinkron dari Puck**, serta preset **Desktop (`1120px`) & Mobile (`390px`)** dengan *Auto-Reflow* + proteksi `.mjkn-native`.
+3. **Mode MobPersona (`/builder?mode=mobpersona`):** Simulator interaktif **6 Skenario × 4 Persona** lengkap dengan tombol 1-klik **"Edit di Kanvas Bebas (390px)"** dan **Code Generator 5 Format** (*HTML5+CSS*, *React/Next.js TSX*, *Vue 3 SFC*, *Laravel Blade*, *JSON*) dengan **Pratinjau HTML 1:1**.
 
 #### 15 Template Skeleton yang Tersedia pada Menu Dropdown Studio:
 1. `1. Halaman Masuk (Login)`
@@ -257,6 +271,20 @@ Sesuai **PRD §6**, sistem menyediakan pustaka teks baku antarmuka:
   2. **Validasi Formulir:** Pesan kesalahan yang jelas dengan petunjuk spesifik (contoh: *"Nomor NIK harus terdiri dari 16 digit angka yang sah."*).
   3. **Umpan Balik:** Pemberitahuan yang afirmatif dan menenangkan (contoh: *"Data peserta berhasil disimpan ke dalam sistem JKN."*).
   4. **Halaman Galat:** Penjelasan transparan dan bersahabat (contoh: *"Sedang terjadi gangguan pada peladen BPJS Kesehatan. Tim teknis sedang menangani."*).
+
+---
+
+### 5.5. Alur BPJS AI UI Generator (`/ai-generator` & `/api/ai-ui`)
+
+- **Antarmuka Mode Terang (*Light Mode*):** Menyediakan panel prompt bahasa Indonesia/Inggris, kartu ringkas **Model AI Aktif**, pratinjau langsung (*Desktop / Tablet / Mobile*), tab **Kode Sumber** 5 format, riwayat generasi, serta tombol **"Edit di BPJS Studio"**.
+- **Modal Pengaturan Provider AI (`⚙️ Pengaturan AI`):** Pengguna dapat memilih mode `auto`, **OpenRouter** (`openrouter/free` dengan fallback otomatis), **AI Lokal** (*Ollama* `:11434` / *LM Studio* `:1234`), **Gemini / OpenAI**, atau **BPJS Smart Engine** (instan tanpa API key). Pengaturan tersimpan otomatis di `localStorage` dan disinkronkan ke modal AI di `/builder`.
+
+---
+
+### 5.6. Alur Prototype Flow Builder (`/prototype`)
+
+- **Antarmuka Mode Terang (*Light Mode*):** Terdiri dari bilah header studio, **Bilah Skenario Cepat MJKN**, sidebar kiri **Daftar Layar & Koneksi Alur**, panggung kanvas dot-grid terang (bingkai Mobile `375×812` & Desktop), serta panel kanan **Inspektor Layar & Hotspot**.
+- **Hub + 6 Skenario MJKN Resmi Figma:** Menyediakan preset **★ Hub Semua 6 Skenario (Figma)** mulai dari layar `Scenario Selection` serta 6 preset skenario terpisah (*Onboarding*, *Atur Menu Pilihanmu*, *Rujukan → Tiket*, *Antrean Multi-Peserta*, *Info Iuran*, *Pengingat Kunjungan*) dan preset Web BPJS, lengkap dengan **Mode Play** (*Kembali*, *Mulai Ulang*, *Hint Hotspot*) serta **Ekspor / Impor JSON**.
 
 ---
 
@@ -317,4 +345,4 @@ pnpm run test
 
 ---
 
-*Dokumen Alur Kerja Aplikasi UIUX_Framework — Versi 1.0.0 (Tahun 2026).*
+*Dokumen Alur Kerja Aplikasi UIUX_Framework — Versi 1.1.0 (Desember 2026).*

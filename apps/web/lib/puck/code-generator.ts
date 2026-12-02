@@ -4,7 +4,7 @@ import type { LayoutItem } from "@/lib/store/layout-store";
 import type { FreeformNode } from "./freeform-utils";
 import { BPJS_CATALOG_COMPONENTS } from "@/lib/bpjs-catalog";
 
-export type CodeGenFormat = "html" | "react" | "vue" | "blade" | "json";
+export type CodeGenFormat = "html" | "react" | "vue" | "blade" | "flutter" | "json";
 
 export interface CodeGenFormatMeta {
   id: CodeGenFormat;
@@ -16,6 +16,15 @@ export interface CodeGenFormatMeta {
 }
 
 export const CODE_GEN_FORMATS: CodeGenFormatMeta[] = [
+  {
+    id: "flutter",
+    label: "Flutter (Dart / Mobile JKN)",
+    shortLabel: "Flutter Dart",
+    extension: "dart",
+    mimeType: "text/plain;charset=utf-8",
+    description:
+      "Widget Flutter Material 3 (.dart) siap pakai khusus MobPersona & Mobile JKN DS 1.1.",
+  },
   {
     id: "html",
     label: "HTML5 + bpjs.css",
@@ -512,6 +521,1043 @@ export function htmlToJsx(html: string): string {
 }
 
 // ============================================================================
+// FLUTTER (DART) GENERATOR — MOBPERSONA / MOBILE JKN DS 1.1 & BPJS WIDGETS
+// ============================================================================
+
+function escDart(val: unknown): string {
+  return String(val ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/'/g, "\\'")
+    .replace(/\$/g, "\\$")
+    .replace(/\r?\n/g, "\\n");
+}
+
+function toFlutterClassName(title: string): string {
+  const cleaned = title
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join("");
+  if (!cleaned) return "MjknMobPersonaScreen";
+  const prefix = /^(Mjkn|Bpjs)/i.test(cleaned) ? "" : "Mjkn";
+  return `${prefix}${cleaned}Screen`;
+}
+
+function resolveFlutterMenuIcon(label: string): { icon: string; asset: string } {
+  const lower = label.toLowerCase();
+  if (lower.includes("antrean")) {
+    return { icon: "Icons.event_available_rounded", asset: "assets/mjkn-icons/antrean-faskes.svg" };
+  }
+  if (lower.includes("riwayat")) {
+    return { icon: "Icons.history_edu_rounded", asset: "assets/mjkn-icons/riwayat-pelayanan.svg" };
+  }
+  if (lower.includes("iuran") || lower.includes("rehab")) {
+    return { icon: "Icons.receipt_long_rounded", asset: "assets/mjkn-icons/info-iuran.svg" };
+  }
+  if (lower.includes("ubah")) {
+    return { icon: "Icons.manage_accounts_rounded", asset: "assets/mjkn-icons/ubah-data.svg" };
+  }
+  if (lower.includes("tambah")) {
+    return { icon: "Icons.person_add_alt_1_rounded", asset: "assets/mjkn-icons/tambah-peserta.svg" };
+  }
+  if (lower.includes("peserta")) {
+    return { icon: "Icons.badge_rounded", asset: "assets/mjkn-icons/info-peserta.svg" };
+  }
+  if (lower.includes("faskes")) {
+    return { icon: "Icons.local_hospital_rounded", asset: "assets/mjkn-icons/cari-faskes.svg" };
+  }
+  if (lower.includes("telehealth")) {
+    return { icon: "Icons.video_call_rounded", asset: "assets/mjkn-icons/telehealth.svg" };
+  }
+  return { icon: "Icons.apps_rounded", asset: "assets/mjkn-icons/antrean-faskes.svg" };
+}
+
+function renderPuckItemToFlutter(
+  item: PuckItem,
+  zones?: Record<string, PuckItem[]>
+): string {
+  const p = item.props || {};
+  const id = String(p.id || "");
+
+  switch (item.type) {
+    case "MjknHeader": {
+      const dark = p.contrastMode === "dark";
+      const initials = escDart(p.avatarInitials || "SW");
+      const greeting = escDart(p.greeting || "Selamat Datang");
+      const userName = escDart(p.userName || "Peserta JKN");
+      const points = escDart(p.points || "0");
+      const searchHint = escDart(p.searchPlaceholder || "Cari layanan...");
+      const bgColor = dark ? "const Color(0xFF0F2342)" : "MjknTokens.surfaceBg";
+      const textColor = dark ? "Colors.white" : "MjknTokens.textPrimary";
+      const subTextColor = dark ? "const Color(0xFFCBD5E1)" : "MjknTokens.textSecondary";
+
+      return `// MjknHeader — Header Mobile JKN DS 1.1
+Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: ${bgColor},
+    borderRadius: BorderRadius.circular(16),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              // Aset logo resmi: assets/mjkn-icons/mobile-jkn-logo.svg
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: MjknTokens.brandBlue.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(Icons.health_and_safety_rounded, color: MjknTokens.brandBlue, size: 18),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Mobile JKN',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ${textColor}),
+              ),
+            ],
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF4F4F4),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: const Text(
+              'Bantuan',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: const Color(0xFFF4F4F4),
+            child: Text(
+              '${initials}',
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${greeting}', style: TextStyle(fontSize: 11, color: ${subTextColor})),
+                Text(
+                  '${userName}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ${textColor}),
+                ),
+              ],
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text('Poin Anda', style: TextStyle(fontSize: 11, color: ${subTextColor})),
+              Text(
+                '${points}',
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ${textColor}),
+              ),
+            ],
+          ),
+          const SizedBox(width: 8),
+          Container(
+            width: 32,
+            height: 32,
+            padding: const EdgeInsets.all(2.5),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: SweepGradient(
+                colors: [MjknTokens.brandBlue, MjknTokens.brandGreen, MjknTokens.borderNeutral],
+              ),
+            ),
+            child: const CircleAvatar(
+              backgroundColor: Colors.white,
+              child: Icon(Icons.monetization_on_rounded, size: 16, color: MjknTokens.warningOrange),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      TextField(
+        readOnly: true,
+        decoration: InputDecoration(
+          hintText: '${searchHint}',
+          hintStyle: const TextStyle(fontSize: 13, color: MjknTokens.textSecondary),
+          suffixIcon: const Icon(Icons.search_rounded, color: MjknTokens.textSecondary, size: 20),
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: MjknTokens.borderNeutral),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: MjknTokens.borderNeutral),
+          ),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknBanner": {
+      const isWarning = p.bannerType === "tunggakanIuran";
+      const iconBg = isWarning ? "MjknTokens.warningOrange" : "MjknTokens.brandBlue";
+      const iconData = isWarning ? "Icons.warning_amber_rounded" : "Icons.info_outline_rounded";
+      const msg = escDart(p.message || "Informasi layanan Mobile JKN");
+      const cta = escDart(p.actionText || "Lihat detail");
+      return `// MjknBanner — InfoPadCard Personalisasi
+Column(
+  children: [
+    InkWell(
+      onTap: () {},
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFFADADAD)),
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 12,
+              backgroundColor: ${iconBg},
+              child: const Icon(${iconData}, size: 14, color: Colors.white),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${msg}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, color: MjknTokens.textPrimary),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${cta}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: MjknTokens.brandBlue,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded, color: MjknTokens.textPrimary),
+          ],
+        ),
+      ),
+    ),
+    const SizedBox(height: 6),
+    Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(
+        5,
+        (i) => Container(
+          width: 6,
+          height: 6,
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: i == 0 ? MjknTokens.brandBlue : MjknTokens.borderNeutral,
+          ),
+        ),
+      ),
+    ),
+  ],
+)`;
+    }
+
+    case "MjknMenuGrid": {
+      const title = escDart(p.sectionTitle || "Menu Pilihan Anda");
+      const items = [p.item1, p.item2, p.item3, p.item4, p.item5, p.item6]
+        .filter(Boolean)
+        .map((label) => String(label));
+      const tilesCode = items
+        .map((label) => {
+          const { icon, asset } = resolveFlutterMenuIcon(label);
+          const isNew = /iuran|tambah/i.test(label);
+          return `_MjknMenuTile(
+          label: '${escDart(label)}',
+          icon: ${icon}, // SVG resmi: ${asset}
+          isNew: ${isNew ? "true" : "false"},
+          onTap: () {},
+        )`;
+        })
+        .join(",\n        ");
+
+      const showActivity = p.showActivity !== false;
+      const calories = escDart(p.calories || "240 kkal");
+      const steps = escDart(p.steps || "3.240");
+      const heartRate = escDart(String(p.heartRate || "76").replace(/\s*bpm$/i, ""));
+
+      const activitySnippet = showActivity
+        ? `,
+          const Divider(height: 24, color: MjknTokens.borderNeutral),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: const [
+              Text('Aktivitas Anda', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary)),
+              Icon(Icons.chevron_right_rounded, size: 18, color: MjknTokens.textPrimary),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: const [
+              Expanded(child: _MjknHealthMetric(label: 'Kalori', value: '${calories}')),
+              Expanded(child: _MjknHealthMetric(label: 'Langkah', value: '${steps}')),
+              Expanded(child: _MjknHealthMetric(label: 'Detak Jantung', value: '${heartRate} bpm')),
+            ],
+          )`
+        : "";
+
+      return `// MjknMenuGrid — Menu Pilihan Anda (3×2) + Aktivitas Anda
+Container(
+  padding: const EdgeInsets.all(2),
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(16),
+    gradient: const LinearGradient(
+      colors: [Color(0xFF367EE4), Color(0xFF2BC161)],
+    ),
+  ),
+  child: Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              '${title}',
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+            ),
+            ${
+              p.showCustomizeBtn !== false
+                ? `InkWell(
+              onTap: () {},
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.tune_rounded, size: 13, color: MjknTokens.brandBlue),
+                    SizedBox(width: 4),
+                    Text('Atur', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.brandBlue)),
+                  ],
+                ),
+              ),
+            )`
+                : "const SizedBox.shrink()"
+            },
+          ],
+        ),
+      ),
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          children: [
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 8,
+              childAspectRatio: 0.92,
+              children: [
+        ${tilesCode}
+              ],
+            )${activitySnippet}
+          ],
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknMediaSection": {
+      const title = escDart(p.sectionTitle || "Media dan Informasi");
+      const action = escDart(p.actionLink || "Pilih Skenario");
+      const badge1 = escDart(p.badge1 || "Edukasi JKN");
+      const title1 = escDart(p.title1 || "Cek Skrining Riwayat Kesehatan Tahunan");
+      const badge2 = escDart(p.badge2 || "Program REHAB");
+      const title2 = escDart(p.title2 || "Cicilan Tunggakan Iuran Lebih Ringan");
+      return `// MjknMediaSection — Media dan Informasi (2 Kolom)
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text('${title}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary)),
+        Text('${action}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.brandBlue)),
+      ],
+    ),
+    const SizedBox(height: 8),
+    Row(
+      children: [
+        Expanded(
+          child: _MjknMediaCard(
+            badge: '${badge1}',
+            badgeBg: const Color(0xFFEAF7EF),
+            badgeColor: MjknTokens.brandGreen,
+            title: '${title1}',
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _MjknMediaCard(
+            badge: '${badge2}',
+            badgeBg: const Color(0xFFF3F8FF),
+            badgeColor: MjknTokens.brandBlue,
+            title: '${title2}',
+          ),
+        ),
+      ],
+    ),
+  ],
+)`;
+    }
+
+    case "MjknHealthCard": {
+      const title = escDart(p.title || "Aktivitas Anda");
+      const calories = escDart(p.calories || "310 kkal");
+      const steps = escDart(p.steps || "6.420");
+      const heartRate = escDart(p.heartRate || "76 bpm");
+      return `// MjknHealthCard — Ringkasan Aktivitas Kesehatan
+Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text('${title}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary)),
+          const Icon(Icons.chevron_right_rounded, size: 18, color: MjknTokens.textPrimary),
+        ],
+      ),
+      const SizedBox(height: 10),
+      Row(
+        children: const [
+          Expanded(child: _MjknHealthMetric(label: 'Kalori', value: '${calories}')),
+          Expanded(child: _MjknHealthMetric(label: 'Langkah', value: '${steps}')),
+          Expanded(child: _MjknHealthMetric(label: 'Detak Jantung', value: '${heartRate}')),
+        ],
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknTicketCard": {
+      const queueNumber = escDart(p.queueNumber || "A-14");
+      const poliName = escDart(p.poliName || "Poli Jantung");
+      const faskesName = escDart(p.faskesName || "RSUP Dr. Cipto Mangunkusumo");
+      const bookingCode = escDart(p.bookingCode || "MJKN-88291A");
+      const remainingQueue = escDart(p.remainingQueue || "3");
+      const waitEstimate = escDart(p.waitEstimate || "~15 Menit");
+      return `// MjknTicketCard — Tiket Antrean Faskes
+Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    children: [
+      const Text('Nomor Antrean Fasilitas Kesehatan', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 4),
+      Text(
+        '${queueNumber}',
+        style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: MjknTokens.brandBlue),
+      ),
+      Text(
+        '${poliName} • ${faskesName}',
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary),
+      ),
+      const Divider(height: 20, color: MjknTokens.borderNeutral),
+      Row(
+        children: [
+          Expanded(child: _MjknTicketMeta(label: 'Kode Booking', value: '${bookingCode}')),
+          Expanded(child: _MjknTicketMeta(label: 'Antrean tersisa', value: '${remainingQueue}')),
+        ],
+      ),
+      const SizedBox(height: 10),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(color: const Color(0xFFF4F4F4), borderRadius: BorderRadius.circular(10)),
+        child: const _MjknTicketMeta(label: 'Estimasi waktu tunggu', value: '${waitEstimate}'),
+      ),
+      const SizedBox(height: 12),
+      SizedBox(
+        width: double.infinity,
+        height: 48, // WCAG Mobile touch target >= 48dp
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: MjknTokens.brandBlue,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          ),
+          child: const Text('Check-in sekarang', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknInvoiceCard": {
+      const overdue = p.status !== "lunas";
+      const memberName = escDart(p.memberName || "Peserta JKN");
+      const amount = overdue ? escDart(p.amount || "Rp 210.000") : "Rp 0";
+      const ctaLabel = escDart(p.ctaLabel || "Detail");
+      return `// MjknInvoiceCard — Kartu Status Iuran Peserta
+Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: ${overdue ? "const Color(0xFFFECDD3)" : "MjknTokens.borderNeutral"}),
+  ),
+  child: Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              '${memberName}',
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: ${overdue ? "const Color(0xFFFDEDED)" : "const Color(0xFFEAF7EF)"},
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              '${overdue ? "Menunggak" : "Lunas"}',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: ${overdue ? "MjknTokens.dangerRed" : "MjknTokens.brandGreen"},
+              ),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Total tagihan', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+              Text(
+                '${amount}',
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary),
+              ),
+            ],
+          ),
+          TextButton(
+            onPressed: () {},
+            child: const Text(
+              '${ctaLabel} ›',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.brandBlue),
+            ),
+          ),
+        ],
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknBottomNav":
+      // Dirender otomatis sebagai Scaffold.bottomNavigationBar + FloatingActionButton
+      return "";
+
+    case "SectionHeading": {
+      const title = escDart(p.title || "Judul Bagian");
+      const subtitle = escDart(p.subtitle || "");
+      return `Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text('${title}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: MjknTokens.navyBpjs)),${
+        subtitle
+          ? `\n    const SizedBox(height: 4),\n    Text('${subtitle}', style: const TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),`
+          : ""
+      }
+  ],
+)`;
+    }
+
+    case "StatCard": {
+      const label = escDart(p.label || "Statistik");
+      const value = escDart(p.value || "0");
+      const trend = escDart(p.trend || "");
+      return `Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('${label}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 6),
+      Text('${value}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: MjknTokens.navyBpjs)),${
+        trend
+          ? `\n      const SizedBox(height: 6),\n      Text('${trend}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: MjknTokens.brandGreen)),`
+          : ""
+      }
+    ],
+  ),
+)`;
+    }
+
+    case "Alert": {
+      const title = escDart(p.title || "Informasi");
+      const msg = escDart(p.message || "");
+      const isErr = p.variant === "danger" || p.variant === "error";
+      const isWarn = p.variant === "warning";
+      const bg = isErr ? "const Color(0xFFFFF1F2)" : isWarn ? "const Color(0xFFFFFBEB)" : "const Color(0xFFEFF6FF)";
+      const fg = isErr ? "MjknTokens.dangerRed" : isWarn ? "const Color(0xFF92400E)" : "MjknTokens.navyBpjs";
+      return `Container(
+  padding: const EdgeInsets.all(12),
+  decoration: BoxDecoration(color: ${bg}, borderRadius: BorderRadius.circular(12)),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('${title}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ${fg})),
+      const SizedBox(height: 2),
+      Text('${msg}', style: TextStyle(fontSize: 12, color: ${fg})),
+    ],
+  ),
+)`;
+    }
+
+    case "Button": {
+      const label = escDart(p.label || "Aksi");
+      const isOutline = p.variant === "outline";
+      const bg = p.variant === "danger" ? "MjknTokens.dangerRed" : p.variant === "secondary" ? "MjknTokens.navyBpjs" : "MjknTokens.brandGreen";
+      return isOutline
+        ? `SizedBox(
+  width: double.infinity,
+  height: 48,
+  child: OutlinedButton(
+    onPressed: () {},
+    child: const Text('${label}'),
+  ),
+)`
+        : `SizedBox(
+  width: double.infinity,
+  height: 48,
+  child: ElevatedButton(
+    onPressed: () {},
+    style: ElevatedButton.styleFrom(backgroundColor: ${bg}, foregroundColor: Colors.white),
+    child: const Text('${label}'),
+  ),
+)`;
+    }
+
+    case "TextField": {
+      const label = escDart(p.label || "Input");
+      const placeholder = escDart(p.placeholder || "");
+      return `TextField(
+  decoration: InputDecoration(
+    labelText: '${label}',
+    hintText: '${placeholder}',
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+  ),
+)`;
+    }
+
+    case "Card": {
+      const title = escDart(p.title || "Kartu BPJS");
+      const subtitle = escDart(p.subtitle || "");
+      return `Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('${title}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: MjknTokens.navyBpjs)),${
+        subtitle
+          ? `\n      const SizedBox(height: 4),\n      Text('${subtitle}', style: const TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),`
+          : ""
+      }
+    ],
+  ),
+)`;
+    }
+
+    case "Divider":
+      return `const Divider(height: 20, color: MjknTokens.borderNeutral)`;
+
+    case "Container":
+    case "Grid2Col": {
+      const zoneItems: PuckItem[] = [];
+      if (zones && id) {
+        for (const [k, v] of Object.entries(zones)) {
+          if (k.startsWith(`${id}:`) && Array.isArray(v)) {
+            zoneItems.push(...v);
+          }
+        }
+      }
+      if (zoneItems.length === 0) return "";
+      const rendered = zoneItems
+        .map((child) => renderPuckItemToFlutter(child, zones))
+        .filter(Boolean);
+      return rendered.join(",\nconst SizedBox(height: 12),\n");
+    }
+
+    default:
+      return `Container(
+  padding: const EdgeInsets.all(12),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(12),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: const Text('Komponen BPJS: ${escDart(item.type)}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+)`;
+  }
+}
+
+function generateFlutterDocument(
+  items: PuckItem[],
+  pageTitle: string,
+  zones?: Record<string, PuckItem[]>
+): string {
+  const className = toFlutterClassName(pageTitle);
+  const bottomNavItem = items.find((i) => i.type === "MjknBottomNav");
+  const bodyItems = items.filter((i) => i.type !== "MjknBottomNav");
+
+  const bodyWidgets = bodyItems
+    .map((item) => renderPuckItemToFlutter(item, zones))
+    .filter(Boolean);
+
+  const childrenBlock =
+    bodyWidgets.length > 0
+      ? bodyWidgets.map((w) => indent(w, 12)).join(",\n            const SizedBox(height: 12),\n")
+      : `            const Center(child: Text('Kanvas Mobile JKN kosong'))`;
+
+  const navProps = bottomNavItem?.props || {};
+  const activeTab = String(navProps.activeTab || "1");
+  const tab1 = escDart(navProps.tab1 || "Beranda");
+  const tab2 = escDart(navProps.tab2 || "Layanan");
+  const tab3 = escDart(navProps.tab3 || "Notifikasi");
+  const tab4 = escDart(navProps.tab4 || "Profil");
+
+  const bottomBarCode = bottomNavItem
+    ? `
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: MjknTokens.brandBlue,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        tooltip: 'KIS Digital',
+        child: const Icon(Icons.credit_card_rounded),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.white,
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 6,
+        child: SizedBox(
+          height: 60,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: const [
+              _MjknNavItem(icon: Icons.home_rounded, label: '${tab1}', active: ${activeTab === "1"}),
+              _MjknNavItem(icon: Icons.grid_view_rounded, label: '${tab2}', active: ${activeTab === "2"}),
+              SizedBox(width: 44), // Ruang FAB KIS Digital
+              _MjknNavItem(icon: Icons.notifications_none_rounded, label: '${tab3}', active: ${activeTab === "3"}),
+              _MjknNavItem(icon: Icons.person_outline_rounded, label: '${tab4}', active: ${activeTab === "4"}),
+            ],
+          ),
+        ),
+      ),`
+    : "";
+
+  return `// ============================================================================
+// Flutter (Dart) — Generated by BPJS Visual Studio (MobPersona MJKN DS 1.1)
+// Layar : ${escDart(pageTitle)}
+// Target: Mobile 390px • Material 3 • WCAG 2.1 AA (Touch Target >= 48dp)
+// ============================================================================
+
+import 'package:flutter/material.dart';
+
+class MjknTokens {
+  static const Color brandBlue = Color(0xFF0E64DF);
+  static const Color brandGreen = Color(0xFF009736);
+  static const Color navyBpjs = Color(0xFF003366);
+  static const Color surfaceBg = Color(0xFFF2F9FF);
+  static const Color textPrimary = Color(0xFF090A0A);
+  static const Color textSecondary = Color(0xFF737373);
+  static const Color borderNeutral = Color(0xFFD6D6D6);
+  static const Color dangerRed = Color(0xFFE60400);
+  static const Color warningOrange = Color(0xFFF0A131);
+}
+
+class ${className} extends StatelessWidget {
+  const ${className}({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 0.45],
+            colors: [MjknTokens.surfaceBg, Colors.white],
+          ),
+        ),
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+            children: [
+${childrenBlock},
+            ],
+          ),
+        ),
+      ),${bottomBarCode}
+    );
+  }
+}
+
+class _MjknMenuTile extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool isNew;
+  final VoidCallback onTap;
+
+  const _MjknMenuTile({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+    this.isNew = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3F8FF),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(icon, color: MjknTokens.brandBlue, size: 24),
+              ),
+              if (isNew)
+                Positioned(
+                  top: -6,
+                  right: -10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFDEDED),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Text(
+                      'Baru',
+                      style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: MjknTokens.dangerRed),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 11, color: MjknTokens.textPrimary, height: 1.25),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MjknHealthMetric extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _MjknHealthMetric({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+        const SizedBox(height: 2),
+        Text(value, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+      ],
+    );
+  }
+}
+
+class _MjknMediaCard extends StatelessWidget {
+  final String badge;
+  final Color badgeBg;
+  final Color badgeColor;
+  final String title;
+
+  const _MjknMediaCard({
+    required this.badge,
+    required this.badgeBg,
+    required this.badgeColor,
+    required this.title,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MjknTokens.borderNeutral),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(color: badgeBg, borderRadius: BorderRadius.circular(4)),
+            child: Text(badge, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: badgeColor)),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary, height: 1.35),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MjknTicketMeta extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _MjknTicketMeta({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(label, style: const TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+        const SizedBox(height: 2),
+        Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: MjknTokens.textPrimary)),
+      ],
+    );
+  }
+}
+
+class _MjknNavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool active;
+
+  const _MjknNavItem({
+    required this.icon,
+    required this.label,
+    required this.active,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = active ? MjknTokens.brandBlue : MjknTokens.textSecondary;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 22, color: color),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
+}`;
+}
+
+// ============================================================================
 // PUBLIC GENERATORS
 // ============================================================================
 
@@ -526,6 +1572,11 @@ export function generateCodeFromPuckData(
 
   const content = (data.content || []) as unknown as PuckItem[];
   const zones = data.zones as unknown as Record<string, PuckItem[]> | undefined;
+
+  if (format === "flutter") {
+    return generateFlutterDocument(content, pageTitle, zones);
+  }
+
   const rootDeviceMode = (data.root as { props?: { deviceMode?: string } } | undefined)?.props
     ?.deviceMode;
   const isMobile =
@@ -550,6 +1601,14 @@ export function generateCodeFromLayoutItems(
 ): string {
   if (format === "json") {
     return JSON.stringify({ name: pageTitle, items }, null, 2);
+  }
+
+  if (format === "flutter") {
+    const pseudoItems: PuckItem[] = items.map((item) => ({
+      type: item.component,
+      props: { title: item.name, label: item.name },
+    }));
+    return generateFlutterDocument(pseudoItems, pageTitle);
   }
 
   const bodyHtml =
@@ -581,6 +1640,17 @@ export function generateCodeFromFreeformNodes(
 ): string {
   if (format === "json") {
     return JSON.stringify({ canvasWidth, canvasHeight, nodes }, null, 2);
+  }
+
+  if (format === "flutter") {
+    const orderedItems: PuckItem[] = nodes
+      .slice()
+      .sort((a, b) => (a.y !== b.y ? a.y - b.y : a.x - b.x))
+      .map((node) => ({
+        type: node.type,
+        props: node.props,
+      }));
+    return generateFlutterDocument(orderedItems, pageTitle);
   }
 
   const isMobile = canvasWidth <= 480;
@@ -781,7 +1851,7 @@ const BPJS_GENERATED_STYLES = `    *, *::before, *::after { box-sizing: border-b
 
 function wrapMarkupByFormat(
   bodyHtml: string,
-  format: Exclude<CodeGenFormat, "json">,
+  format: Exclude<CodeGenFormat, "json" | "flutter">,
   pageTitle: string,
   maxWidthPx = 1200
 ): string {

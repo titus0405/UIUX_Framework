@@ -13,7 +13,7 @@ Aplikasi **UIUX_Framework** (`@bpjs/design-system` dan `@uif/web`) adalah platfo
 3. **Kesenjangan Aksesibilitas Web:** Standar baku aksesibilitas bagi penyandang disabilitas (tunanetra, buta warna, gangguan motorik) belum diterapkan secara seragam.
 4. **Kesenjangan Desain ke Kode:** Desain yang dirancang di Figma sering kali berhenti sebagai berkas gambar (*mockup*) tanpa aset kode terstandardisasi yang siap pakai.
 
-Aplikasi **UIUX_Framework** hadir sebagai solusi terpadu dengan menyediakan **aset CSS framework-agnostic**, **pustaka 46 komponen BEM**, **15 template skeleton halaman resmi**, **portal dokumentasi interaktif**, dan **Visual Page Builder (BPJS Studio)** berbasis drag-and-drop.
+Aplikasi **UIUX_Framework** hadir sebagai solusi terpadu dengan menyediakan **aset CSS framework-agnostic**, **pustaka 46 komponen BEM + 8 komponen MobPersona MJKN (DS 1.1)**, **15 template skeleton web + 6 template MJKN Personalisasi**, **portal dokumentasi interaktif**, **BPJS Visual Studio (Block, Kanvas Bebas Light Mode & MobPersona)**, **Code Generator Multi-Framework (5 format)**, **BPJS AI UI Generator (`/ai-generator`)**, serta **Prototype Flow Builder (`/prototype`)**.
 
 ---
 
@@ -29,10 +29,12 @@ graph TD
         Turbo["Turborepo (Pipeline Caching & Orchestration)"]
     end
 
-    subgraph WebPortal["2. Aplikasi Web Portal (apps/web)"]
-        NextJS["Next.js 15 (App Router & SSR/SSG)"]
+    subgraph WebPortal["2. Aplikasi Web Portal & Ekosistem Studio (apps/web)"]
+        NextJS["Next.js 15 (App Router, SSR/SSG & API Routes)"]
         React["React 19 & React DOM"]
-        Puck["@measured/puck v0.20.2 (WYSIWYG Visual Builder)"]
+        Puck["@measured/puck v0.20.2 + Freeform Canvas Engine"]
+        StudioMods["AI UI Generator (/api/ai-ui) & Prototype Flow Builder"]
+        MjknAssets["MobPersona MJKN DS 1.1 (27 SVG Figma + 20 Tokens)"]
         Lucide["Lucide React v0.500 (SVG Vector Icons)"]
         Tailwind["Tailwind CSS v4 & @tailwindcss/postcss"]
     end
@@ -66,11 +68,14 @@ graph TD
 | **Monorepo Engine** | `Turborepo` | `Latest` | Mengatur pipeline kompilasi (`build`, `dev`, `lint`, `typecheck`), *remote caching*, dan eksekusi tugas paralel antar-workspace. |
 | **Web Framework** | `Next.js` | `15.0.0` | Menangani perutean berbasis file (*App Router*), Server-Side Rendering (SSR), Static Site Generation (SSG), optimasi gambar, dan API endpoint lokal. |
 | **UI Library** | `React` & `React DOM` | `19.0.0` | Menangani reaktivitas komponen antarmuka, Hooks API modern, serta rendering kanvas visual studio. |
-| **Visual Page Builder** | `@measured/puck` | `0.20.2` | Engine editor visual drag-and-drop mandiri; menghasilkan representasi pohon data JSON (*AST-like hierarchy*) tanpa ketergantungan database eksternal. |
-| **CSS Utility Framework** | `Tailwind CSS` | `4.0.0` | Digunakan pada portal pengembang `apps/web` untuk mempercepat tata letak halaman dokumentasi dengan kompilasi instan via PostCSS. |
-| **Design System Styling** | `Vanilla CSS3 + BEM` | Standar W3C | Berkas mandiri `dist/bpjs.css` dibangun tanpa ketergantungan runtime pihak ketiga; murni kelas BEM ber-prefiks `bpjs-*`. |
+| **Visual Page Builder** | `@measured/puck` & `Freeform Canvas` | `0.20.2` / Native | Editor visual terpadu 3 mode (**Block**, **Kanvas Bebas** Light Mode dengan Snap 8px & Auto-Reflow Mobile `390px`, serta **MobPersona**) tanpa ketergantungan database eksternal. |
+| **Code Generator Engine** | `code-generator.ts` | Native TS | Mengonversi struktur Puck maupun Kanvas Bebas (termasuk komponen MJKN DS 1.1) menjadi 5 format keluaran (**HTML5+CSS**, **React/Next.js TSX**, **Vue 3 SFC**, **Laravel Blade**, **JSON**) dengan pratinjau `iframe` 1:1. |
+| **AI UI Generator** | `/api/ai-ui` (Multi-Provider) | Native Route | Integrasi OpenAI-compatible & Gemini API (**OpenRouter**, **AI Lokal Ollama/LM Studio**, **Gemini/OpenAI**, dan **BPJS Smart Engine** deterministik) untuk generasi antarmuka Prompt-to-UI. |
+| **Prototype Flow Builder** | `prototype-flow-builder.tsx` | Native TS/React | Editor alur interaktif multi-layar Mode Terang dengan hotspot klik, animasi transisi, **Mode Play**, serta preset **Hub + 6 Skenario MJKN Personalisasi** resmi Figma. |
+| **CSS Utility Framework** | `Tailwind CSS` | `4.0.0` | Digunakan pada portal pengembang `apps/web` untuk mempercepat tata letak halaman dokumentasi dan studio dengan kompilasi instan via PostCSS. |
+| **Design System Styling** | `Vanilla CSS3 + BEM + DS 1.1 Tokens` | Standar W3C | Berkas mandiri `dist/bpjs.css` dibangun tanpa ketergantungan runtime pihak ketiga; dilengkapi 20 token warna & tipografi **MJKN DS 1.1** serta proteksi `.mjkn-native` di `globals.css`. |
 | **Design Token Spec** | `W3C Design Tokens` | Standar Komunitas | Spesifikasi JSON terpusat untuk warna, tipografi, radius, dan bayangan yang dapat diekspor lintas platform (Web, Android, iOS). |
-| **Icon System** | `Lucide React` | `0.500.0` | Koleksi ikon vektor SVG seragam dengan garis 2px yang ringan, tree-shakeable, dan dapat disesuaikan ukurannya secara dinamis. |
+| **Icon System** | `Lucide React` + `27 SVG Figma MJKN` | `0.500.0` / Resmi | Ikon vektor SVG antarmuka (`Lucide`) dipadukan dengan 27 ikon SVG warna penuh resmi `mjkn-assets-bundle` di `apps/web/public/mjkn-icons/`. |
 | **Kompilasi TypeScript** | `tsx` & `tsc` | `4.20.0` / `5.9.2` | Menjalankan skrip build TypeScript secara *on-the-fly* serta memvalidasi kepatuhan tipe data statis. |
 | **Pengujian Unit** | `Vitest` | `3.2.4` | Framework pengujian unit berbasis Vite dengan eksekusi cepat dan integrasi TypeScript native. |
 | **Tipografi Korporat** | `WOFF2 Font Engine` | Modern Web | Menggunakan berkas font mandiri (*self-hosted*) *Open Sans* dan *Plus Jakarta Sans* untuk menghindari ketergantungan koneksi Google Fonts di jaringan intranet BPJS. |
@@ -194,21 +199,20 @@ Seluruh 46 komponen yang disyaratkan pada PRD §3 diimplementasikan secara kompr
 | **3. Penyajian Data** | 14 | `Table`, `StatCard`, `Card`, `List`, `Badge`, `Avatar`, `Tooltip`, `Popover`, `Accordion`, `Timeline`, `EmptyState`, `SkeletonLoader`, `ProgressBar`, `Spinner`. |
 | **4. Umpan Balik & Notifikasi** | 5 | `Alert`, `Toast`, `ModalDialog`, `Drawer`, `Banner`. |
 | **Tata Letak & Kontainer** | 4 | `Container`, `Grid2Col`, `SectionHeading`, `Divider`. |
+| **5. MobPersona • MJKN (DS 1.1)** | 8 | `MjknHeader`, `MjknBanner`, `MjknMenuGrid` (terintegrasi *Aktivitas Anda*), `MjknMediaSection`, `MjknHealthCard`, `MjknTicketCard`, `MjknInvoiceCard`, `MjknBottomNav`. |
 
 ---
 
-### Pilar 5: BPJS Visual Studio (*Visual Page Builder Engine*)
-Aplikasi menyematkan editor visual interaktif pada URL `/builder`:
-* **Teknologi Dasar:** Integrasi `@measured/puck` dengan konfigurasi kustom `bpjsPuckConfig` dan `BPJS_PUCK_TEMPLATES`.
-* **Arsitektur Rendering Tanpa Iframe (`iframe: { enabled: false }`):**
-  - Komponen kanvas dirender langsung pada DOM utama aplikasi.
-  - Menghilangkan *style synchronization delay* dan memungkinkan transisi instan tanpa jeda muat antar-halaman.
-* **Siklus Data Pohon (*AST Data Lifecycle*):**
-  1. Pengguna memilih template (misalnya *Template 3: Dashboard Utama* atau *Template 7: Wizard Form*).
-  2. State data kanvas (`Data<BpjsPuckProps>`) dimuat dari `initial-data.ts`.
-  3. Perubahan drag-and-drop dan pengeditan properti langsung memperbarui state React.
-  4. State kanvas otomatis disinkronkan ke `localStorage` browser (`bpjs-puck-studio-data-v1`).
-  5. Pengguna dapat mengekspor seluruh arsitektur halaman menjadi berkas JSON (`bpjs-studio-layout.json`) untuk disimpan ke basis data atau dibagikan ke anggota tim lain.
+### Pilar 5: Ekosistem Studio Interaktif Terpadu (`/builder`, `/ai-generator`, `/prototype`)
+Aplikasi menyematkan rangkaian studio interaktif ber-**Mode Terang Kontras Tinggi (*Light Mode*)** yang saling terhubung:
+* **BPJS Visual Studio (`/builder`):**
+  - **3 Mode Terpadu:** **Block** (`@measured/puck` dengan `iframe: { enabled: false }` agar langsung mewarisi `bpjs.css` dan `globals.css`), **Kanvas Bebas** (*Freeform Canvas* dengan drag `X`/`Y`, resize 8 arah, Snap 8px, Layers, auto-reflow Mobile `390px`), dan **MobPersona** (simulator 6 skenario × 4 persona dengan tombol 1-klik *"Edit di Kanvas Bebas (390px)"*).
+  - **Auto-Adaptif Mobile `390px`:** Memilih template **MJKN 1–6** atau menambahkan komponen `Mjkn*` otomatis menyesuaikan viewport ke `390px` dengan proteksi kelas `.mjkn-native`.
+  - **Code Generator 5 Format + Pratinjau 1:1:** Mengekspor kanvas Block maupun Kanvas Bebas ke **HTML5 + CSS**, **React/Next.js TSX**, **Vue 3 SFC**, **Laravel Blade**, dan **JSON Layout**.
+* **BPJS AI UI Generator (`/ai-generator` & `/api/ai-ui`):**
+  - Menghasilkan struktur komponen BPJS BEM dari prompt bahasa Indonesia/Inggris menggunakan multi-provider (**OpenRouter**, **AI Lokal Ollama/LM Studio**, **Gemini/OpenAI**, atau **BPJS Smart Engine**), dengan konfigurasi tersimpan di `localStorage` via **Modal Pengaturan Provider AI (`⚙️ Pengaturan AI`)**.
+* **Prototype Flow Builder (`/prototype`):**
+  - Editor alur multi-layar dengan *hotspot* interaktif, animasi transisi, **Mode Play**, serta **Hub Semua 6 Skenario + 6 Preset Skenario MJKN Figma** lengkap dengan 16 template layar dan ekspor/impor JSON.
 
 ---
 
@@ -258,4 +262,4 @@ Aplikasi **UIUX_Framework** bukan sekadar kumpulan kode CSS, melainkan **fondasi
 
 ---
 
-*Dokumen Spesifikasi Teknologi, Bahasa Pemrograman, dan Core UIUX_Framework — Versi 1.0.0 (Tahun 2026).*
+*Dokumen Spesifikasi Teknologi, Bahasa Pemrograman, dan Core UIUX_Framework — Versi 1.1.0 (Desember 2026).*
