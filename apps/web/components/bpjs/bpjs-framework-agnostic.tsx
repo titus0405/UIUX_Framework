@@ -327,7 +327,7 @@ const toggleTheme = () => {
     <div class="bpjs-info-box-grid">
         <x-bpjs-info-box color="green" icon="👥" label="Pasien Hari Ini" number="1.284" badge="Terlayani" />
         <x-bpjs-info-box color="amber" icon="💳" label="Klaim SEP Berjalan" number="342" badge="Verifikasi" />
-        <x-bpjs-info-box color="blue" icon="⏱️" label="Kepatuhan SLA" number="99.8%" badge="Sesuai BRD" />
+        <x-bpjs-info-box color="blue" icon="⏱️" label="Kepatuhan SLA" number="99.8%" badge="Standar SLA" />
         <x-bpjs-info-box color="teal" icon="🏥" label="Sisa Kuota Bed" number="48" badge="Tersedia" />
     </div>
 
@@ -446,7 +446,7 @@ export function BpjsFrameworkAgnostic() {
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#009b4d] uppercase tracking-widest mb-2">
             <span className="w-2 h-2 rounded-full bg-[#009b4d] animate-ping" />
-            <span>Multi-Stack Architecture (PRD §5.3 & BRD §2)</span>
+            <span>Multi-Stack Architecture</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#003366] tracking-tight">
             Pustaka Framework-Agnostic 5 Stack Siap Pakai

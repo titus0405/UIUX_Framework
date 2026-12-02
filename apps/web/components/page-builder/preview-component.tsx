@@ -185,10 +185,10 @@ export function RegistryPreview({
               <h3 className="font-bold text-sm text-[#003366] tracking-wide">{displayName}</h3>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-[#009b4d] border border-emerald-200">
                 {categoryType === "template"
-                  ? "Template Skeleton (PRD §4)"
-                  : currentBpjsComp?.prdSection
-                  ? `${currentBpjsComp.prdSection} • BEM`
-                  : "BPJS Design System (PRD §3)"}
+                  ? "Template Skeleton"
+                  : currentBpjsComp
+                  ? "Komponen BEM"
+                  : "BPJS Design System"}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-mono truncate max-w-xs sm:max-w-md">
@@ -390,7 +390,7 @@ export function RegistryPreview({
                         </p>
                       </div>
                       <span className="self-start sm:self-auto text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        {currentBpjsComp?.prdSection || "PRD §3"} • WCAG 2.1 AA
+                        WCAG 2.1 AA
                       </span>
                     </div>
 
@@ -473,13 +473,10 @@ export function RegistryPreview({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 shadow-2xs">
                 <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
-                  Spesifikasi BEM PRD §3
+                  Spesifikasi Komponen BEM
                 </span>
                 <p className="text-xs text-slate-700">
                   <strong>Nama Komponen:</strong> <span className="font-mono text-[#009b4d]">.{currentBpjsComp?.bemClass || componentName}</span>
-                </p>
-                <p className="text-xs text-slate-700">
-                  <strong>Bagian PRD:</strong> {currentBpjsComp?.prdSection || "PRD §3"}
                 </p>
                 <p className="text-xs text-slate-700">
                   <strong>Kategori:</strong> {currentBpjsComp?.category || category || "Komponen BPJS"}

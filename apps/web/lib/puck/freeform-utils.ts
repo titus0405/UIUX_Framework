@@ -70,6 +70,24 @@ export function getDefaultNodeSize(
         return { w: fullW, h: 460 };
       case "AuditDistributionCard":
         return { w: fullW, h: 332 };
+      case "BpjsMetric":
+        return { w: fullW, h: 144 };
+      case "BpjsBarChart":
+        return { w: fullW, h: 336 };
+      case "BpjsCodeInput":
+        return { w: fullW, h: 132 };
+      case "BpjsPasswordMeter":
+        return { w: fullW, h: 112 };
+      case "BpjsRadioCard":
+        return { w: fullW, h: 210 };
+      case "BpjsSegmented":
+      case "BpjsPills":
+      case "BpjsSnackbar":
+        return { w: fullW, h: 64 };
+      case "BpjsBottomSheet":
+        return { w: fullW, h: 256 };
+      case "BpjsDescriptionList":
+        return { w: fullW, h: 248 };
       case "Card":
       case "ModalDialog":
       case "EmptyState":
@@ -152,6 +170,25 @@ export function getDefaultNodeSize(
       return { w: fullW, h: 144 };
     case "AuditDistributionCard":
       return { w: Math.min(528, fullW), h: 336 };
+    case "BpjsMetric":
+      return { w: Math.min(340, fullW), h: 148 };
+    case "BpjsBarChart":
+      return { w: Math.min(528, fullW), h: 336 };
+    case "BpjsCodeInput":
+      return { w: Math.min(440, fullW), h: 132 };
+    case "BpjsPasswordMeter":
+      return { w: Math.min(440, fullW), h: 108 };
+    case "BpjsRadioCard":
+      return { w: Math.min(680, fullW), h: 148 };
+    case "BpjsSegmented":
+    case "BpjsPills":
+      return { w: Math.min(460, fullW), h: 64 };
+    case "BpjsSnackbar":
+      return { w: Math.min(560, fullW), h: 68 };
+    case "BpjsBottomSheet":
+      return { w: Math.min(480, fullW), h: 256 };
+    case "BpjsDescriptionList":
+      return { w: Math.min(640, fullW), h: 232 };
     case "Card":
     case "ModalDialog":
     case "EmptyState":
@@ -211,6 +248,49 @@ export function getDefaultNodeSize(
 }
 
 /**
+ * Docks MjknBottomNav flush to the bottom edge (x=0, full width 390px) in Mobile mode
+ * and computes a tight canvasHeight so no awkward blank gap appears below the bottom bar.
+ */
+export function finalizeFreeformMobileLayout(
+  nodes: FreeformNode[],
+  canvasWidth: number,
+  preset: "desktop" | "mobile"
+): { nodes: FreeformNode[]; canvasHeight: number } {
+  const isMobile = preset === "mobile" || canvasWidth <= 480;
+  if (!isMobile) {
+    const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 64), 900);
+    return { nodes, canvasHeight: maxBottom };
+  }
+
+  const navNodes = nodes.filter((n) => n.type === "MjknBottomNav");
+  if (navNodes.length === 0) {
+    const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 32), 740);
+    return { nodes, canvasHeight: maxBottom };
+  }
+
+  const bodyNodes = nodes.filter((n) => n.type !== "MjknBottomNav");
+  const navH = 68;
+  const contentBottom = bodyNodes.reduce((m, n) => Math.max(m, n.y + n.h), 16);
+  const canvasHeight = Math.max(720, contentBottom + 16 + navH);
+  const maxZ = nodes.reduce((m, n) => Math.max(m, n.z), 0);
+
+  const finalized = nodes.map((n) =>
+    n.type === "MjknBottomNav"
+      ? {
+          ...n,
+          x: 0,
+          y: canvasHeight - navH,
+          w: canvasWidth,
+          h: navH,
+          z: maxZ + 1,
+        }
+      : n
+  );
+
+  return { nodes: finalized, canvasHeight };
+}
+
+/**
  * Automatically reflows all Freeform nodes (positions X/Y and sizes W/H)
  * to cleanly fit Desktop (1120px) or Mobile (390px) without overflow or overlapping.
  */
@@ -224,8 +304,12 @@ export function reflowFreeformNodes(
   const gapX = isMobile ? 8 : 16;
   const gapY = isMobile ? 12 : 16;
 
-  // Preserve visual reading order (top-to-bottom, left-to-right)
+  // Preserve visual reading order (top-to-bottom, left-to-right), keeping MjknBottomNav last
   const ordered = nodes.slice().sort((a, b) => {
+    if (isMobile) {
+      if (a.type === "MjknBottomNav" && b.type !== "MjknBottomNav") return 1;
+      if (b.type === "MjknBottomNav" && a.type !== "MjknBottomNav") return -1;
+    }
     const rowA = Math.round(a.y / 36);
     const rowB = Math.round(b.y / 36);
     if (rowA !== rowB) return rowA - rowB;
@@ -239,19 +323,10 @@ export function reflowFreeformNodes(
   const reflowed = ordered.map((node, idx) => {
     const def = getDefaultNodeSize(node.type, canvasWidth, preset);
 
-    if (isMobile) {
-      // On mobile: wrap horizontally only if two compact badges/chips fit, otherwise full stack
-      if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
-        curX = paddingX;
-        curY += rowMaxH + gapY;
-        rowMaxH = 0;
-      }
-    } else {
-      if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
-        curX = paddingX;
-        curY += rowMaxH + gapY;
-        rowMaxH = 0;
-      }
+    if (curX + def.w > canvasWidth - paddingX && curX > paddingX) {
+      curX = paddingX;
+      curY += rowMaxH + gapY;
+      rowMaxH = 0;
     }
 
     const updated: FreeformNode = {
@@ -268,13 +343,12 @@ export function reflowFreeformNodes(
     return updated;
   });
 
-  const minHeight = isMobile ? 844 : 900;
-  const contentBottom = curY + rowMaxH + 64;
+  const finalized = finalizeFreeformMobileLayout(reflowed, canvasWidth, preset);
 
   return {
     canvasWidth,
-    canvasHeight: Math.max(minHeight, contentBottom),
-    nodes: reflowed,
+    canvasHeight: finalized.canvasHeight,
+    nodes: finalized.nodes,
   };
 }
 
@@ -637,13 +711,13 @@ export function buildFreeformStateFromMobPersona(
     selectedServiceNames,
     activeRoute
   );
-  const nodes = convertPuckDataToFreeform(data, 390, "mobile");
-  const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 24), 844);
+  const rawNodes = convertPuckDataToFreeform(data, 390, "mobile");
+  const { nodes, canvasHeight } = finalizeFreeformMobileLayout(rawNodes, 390, "mobile");
   return {
     data,
     freeform: {
       canvasWidth: 390,
-      canvasHeight: maxBottom,
+      canvasHeight,
       preset: "mobile",
       nodes,
     },

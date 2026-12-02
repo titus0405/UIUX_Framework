@@ -147,6 +147,21 @@ const RESIZE_HANDLES: { dir: ResizeDir; className: string }[] = [
 // while still rendering them safely if converted from Puck.
 const PALETTE_GROUPS = [
   {
+    title: "@bpjs/design-system v1.1",
+    items: [
+      "BpjsMetric",
+      "BpjsBarChart",
+      "BpjsCodeInput",
+      "BpjsPasswordMeter",
+      "BpjsRadioCard",
+      "BpjsSegmented",
+      "BpjsPills",
+      "BpjsSnackbar",
+      "BpjsBottomSheet",
+      "BpjsDescriptionList",
+    ] as (keyof BpjsPuckProps)[],
+  },
+  {
     title: "MobPersona • MJKN (DS 1.1)",
     items: [
       "MjknHeader",
@@ -884,7 +899,7 @@ export function FreeformCanvasEditor({
         >
           <div
             style={{
-              width: state.canvasWidth * zoom,
+              width: (state.canvasWidth + (state.preset === "mobile" ? 12 : 0)) * zoom,
               margin: "0 auto",
             }}
           >
@@ -895,8 +910,8 @@ export function FreeformCanvasEditor({
 
             <div
               style={{
-                width: state.canvasWidth * zoom,
-                height: state.canvasHeight * zoom,
+                width: (state.canvasWidth + (state.preset === "mobile" ? 12 : 0)) * zoom,
+                height: (state.canvasHeight + (state.preset === "mobile" ? 12 : 0)) * zoom,
               }}
             >
               <div
@@ -923,7 +938,7 @@ export function FreeformCanvasEditor({
                 }}
                 className={`relative bg-white shadow-[0_16px_44px_-12px_rgba(15,23,42,0.14)] border text-[#090A0A] ${
                   state.preset === "mobile"
-                    ? "bpjs-ff-mobile rounded-[38px] border-[6px] border-slate-900"
+                    ? "bpjs-ff-mobile box-content rounded-[38px] border-[6px] border-slate-900"
                     : "rounded-b-2xl rounded-tr-2xl border-slate-200"
                 }`}
               >
@@ -992,7 +1007,13 @@ export function FreeformCanvasEditor({
                       )}
 
                       {/* Inner Component Visual */}
-                      <div className="w-full h-full overflow-y-auto overflow-x-hidden pointer-events-none rounded-lg">
+                      <div
+                        className={`w-full h-full overflow-y-auto overflow-x-hidden pointer-events-none ${
+                          state.preset === "mobile" && node.type === "MjknBottomNav"
+                            ? "rounded-b-[32px] bg-white"
+                            : "rounded-lg"
+                        }`}
+                      >
                         <FreeformNodePreview node={node} />
                       </div>
 

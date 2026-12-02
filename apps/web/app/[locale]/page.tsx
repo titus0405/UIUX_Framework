@@ -50,7 +50,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#00803f] text-[10px] sm:text-xs font-bold uppercase tracking-wider shrink-0">
                 Resmi
               </span>
-              <span className="truncate">Standar Baku Desain Web BPJS Kesehatan Sesuai BRD & PRD</span>
+              <span className="truncate">Standar Baku Desain Web BPJS Kesehatan</span>
               <span className="text-[#009b4d] shrink-0">→</span>
             </div>
 
@@ -103,7 +103,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   15
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                  Template Skeleton (PRD §4)
+                  Template Skeleton
                 </div>
               </a>
               <a href="#komponen-bpjs" className="group block">
@@ -111,7 +111,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   40+
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                  Komponen BEM (PRD §3)
+                  Komponen BEM
                 </div>
               </a>
               <a href="#aksesibilitas-bpjs" className="group block">
@@ -216,7 +216,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     Design System & UI/UX Web
                   </h2>
                   <span className="text-xs text-[#009b4d] font-bold block">
-                    Dokumentasi Resmi Deliverables BRD & PRD
+                    Dokumentasi Resmi Design System BPJS Kesehatan
                   </span>
                   <p className="text-slate-600 text-xs sm:text-sm max-w-xl leading-relaxed">
                     Pustaka antarmuka standar korporat untuk ratusan aplikasi web di lingkungan BPJS Kesehatan (Kantor Pusat, Kedeputian Wilayah, Kantor Cabang, Faskes, dan Badan Usaha).

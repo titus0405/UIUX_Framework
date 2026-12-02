@@ -12,6 +12,7 @@ import {
 import {
   buildFreeformStateFromMobPersona,
   convertPuckDataToFreeform,
+  finalizeFreeformMobileLayout,
   loadFreeformCanvas,
   saveFreeformCanvas,
   type FreeformCanvasState,
@@ -45,6 +46,76 @@ import {
 } from "lucide-react";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
+const TEMPLATE_KEY_STORAGE = "bpjs-puck-template-key-v1";
+
+function inferTemplateKeyFromStorage(
+  puckData: BpjsPuckData,
+  ffState: FreeformCanvasState | null
+): string {
+  const entries = Object.entries(BPJS_PUCK_TEMPLATES);
+
+  // 1. If freeform nodes exist, match by component types + distinctive props first
+  if (ffState && ffState.nodes.length > 0) {
+    const ffTypes = ffState.nodes.map((n) => String(n.type));
+    const ffKeySig = ffTypes.join("|");
+    let bestKey: string | null = null;
+    let bestScore = -1;
+
+    for (const [key, tmpl] of entries) {
+      const content = tmpl.data.content || [];
+      const tmplTypes = content.map((c) => String(c.type));
+      let score = 0;
+
+      if (tmplTypes.join("|") === ffKeySig) score += 10;
+      const isMjknTmpl = key.startsWith("mjkn-");
+      if (isMjknTmpl === (ffState.preset === "mobile")) score += 3;
+
+      for (const node of ffState.nodes) {
+        const matchItem = content.find((c) => String(c.type) === String(node.type));
+        if (matchItem) {
+          score += 2;
+          const mProps = (matchItem.props || {}) as Record<string, unknown>;
+          const nProps = (node.props || {}) as Record<string, unknown>;
+          for (const field of [
+            "title",
+            "heading",
+            "userName",
+            "sectionTitle",
+            "actionLabel",
+            "menuCount",
+            "slot1",
+            "bannerTitle",
+          ]) {
+            if (mProps[field] !== undefined && mProps[field] === nProps[field]) {
+              score += 4;
+            }
+          }
+        }
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestKey = key;
+      }
+    }
+
+    if (bestKey && bestScore >= 6) {
+      return bestKey;
+    }
+  }
+
+  // 2. Fallback: exact match on Puck root.props.title
+  const savedTitle = (puckData.root as { props?: { title?: string } })?.props?.title;
+  if (savedTitle) {
+    const byTitle = entries.find(
+      ([, tmpl]) =>
+        (tmpl.data.root as { props?: { title?: string } })?.props?.title === savedTitle
+    );
+    if (byTitle) return byTitle[0];
+  }
+
+  return "dashboard";
+}
 
 export function PuckStudioEditor() {
   const [data, setData] = useState<BpjsPuckData>(BPJS_PUCK_TEMPLATES.dashboard.data);
@@ -93,18 +164,59 @@ export function PuckStudioEditor() {
       // Fallback to default
     }
 
+    let restoredFreeform: FreeformCanvasState | null = null;
     const savedFreeform = loadFreeformCanvas();
     if (savedFreeform && savedFreeform.nodes.length > 0) {
-      setFreeformState(savedFreeform);
+      const hasTrailingBottomGap =
+        savedFreeform.preset === "mobile" &&
+        savedFreeform.nodes.some(
+          (n) =>
+            n.type === "MjknBottomNav" &&
+            (savedFreeform.canvasHeight - (n.y + n.h) > 20 || n.w < savedFreeform.canvasWidth)
+        );
+      if (hasTrailingBottomGap) {
+        const finalized = finalizeFreeformMobileLayout(
+          savedFreeform.nodes,
+          savedFreeform.canvasWidth,
+          "mobile"
+        );
+        const normalized: FreeformCanvasState = {
+          ...savedFreeform,
+          canvasHeight: finalized.canvasHeight,
+          nodes: finalized.nodes,
+        };
+        restoredFreeform = normalized;
+        setFreeformState(normalized);
+        saveFreeformCanvas(normalized);
+      } else {
+        restoredFreeform = savedFreeform;
+        setFreeformState(savedFreeform);
+      }
     } else {
       const nodes = convertPuckDataToFreeform(restoredPuck, 1120);
       const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), 900);
-      setFreeformState({
+      const initialFf: FreeformCanvasState = {
         canvasWidth: 1120,
         canvasHeight: maxBottom,
         preset: "desktop",
         nodes,
-      });
+      };
+      restoredFreeform = initialFf;
+      setFreeformState(initialFf);
+    }
+
+    // Restore active template key so dropdown & page tab always match the restored canvas
+    try {
+      const savedKey = localStorage.getItem(TEMPLATE_KEY_STORAGE);
+      if (savedKey && BPJS_PUCK_TEMPLATES[savedKey]) {
+        setSelectedTemplateKey(savedKey);
+      } else {
+        const inferred = inferTemplateKeyFromStorage(restoredPuck, restoredFreeform);
+        setSelectedTemplateKey(inferred);
+        localStorage.setItem(TEMPLATE_KEY_STORAGE, inferred);
+      }
+    } catch {
+      setSelectedTemplateKey(inferTemplateKeyFromStorage(restoredPuck, restoredFreeform));
     }
   }, []);
 
@@ -121,13 +233,12 @@ export function PuckStudioEditor() {
         (sourceData.content || []).some((item) => String(item.type).startsWith("Mjkn"));
       const targetPreset: "desktop" | "mobile" = hasMjkn ? "mobile" : freeformState.preset;
       const w = targetPreset === "mobile" ? 390 : 1120;
-      const nodes = convertPuckDataToFreeform(sourceData, w, targetPreset);
-      const minH = targetPreset === "mobile" ? 844 : 900;
-      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 80), minH);
+      const rawNodes = convertPuckDataToFreeform(sourceData, w, targetPreset);
+      const { nodes, canvasHeight } = finalizeFreeformMobileLayout(rawNodes, w, targetPreset);
       const next: FreeformCanvasState = {
         preset: targetPreset,
         canvasWidth: w,
-        canvasHeight: maxBottom,
+        canvasHeight,
         nodes,
       };
       setFreeformState(next);
@@ -165,13 +276,14 @@ export function PuckStudioEditor() {
     setPuckVersion((v) => v + 1);
     try {
       localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(nextData));
+      localStorage.setItem(TEMPLATE_KEY_STORAGE, key);
     } catch {}
     if (isMjknTemplate) {
-      const nodes = convertPuckDataToFreeform(nextData, 390, "mobile");
-      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 48), 844);
+      const rawNodes = convertPuckDataToFreeform(nextData, 390, "mobile");
+      const { nodes, canvasHeight } = finalizeFreeformMobileLayout(rawNodes, 390, "mobile");
       const nextFf: FreeformCanvasState = {
         canvasWidth: 390,
-        canvasHeight: maxBottom,
+        canvasHeight,
         preset: "mobile",
         nodes,
       };
@@ -245,11 +357,13 @@ export function PuckStudioEditor() {
       );
       setData(nextData);
       setPuckVersion((v) => v + 1);
-      setSelectedTemplateKey(`mjkn-skenario-${payload.scenarioId}`);
+      const scenarioTemplateKey = `mjkn-skenario-${payload.scenarioId}`;
+      setSelectedTemplateKey(scenarioTemplateKey);
       setFreeformState(freeform);
       saveFreeformCanvas(freeform);
       try {
         localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(nextData));
+        localStorage.setItem(TEMPLATE_KEY_STORAGE, scenarioTemplateKey);
       } catch {}
       setEditorMode("freeform");
       showNotification(
@@ -359,15 +473,15 @@ export function PuckStudioEditor() {
       setPuckVersion((v) => v + 1);
       try {
         localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(tmpl.data));
+        localStorage.setItem(TEMPLATE_KEY_STORAGE, key);
       } catch {}
       const targetPreset: "desktop" | "mobile" = isMjkn ? "mobile" : "desktop";
       const w = targetPreset === "mobile" ? 390 : 1120;
-      const nodes = convertPuckDataToFreeform(tmpl.data, w, targetPreset);
-      const minH = targetPreset === "mobile" ? 844 : 900;
-      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 64), minH);
+      const rawNodes = convertPuckDataToFreeform(tmpl.data, w, targetPreset);
+      const { nodes, canvasHeight } = finalizeFreeformMobileLayout(rawNodes, w, targetPreset);
       const nextFf: FreeformCanvasState = {
         canvasWidth: w,
-        canvasHeight: maxBottom,
+        canvasHeight,
         preset: targetPreset,
         nodes,
       };
@@ -589,6 +703,14 @@ export function PuckStudioEditor() {
                 <option value="mjkn-skenario-4">MJKN 4: Antrean Aktif Multi-Peserta</option>
                 <option value="mjkn-skenario-5">MJKN 5: Tunggakan & Info Iuran</option>
                 <option value="mjkn-skenario-6">MJKN 6: Pengingat Jadwal Kunjungan</option>
+              </optgroup>
+              <optgroup label="@bpjs/design-system SaaS Pages (6 Template)">
+                <option value="saas-app-shell">SaaS 1: App Shell (Sidebar & Metric)</option>
+                <option value="saas-data-grid">SaaS 2: Data Grid & Filter Pills</option>
+                <option value="saas-details">SaaS 3: Detail Peserta (Description List)</option>
+                <option value="saas-form">SaaS 4: Formulir Modern (Radio Card & OTP)</option>
+                <option value="saas-login">SaaS 5: Login Modern (@bpjs/ds)</option>
+                <option value="saas-signup">SaaS 6: Daftar Akun (Password Meter & OTP)</option>
               </optgroup>
               <optgroup label="Autentikasi (2 Template)">
                 <option value="login">1. Halaman Masuk (Login)</option>

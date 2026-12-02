@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Display/Table — With progress cells</title>
+<link rel="stylesheet" href="../../../assets/bpjs.css">
+<!-- source story: data-display-table--with-progress -->
+</head>
+<body>
+<div style="padding:24px"><div class="bpjs-table-card">
+    <div class="bpjs-table-scroll">
+      <table class="bpjs-table">
+        <thead>
+          <tr><th scope="col">Berkas</th><th scope="col" class="bpjs-table__progress">Progres</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Klaim Rawat Inap</td>
+            <td class="bpjs-table__progress">
+              <div class="bpjs-progress-field">
+                <div class="bpjs-progress-field__header">
+                  <label class="bpjs-progress-field__label" for="tbl-prog-1">Verifikasi</label>
+                  <span class="bpjs-progress-field__value">40%</span>
+                </div>
+                <progress class="bpjs-progress" id="tbl-prog-1" value="40" max="100">40%</progress>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Berkas Persalinan</td>
+            <td class="bpjs-table__progress">
+              <div class="bpjs-progress-field">
+                <div class="bpjs-progress-field__header">
+                  <label class="bpjs-progress-field__label" for="tbl-prog-2">Verifikasi</label>
+                  <span class="bpjs-progress-field__value">100%</span>
+                </div>
+                <progress class="bpjs-progress bpjs-progress--success" id="tbl-prog-2" value="100" max="100">100%</progress>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div></div>
+</body>
+</html>

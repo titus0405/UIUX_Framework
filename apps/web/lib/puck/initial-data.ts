@@ -1633,6 +1633,391 @@ export const BPJS_PUCK_TEMPLATES: Record<
   },
 
   // --------------------------------------------------------------------------
+  // 7B. @bpjs/design-system v1.1 SAAS PAGES (6 TEMPLATE RESMI)
+  // --------------------------------------------------------------------------
+  "saas-app-shell": {
+    name: "SaaS 1: App Shell (Sidebar & Metric)",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Kerangka aplikasi SaaS resmi @bpjs/design-system dengan AppBar, Breadcrumb, Segmented Control, 2 Metric Cards, dan Bar Chart + Tabel WCAG.",
+    data: {
+      root: { props: { title: "SaaS App Shell — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "BPJS Enterprise SaaS Portal",
+            subTitle: "@bpjs/design-system v1.1 • App Shell",
+            userName: "Admin Operasional",
+            showSearch: true,
+            id: "saas-as-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "SaaS Workspace",
+            currentText: "Ringkasan Operasional",
+            id: "saas-as-bc",
+          },
+        },
+        {
+          type: "BpjsSegmented",
+          props: { item1: "Harian", item2: "Bulanan", item3: "Tahunan", active: "2", id: "saas-as-seg" },
+        },
+        {
+          type: "BpjsMetric",
+          props: {
+            title: "Total Peserta Aktif",
+            value: "1.240",
+            subValue: "/ 1.500",
+            footer: "Diperbarui hari ini pukul 08:00 WIB",
+            accent: "blue",
+            id: "saas-as-m1",
+          },
+        },
+        {
+          type: "BpjsMetric",
+          props: {
+            title: "Klaim Terverifikasi",
+            value: "98,4%",
+            subValue: "SLA < 15 hari",
+            footer: "Target kepatuhan nasional >= 95%",
+            accent: "green",
+            id: "saas-as-m2",
+          },
+        },
+        {
+          type: "BpjsBarChart",
+          props: {
+            title: "Capaian Verifikasi Klaim Triwulan",
+            subtitle: "Persentase penyelesaian tepat waktu per regional",
+            bar1Label: "Wilayah I",
+            bar1Value: 88,
+            bar2Label: "Wilayah II",
+            bar2Value: 74,
+            bar3Label: "Wilayah III",
+            bar3Value: 94,
+            bar4Label: "Wilayah IV",
+            bar4Value: 62,
+            showAccessibleTable: true,
+            id: "saas-as-chart",
+          },
+        },
+      ],
+    },
+  },
+
+  "saas-data-grid": {
+    name: "SaaS 2: Data Grid & Filter Pills",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Halaman Data Grid resmi @bpjs/design-system dengan pencarian, Filter Pills, tabel kepesertaan, dan Snackbar notifikasi.",
+    data: {
+      root: { props: { title: "SaaS Data Grid — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Manajemen Data Peserta JKN",
+            subTitle: "@bpjs/design-system • Data Grid",
+            userName: "Petugas Kepesertaan",
+            showSearch: true,
+            id: "saas-dg-appbar",
+          },
+        },
+        {
+          type: "BpjsPills",
+          props: {
+            pill1: "Semua (1.240)",
+            pill2: "Aktif (1.120)",
+            pill3: "Menunggak (85)",
+            pill4: "Verifikasi (35)",
+            active: "1",
+            id: "saas-dg-pills",
+          },
+        },
+        {
+          type: "Table",
+          props: {
+            title: "Daftar Peserta & Status Iuran Terkini",
+            col1: "Nomor Kartu JKN",
+            col2: "Nama Peserta",
+            col3: "FKTP Terdaftar",
+            col4: "Status",
+            id: "saas-dg-table",
+          },
+        },
+        {
+          type: "Pagination",
+          props: { currentPage: 1, totalPages: 12, id: "saas-dg-pag" },
+        },
+        {
+          type: "BpjsSnackbar",
+          props: {
+            message: "Filter data berhasil diterapkan pada 1.240 baris peserta.",
+            actionLabel: "Reset",
+            variant: "info",
+            id: "saas-dg-snack",
+          },
+        },
+      ],
+    },
+  },
+
+  "saas-details": {
+    name: "SaaS 3: Detail Peserta (Description List)",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Halaman detail rekam peserta bergaya @bpjs/design-system dengan Metric Card, Description List, dan konfirmasi Bottom Sheet.",
+    data: {
+      root: { props: { title: "SaaS Details — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Detail Kepesertaan JKN",
+            subTitle: "@bpjs/design-system • Details Page",
+            userName: "Verifikator Cabang",
+            showSearch: false,
+            id: "saas-dt-appbar",
+          },
+        },
+        {
+          type: "Breadcrumb",
+          props: {
+            homeText: "Beranda",
+            sectionText: "Data Peserta",
+            currentText: "0001234567890",
+            id: "saas-dt-bc",
+          },
+        },
+        {
+          type: "BpjsMetric",
+          props: {
+            title: "Kunjungan Faskes Tahun Ini",
+            value: "6",
+            subValue: "kali kunjungan",
+            footer: "Terakhir: Poli Jantung — RSUP Dr. Cipto Mangunkusumo",
+            accent: "green",
+            id: "saas-dt-m1",
+          },
+        },
+        {
+          type: "BpjsDescriptionList",
+          props: {
+            title: "Informasi Detail Kepesertaan JKN",
+            row1Label: "Nomor Kartu JKN",
+            row1Value: "0001234567890",
+            row2Label: "Segmen Peserta",
+            row2Value: "Pekerja Penerima Upah (PPU)",
+            row3Label: "FKTP Terdaftar",
+            row3Value: "Klinik Pratama Harapan Sehat — Cirebon",
+            row4Label: "Status Kepesertaan",
+            row4Value: "Aktif • Kelas I",
+            id: "saas-dt-dl",
+          },
+        },
+        {
+          type: "BpjsBottomSheet",
+          props: {
+            title: "Konfirmasi Perubahan Faskes",
+            description: "Perubahan FKTP berlaku mulai tanggal 1 bulan berikutnya.",
+            bodyText: "Pastikan fasilitas kesehatan tingkat pertama yang dipilih berada dekat dengan domisili Anda.",
+            primaryCta: "Simpan Perubahan",
+            secondaryCta: "Batal",
+            id: "saas-dt-bs",
+          },
+        },
+      ],
+    },
+  },
+
+  "saas-form": {
+    name: "SaaS 4: Formulir Modern (Radio Card & OTP)",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Formulir layanan JKN berbasis @bpjs/design-system dengan Radio Card pembayaran, TextField, OTP Code Input, dan Snackbar sukses.",
+    data: {
+      root: { props: { title: "SaaS Form — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "AppBar",
+          props: {
+            title: "Formulir Perubahan Metode Iuran",
+            subTitle: "@bpjs/design-system • Composed Form",
+            userName: "Peserta JKN",
+            showSearch: false,
+            id: "saas-fm-appbar",
+          },
+        },
+        {
+          type: "BpjsRadioCard",
+          props: {
+            groupTitle: "Pilih Metode Pembayaran Iuran JKN",
+            opt1Title: "Autodebit Bank / Virtual Account",
+            opt1Desc: "Pembayaran otomatis setiap tanggal 5 bulan berjalan tanpa biaya tambahan.",
+            opt2Title: "Program Cicilan REHAB",
+            opt2Desc: "Rencana pembayaran bertahap bagi peserta PBPU dengan tunggakan > 3 bulan.",
+            selected: "1",
+            id: "saas-fm-rc",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nomor Rekening / Virtual Account",
+            placeholder: "Masukkan nomor rekening bank aktif...",
+            helperText: "Mendukung Bank Mandiri, BRI, BNI, BTN, dan BCA",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "saas-fm-rek",
+          },
+        },
+        {
+          type: "BpjsCodeInput",
+          props: {
+            label: "Konfirmasi Kode OTP (6 Digit)",
+            helperText: "Masukkan kode verifikasi yang dikirim ke nomor ponsel Anda.",
+            sampleCode: "482910",
+            state: "success",
+            id: "saas-fm-otp",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Simpan Perubahan Metode Bayar",
+            variant: "primary",
+            size: "normal",
+            fullWidth: false,
+            id: "saas-fm-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  "saas-login": {
+    name: "SaaS 5: Login Modern (@bpjs/ds)",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Halaman masuk akun bergaya @bpjs/design-system dengan input kredensial, verifikasi OTP opsional, dan tombol aksi primer.",
+    data: {
+      root: { props: { title: "SaaS Login — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "SectionHeading",
+          props: {
+            badge: "@bpjs/design-system • Autentikasi",
+            title: "Masuk ke Portal Layanan BPJS Kesehatan",
+            description: "Gunakan alamat email korporat atau 16 digit NIK yang terdaftar.",
+            id: "saas-lg-head",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Email / NIK",
+            placeholder: "nama@bpjs-kesehatan.go.id",
+            helperText: "Pastikan huruf besar/kecil sesuai",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "saas-lg-email",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Kata Sandi",
+            placeholder: "Masukkan kata sandi...",
+            helperText: "Minimal 8 karakter",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "saas-lg-pass",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Masuk Sekarang",
+            variant: "primary",
+            size: "large",
+            fullWidth: true,
+            id: "saas-lg-submit",
+          },
+        },
+      ],
+    },
+  },
+
+  "saas-signup": {
+    name: "SaaS 6: Daftar Akun (Password Meter & OTP)",
+    category: "SaaS Pages (@bpjs/ds)",
+    description:
+      "Halaman pendaftaran akun baru @bpjs/design-system lengkap dengan Password Meter 4 segmen dan OTP Code Input.",
+    data: {
+      root: { props: { title: "SaaS Sign Up — @bpjs/design-system", deviceMode: "desktop" } },
+      content: [
+        {
+          type: "SectionHeading",
+          props: {
+            badge: "@bpjs/design-system • Registrasi",
+            title: "Buat Akun Portal BPJS Kesehatan",
+            description: "Lengkapi data identitas dan kata sandi kuat untuk mengaktifkan akun Anda.",
+            id: "saas-su-head",
+          },
+        },
+        {
+          type: "TextField",
+          props: {
+            label: "Nomor Induk Kependudukan (NIK)",
+            placeholder: "16 digit angka sesuai e-KTP",
+            helperText: "Terverifikasi otomatis ke Dukcapil",
+            required: true,
+            hasError: false,
+            errorMessage: "",
+            id: "saas-su-nik",
+          },
+        },
+        {
+          type: "BpjsPasswordMeter",
+          props: {
+            label: "Kekuatan Kata Sandi",
+            strength: "strong",
+            hint: "Kata sandi kuat: memenuhi kombinasi huruf besar, kecil, angka, dan simbol.",
+            id: "saas-su-pm",
+          },
+        },
+        {
+          type: "BpjsCodeInput",
+          props: {
+            label: "Verifikasi OTP Pendaftaran",
+            helperText: "Masukkan 6 digit kode aktivasi dari SMS.",
+            sampleCode: "5192",
+            state: "normal",
+            id: "saas-su-otp",
+          },
+        },
+        {
+          type: "Button",
+          props: {
+            label: "Daftar & Aktifkan Akun",
+            variant: "primary",
+            size: "large",
+            fullWidth: true,
+            id: "saas-su-btn",
+          },
+        },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------------------------
   // 8. KANVAS KOSONG (BLANK CANVAS)
   // --------------------------------------------------------------------------
   blank: {

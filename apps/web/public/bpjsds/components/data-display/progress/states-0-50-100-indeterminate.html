@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Display/Progress — States (0%, 50%, 100%, indeterminate)</title>
+<link rel="stylesheet" href="../../../assets/bpjs.css">
+<!-- source story: data-display-progress--steps -->
+</head>
+<body>
+<div style="display:flex;flex-direction:column;gap:16px;width:240px">
+    <div class="bpjs-progress-field">
+    <div class="bpjs-progress-field__header">
+      <label class="bpjs-progress-field__label" for="bpjs-progress-1">Belum dimulai</label>
+      <span class="bpjs-progress-field__value">0%</span>
+    </div>
+    <progress class="bpjs-progress" id="bpjs-progress-1" value="0" max="100">0%</progress>
+  </div>
+    <div class="bpjs-progress-field">
+    <div class="bpjs-progress-field__header">
+      <label class="bpjs-progress-field__label" for="bpjs-progress-2">Dalam proses</label>
+      <span class="bpjs-progress-field__value">50%</span>
+    </div>
+    <progress class="bpjs-progress" id="bpjs-progress-2" value="50" max="100">50%</progress>
+  </div>
+    <div class="bpjs-progress-field">
+    <div class="bpjs-progress-field__header">
+      <label class="bpjs-progress-field__label" for="bpjs-progress-3">Selesai</label>
+      <span class="bpjs-progress-field__value">100%</span>
+    </div>
+    <progress class="bpjs-progress bpjs-progress--success" id="bpjs-progress-3" value="100" max="100">100%</progress>
+  </div>
+    <div class="bpjs-progress-field">
+    <div class="bpjs-progress-field__header">
+      <label class="bpjs-progress-field__label" for="bpjs-progress-4">Memeriksa data</label>
+      <span class="bpjs-progress-field__value">Memuat...</span>
+    </div>
+    <progress class="bpjs-progress" id="bpjs-progress-4" max="100">Memuat</progress>
+  </div>
+  </div>
+</body>
+</html>

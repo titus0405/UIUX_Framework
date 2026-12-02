@@ -61,8 +61,22 @@ const FLUTTER_PHONE_OVERRIDE_CSS = `
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    padding-bottom: 84px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 12px 14px 88px 14px !important;
+    min-height: 100vh !important;
+    height: auto !important;
     background: linear-gradient(180deg, #f2f9ff 0%, #ffffff 42%) !important;
+  }
+  .bpjs-freeform-canvas .bpjs-ff-node:not(:has(.mjkn-bnav)) {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
   }
   .mjkn-bnav {
     position: fixed !important;
@@ -202,10 +216,10 @@ export function CodeGeneratorModal({
         </div>
       </div>
 
-      {/* Realistic Smartphone Frame */}
+      {/* Realistic Smartphone Frame (Full Preview = exact 390px inner viewport) */}
       <div
         className={`${
-          compact ? "w-[332px] h-[590px]" : "w-[372px] h-[660px]"
+          compact ? "w-[356px] h-[590px]" : "w-[418px] h-[660px]"
         } max-w-full bg-slate-900 rounded-[44px] p-[11px] border-[3px] border-slate-800 shadow-[0_22px_50px_-12px_rgba(15,23,42,0.45)] flex flex-col shrink-0`}
       >
         <div className="w-full h-full rounded-[34px] overflow-hidden bg-[#f2f9ff] flex flex-col relative">

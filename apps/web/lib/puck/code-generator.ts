@@ -522,6 +522,80 @@ function renderPuckItemToHtml(
 </section>`;
     }
 
+    case "BpjsMetric":
+      return `<article class="bpjs-metric bpjs-card">
+  <div style="display:flex;align-items:center;justify-content:space-between;"><h3 class="bpjs-card__title">${escHtml(p.title || "Total Peserta Aktif")}</h3><span>&rsaquo;</span></div>
+  <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;"><strong style="font-size:24px;color:#090a0a;">${escHtml(p.value || "1.240")}</strong><span class="bpjs-text-muted">${escHtml(p.subValue || "")}</span></div>
+  ${p.footer ? `<p class="bpjs-text-muted" style="margin-top:10px;padding-top:8px;border-top:1px solid #f4f4f4;">${escHtml(p.footer)}</p>` : ""}
+</article>`;
+
+    case "BpjsBarChart": {
+      const bars = [1, 2, 3, 4].map((n) => ({
+        label: String(p[`bar${n}Label`] || `Item ${n}`),
+        val: Number(p[`bar${n}Value`]) || 0,
+      }));
+      return `<section class="bpjs-chart bpjs-card">
+  <h3 class="bpjs-card__title">${escHtml(p.title || "Grafik Capaian")}</h3>
+  <p class="bpjs-card__subtitle">${escHtml(p.subtitle || "")}</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:120px;margin-top:12px;padding:10px;background:#f4f4f4;border-radius:10px;">
+${bars.map((b) => `    <div style="text-align:center;"><div style="font-size:10px;font-weight:700;color:#0e64df;">${b.val}%</div><div style="height:${Math.max(12, Math.round(b.val * 0.75))}px;background:#0e64df;border-radius:6px 6px 0 0;margin:4px auto;max-width:36px;"></div><div style="font-size:10px;color:#575757;">${escHtml(b.label)}</div></div>`).join("\n")}
+  </div>
+</section>`;
+    }
+
+    case "BpjsCodeInput": {
+      const chars = String(p.sampleCode || "4829").slice(0, 6).split("");
+      return `<div class="bpjs-code-input bpjs-card">
+  <label class="bpjs-label">${escHtml(p.label || "Kode OTP")}</label>
+  <div style="display:flex;gap:8px;margin:8px 0;">${Array.from({ length: 6 }).map((_, i) => `<span style="width:40px;height:44px;border:2px solid #adadad;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;">${escHtml(chars[i] || "•")}</span>`).join("")}</div>
+  <span class="bpjs-helper-text">${escHtml(p.helperText || "")}</span>
+</div>`;
+    }
+
+    case "BpjsPasswordMeter":
+      return `<div class="bpjs-password-meter bpjs-card">
+  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>${escHtml(p.label || "Kekuatan Kata Sandi")}</span><span style="color:#009736;">${escHtml(p.strength || "good")}</span></div>
+  <p class="bpjs-helper-text" style="margin:6px 0 0;">${escHtml(p.hint || "")}</p>
+</div>`;
+
+    case "BpjsRadioCard":
+      return `<fieldset class="bpjs-radio-card-group" style="border:0;padding:0;margin:0;">
+  <legend class="bpjs-label" style="margin-bottom:8px;">${escHtml(p.groupTitle || "Pilihan")}</legend>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <label class="bpjs-card" style="border-color:${p.selected === "1" ? "#0e64df" : "#d6d6d6"};background:${p.selected === "1" ? "#f3f8ff" : "#ffffff"};"><strong>${escHtml(p.opt1Title || "")}</strong><p class="bpjs-text-muted">${escHtml(p.opt1Desc || "")}</p></label>
+    <label class="bpjs-card" style="border-color:${p.selected === "2" ? "#0e64df" : "#d6d6d6"};background:${p.selected === "2" ? "#f3f8ff" : "#ffffff"};"><strong>${escHtml(p.opt2Title || "")}</strong><p class="bpjs-text-muted">${escHtml(p.opt2Desc || "")}</p></label>
+  </div>
+</fieldset>`;
+
+    case "BpjsSegmented":
+      return `<div class="bpjs-segmented" style="display:inline-grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#f4f4f4;border-radius:10px;border:1px solid #d6d6d6;">
+  ${[1, 2, 3].map((n) => `<span style="padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;${String(p.active) === String(n) ? "background:#fff;color:#0e64df;" : "color:#737373;"}">${escHtml(p[`item${n}`] || "")}</span>`).join("")}
+</div>`;
+
+    case "BpjsPills":
+      return `<div class="bpjs-pills" style="display:flex;flex-wrap:wrap;gap:8px;">
+  ${[1, 2, 3, 4].map((n) => `<span style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid ${String(p.active) === String(n) ? "#0e64df" : "#d6d6d6"};background:${String(p.active) === String(n) ? "#0e64df" : "#fff"};color:${String(p.active) === String(n) ? "#fff" : "#090a0a"};">${escHtml(p[`pill${n}`] || "")}</span>`).join("")}
+</div>`;
+
+    case "BpjsSnackbar":
+      return `<div class="bpjs-snackbar bpjs-toast bpjs-toast--${escHtml(p.variant || "success")}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>${escHtml(p.message || "")}</span>${p.actionLabel ? `<strong>${escHtml(p.actionLabel)}</strong>` : ""}</div>`;
+
+    case "BpjsBottomSheet":
+      return `<section class="bpjs-bottom-sheet bpjs-card" style="border-radius:16px 16px 12px 12px;">
+  <h3 class="bpjs-card__title">${escHtml(p.title || "")}</h3>
+  <p class="bpjs-card__subtitle">${escHtml(p.description || "")}</p>
+  <p class="bpjs-text-muted" style="margin:10px 0;">${escHtml(p.bodyText || "")}</p>
+  <button type="button" class="bpjs-button" style="width:100%;background:#0e64df;">${escHtml(p.primaryCta || "Simpan")}</button>
+</section>`;
+
+    case "BpjsDescriptionList":
+      return `<section class="bpjs-description-list bpjs-card">
+  <h3 class="bpjs-card__title" style="margin-bottom:8px;">${escHtml(p.title || "")}</h3>
+  <dl style="margin:0;">
+${[1, 2, 3, 4].filter((n) => p[`row${n}Label`]).map((n) => `    <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #f4f4f4;font-size:12px;"><dt style="color:#737373;">${escHtml(p[`row${n}Label`])}</dt><dd style="margin:0;font-weight:600;color:#090a0a;">${escHtml(p[`row${n}Value`])}</dd></div>`).join("\n")}
+  </dl>
+</section>`;
+
     default:
       return `<div class="bpjs-component" data-component="${escHtml(item.type)}"><!-- Komponen ${escHtml(item.type)} --></div>`;
   }
@@ -1697,7 +1771,13 @@ export function generateCodeFromFreeformNodes(
   const isMobile = canvasWidth <= 480;
   const positionedItems = nodes
     .slice()
-    .sort((a, b) => a.z - b.z)
+    .sort((a, b) =>
+      isMobile
+        ? a.y !== b.y
+          ? a.y - b.y
+          : a.x - b.x
+        : a.z - b.z
+    )
     .map((node) => {
       const innerHtml = renderPuckItemToHtml({
         type: node.type,

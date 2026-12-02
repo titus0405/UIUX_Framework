@@ -802,7 +802,7 @@ export function BpjsUxWriting() {
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#009b4d] uppercase tracking-widest mb-2">
             <img src="/BPJS_Kesehatan.svg" alt="BPJS" className="w-4 h-4 object-contain" />
-            <span>Spesifikasi PRD §6 • Glosarium Resmi JKN v1.1 (Perpres 59/2024)</span>
+            <span>Glosarium Resmi JKN v1.1 (Perpres 59/2024)</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#003366] tracking-tight">
             Pedoman UX Writing & Glosarium Resmi JKN
@@ -1042,7 +1042,7 @@ export function BpjsUxWriting() {
                   <span>13 Pasangan Istilah yang Sering Tertukar</span>
                 </h3>
                 <span className="text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold">
-                  Glosarium §4
+                  Disambiguasi Istilah
                 </span>
               </div>
 
@@ -1075,7 +1075,7 @@ export function BpjsUxWriting() {
                   <span>6 Landasan Sumber Utama Regulasi JKN</span>
                 </h3>
                 <span className="text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0078c8] border border-blue-200 font-bold">
-                  Glosarium §2 & §7
+                  Referensi Regulasi
                 </span>
               </div>
 
@@ -1193,7 +1193,7 @@ export function BpjsUxWriting() {
           <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center gap-2.5 shrink-0">
             <Sparkles size={15} className="text-[#009b4d] shrink-0" />
             <p className="text-[10px] text-slate-700 leading-snug">
-              <strong>Tata Kelola Lintas Sistem (Glosarium §6):</strong> Petakan kode istilah baku pada skema API <em>Mobile JKN, P-Care, VClaim, I-Care JKN, & Antrean Online</em>.
+              <strong>Tata Kelola Lintas Sistem:</strong> Petakan kode istilah baku pada skema API <em>Mobile JKN, P-Care, VClaim, I-Care JKN, & Antrean Online</em>.
             </p>
           </div>
         </div>

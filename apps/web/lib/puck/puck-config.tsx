@@ -422,6 +422,83 @@ export type BpjsPuckProps = {
     item5Pct: number;
     item5Color: "green" | "red" | "blue" | "amber" | "slate";
   };
+
+  // --- 7. @bpjs/design-system v1.1 OFFICIAL COMPONENTS (10 Komponen) ---
+  BpjsMetric: {
+    title: string;
+    value: string;
+    subValue: string;
+    footer: string;
+    accent: "blue" | "green" | "amber" | "red";
+  };
+  BpjsBarChart: {
+    title: string;
+    subtitle: string;
+    bar1Label: string;
+    bar1Value: number;
+    bar2Label: string;
+    bar2Value: number;
+    bar3Label: string;
+    bar3Value: number;
+    bar4Label: string;
+    bar4Value: number;
+    showAccessibleTable: boolean;
+  };
+  BpjsCodeInput: {
+    label: string;
+    helperText: string;
+    sampleCode: string;
+    state: "normal" | "error" | "success";
+  };
+  BpjsPasswordMeter: {
+    label: string;
+    strength: "weak" | "fair" | "good" | "strong";
+    hint: string;
+  };
+  BpjsRadioCard: {
+    groupTitle: string;
+    opt1Title: string;
+    opt1Desc: string;
+    opt2Title: string;
+    opt2Desc: string;
+    selected: "1" | "2";
+  };
+  BpjsSegmented: {
+    item1: string;
+    item2: string;
+    item3: string;
+    active: "1" | "2" | "3";
+  };
+  BpjsPills: {
+    pill1: string;
+    pill2: string;
+    pill3: string;
+    pill4: string;
+    active: "1" | "2" | "3" | "4";
+  };
+  BpjsSnackbar: {
+    message: string;
+    actionLabel: string;
+    variant: "info" | "success" | "warning" | "danger";
+  };
+  BpjsBottomSheet: {
+    title: string;
+    description: string;
+    bodyText: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  BpjsDescriptionList: {
+    title: string;
+    row1Label: string;
+    row1Value: string;
+    row2Label: string;
+    row2Value: string;
+    row3Label: string;
+    row3Value: string;
+    row4Label: string;
+    row4Value: string;
+  };
 };
 
 export type BpjsRootProps = {
@@ -442,7 +519,7 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       components: ["Container", "Grid2Col", "SectionHeading", "Divider"],
     },
     "aksi-navigasi": {
-      title: "Aksi & Navigasi (PRD §3.1 • 11 Komponen)",
+      title: "Aksi & Navigasi (11 Komponen)",
       components: [
         "Button",
         "IconButton",
@@ -458,7 +535,7 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "formulir": {
-      title: "Formulir & Masukan (PRD §3.2 • 16 Komponen)",
+      title: "Formulir & Masukan (16 Komponen)",
       components: [
         "TextField",
         "Textarea",
@@ -479,7 +556,7 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "data": {
-      title: "Penyajian Data (PRD §3.3 • 16 Komponen)",
+      title: "Penyajian Data (16 Komponen)",
       components: [
         "Table",
         "StatCard",
@@ -500,8 +577,23 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "feedback": {
-      title: "Umpan Balik & Notifikasi (PRD §3.4 • 5 Komponen)",
+      title: "Umpan Balik & Notifikasi (5 Komponen)",
       components: ["Alert", "Toast", "ModalDialog", "Drawer", "Banner"],
+    },
+    "bpjsds-official": {
+      title: "@bpjs/design-system v1.1 (10 Komponen)",
+      components: [
+        "BpjsMetric",
+        "BpjsBarChart",
+        "BpjsCodeInput",
+        "BpjsPasswordMeter",
+        "BpjsRadioCard",
+        "BpjsSegmented",
+        "BpjsPills",
+        "BpjsSnackbar",
+        "BpjsBottomSheet",
+        "BpjsDescriptionList",
+      ],
     },
     "mobpersona": {
       title: "MobPersona • MJKN Personalisasi (DS 1.1 • 8 Komponen)",
@@ -3653,6 +3745,593 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
           </section>
         );
       },
+    },
+
+    // =========================================================================
+    // 7. @bpjs/design-system v1.1 OFFICIAL COMPONENTS (10 Komponen)
+    // =========================================================================
+    BpjsMetric: {
+      label: "DS: Metric Card",
+      fields: {
+        title: { type: "text", label: "Judul Metrik" },
+        value: { type: "text", label: "Nilai Utama" },
+        subValue: { type: "text", label: "Sub-Nilai (mis. / 1.500)" },
+        footer: { type: "text", label: "Catatan Footer" },
+        accent: {
+          type: "select",
+          label: "Warna Aksen",
+          options: [
+            { label: "Biru Brand (#0E64DF)", value: "blue" },
+            { label: "Hijau Sukses (#009736)", value: "green" },
+            { label: "Oranye Peringatan (#F0A131)", value: "amber" },
+            { label: "Merah Bahaya (#E60400)", value: "red" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Total Peserta Aktif",
+        value: "1.240",
+        subValue: "/ 1.500",
+        footer: "Diperbarui hari ini pukul 08:00 WIB",
+        accent: "blue",
+      },
+      render: ({ title, value, subValue, footer, accent }) => {
+        const accentColor =
+          accent === "green"
+            ? "#009736"
+            : accent === "amber"
+              ? "#C88629"
+              : accent === "red"
+                ? "#E60400"
+                : "#0E64DF";
+        return (
+          <article className="bg-white border border-[#D6D6D6] rounded-[12px] p-4 shadow-2xs flex flex-col gap-3 w-full">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: `${accentColor}15`, color: accentColor }}
+                >
+                  <User size={15} />
+                </span>
+                <h3 className="text-xs font-semibold text-[#090A0A] truncate m-0">{title}</h3>
+              </div>
+              <ChevronRight size={16} className="text-[#737373] shrink-0" />
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-bold text-[#090A0A] tabular-nums">{value}</span>
+              {subValue && (
+                <span className="text-xs font-medium text-[#737373]">{subValue}</span>
+              )}
+            </div>
+            {footer && (
+              <p className="text-[11px] text-[#737373] pt-2 border-t border-[#F4F4F4] m-0">
+                {footer}
+              </p>
+            )}
+          </article>
+        );
+      },
+    },
+
+    BpjsBarChart: {
+      label: "DS: Bar Chart + Tabel WCAG",
+      fields: {
+        title: { type: "text", label: "Judul Grafik" },
+        subtitle: { type: "text", label: "Subjudul" },
+        bar1Label: { type: "text", label: "Batang 1 Label" },
+        bar1Value: { type: "number", label: "Batang 1 Persen (0-100)" },
+        bar2Label: { type: "text", label: "Batang 2 Label" },
+        bar2Value: { type: "number", label: "Batang 2 Persen (0-100)" },
+        bar3Label: { type: "text", label: "Batang 3 Label" },
+        bar3Value: { type: "number", label: "Batang 3 Persen (0-100)" },
+        bar4Label: { type: "text", label: "Batang 4 Label" },
+        bar4Value: { type: "number", label: "Batang 4 Persen (0-100)" },
+        showAccessibleTable: {
+          type: "radio",
+          label: "Tabel Data Aksesibel (WCAG)",
+          options: [
+            { label: "Tampilkan", value: true },
+            { label: "Sembunyikan", value: false },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Capaian Verifikasi Klaim Triwulan",
+        subtitle: "Persentase penyelesaian tepat waktu per regional",
+        bar1Label: "Wilayah I",
+        bar1Value: 88,
+        bar2Label: "Wilayah II",
+        bar2Value: 74,
+        bar3Label: "Wilayah III",
+        bar3Value: 94,
+        bar4Label: "Wilayah IV",
+        bar4Value: 62,
+        showAccessibleTable: true,
+      },
+      render: ({
+        title,
+        subtitle,
+        bar1Label,
+        bar1Value,
+        bar2Label,
+        bar2Value,
+        bar3Label,
+        bar3Value,
+        bar4Label,
+        bar4Value,
+        showAccessibleTable,
+      }) => {
+        const items = [
+          { label: bar1Label, val: Math.max(0, Math.min(100, Number(bar1Value) || 0)) },
+          { label: bar2Label, val: Math.max(0, Math.min(100, Number(bar2Value) || 0)) },
+          { label: bar3Label, val: Math.max(0, Math.min(100, Number(bar3Value) || 0)) },
+          { label: bar4Label, val: Math.max(0, Math.min(100, Number(bar4Value) || 0)) },
+        ];
+        return (
+          <section className="bg-white border border-[#D6D6D6] rounded-[12px] p-4 space-y-3 w-full">
+            <div>
+              <h3 className="text-sm font-bold text-[#090A0A] m-0">{title}</h3>
+              <p className="text-xs text-[#737373] m-0 mt-0.5">{subtitle}</p>
+            </div>
+            <div className="grid grid-cols-4 gap-3 items-end h-32 pt-3 px-2 bg-[#F4F4F4]/60 rounded-xl border border-[#F4F4F4]">
+              {items.map((it, i) => (
+                <div key={i} className="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span className="text-[10px] font-bold text-[#0E64DF]">{it.val}%</span>
+                  <div className="w-full max-w-[44px] h-20 bg-[#CFE0F9]/50 rounded-t-md flex items-end overflow-hidden">
+                    <div
+                      style={{ height: `${it.val}%` }}
+                      className="w-full bg-gradient-to-t from-[#0E64DF] to-[#367EE4] rounded-t-md"
+                    />
+                  </div>
+                  <span className="text-[10px] font-semibold text-[#575757] truncate max-w-full">
+                    {it.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            {showAccessibleTable && (
+              <table className="w-full text-[11px] border-t border-[#D6D6D6]">
+                <thead>
+                  <tr className="text-left text-[#737373]">
+                    <th className="py-1.5 font-semibold">Kategori</th>
+                    <th className="py-1.5 font-semibold text-right">Capaian</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F4F4F4]">
+                  {items.map((it, i) => (
+                    <tr key={i}>
+                      <td className="py-1 text-[#090A0A] font-medium">{it.label}</td>
+                      <td className="py-1 text-right font-mono font-bold text-[#0E64DF]">
+                        {it.val}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
+        );
+      },
+    },
+
+    BpjsCodeInput: {
+      label: "DS: OTP Code Input (6 Digit)",
+      fields: {
+        label: { type: "text", label: "Label OTP" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+        sampleCode: { type: "text", label: "Contoh Digit (maks 6)" },
+        state: {
+          type: "select",
+          label: "Status Validasi",
+          options: [
+            { label: "Normal", value: "normal" },
+            { label: "Berhasil", value: "success" },
+            { label: "Galat (Kode Salah)", value: "error" },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Masukkan Kode Verifikasi (OTP)",
+        helperText: "Kode 6 digit telah dikirim melalui SMS/WhatsApp ke nomor terdaftar.",
+        sampleCode: "4829",
+        state: "normal",
+      },
+      render: ({ label, helperText, sampleCode, state }) => {
+        const chars = String(sampleCode || "").slice(0, 6).split("");
+        const borderCls =
+          state === "error"
+            ? "border-[#E60400] bg-[#FDEDED]/40 text-[#E60400]"
+            : state === "success"
+              ? "border-[#009736] bg-[#EAF7EF]/40 text-[#00792B]"
+              : "border-[#ADADAD] bg-white text-[#090A0A]";
+        return (
+          <div className="bg-white border border-[#D6D6D6] rounded-[12px] p-4 space-y-2.5 w-full">
+            <label className="text-xs font-bold text-[#090A0A] block">{label}</label>
+            <div className="flex items-center gap-2">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className={`w-10 h-11 rounded-[10px] border-2 flex items-center justify-center text-base font-bold font-mono ${
+                    chars[idx] ? borderCls : "border-[#D6D6D6] bg-[#FDFDFD] text-[#ADADAD]"
+                  }`}
+                >
+                  {chars[idx] || "•"}
+                </div>
+              ))}
+            </div>
+            <p
+              className={`text-[11px] m-0 ${
+                state === "error"
+                  ? "text-[#E60400] font-semibold"
+                  : state === "success"
+                    ? "text-[#009736] font-semibold"
+                    : "text-[#737373]"
+              }`}
+            >
+              {helperText}
+            </p>
+          </div>
+        );
+      },
+    },
+
+    BpjsPasswordMeter: {
+      label: "DS: Password Meter",
+      fields: {
+        label: { type: "text", label: "Label Kata Sandi" },
+        strength: {
+          type: "select",
+          label: "Kekuatan Sandi",
+          options: [
+            { label: "Lemah (1/4)", value: "weak" },
+            { label: "Cukup (2/4)", value: "fair" },
+            { label: "Baik (3/4)", value: "good" },
+            { label: "Sangat Kuat (4/4)", value: "strong" },
+          ],
+        },
+        hint: { type: "text", label: "Keterangan Syarat" },
+      },
+      defaultProps: {
+        label: "Kekuatan Kata Sandi",
+        strength: "good",
+        hint: "Gunakan minimal 8 karakter dengan kombinasi huruf besar, angka, dan simbol.",
+      },
+      render: ({ label, strength, hint }) => {
+        const meta: Record<string, { score: number; text: string; color: string }> = {
+          weak: { score: 1, text: "Lemah", color: "#E60400" },
+          fair: { score: 2, text: "Cukup", color: "#F0A131" },
+          good: { score: 3, text: "Baik", color: "#0E64DF" },
+          strong: { score: 4, text: "Sangat Kuat", color: "#009736" },
+        };
+        const cur = meta[strength] || meta.good;
+        return (
+          <div className="bg-white border border-[#D6D6D6] rounded-[12px] p-3.5 space-y-2 w-full">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-[#090A0A]">{label}</span>
+              <span className="font-bold" style={{ color: cur.color }}>
+                {cur.text}
+              </span>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {[1, 2, 3, 4].map((step) => (
+                <div
+                  key={step}
+                  className="h-1.5 rounded-full"
+                  style={{ backgroundColor: step <= cur.score ? cur.color : "#D6D6D6" }}
+                />
+              ))}
+            </div>
+            <p className="text-[11px] text-[#737373] m-0">{hint}</p>
+          </div>
+        );
+      },
+    },
+
+    BpjsRadioCard: {
+      label: "DS: Radio Card Pilihan",
+      fields: {
+        groupTitle: { type: "text", label: "Judul Grup" },
+        opt1Title: { type: "text", label: "Opsi 1 Judul" },
+        opt1Desc: { type: "text", label: "Opsi 1 Deskripsi" },
+        opt2Title: { type: "text", label: "Opsi 2 Judul" },
+        opt2Desc: { type: "text", label: "Opsi 2 Deskripsi" },
+        selected: {
+          type: "radio",
+          label: "Opsi Terpilih",
+          options: [
+            { label: "Opsi 1", value: "1" },
+            { label: "Opsi 2", value: "2" },
+          ],
+        },
+      },
+      defaultProps: {
+        groupTitle: "Pilih Metode Pembayaran Iuran JKN",
+        opt1Title: "Autodebit Bank / Virtual Account",
+        opt1Desc: "Pembayaran otomatis setiap tanggal 5 bulan berjalan tanpa biaya tambahan.",
+        opt2Title: "Program Cicilan REHAB",
+        opt2Desc: "Rencana pembayaran bertahap bagi peserta PBPU dengan tunggakan > 3 bulan.",
+        selected: "1",
+      },
+      render: ({ groupTitle, opt1Title, opt1Desc, opt2Title, opt2Desc, selected }) => {
+        const opts = [
+          { id: "1", title: opt1Title, desc: opt1Desc },
+          { id: "2", title: opt2Title, desc: opt2Desc },
+        ];
+        return (
+          <div className="space-y-2 w-full">
+            <span className="text-xs font-bold text-[#090A0A] block">{groupTitle}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {opts.map((o) => {
+                const active = selected === o.id;
+                return (
+                  <div
+                    key={o.id}
+                    className={`p-3.5 rounded-[12px] border flex items-start gap-2.5 transition ${
+                      active
+                        ? "border-[#0E64DF] bg-[#F3F8FF] ring-1 ring-[#0E64DF]/30"
+                        : "border-[#D6D6D6] bg-white"
+                    }`}
+                  >
+                    <span
+                      className={`w-4 h-4 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        active ? "border-[#0E64DF]" : "border-[#ADADAD]"
+                      }`}
+                    >
+                      {active && <span className="w-2 h-2 rounded-full bg-[#0E64DF]" />}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#090A0A]">{o.title}</div>
+                      <p className="text-[11px] text-[#737373] mt-0.5 m-0">{o.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      },
+    },
+
+    BpjsSegmented: {
+      label: "DS: Segmented Control",
+      fields: {
+        item1: { type: "text", label: "Segmen 1" },
+        item2: { type: "text", label: "Segmen 2" },
+        item3: { type: "text", label: "Segmen 3" },
+        active: {
+          type: "radio",
+          label: "Segmen Aktif",
+          options: [
+            { label: "1", value: "1" },
+            { label: "2", value: "2" },
+            { label: "3", value: "3" },
+          ],
+        },
+      },
+      defaultProps: {
+        item1: "Harian",
+        item2: "Bulanan",
+        item3: "Tahunan",
+        active: "2",
+      },
+      render: ({ item1, item2, item3, active }) => (
+        <div className="inline-grid grid-cols-3 gap-1 p-1 rounded-[10px] bg-[#F4F4F4] border border-[#D6D6D6] w-full max-w-md">
+          {[
+            { id: "1", label: item1 },
+            { id: "2", label: item2 },
+            { id: "3", label: item3 },
+          ].map((s) => (
+            <div
+              key={s.id}
+              className={`py-1.5 px-3 rounded-[8px] text-center text-xs font-semibold ${
+                active === s.id
+                  ? "bg-white text-[#0E64DF] shadow-2xs"
+                  : "text-[#737373]"
+              }`}
+            >
+              {s.label}
+            </div>
+          ))}
+        </div>
+      ),
+    },
+
+    BpjsPills: {
+      label: "DS: Filter Pills",
+      fields: {
+        pill1: { type: "text", label: "Pill 1" },
+        pill2: { type: "text", label: "Pill 2" },
+        pill3: { type: "text", label: "Pill 3" },
+        pill4: { type: "text", label: "Pill 4" },
+        active: {
+          type: "select",
+          label: "Pill Aktif",
+          options: [
+            { label: "Pill 1", value: "1" },
+            { label: "Pill 2", value: "2" },
+            { label: "Pill 3", value: "3" },
+            { label: "Pill 4", value: "4" },
+          ],
+        },
+      },
+      defaultProps: {
+        pill1: "Semua",
+        pill2: "Aktif",
+        pill3: "Menunggak",
+        pill4: "Verifikasi",
+        active: "1",
+      },
+      render: ({ pill1, pill2, pill3, pill4, active }) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: "1", label: pill1 },
+            { id: "2", label: pill2 },
+            { id: "3", label: pill3 },
+            { id: "4", label: pill4 },
+          ].map((pl) => (
+            <span
+              key={pl.id}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border ${
+                active === pl.id
+                  ? "bg-[#0E64DF] text-white border-[#0E64DF]"
+                  : "bg-white text-[#090A0A] border-[#D6D6D6]"
+              }`}
+            >
+              {pl.label}
+            </span>
+          ))}
+        </div>
+      ),
+    },
+
+    BpjsSnackbar: {
+      label: "DS: Snackbar Notifikasi",
+      fields: {
+        message: { type: "text", label: "Pesan Snackbar" },
+        actionLabel: { type: "text", label: "Tombol Aksi" },
+        variant: {
+          type: "select",
+          label: "Varian",
+          options: [
+            { label: "Info", value: "info" },
+            { label: "Sukses", value: "success" },
+            { label: "Peringatan", value: "warning" },
+            { label: "Bahaya", value: "danger" },
+          ],
+        },
+      },
+      defaultProps: {
+        message: "Perubahan data faskes berhasil disimpan ke server BPJS.",
+        actionLabel: "Urungkan",
+        variant: "success",
+      },
+      render: ({ message, actionLabel, variant }) => {
+        const bg =
+          variant === "success"
+            ? "#009736"
+            : variant === "warning"
+              ? "#C88629"
+              : variant === "danger"
+                ? "#E60400"
+                : "#090A0A";
+        return (
+          <div
+            style={{ backgroundColor: bg }}
+            className="w-full px-4 py-3 rounded-[10px] text-white shadow-md flex items-center justify-between gap-3 text-xs"
+          >
+            <span className="font-medium">{message}</span>
+            {actionLabel && (
+              <span className="px-2.5 py-1 rounded-md bg-white/15 font-bold shrink-0">
+                {actionLabel}
+              </span>
+            )}
+          </div>
+        );
+      },
+    },
+
+    BpjsBottomSheet: {
+      label: "DS: Bottom Sheet",
+      fields: {
+        title: { type: "text", label: "Judul Bottom Sheet" },
+        description: { type: "text", label: "Deskripsi" },
+        bodyText: { type: "textarea", label: "Isi Konten" },
+        primaryCta: { type: "text", label: "Tombol Utama" },
+        secondaryCta: { type: "text", label: "Tombol Sekunder" },
+      },
+      defaultProps: {
+        title: "Konfirmasi Perubahan Faskes",
+        description: "Perubahan FKTP berlaku mulai tanggal 1 bulan berikutnya.",
+        bodyText: "Pastikan fasilitas kesehatan tingkat pertama yang dipilih berada dekat dengan domisili Anda saat ini.",
+        primaryCta: "Simpan Perubahan",
+        secondaryCta: "Batal",
+      },
+      render: ({ title, description, bodyText, primaryCta, secondaryCta }) => (
+        <div className="bg-white border border-[#D6D6D6] rounded-t-[16px] rounded-b-[12px] p-4 shadow-lg space-y-3 w-full">
+          <div className="flex justify-center">
+            <span className="w-12 h-1.5 rounded-full bg-[#D6D6D6]" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-[#090A0A] m-0">{title}</h3>
+            <p className="text-xs text-[#737373] mt-0.5 m-0">{description}</p>
+          </div>
+          <p className="text-xs text-[#3A3A3A] leading-relaxed m-0 bg-[#F4F4F4] p-3 rounded-lg">
+            {bodyText}
+          </p>
+          <div className="space-y-2 pt-1">
+            <div className="w-full py-2.5 rounded-[10px] bg-[#0E64DF] text-white text-center text-xs font-semibold">
+              {primaryCta}
+            </div>
+            {secondaryCta && (
+              <div className="w-full py-2 rounded-[10px] text-[#0E64DF] text-center text-xs font-semibold">
+                {secondaryCta}
+              </div>
+            )}
+          </div>
+        </div>
+      ),
+    },
+
+    BpjsDescriptionList: {
+      label: "DS: Description List",
+      fields: {
+        title: { type: "text", label: "Judul Seksi Detail" },
+        row1Label: { type: "text", label: "Baris 1 Label" },
+        row1Value: { type: "text", label: "Baris 1 Nilai" },
+        row2Label: { type: "text", label: "Baris 2 Label" },
+        row2Value: { type: "text", label: "Baris 2 Nilai" },
+        row3Label: { type: "text", label: "Baris 3 Label" },
+        row3Value: { type: "text", label: "Baris 3 Nilai" },
+        row4Label: { type: "text", label: "Baris 4 Label" },
+        row4Value: { type: "text", label: "Baris 4 Nilai" },
+      },
+      defaultProps: {
+        title: "Informasi Detail Kepesertaan JKN",
+        row1Label: "Nomor Kartu JKN",
+        row1Value: "0001234567890",
+        row2Label: "Segmen Peserta",
+        row2Value: "Pekerja Penerima Upah (PPU)",
+        row3Label: "FKTP Terdaftar",
+        row3Value: "Klinik Pratama Harapan Sehat — Cirebon",
+        row4Label: "Status Kepesertaan",
+        row4Value: "Aktif • Kelas I",
+      },
+      render: ({
+        title,
+        row1Label,
+        row1Value,
+        row2Label,
+        row2Value,
+        row3Label,
+        row3Value,
+        row4Label,
+        row4Value,
+      }) => (
+        <section className="bg-white border border-[#D6D6D6] rounded-[12px] p-4 space-y-2.5 w-full">
+          <h3 className="text-sm font-bold text-[#090A0A] m-0 pb-2 border-b border-[#F4F4F4]">
+            {title}
+          </h3>
+          <dl className="divide-y divide-[#F4F4F4] m-0">
+            {[
+              [row1Label, row1Value],
+              [row2Label, row2Value],
+              [row3Label, row3Value],
+              [row4Label, row4Value],
+            ]
+              .filter(([l]) => Boolean(l))
+              .map(([l, v], idx) => (
+                <div
+                  key={idx}
+                  className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 text-xs"
+                >
+                  <dt className="text-[#737373] font-medium">{l}</dt>
+                  <dd className="sm:col-span-2 text-[#090A0A] font-semibold m-0">{v}</dd>
+                </div>
+              ))}
+          </dl>
+        </section>
+      ),
     },
   },
 };

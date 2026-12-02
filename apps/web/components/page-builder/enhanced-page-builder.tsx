@@ -237,7 +237,7 @@ export function EnhancedPageBuilderUI() {
               <span>Page Builder BPJS Kesehatan</span>
             </h2>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#009b4d] border border-emerald-200">
-              40+ Komponen BEM Sesuai PRD
+              40+ Komponen BEM Resmi
             </span>
           </div>
           <p className="text-xs text-slate-600">
@@ -271,7 +271,7 @@ export function EnhancedPageBuilderUI() {
             </option>
             {BPJS_TEMPLATES_DATA.map((t) => (
               <option key={t.id} value={t.id} className="bg-white text-slate-800">
-                {t.title} ({t.prdSection})
+                {t.title}
               </option>
             ))}
           </select>
@@ -318,10 +318,7 @@ export function EnhancedPageBuilderUI() {
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#009b4d] flex items-center gap-1.5">
               <Layers size={14} />
-              Pustaka Komponen PRD ({filteredCatalog.length})
-            </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-[#009b4d] border border-emerald-200">
-              PRD §3
+              Pustaka Komponen ({filteredCatalog.length})
             </span>
           </div>
 
@@ -375,8 +372,6 @@ export function EnhancedPageBuilderUI() {
                   </div>
                   <div className="flex items-center gap-1.5 text-[10px]">
                     <span className="font-mono text-[#009b4d]">.{item.bemClass}</span>
-                    <span className="text-slate-400">•</span>
-                    <span className="text-slate-500">{item.prdSection}</span>
                   </div>
                 </div>
 

@@ -59,7 +59,7 @@ export function BpjsAccessibility() {
   const criteria = [
     {
       title: "Rasio Kontras Warna (Contrast Ratio)",
-      standard: "WCAG 2.1 AA §1.4.3",
+      standard: "WCAG 2.1 AA (1.4.3)",
       target: "≥ 4.5:1 (Normal) & ≥ 3:1 (Besar/UI)",
       status: "Lolos (Pass)",
       badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
@@ -69,7 +69,7 @@ export function BpjsAccessibility() {
     },
     {
       title: "Penanda Fokus Visual (Focus Visible)",
-      standard: "WCAG 2.1 AA §2.4.7",
+      standard: "WCAG 2.1 AA (2.4.7)",
       target: "Outline 2px + Ring Offset 3px",
       status: "Lolos (Pass)",
       badgeColor: "bg-blue-50 text-[#0078c8] border-blue-200",
@@ -79,7 +79,7 @@ export function BpjsAccessibility() {
     },
     {
       title: "Navigasi Papan Ketik (Keyboard Operable)",
-      standard: "WCAG 2.1 AA §2.1.1",
+      standard: "WCAG 2.1 AA (2.1.1)",
       target: "100% Fungsi Dapat Diakses via Keyboard",
       status: "Lolos (Pass)",
       badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
@@ -89,7 +89,7 @@ export function BpjsAccessibility() {
     },
     {
       title: "Semantik ARIA & Pembaca Layar",
-      standard: "WCAG 2.1 AA §4.1.2",
+      standard: "WCAG 2.1 AA (4.1.2)",
       target: "Role, Aria-Live, Caption, Scope TH",
       status: "Lolos (Pass)",
       badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
@@ -99,7 +99,7 @@ export function BpjsAccessibility() {
     },
     {
       title: "Skor Pengujian Audit Otomatis",
-      standard: "PRD §5.2 Standar Kepatuhan",
+      standard: "Standar Kepatuhan Audit",
       target: "Skor Minimal ≥ 90 / 100",
       status: "Skor 98 / 100",
       badgeColor: "bg-emerald-50 text-[#009b4d] border-emerald-200",
@@ -109,7 +109,7 @@ export function BpjsAccessibility() {
     },
     {
       title: "Struktur Heading & Hirarki Semantik",
-      standard: "WCAG 2.1 AA §1.3.1",
+      standard: "WCAG 2.1 AA (1.3.1)",
       target: "Heading Tunggal H1 & Urutan Logis H2-H6",
       status: "Lolos (Pass)",
       badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
@@ -150,7 +150,7 @@ export function BpjsAccessibility() {
                   Kepatuhan Aksesibilitas WCAG 2.1 Level AA
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-[#0078c8] border border-blue-200 font-bold">
-                  PRD §5.2 • Standar Global W3C
+                  Standar Global W3C
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">

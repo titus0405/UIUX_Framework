@@ -68,7 +68,7 @@ export default async function FrameworkAgnosticPage({
             <div className="flex items-center gap-2">
               <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#009b4d] animate-pulse" />
-                PRD §5.3 Terverifikasi
+                5 Stack Terverifikasi
               </span>
 
               <a
@@ -112,7 +112,7 @@ export default async function FrameworkAgnosticPage({
               Mengapa Desain Kami 100% Bebas Ketergantungan Framework?
             </h2>
             <p className="text-slate-600 text-sm max-w-2xl mx-auto">
-              Mematuhi prinsip rekayasa perangkat lunak enterprise BPJS Kesehatan sesuai BRD §2 dan PRD §1.
+              Mematuhi prinsip rekayasa perangkat lunak enterprise BPJS Kesehatan tanpa ketergantungan framework.
             </p>
           </div>
 

@@ -416,7 +416,7 @@ export function BpjsComponentsCatalog() {
                   Pustaka Komponen Framework-Agnostic (40+)
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-[#009b4d] border border-emerald-200 font-bold">
-                  PRD §3 • Konvensi BEM bpjs-*
+                  Konvensi BEM bpjs-*
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -497,9 +497,6 @@ export function BpjsComponentsCatalog() {
                       <span className={`font-bold text-sm transition-colors ${isSelected ? "text-[#003366]" : "text-slate-800 group-hover:text-[#009b4d]"}`}>
                         {item.name}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                        {item.prdSection}
-                      </span>
                     </div>
                     <p className="text-xs text-slate-500 line-clamp-1">
                       {item.description}
@@ -522,9 +519,6 @@ export function BpjsComponentsCatalog() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-xl font-bold text-[#003366]">{selectedComp.name}</h3>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#009b4d] border border-emerald-200">
-                  {selectedComp.prdSection}
-                </span>
               </div>
               <p className="text-xs text-slate-600 mt-1">
                 {selectedComp.description}

@@ -41,12 +41,12 @@ export const BPJS_TEMPLATES_DATA: TemplateItem[] = [
   {
     id: "dashboard",
     name: "dashboard",
-    title: "3. Dashboard Utama JKN",
+    title: "3. Dashboard Utama JKN (Audit SMKI)",
     category: "Dashboard & Data",
     description:
-      "Dashboard eksekutif BPJS Kesehatan dengan App Bar korporat (#003366), 3 kartu statistik metrik (Peserta Aktif, Klaim, Faskes Terdaftar).",
+      "Dashboard eksekutif monitoring Audit SMKI / ISO 27001 BPJS Kesehatan: 4 KPI Audit (Total Audit 67, Conformity 82%, NC 29, OFI 52), Distribusi Hasil Audit (452), Status Tindak Lanjut Temuan (41% Disetujui), Progres Program, Peringatan Jadwal, dan Tabel Unit Kerja.",
     source: "bpjs-design-system",
-    tags: ["Dashboard", "App Bar", "Statistik", "Kartu Metrik", "BEM"],
+    tags: ["Dashboard", "Audit SMKI", "ISO 27001", "KPI", "Distribusi Temuan", "WCAG AA"],
     accent: "from-blue-600 to-teal-600",
     previewUrl: "/bpjs-templates/dashboard.html",
     prdSection: "PRD §4.3",

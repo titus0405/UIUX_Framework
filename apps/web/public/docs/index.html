@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Situs Dokumentasi Statis — Design System Web BPJS Kesehatan</title>
-  <meta name="description" content="Situs Dokumentasi Statis resmi Design System BPJS Kesehatan (Spesifikasi PRD §5.4): Panduan instalasi, aturan Do & Don't, contoh kode dan markup HTML statis.">
+  <meta name="description" content="Situs Dokumentasi Statis resmi Design System BPJS Kesehatan: Panduan instalasi, aturan Do & Don't, contoh kode dan markup HTML statis.">
   <link rel="icon" type="image/svg+xml" href="/BPJS_Kesehatan.svg">
   <link rel="apple-touch-icon" href="/BPJS_Kesehatan.svg">
   <link rel="stylesheet" href="/bpjs.css">
@@ -315,7 +315,7 @@
         <img src="/BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="32" height="32" style="object-fit:contain;">
         <img src="/BPJS_Kesehatan_Wordmark.png" alt="BPJS Kesehatan" height="22" style="height:22px;width:auto;object-fit:contain;vertical-align:middle;">
       </a>
-      <span class="docs-badge">PRD §5.4 Dokumentasi Statis</span>
+      <span class="docs-badge">Dokumentasi Statis Resmi</span>
       <span style="font-size:0.75rem;color:var(--docs-muted);font-weight:600;">v1.0.0 SemVer</span>
     </div>
     <div style="display:flex;align-items:center;gap:0.75rem;">
@@ -355,14 +355,14 @@
       <!-- 1. PENGANTAR -->
       <section id="pengantar" class="docs-section">
         <h1 class="docs-title">1. Pengantar & Prinsip Arsitektur</h1>
-        <p class="docs-subtitle">Dokumentasi resmi sesuai Spesifikasi Kebutuhan Produk (PRD §1 & §5.4) untuk seluruh pengembang dan desainer di lingkungan BPJS Kesehatan.</p>
+        <p class="docs-subtitle">Dokumentasi resmi Design System BPJS Kesehatan untuk seluruh pengembang dan desainer di lingkungan BPJS Kesehatan.</p>
 
         <div class="preview-box" style="background:#ecfdf5;border-color:#a7f3d0;display:block;">
-          <h3 style="font-size:1rem;font-weight:700;color:#065f46;margin-bottom:0.25rem;">Mandat PRD §5.4 (Distribusi Kode & Dokumentasi Statis)</h3>
+          <h3 style="font-size:1rem;font-weight:700;color:#065f46;margin-bottom:0.25rem;">Distribusi Kode &amp; Dokumentasi Statis</h3>
           <p style="font-size:0.875rem;color:#047857;">Situs dokumentasi statis ini di-host pada lingkungan internal BPJS Kesehatan memuat contoh kode, panduan instalasi, aturan Do & Don't, dan contoh markup HTML standar.</p>
         </div>
 
-        <h2 class="docs-h2">Prinsip Arsitektur Utama (PRD §1)</h2>
+        <h2 class="docs-h2">Prinsip Arsitektur Utama</h2>
         <ul style="margin-left:1.5rem;font-size:0.9375rem;line-height:1.9;color:var(--docs-text);">
           <li><strong>Framework-Agnostic:</strong> Tidak bergantung pada runtime JS khusus. Dapat digunakan di React, Angular, Vue, Laravel Blade, ASP.NET, hingga HTML statis.</li>
           <li><strong>Single Source of Truth:</strong> Desain token disimpan dalam format JSON terpusat (W3C standard) yang mengompilasi CSS variables dan Sass.</li>
@@ -372,7 +372,7 @@
 
       <!-- 2. PANDUAN INSTALASI -->
       <section id="instalasi" class="docs-section">
-        <h1 class="docs-title">2. Panduan Instalasi (PRD §5.4)</h1>
+        <h1 class="docs-title">2. Panduan Instalasi</h1>
         <p class="docs-subtitle">Metode distribusi paket ke dalam proyek aplikasi web internal BPJS Kesehatan.</p>
 
         <h2 class="docs-h2">Metode 1: Paket npm (Internal Registry)</h2>
@@ -541,7 +541,7 @@ export default function MyButton() {
 
       <!-- 5. AKSESIBILITAS (WCAG 2.1 AA) -->
       <section id="aksesibilitas" class="docs-section">
-        <h1 class="docs-title">5. Aksesibilitas (WCAG 2.1 AA) (PRD §5.2)</h1>
+        <h1 class="docs-title">5. Aksesibilitas (WCAG 2.1 AA)</h1>
         <p class="docs-subtitle">Standar aksesibilitas internasional yang wajib dipenuhi oleh seluruh komponen BPJS Kesehatan.</p>
 
         <div class="preview-box" style="display:block;">
@@ -586,7 +586,7 @@ export default function MyButton() {
 
       <!-- 6. STANDAR UX WRITING -->
       <section id="ux-writing" class="docs-section">
-        <h1 class="docs-title">6. Standar UX Writing & Glosarium JKN (PRD §6)</h1>
+        <h1 class="docs-title">6. Standar UX Writing &amp; Glosarium JKN</h1>
         <p class="docs-subtitle">Kaidah kebahasaan resmi mengacu pada EYD V dan KBBI untuk menjamin konsistensi penulisan korporat.</p>
 
         <div class="preview-box" style="display:block;">
@@ -632,7 +632,7 @@ export default function MyButton() {
 
       <!-- 7. KOMPONEN: AKSI & NAVIGASI (11) -->
       <section id="komponen-aksi" class="docs-section">
-        <h1 class="docs-title">7. Aksi & Navigasi (11 Komponen - PRD §3)</h1>
+        <h1 class="docs-title">7. Aksi &amp; Navigasi (11 Komponen)</h1>
         <p class="docs-subtitle">Daftar komponen aksi dan navigasi: Button, Icon Button, Button Group, Link, Breadcrumb, Pagination, Tabs, Stepper, Sidebar Menu, App Bar, Dropdown Menu.</p>
 
         <h2 class="docs-h2">Tombol Aksi (Buttons)</h2>
@@ -670,7 +670,7 @@ export default function MyButton() {
 
       <!-- 8. KOMPONEN: FORMULIR & VALIDASI (16) -->
       <section id="komponen-formulir" class="docs-section">
-        <h1 class="docs-title">8. Formulir & Validasi (16 Komponen - PRD §3)</h1>
+        <h1 class="docs-title">8. Formulir &amp; Validasi (16 Komponen)</h1>
         <p class="docs-subtitle">Komponen formulir: Text Field, Textarea, Select, Multi-select, Combobox, Checkbox, Radio, Switch, Date Picker, Date Time Picker, Date Picker Range, Time Picker, File Upload, Search Field, Form Layout, Validation Message.</p>
 
         <h2 class="docs-h2">Text Field & Pesan Validasi</h2>
@@ -815,7 +815,7 @@ export default function MyButton() {
 
       <!-- 9. KOMPONEN: PENYAJIAN DATA (14) -->
       <section id="komponen-data" class="docs-section">
-        <h1 class="docs-title">9. Penyajian Data (14 Komponen - PRD §3)</h1>
+        <h1 class="docs-title">9. Penyajian Data (14 Komponen)</h1>
         <p class="docs-subtitle">Komponen data: Table/Data Grid, Card, List, Badge/Chip, Avatar, Tooltip, Popover, Accordion, Timeline, Empty State, Skeleton Loader, Progress Bar, Spinner, Statistic Card.</p>
 
         <h2 class="docs-h2">Tabel / Data Grid</h2>
@@ -881,7 +881,7 @@ export default function MyButton() {
 
       <!-- 10. KOMPONEN: UMPAN BALIK (5) -->
       <section id="komponen-feedback" class="docs-section">
-        <h1 class="docs-title">10. Umpan Balik (5 Komponen - PRD §3)</h1>
+        <h1 class="docs-title">10. Umpan Balik (5 Komponen)</h1>
         <p class="docs-subtitle">Komponen umpan balik: Alert, Toast, Modal/Dialog, Drawer, Banner.</p>
 
         <h2 class="docs-h2">Pemberitahuan (Alert & Banner)</h2>
@@ -914,7 +914,7 @@ export default function MyButton() {
 
       <!-- 11. REGISTRI NPM & CDN -->
       <section id="registri-npm" class="docs-section">
-        <h1 class="docs-title">11. Registri npm & Distribusi CDN (PRD §5.4)</h1>
+        <h1 class="docs-title">11. Registri npm &amp; Distribusi CDN</h1>
         <p class="docs-subtitle">Pengelolaan paket resmi dan tautan distribusi CDN korporat BPJS Kesehatan.</p>
 
         <div class="preview-box" style="display:block;">
@@ -949,12 +949,12 @@ export default function MyButton() {
 
       <!-- 12. CHANGELOG & SEMVER -->
       <section id="changelog" class="docs-section">
-        <h1 class="docs-title">12. Changelog & SemVer (PRD §5.4)</h1>
+        <h1 class="docs-title">12. Changelog &amp; SemVer</h1>
         <p class="docs-subtitle">Versi pustaka mengikuti konvensi Semantic Versioning (SemVer: MAJOR.MINOR.PATCH).</p>
 
         <div class="preview-box" style="display:block;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
-            <strong style="color:var(--docs-navy);font-size:1.15rem;">Versi 1.0.0 (Rilis Resmi Sesuai PRD)</strong>
+            <strong style="color:var(--docs-navy);font-size:1.15rem;">Versi 1.0.0 (Rilis Resmi)</strong>
             <span class="docs-badge">Terbaru</span>
           </div>
           <ul style="font-size:0.875rem;color:var(--docs-text);margin-left:1.5rem;line-height:1.9;">

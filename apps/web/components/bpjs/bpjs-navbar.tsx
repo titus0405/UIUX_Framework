@@ -419,7 +419,7 @@ export function BpjsNavbar() {
                         Situs Docs Lengkap ↗
                       </div>
                       <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                        Portal dokumentasi statis PRD §5.4
+                        Portal dokumentasi statis pengembang
                       </p>
                     </div>
                   </a>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Display/Chart — Chart with accessible data table</title>
+<link rel="stylesheet" href="../../../assets/bpjs.css">
+<!-- source story: data-display-chart--with-data-table-alternative -->
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+      <figure class="bpjs-chart" aria-labelledby="bpjs-chart-caption-1">
+    <figcaption id="bpjs-chart-caption-1" class="bpjs-sr-only">Persentase penyelesaian per bulan</figcaption>
+    <ul class="bpjs-bar-chart" style="--bpjs-bar-chart-height: 157px"><li class="bpjs-bar-chart__item" style="--bpjs-bar-value: 64%">
+        <div class="bpjs-bar-chart__track" aria-hidden="true">
+          <div class="bpjs-bar-chart__fill"></div>
+        </div>
+        <span class="bpjs-bar-chart__label">JAN</span>
+        <span class="bpjs-sr-only">: 64%</span>
+      </li><li class="bpjs-bar-chart__item" style="--bpjs-bar-value: 82%">
+        <div class="bpjs-bar-chart__track" aria-hidden="true">
+          <div class="bpjs-bar-chart__fill"></div>
+        </div>
+        <span class="bpjs-bar-chart__label">FEB</span>
+        <span class="bpjs-sr-only">: 82%</span>
+      </li><li class="bpjs-bar-chart__item" style="--bpjs-bar-value: 48%">
+        <div class="bpjs-bar-chart__track" aria-hidden="true">
+          <div class="bpjs-bar-chart__fill"></div>
+        </div>
+        <span class="bpjs-bar-chart__label">MAR</span>
+        <span class="bpjs-sr-only">: 48%</span>
+      </li><li class="bpjs-bar-chart__item" style="--bpjs-bar-value: 100%">
+        <div class="bpjs-bar-chart__track" aria-hidden="true">
+          <div class="bpjs-bar-chart__fill"></div>
+        </div>
+        <span class="bpjs-bar-chart__label">APR</span>
+        <span class="bpjs-sr-only">: 100%</span>
+      </li></ul>
+  </figure>
+      <div class="bpjs-table-card" style="min-width:220px">
+        <table class="bpjs-table">
+          <thead><tr><th scope="col">Bulan</th><th scope="col">Capaian</th></tr></thead>
+          <tbody>
+            <tr><td>JAN</td><td>64%</td></tr><tr><td>FEB</td><td>82%</td></tr><tr><td>MAR</td><td>48%</td></tr><tr><td>APR</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</body>
+</html>

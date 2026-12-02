@@ -121,7 +121,7 @@ export function BpjsTokensExplorer() {
                   W3C Design Tokens BPJS Kesehatan
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-bold">
-                  PRD §2 • Single Source of Truth
+                  Single Source of Truth
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">

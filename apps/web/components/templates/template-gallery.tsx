@@ -191,7 +191,7 @@ export function TemplateGallery() {
                     15 Template & Skeleton Halaman Resmi BPJS Kesehatan
                   </h3>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 font-bold">
-                    PRD §4 • 15 Desain Baku
+                    15 Desain Baku
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -301,7 +301,7 @@ export function TemplateGallery() {
               {/* Detail Footer */}
               <div className="flex flex-col sm:flex-row items-center justify-between p-4 border-t border-slate-200 bg-white gap-3">
                 <span className="text-xs text-slate-500">
-                  {activeModalTemplate.title} • {activeModalTemplate.category} ({activeModalTemplate.prdSection})
+                  {activeModalTemplate.title} • {activeModalTemplate.category}
                 </span>
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button
@@ -385,13 +385,10 @@ export function TemplateGallery() {
                     className="rounded-2xl p-4.5 flex flex-col justify-between border border-slate-200 hover:border-teal-500/50 hover:shadow-md transition-all bg-slate-50/60 hover:bg-white group"
                   >
                     <div>
-                      {/* Category & PRD Section */}
+                      {/* Category */}
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
                           {tmpl.category}
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200 font-bold">
-                          {tmpl.prdSection}
                         </span>
                       </div>
 

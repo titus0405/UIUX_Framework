@@ -3,42 +3,700 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — BPJS Kesehatan</title>
-  <meta name="description" content="Dashboard aplikasi web BPJS Kesehatan.">
+  <title>SMKI Admin — Dashboard Utama BPJS Kesehatan</title>
+  <meta name="description" content="Dashboard eksekutif monitoring Audit SMKI / ISO 27001 BPJS Kesehatan.">
   <link rel="icon" type="image/svg+xml" href="/BPJS_Kesehatan.svg">
-  <link rel="stylesheet" href="../../dist/bpjs.css">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/bpjs.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body.smki-body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7fb;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .smki-appbar {
+      background: linear-gradient(90deg, #003366 0%, #0a4a8f 100%);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid #009b4d;
+    }
+    .smki-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .smki-brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .smki-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .smki-brand-sub {
+      font-size: 11px;
+      color: #bfdbfe;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .smki-appbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .smki-search {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 12px;
+      color: #ffffff;
+      font-size: 12px;
+      width: 220px;
+      outline: none;
+    }
+    .smki-search::placeholder { color: #cbd5e1; }
+    .smki-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 12px 5px 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .smki-user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #009b4d;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .smki-main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .smki-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .smki-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .smki-breadcrumb .current {
+      color: #003366;
+      font-weight: 800;
+    }
+    .smki-period-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 12px;
+    }
+    .smki-period-box label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .smki-period-box select {
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: #003366;
+      outline: none;
+      cursor: pointer;
+    }
+    .smki-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .smki-kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .smki-kpi--green { border-color: #a7f3d0; }
+    .smki-kpi--red { background: #fff5f6; border-color: #fecdd3; }
+    .smki-kpi--blue { border-color: #bfdbfe; }
+    .smki-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .smki-kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .smki-kpi--red .smki-kpi-label { color: #881337; }
+    .smki-kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .smki-kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .smki-kpi-val {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #003366;
+    }
+    .smki-kpi--green .smki-kpi-val { color: #00803f; }
+    .smki-kpi--red .smki-kpi-val { color: #be123c; }
+    .smki-kpi--blue .smki-kpi-val { color: #0e64df; }
+    .smki-kpi-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .smki-kpi-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #00803f;
+      border: 1px solid #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .smki-kpi-sub {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+    }
+    .smki-kpi--red .smki-kpi-sub { color: #9f1239; font-weight: 600; }
+
+    .smki-dist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .smki-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .smki-card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #003366;
+    }
+    .smki-card-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .smki-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .smki-headline-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #003366;
+      font-variant-numeric: tabular-nums;
+    }
+    .smki-headline-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .smki-stacked-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .smki-seg { height: 100%; }
+    .smki-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .smki-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 6px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+    }
+    .smki-row:first-child { border-top: none; }
+    .smki-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .smki-bar-swatch {
+      width: 4px;
+      height: 16px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .smki-row-label {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .smki-row-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .smki-progress-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+    .smki-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #003366;
+    }
+    .smki-progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .smki-progress-fill {
+      width: 39%;
+      height: 100%;
+      background: linear-gradient(90deg, #0e64df 0%, #009b4d 100%);
+      border-radius: 999px;
+    }
+
+    .smki-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .smki-alert-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .smki-alert-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #991b1b;
+    }
+    .smki-alert-msg {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #7f1d1d;
+      line-height: 1.45;
+    }
+
+    .smki-table-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .smki-table-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .smki-table-scroll { overflow-x: auto; }
+    table.smki-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.smki-table th {
+      text-align: left;
+      padding: 11px 16px;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    table.smki-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+    }
+    table.smki-table tr:last-child td { border-bottom: none; }
+    .smki-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .smki-badge--danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .smki-badge--info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .smki-badge--warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .smki-badge--success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    @media (max-width: 900px) {
+      .smki-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .smki-dist-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .smki-kpi-grid { grid-template-columns: 1fr; }
+      .smki-main { padding: 14px; }
+      .smki-search { width: 100%; }
+    }
+  </style>
 </head>
-<body class="bpjs-body">
-  <header class="bpjs-app-bar" role="banner" aria-label="App Bar" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background-color: #003366; color: #ffffff;">
-    <div style="display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;">
-      <img src="/BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="28" height="28" style="object-fit: contain;">
-      <span><span style="color: #ffffff;">BPJS</span> <span style="color: #4ade80;">Kesehatan</span></span>
+<body class="smki-body">
+  <header class="smki-appbar" role="banner" aria-label="SMKI Admin App Bar">
+    <div class="smki-brand">
+      <div class="smki-brand-logo">
+        <img src="/BPJS_Kesehatan.svg" alt="Logo BPJS Kesehatan" width="24" height="24" style="object-fit: contain;">
+      </div>
+      <div>
+        <div class="smki-brand-title">SMKI Admin • BPJS Kesehatan</div>
+        <div class="smki-brand-sub">Sistem Manajemen Keamanan Informasi (ISO/IEC 27001)</div>
+      </div>
     </div>
-    <nav aria-label="Navigasi utama" style="display: flex; gap: 1rem;">
-      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Beranda</a>
-      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Data</a>
-      <a href="#" class="bpjs-link" style="color: #ffffff; text-decoration: none; font-weight: 600;">Pengaturan</a>
-    </nav>
+    <div class="smki-appbar-right">
+      <input type="search" class="smki-search" placeholder="Cari unit kerja, temuan, klausul..." aria-label="Cari audit SMKI">
+      <div class="smki-user-pill">
+        <span class="smki-user-avatar">AS</span>
+        <span>Asesor SMKI • Kantor Pusat</span>
+      </div>
+    </div>
   </header>
-  <main class="bpjs-container" style="padding: 2rem 0;">
-    <h1 class="bpjs-heading-1" style="margin-bottom: 1.5rem;">Dashboard</h1>
-    <section aria-label="Ringkasan statistik" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
-      <article class="bpjs-card" aria-label="Statistik peserta aktif">
-        <h2 class="bpjs-card__title">Peserta Aktif</h2>
-        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">234.567</p>
-        <p style="font-size: 0.875rem; color: #718096;">Naik 3,2% bulan ini</p>
+
+  <main class="smki-main">
+    <div class="smki-topbar">
+      <nav class="smki-breadcrumb" aria-label="Breadcrumb">
+        <span>Beranda</span>
+        <span>/</span>
+        <span>Monitoring &amp; Tindak Lanjut</span>
+        <span>/</span>
+        <span class="current">Dashboard Audit SMKI 2026</span>
+      </nav>
+      <div class="smki-period-box">
+        <label for="smki-periode">Periode Audit Aktif</label>
+        <select id="smki-periode" aria-label="Periode Audit Aktif">
+          <option selected>Periode: 2026 (Assessment SMKI Nasional)</option>
+          <option>Periode: 2025 (Arsip Audit Tahunan)</option>
+          <option>Periode: 2024 (Arsip Audit Tahunan)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4 KPI Audit SMKI -->
+    <section class="smki-kpi-grid" aria-label="Ringkasan KPI Audit SMKI">
+      <article class="smki-kpi">
+        <div class="smki-kpi-head">
+          <span class="smki-kpi-label">Total Audit</span>
+          <span class="smki-kpi-icon" style="background:#f1f5f9;color:#003366;">✓</span>
+        </div>
+        <div class="smki-kpi-val-row">
+          <span class="smki-kpi-val">67</span>
+          <span class="smki-kpi-unit">Audit</span>
+        </div>
+        <p class="smki-kpi-sub">14 selesai • 13 berjalan • 40 terjadwal</p>
       </article>
-      <article class="bpjs-card" aria-label="Klaim diproses">
-        <h2 class="bpjs-card__title">Klaim Diproses</h2>
-        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">12.345</p>
-        <p style="font-size: 0.875rem; color: #718096;">Selesai 94%</p>
+
+      <article class="smki-kpi smki-kpi--green">
+        <div class="smki-kpi-head">
+          <span class="smki-kpi-label">Conformity</span>
+          <span class="smki-kpi-icon" style="background:#ecfdf5;color:#009b4d;">✔</span>
+        </div>
+        <div class="smki-kpi-val-row">
+          <span class="smki-kpi-val">371</span>
+          <span class="smki-kpi-pill">82%</span>
+        </div>
+        <p class="smki-kpi-sub">Sesuai ketentuan ISO 27001</p>
       </article>
-      <article class="bpjs-card" aria-label="Fasilitas terdaftar">
-        <h2 class="bpjs-card__title">Fasilitas Terdaftar</h2>
-        <p style="font-size: 2rem; font-weight: 700; color: #1a1a2e;">8.901</p>
-        <p style="font-size: 0.875rem; color: #718096;">Peningkatan 120 fasilitas</p>
+
+      <article class="smki-kpi smki-kpi--red">
+        <div class="smki-kpi-head">
+          <span class="smki-kpi-label">Non-Conformity (NC)</span>
+          <span class="smki-kpi-icon" style="background:#ffe4e6;color:#be123c;">!</span>
+        </div>
+        <div class="smki-kpi-val-row">
+          <span class="smki-kpi-val">29</span>
+          <span class="smki-kpi-unit" style="color:#be123c;font-weight:700;">Temuan</span>
+        </div>
+        <p class="smki-kpi-sub">Tidak terpenuhi / butuh aksi segera</p>
       </article>
+
+      <article class="smki-kpi smki-kpi--blue">
+        <div class="smki-kpi-head">
+          <span class="smki-kpi-label">Opportunity (OFI)</span>
+          <span class="smki-kpi-icon" style="background:#eff6ff;color:#0e64df;">i</span>
+        </div>
+        <div class="smki-kpi-val-row">
+          <span class="smki-kpi-val">52</span>
+          <span class="smki-kpi-unit">Saran</span>
+        </div>
+        <p class="smki-kpi-sub">Saran peningkatan keamanan</p>
+      </article>
+    </section>
+
+    <!-- Distribusi Hasil Audit & Status Tindak Lanjut -->
+    <section class="smki-dist-grid" aria-label="Distribusi Hasil Audit dan Status Tindak Lanjut">
+      <article class="smki-card">
+        <div>
+          <h2 class="smki-card-title">Distribusi Hasil Audit</h2>
+          <p class="smki-card-sub">Proporsi Conformity, Non-Conformity, dan OFI</p>
+        </div>
+        <div class="smki-headline">
+          <span class="smki-headline-num">452</span>
+          <span class="smki-headline-unit">Penilaian</span>
+        </div>
+        <div class="smki-stacked-bar" role="img" aria-label="Grafik proporsi Distribusi Hasil Audit">
+          <div class="smki-seg" style="width:82.1%;background:#009b4d;" title="Conformity: 371 • 82,1%"></div>
+          <div class="smki-seg" style="width:6.4%;background:#dc2626;" title="Non-Conformity: 29 • 6,4%"></div>
+          <div class="smki-seg" style="width:11.5%;background:#0e64df;" title="Opportunity for Improvement: 52 • 11,5%"></div>
+        </div>
+        <div class="smki-rows">
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#009b4d;"></span>
+              <span class="smki-row-label">Conformity</span>
+            </div>
+            <span class="smki-row-val">371 • 82,1% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#dc2626;"></span>
+              <span class="smki-row-label">Non-Conformity</span>
+            </div>
+            <span class="smki-row-val">29 • 6,4% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#0e64df;"></span>
+              <span class="smki-row-label">Opportunity for Improvement</span>
+            </div>
+            <span class="smki-row-val">52 • 11,5% ›</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="smki-card">
+        <div>
+          <h2 class="smki-card-title">Status Tindak Lanjut Temuan</h2>
+          <p class="smki-card-sub">Posisi 81 temuan Non-Conformity &amp; OFI saat ini</p>
+        </div>
+        <div class="smki-headline">
+          <span class="smki-headline-num">41%</span>
+          <span class="smki-headline-unit">temuan sudah Disetujui (33 dari 81)</span>
+        </div>
+        <div class="smki-stacked-bar" role="img" aria-label="Grafik proporsi Status Tindak Lanjut Temuan">
+          <div class="smki-seg" style="width:6%;background:#64748b;" title="Belum ada PoA: 5 • 6%"></div>
+          <div class="smki-seg" style="width:25%;background:#d97706;" title="Dikerjakan auditi: 20 • 25%"></div>
+          <div class="smki-seg" style="width:22%;background:#0e64df;" title="Menunggu verifikasi asesor: 18 • 22%"></div>
+          <div class="smki-seg" style="width:6%;background:#dc2626;" title="Ditolak, belum dikembalikan: 5 • 6%"></div>
+          <div class="smki-seg" style="width:41%;background:#009b4d;" title="Disetujui (Approved): 33 • 41%"></div>
+        </div>
+        <div class="smki-rows">
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#64748b;"></span>
+              <span class="smki-row-label">Belum ada PoA</span>
+            </div>
+            <span class="smki-row-val">5 • 6% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#d97706;"></span>
+              <span class="smki-row-label">Dikerjakan auditi</span>
+            </div>
+            <span class="smki-row-val">20 • 25% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#0e64df;"></span>
+              <span class="smki-row-label">Menunggu verifikasi asesor</span>
+            </div>
+            <span class="smki-row-val">18 • 22% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#dc2626;"></span>
+              <span class="smki-row-label">Ditolak, belum dikembalikan</span>
+            </div>
+            <span class="smki-row-val">5 • 6% ›</span>
+          </div>
+          <div class="smki-row">
+            <div class="smki-row-left">
+              <span class="smki-bar-swatch" style="background:#009b4d;"></span>
+              <span class="smki-row-label">Disetujui (Approved)</span>
+            </div>
+            <span class="smki-row-val">33 • 41% ›</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Progres Program Audit -->
+    <section class="smki-progress-wrap" aria-label="Progres Program Audit">
+      <div class="smki-progress-head">
+        <span>Progres Program Audit — Assessment SMKI 2026 (24/62 selesai)</span>
+        <span style="color:#00803f;font-family:ui-monospace,monospace;">39%</span>
+      </div>
+      <div class="smki-progress-track" role="progressbar" aria-valuenow="39" aria-valuemin="0" aria-valuemax="100">
+        <div class="smki-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Peringatan Audit Melewati Jadwal -->
+    <section class="smki-alert" role="alert">
+      <span class="smki-alert-icon">!</span>
+      <div>
+        <h3 class="smki-alert-title">Audit Melewati Jadwal — Kantor Cabang Cirebon</h3>
+        <p class="smki-alert-msg">
+          Lewat tanggal selesai jadwal audit dan status belum ditutup. Segera koordinasikan dengan auditi dan verifikasi bukti PoA.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tabel Daftar Program & Unit Kerja Audit SMKI 2026 -->
+    <section class="smki-table-wrap" aria-label="Daftar Program dan Unit Kerja Audit SMKI 2026">
+      <div class="smki-table-head">
+        <h2 class="smki-card-title">Daftar Program &amp; Unit Kerja Audit SMKI 2026</h2>
+        <span style="font-size:11px;font-weight:700;color:#64748b;">ISO/IEC 27001:2022</span>
+      </div>
+      <div class="smki-table-scroll">
+        <table class="smki-table">
+          <thead>
+            <tr>
+              <th>Unit Kerja / Kantor Cabang</th>
+              <th>Program Audit</th>
+              <th>Temuan (NC / OFI)</th>
+              <th>Status Tindak Lanjut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kantor Cabang Cirebon</strong></td>
+              <td>Assessment SMKI 2026 — Tahap I</td>
+              <td>4 NC • 6 OFI</td>
+              <td><span class="smki-badge smki-badge--danger">Melewati Jadwal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kantor Cabang Jakarta Pusat</strong></td>
+              <td>Assessment SMKI 2026 — Tahap I</td>
+              <td>2 NC • 5 OFI</td>
+              <td><span class="smki-badge smki-badge--info">Verifikasi Asesor</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kedeputian Wilayah Jawa Barat</strong></td>
+              <td>Audit Kepatuhan Akses &amp; Infrastruktur</td>
+              <td>3 NC • 4 OFI</td>
+              <td><span class="smki-badge smki-badge--warn">Dikerjakan Auditi</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kantor Cabang Surabaya</strong></td>
+              <td>Assessment SMKI 2026 — Tahap I</td>
+              <td>0 NC • 3 OFI</td>
+              <td><span class="smki-badge smki-badge--success">Disetujui (Approved)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 </body>

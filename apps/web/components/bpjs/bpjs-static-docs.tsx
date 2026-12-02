@@ -84,13 +84,13 @@ export function BpjsStaticDocs() {
   ];
 
   return (
-    <section id="dokumentasi-statis" className="scroll-mt-24 space-y-8" aria-label="Situs Dokumentasi Statis PRD 5.4">
+    <section id="dokumentasi-statis" className="scroll-mt-24 space-y-8" aria-label="Situs Dokumentasi Statis">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-2 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#009b4d] uppercase tracking-widest mb-2">
             <img src="/BPJS_Kesehatan.svg" alt="BPJS" className="w-4 h-4 object-contain" />
-            <span>Spesifikasi PRD §5.4 • Situs Dokumentasi Statis</span>
+            <span>Situs Dokumentasi Statis</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#003366] tracking-tight">
             Portal Dokumentasi Statis Pengembang
@@ -294,7 +294,7 @@ export function BpjsStaticDocs() {
             <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-950 space-y-1.5">
               <div className="font-bold text-[#009b4d] flex items-center gap-1.5">
                 <CheckCircle2 size={15} />
-                <span>Karakteristik Zero Dependency (PRD §1)</span>
+                <span>Karakteristik Zero Dependency</span>
               </div>
               <p className="text-slate-700 leading-relaxed text-[11px]">
                 Berkas CSS mandiri ini memuat seluruh gaya untuk 46 komponen antarmuka, variabel token CSS, dan mekanisme tema terang/gelap tanpa membutuhkan runtime JS pihak ketiga.

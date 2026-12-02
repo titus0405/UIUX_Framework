@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlay/Bottom Sheet — With description</title>
+<link rel="stylesheet" href="../../../assets/bpjs.css">
+<!-- source story: overlay-bottom-sheet--with-description -->
+</head>
+<body>
+<button data-bpjs-overlay-open="bpjs-sheet-1" type="button" class="bpjs-button bpjs-button--primary bpjs-button--md"><span>Open bottom sheet</span></button>
+<dialog class="bpjs-bottom-sheet" id="bpjs-sheet-1" aria-labelledby="bpjs-sheet-1-title" aria-describedby="bpjs-sheet-1-desc">
+  <div class="bpjs-bottom-sheet__dragger" aria-hidden="true"><span class="bpjs-bottom-sheet__handle"></span></div>
+  <header class="bpjs-bottom-sheet__header">
+    <div class="bpjs-bottom-sheet__titles">
+      <h2 class="bpjs-bottom-sheet__title" id="bpjs-sheet-1-title">Title</h2>
+      <p class="bpjs-bottom-sheet__description" id="bpjs-sheet-1-desc">Description</p>
+    </div>
+    <button type="button" class="bpjs-bottom-sheet__close" aria-label="Tutup" data-bpjs-overlay-close=""><svg class="bpjs-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 5.29297C17.6835 4.90244 18.3165 4.90244 18.707 5.29297C19.0975 5.68349 19.0975 6.31651 18.707 6.70703L13.414 12L18.707 17.293C19.0975 17.6835 19.0975 18.3165 18.707 18.707C18.3165 19.0976 17.6835 19.0976 17.293 18.707L12 13.4141L6.70702 18.707C6.31649 19.0976 5.68348 19.0976 5.29295 18.707C4.90243 18.3165 4.90243 17.6835 5.29295 17.293L10.5859 12L5.29295 6.70703C4.90243 6.31651 4.90243 5.68349 5.29295 5.29297C5.68348 4.90244 6.31649 4.90244 6.70702 5.29297L12 10.5859L17.293 5.29297Z" fill="currentColor"></path></svg></button>
+  </header>
+  <div class="bpjs-bottom-sheet__body">Content</div>
+  <footer class="bpjs-bottom-sheet__footer">
+    <button data-bpjs-overlay-close="confirm" type="button" class="bpjs-button bpjs-button--primary bpjs-button--md bpjs-button--block"><span>Button</span></button>
+    <button data-bpjs-overlay-close="cancel" type="button" class="bpjs-button bpjs-button--secondary bpjs-button--md bpjs-button--block"><span>Button</span></button>
+  </footer>
+</dialog>
+</body>
+</html>

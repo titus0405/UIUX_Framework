@@ -322,7 +322,7 @@ const toggleTheme = () => {
     <div class="bpjs-info-box-grid">
         <x-bpjs-info-box color="green" icon="👥" label="Pasien Hari Ini" number="1.284" badge="Terlayani" />
         <x-bpjs-info-box color="amber" icon="💳" label="Klaim SEP Berjalan" number="342" badge="Verifikasi" />
-        <x-bpjs-info-box color="blue" icon="⏱️" label="Kepatuhan SLA" number="99.8%" badge="Sesuai BRD" />
+        <x-bpjs-info-box color="blue" icon="⏱️" label="Kepatuhan SLA" number="99.8%" badge="Standar SLA" />
         <x-bpjs-info-box color="teal" icon="🏥" label="Sisa Kuota Bed" number="48" badge="Tersedia" />
     </div>
 
@@ -628,7 +628,7 @@ export function BpjsPillars() {
                       Arsitektur Framework-Agnostic BPJS Kesehatan
                     </h3>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-[#009b4d] border border-emerald-200 font-bold">
-                      5 Stack Siap Pakai • PRD §5.3
+                      5 Stack Siap Pakai
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">

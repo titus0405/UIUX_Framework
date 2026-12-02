@@ -29,7 +29,7 @@ export default async function DocsPage({ params }: { params: Promise<{ locale: s
           </div>
 
           <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#009b4d] border border-emerald-200">
-            PRD §5.4 Kepatuhan Standar Dokumentasi
+            Standar Dokumentasi Resmi
           </span>
         </div>
 

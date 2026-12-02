@@ -1,0 +1,3668 @@
+{
+ "generatedAt": "2026-12-02T07:02:14.928Z",
+ "source": "https://bpjsds.netlify.app",
+ "componentCount": 66,
+ "storyCount": 311,
+ "components": [
+  {
+   "title": "Assets/Icons",
+   "group": "Assets",
+   "storyCount": 2,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-icon--lg"
+   ],
+   "stories": [
+    {
+     "id": "assets-icons--color-gallery",
+     "name": "Multi-color",
+     "file": "components/assets/icons/multi-color.html",
+     "htmlLength": 431867
+    },
+    {
+     "id": "assets-icons--monochrome",
+     "name": "Monochrome",
+     "file": "components/assets/icons/monochrome.html",
+     "htmlLength": 639649
+    }
+   ]
+  },
+  {
+   "title": "Assets/Illustrations",
+   "group": "Assets",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "assets-illustrations--gallery",
+     "name": "Gallery",
+     "file": "components/assets/illustrations/gallery.html",
+     "htmlLength": 62388
+    }
+   ]
+  },
+  {
+   "title": "Assets/Images",
+   "group": "Assets",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "assets-images--gallery",
+     "name": "Gallery",
+     "file": "components/assets/images/gallery.html",
+     "htmlLength": 67516
+    }
+   ]
+  },
+  {
+   "title": "Assets/Logos",
+   "group": "Assets",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "assets-logos--gallery",
+     "name": "Gallery",
+     "file": "components/assets/logos/gallery.html",
+     "htmlLength": 8028
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Avatar",
+   "group": "Data Display",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-avatar",
+    "bpjs-avatar--2xl",
+    "bpjs-avatar--lg",
+    "bpjs-avatar--md",
+    "bpjs-avatar--sm",
+    "bpjs-avatar--xl",
+    "bpjs-avatar--xs",
+    "bpjs-avatar__icon",
+    "bpjs-avatar__image",
+    "bpjs-avatar__status",
+    "bpjs-avatar__status--badge",
+    "bpjs-avatar__status--icon",
+    "bpjs-avatar__status--inactive",
+    "bpjs-avatar__text",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "data-display-avatar--playground",
+     "name": "Playground",
+     "file": "components/data-display/avatar/playground.html",
+     "htmlLength": 167
+    },
+    {
+     "id": "data-display-avatar--sizes",
+     "name": "Sizes",
+     "file": "components/data-display/avatar/sizes.html",
+     "htmlLength": 1078
+    },
+    {
+     "id": "data-display-avatar--types",
+     "name": "Types",
+     "file": "components/data-display/avatar/types.html",
+     "htmlLength": 1613
+    },
+    {
+     "id": "data-display-avatar--with-status",
+     "name": "With Status",
+     "file": "components/data-display/avatar/with-status.html",
+     "htmlLength": 12493
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Badge",
+   "group": "Data Display",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-badge",
+    "bpjs-badge--danger",
+    "bpjs-badge--hard",
+    "bpjs-badge--icon-only",
+    "bpjs-badge--info",
+    "bpjs-badge--lg",
+    "bpjs-badge--md",
+    "bpjs-badge--neutral",
+    "bpjs-badge--success",
+    "bpjs-badge--warning",
+    "bpjs-badge__dot",
+    "bpjs-badge__icon",
+    "bpjs-badge__label",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "data-display-badge--icon-only",
+     "name": "Icon only",
+     "file": "components/data-display/badge/icon-only.html",
+     "htmlLength": 3124
+    },
+    {
+     "id": "data-display-badge--playground",
+     "name": "Playground",
+     "file": "components/data-display/badge/playground.html",
+     "htmlLength": 152
+    },
+    {
+     "id": "data-display-badge--sizes",
+     "name": "Sizes",
+     "file": "components/data-display/badge/sizes.html",
+     "htmlLength": 609
+    },
+    {
+     "id": "data-display-badge--types",
+     "name": "Types (soft and hard)",
+     "file": "components/data-display/badge/types-soft-and-hard.html",
+     "htmlLength": 1845
+    },
+    {
+     "id": "data-display-badge--with-icons",
+     "name": "With Icons",
+     "file": "components/data-display/badge/with-icons.html",
+     "htmlLength": 2399
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Chart",
+   "group": "Data Display",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-bar-chart",
+    "bpjs-bar-chart--no-background",
+    "bpjs-bar-chart__fill",
+    "bpjs-bar-chart__item",
+    "bpjs-bar-chart__label",
+    "bpjs-bar-chart__track",
+    "bpjs-chart",
+    "bpjs-sr-only",
+    "bpjs-table",
+    "bpjs-table-card"
+   ],
+   "stories": [
+    {
+     "id": "data-display-chart--item-states",
+     "name": "Item states (Empty, Half, Full)",
+     "file": "components/data-display/chart/item-states-empty-half-full.html",
+     "htmlLength": 1204
+    },
+    {
+     "id": "data-display-chart--item-states-no-background",
+     "name": "Item states without background (Empty, Half, Full)",
+     "file": "components/data-display/chart/item-states-without-background-empty-half-full.html",
+     "htmlLength": 1227
+    },
+    {
+     "id": "data-display-chart--playground",
+     "name": "Playground",
+     "file": "components/data-display/chart/playground.html",
+     "htmlLength": 1490
+    },
+    {
+     "id": "data-display-chart--with-data-table-alternative",
+     "name": "Chart with accessible data table",
+     "file": "components/data-display/chart/chart-with-accessible-data-table.html",
+     "htmlLength": 1982
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Description",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-description",
+    "bpjs-description-list",
+    "bpjs-description-list--horizontal",
+    "bpjs-description__label",
+    "bpjs-description__value"
+   ],
+   "stories": [
+    {
+     "id": "data-display-description--horizontal",
+     "name": "Align: Horizontal",
+     "file": "components/data-display/description/align-horizontal.html",
+     "htmlLength": 572
+    },
+    {
+     "id": "data-display-description--playground",
+     "name": "Playground",
+     "file": "components/data-display/description/playground.html",
+     "htmlLength": 197
+    },
+    {
+     "id": "data-display-description--vertical",
+     "name": "Align: Vertical",
+     "file": "components/data-display/description/align-vertical.html",
+     "htmlLength": 586
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Icons",
+   "group": "Data Display",
+   "storyCount": 2,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-icon--lg",
+    "bpjs-icon--md",
+    "bpjs-icon--sm",
+    "bpjs-icon--xl",
+    "bpjs-icon--xs"
+   ],
+   "stories": [
+    {
+     "id": "data-display-icons--colors",
+     "name": "Colors",
+     "file": "components/data-display/icons/colors.html",
+     "htmlLength": 5223
+    },
+    {
+     "id": "data-display-icons--sizes",
+     "name": "Sizes",
+     "file": "components/data-display/icons/sizes.html",
+     "htmlLength": 5038
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Metric",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-metric",
+    "bpjs-metric__action",
+    "bpjs-metric__body",
+    "bpjs-metric__footer",
+    "bpjs-metric__header",
+    "bpjs-metric__leading",
+    "bpjs-metric__subvalue",
+    "bpjs-metric__title",
+    "bpjs-metric__top",
+    "bpjs-metric__trailing",
+    "bpjs-metric__value"
+   ],
+   "stories": [
+    {
+     "id": "data-display-metric--compact",
+     "name": "Without subvalue or footer",
+     "file": "components/data-display/metric/without-subvalue-or-footer.html",
+     "htmlLength": 4662
+    },
+    {
+     "id": "data-display-metric--playground",
+     "name": "Playground",
+     "file": "components/data-display/metric/playground.html",
+     "htmlLength": 3066
+    },
+    {
+     "id": "data-display-metric--responsive-grid",
+     "name": "Container-responsive grid",
+     "file": "components/data-display/metric/container-responsive-grid.html",
+     "htmlLength": 10374
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Page Title",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-badge",
+    "bpjs-badge--hard",
+    "bpjs-badge--success",
+    "bpjs-badge__label",
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--sm",
+    "bpjs-icon",
+    "bpjs-page-title",
+    "bpjs-page-title--details",
+    "bpjs-page-title__actions",
+    "bpjs-page-title__back",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-page-title__meta"
+   ],
+   "stories": [
+    {
+     "id": "data-display-page-title--details",
+     "name": "Page Title Details (Show Actions: True / False)",
+     "file": "components/data-display/page-title/page-title-details-show-actions-true-false.html",
+     "htmlLength": 3076
+    },
+    {
+     "id": "data-display-page-title--list",
+     "name": "Page Title List (variants)",
+     "file": "components/data-display/page-title/page-title-list-variants.html",
+     "htmlLength": 3117
+    },
+    {
+     "id": "data-display-page-title--playground",
+     "name": "Playground",
+     "file": "components/data-display/page-title/playground.html",
+     "htmlLength": 1002
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Progress",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-progress",
+    "bpjs-progress--success",
+    "bpjs-progress-field",
+    "bpjs-progress-field__header",
+    "bpjs-progress-field__label",
+    "bpjs-progress-field__value"
+   ],
+   "stories": [
+    {
+     "id": "data-display-progress--bar-only",
+     "name": "Bar only (Show Content = false)",
+     "file": "components/data-display/progress/bar-only-show-content-false.html",
+     "htmlLength": 151
+    },
+    {
+     "id": "data-display-progress--playground",
+     "name": "Playground",
+     "file": "components/data-display/progress/playground.html",
+     "htmlLength": 378
+    },
+    {
+     "id": "data-display-progress--steps",
+     "name": "States (0%, 50%, 100%, indeterminate)",
+     "file": "components/data-display/progress/states-0-50-100-indeterminate.html",
+     "htmlLength": 1481
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Status Bar & Home Indicator",
+   "group": "Data Display",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-home-indicator",
+    "bpjs-home-indicator--blue",
+    "bpjs-home-indicator--default",
+    "bpjs-home-indicator__bar",
+    "bpjs-icon",
+    "bpjs-status-bar",
+    "bpjs-status-bar--white",
+    "bpjs-status-bar__battery",
+    "bpjs-status-bar__island",
+    "bpjs-status-bar__levels",
+    "bpjs-status-bar__signal",
+    "bpjs-status-bar__time",
+    "bpjs-status-bar__wifi"
+   ],
+   "stories": [
+    {
+     "id": "data-display-status-bar-home-indicator--home-indicator",
+     "name": "Home Indicator",
+     "file": "components/data-display/status-bar-and-home-indicator/home-indicator.html",
+     "htmlLength": 982
+    },
+    {
+     "id": "data-display-status-bar-home-indicator--home-indicator-html",
+     "name": "Home Indicator Html",
+     "file": "components/data-display/status-bar-and-home-indicator/home-indicator-html.html",
+     "htmlLength": 104
+    },
+    {
+     "id": "data-display-status-bar-home-indicator--phone",
+     "name": "Phone",
+     "file": "components/data-display/status-bar-and-home-indicator/phone.html",
+     "htmlLength": 8539
+    },
+    {
+     "id": "data-display-status-bar-home-indicator--status-bar-html",
+     "name": "Status Bar Html",
+     "file": "components/data-display/status-bar-and-home-indicator/status-bar-html.html",
+     "htmlLength": 4057
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Stepper",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-step",
+    "bpjs-step--active",
+    "bpjs-step--done",
+    "bpjs-step--idle",
+    "bpjs-step__content",
+    "bpjs-step__icon",
+    "bpjs-step__marker",
+    "bpjs-step__note",
+    "bpjs-step__number",
+    "bpjs-step__title",
+    "bpjs-stepper",
+    "bpjs-stepper--timeline",
+    "bpjs-stepper--vertical"
+   ],
+   "stories": [
+    {
+     "id": "data-display-stepper--playground",
+     "name": "Playground",
+     "file": "components/data-display/stepper/playground.html",
+     "htmlLength": 1865
+    },
+    {
+     "id": "data-display-stepper--timeline",
+     "name": "Timeline",
+     "file": "components/data-display/stepper/timeline.html",
+     "htmlLength": 1630
+    },
+    {
+     "id": "data-display-stepper--vertical",
+     "name": "Vertical",
+     "file": "components/data-display/stepper/vertical.html",
+     "htmlLength": 1900
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Swiper",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-swiper-dot",
+    "bpjs-swiper-dot--active",
+    "bpjs-swiper-dots",
+    "bpjs-swiper-progress",
+    "bpjs-swiper-progress__bar"
+   ],
+   "stories": [
+    {
+     "id": "data-display-swiper--dots",
+     "name": "Dots",
+     "file": "components/data-display/swiper/dots.html",
+     "htmlLength": 645
+    },
+    {
+     "id": "data-display-swiper--playground",
+     "name": "Playground",
+     "file": "components/data-display/swiper/playground.html",
+     "htmlLength": 227
+    },
+    {
+     "id": "data-display-swiper--progress",
+     "name": "Progress",
+     "file": "components/data-display/swiper/progress.html",
+     "htmlLength": 980
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Table",
+   "group": "Data Display",
+   "storyCount": 7,
+   "classes": [
+    "bpjs-badge",
+    "bpjs-badge--hard",
+    "bpjs-badge--neutral",
+    "bpjs-badge--success",
+    "bpjs-badge--warning",
+    "bpjs-badge__dot",
+    "bpjs-badge__label",
+    "bpjs-button",
+    "bpjs-button--icon-only",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-checkbox",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-control-field",
+    "bpjs-empty-state",
+    "bpjs-empty-state__body",
+    "bpjs-empty-state__content",
+    "bpjs-empty-state__description",
+    "bpjs-empty-state__footer",
+    "bpjs-empty-state__icon",
+    "bpjs-empty-state__title",
+    "bpjs-icon",
+    "bpjs-page-title",
+    "bpjs-page-title__actions",
+    "bpjs-page-title__back",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-pagination",
+    "bpjs-pagination-row",
+    "bpjs-pagination__divider",
+    "bpjs-pagination__ellipsis",
+    "bpjs-pagination__meta",
+    "bpjs-pagination__nav",
+    "bpjs-pagination__page",
+    "bpjs-pagination__page--active",
+    "bpjs-pagination__pages",
+    "bpjs-pagination__per-page",
+    "bpjs-pagination__select",
+    "bpjs-pagination__select-icon",
+    "bpjs-pagination__summary",
+    "bpjs-pagination__summary-muted",
+    "bpjs-progress",
+    "bpjs-progress--success",
+    "bpjs-progress-field",
+    "bpjs-progress-field__header",
+    "bpjs-progress-field__label",
+    "bpjs-progress-field__value",
+    "bpjs-segmented",
+    "bpjs-segmented-item",
+    "bpjs-segmented-item--active",
+    "bpjs-select",
+    "bpjs-select__control",
+    "bpjs-select__icon",
+    "bpjs-select__native",
+    "bpjs-sr-only",
+    "bpjs-table",
+    "bpjs-table-card",
+    "bpjs-table-footer",
+    "bpjs-table-scroll",
+    "bpjs-table-search--muted",
+    "bpjs-table-toolbar",
+    "bpjs-table-toolbar__end",
+    "bpjs-table-toolbar__search",
+    "bpjs-table-toolbar__start",
+    "bpjs-table__action",
+    "bpjs-table__cell-icon",
+    "bpjs-table__cell-row",
+    "bpjs-table__check",
+    "bpjs-table__empty",
+    "bpjs-table__header-icon",
+    "bpjs-table__header-inner",
+    "bpjs-table__input",
+    "bpjs-table__nowrap",
+    "bpjs-table__progress",
+    "bpjs-table__row-action",
+    "bpjs-table__secondary",
+    "bpjs-table__stack",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon"
+   ],
+   "stories": [
+    {
+     "id": "data-display-table--all-cell-types",
+     "name": "Page title, icons & all cell types",
+     "file": "components/data-display/table/page-title-icons-and-all-cell-types.html",
+     "htmlLength": 34827
+    },
+    {
+     "id": "data-display-table--empty",
+     "name": "Empty",
+     "file": "components/data-display/table/empty.html",
+     "htmlLength": 18470
+    },
+    {
+     "id": "data-display-table--playground",
+     "name": "Playground",
+     "file": "components/data-display/table/playground.html",
+     "htmlLength": 46994
+    },
+    {
+     "id": "data-display-table--read-only",
+     "name": "Read only",
+     "file": "components/data-display/table/read-only.html",
+     "htmlLength": 34618
+    },
+    {
+     "id": "data-display-table--toolbar-without-segmented",
+     "name": "Toolbar without segmented",
+     "file": "components/data-display/table/toolbar-without-segmented.html",
+     "htmlLength": 46784
+    },
+    {
+     "id": "data-display-table--with-progress",
+     "name": "With progress cells",
+     "file": "components/data-display/table/with-progress-cells.html",
+     "htmlLength": 1460
+    },
+    {
+     "id": "data-display-table--with-selection",
+     "name": "With checkboxes",
+     "file": "components/data-display/table/with-checkboxes.html",
+     "htmlLength": 46994
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Texts",
+   "group": "Data Display",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-body",
+    "bpjs-body--level-low",
+    "bpjs-body--level-medium",
+    "bpjs-body--level-very-low",
+    "bpjs-body--lg",
+    "bpjs-body--sm",
+    "bpjs-heading",
+    "bpjs-heading--2xl",
+    "bpjs-heading--lg",
+    "bpjs-heading--md",
+    "bpjs-heading--sm",
+    "bpjs-heading--xl",
+    "bpjs-heading--xs",
+    "bpjs-note",
+    "bpjs-note--bold",
+    "bpjs-note--extra-bold",
+    "bpjs-note--level-low",
+    "bpjs-note--level-medium",
+    "bpjs-note--level-very-low",
+    "bpjs-note--medium",
+    "bpjs-note--semibold",
+    "bpjs-subtitle",
+    "bpjs-subtitle--bold",
+    "bpjs-subtitle--extra-bold",
+    "bpjs-subtitle--lg",
+    "bpjs-subtitle--medium",
+    "bpjs-subtitle--semibold",
+    "bpjs-subtitle--sm"
+   ],
+   "stories": [
+    {
+     "id": "data-display-texts--body",
+     "name": "Body",
+     "file": "components/data-display/texts/body.html",
+     "htmlLength": 1047
+    },
+    {
+     "id": "data-display-texts--headings",
+     "name": "Headings",
+     "file": "components/data-display/texts/headings.html",
+     "htmlLength": 407
+    },
+    {
+     "id": "data-display-texts--notes",
+     "name": "Notes",
+     "file": "components/data-display/texts/notes.html",
+     "htmlLength": 1747
+    },
+    {
+     "id": "data-display-texts--playground",
+     "name": "Playground",
+     "file": "components/data-display/texts/playground.html",
+     "htmlLength": 73
+    },
+    {
+     "id": "data-display-texts--subtitles",
+     "name": "Subtitles",
+     "file": "components/data-display/texts/subtitles.html",
+     "htmlLength": 907
+    }
+   ]
+  },
+  {
+   "title": "Data Display/Tooltip",
+   "group": "Data Display",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-tooltip",
+    "bpjs-tooltip--bottom",
+    "bpjs-tooltip--end",
+    "bpjs-tooltip--left",
+    "bpjs-tooltip--none",
+    "bpjs-tooltip--open",
+    "bpjs-tooltip--right",
+    "bpjs-tooltip--start",
+    "bpjs-tooltip--top",
+    "bpjs-tooltip-wrap",
+    "bpjs-tooltip__description",
+    "bpjs-tooltip__title"
+   ],
+   "stories": [
+    {
+     "id": "data-display-tooltip--playground",
+     "name": "Playground",
+     "file": "components/data-display/tooltip/playground.html",
+     "htmlLength": 411
+    },
+    {
+     "id": "data-display-tooltip--positions",
+     "name": "Positions",
+     "file": "components/data-display/tooltip/positions.html",
+     "htmlLength": 4700
+    },
+    {
+     "id": "data-display-tooltip--title-only",
+     "name": "Title only",
+     "file": "components/data-display/tooltip/title-only.html",
+     "htmlLength": 372
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Buttons",
+   "group": "Data Input",
+   "storyCount": 17,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--brand-apple",
+    "bpjs-button--brand-google",
+    "bpjs-button--danger",
+    "bpjs-button--ghost",
+    "bpjs-button--gradient",
+    "bpjs-button--icon-only",
+    "bpjs-button--lg",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-button--tertiary",
+    "bpjs-button--text",
+    "bpjs-button--xl",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "data-input-buttons--all-sizes",
+     "name": "All sizes",
+     "file": "components/data-input/buttons/all-sizes.html",
+     "htmlLength": 4503
+    },
+    {
+     "id": "data-input-buttons--all-variants",
+     "name": "All variants",
+     "file": "components/data-input/buttons/all-variants.html",
+     "htmlLength": 9082
+    },
+    {
+     "id": "data-input-buttons--brand-apple",
+     "name": "Brand Apple",
+     "file": "components/data-input/buttons/brand-apple.html",
+     "htmlLength": 7632
+    },
+    {
+     "id": "data-input-buttons--brand-google",
+     "name": "Brand Google",
+     "file": "components/data-input/buttons/brand-google.html",
+     "htmlLength": 16542
+    },
+    {
+     "id": "data-input-buttons--danger",
+     "name": "Danger",
+     "file": "components/data-input/buttons/danger.html",
+     "htmlLength": 106
+    },
+    {
+     "id": "data-input-buttons--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/buttons/disabled.html",
+     "htmlLength": 119
+    },
+    {
+     "id": "data-input-buttons--ghost",
+     "name": "Ghost",
+     "file": "components/data-input/buttons/ghost.html",
+     "htmlLength": 105
+    },
+    {
+     "id": "data-input-buttons--gradient",
+     "name": "Gradient",
+     "file": "components/data-input/buttons/gradient.html",
+     "htmlLength": 129
+    },
+    {
+     "id": "data-input-buttons--gradient-set",
+     "name": "Gradient set",
+     "file": "components/data-input/buttons/gradient-set.html",
+     "htmlLength": 1840
+    },
+    {
+     "id": "data-input-buttons--icon-only",
+     "name": "Icon Only",
+     "file": "components/data-input/buttons/icon-only.html",
+     "htmlLength": 549
+    },
+    {
+     "id": "data-input-buttons--loading",
+     "name": "Loading",
+     "file": "components/data-input/buttons/loading.html",
+     "htmlLength": 124
+    },
+    {
+     "id": "data-input-buttons--playground",
+     "name": "Playground",
+     "file": "components/data-input/buttons/playground.html",
+     "htmlLength": 107
+    },
+    {
+     "id": "data-input-buttons--primary",
+     "name": "Primary",
+     "file": "components/data-input/buttons/primary.html",
+     "htmlLength": 107
+    },
+    {
+     "id": "data-input-buttons--secondary",
+     "name": "Secondary",
+     "file": "components/data-input/buttons/secondary.html",
+     "htmlLength": 109
+    },
+    {
+     "id": "data-input-buttons--tertiary",
+     "name": "Tertiary",
+     "file": "components/data-input/buttons/tertiary.html",
+     "htmlLength": 108
+    },
+    {
+     "id": "data-input-buttons--text",
+     "name": "Text",
+     "file": "components/data-input/buttons/text.html",
+     "htmlLength": 104
+    },
+    {
+     "id": "data-input-buttons--with-icons",
+     "name": "With Icons",
+     "file": "components/data-input/buttons/with-icons.html",
+     "htmlLength": 1058
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Checkbox",
+   "group": "Data Input",
+   "storyCount": 9,
+   "classes": [
+    "bpjs-checkbox",
+    "bpjs-checkbox--label-left",
+    "bpjs-checkbox--lg",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__label",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "data-input-checkbox--checked",
+     "name": "Checked",
+     "file": "components/data-input/checkbox/checked.html",
+     "htmlLength": 1103
+    },
+    {
+     "id": "data-input-checkbox--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/checkbox/disabled.html",
+     "htmlLength": 1104
+    },
+    {
+     "id": "data-input-checkbox--disabled-checked",
+     "name": "Disabled Checked",
+     "file": "components/data-input/checkbox/disabled-checked.html",
+     "htmlLength": 1115
+    },
+    {
+     "id": "data-input-checkbox--focused",
+     "name": "Focused",
+     "file": "components/data-input/checkbox/focused.html",
+     "htmlLength": 1092
+    },
+    {
+     "id": "data-input-checkbox--indeterminate",
+     "name": "Indeterminate",
+     "file": "components/data-input/checkbox/indeterminate.html",
+     "htmlLength": 1120
+    },
+    {
+     "id": "data-input-checkbox--large",
+     "name": "Large",
+     "file": "components/data-input/checkbox/large.html",
+     "htmlLength": 1110
+    },
+    {
+     "id": "data-input-checkbox--playground",
+     "name": "Playground",
+     "file": "components/data-input/checkbox/playground.html",
+     "htmlLength": 1092
+    },
+    {
+     "id": "data-input-checkbox--text-left",
+     "name": "Text position left",
+     "file": "components/data-input/checkbox/text-position-left.html",
+     "htmlLength": 1129
+    },
+    {
+     "id": "data-input-checkbox--unchecked",
+     "name": "Unchecked",
+     "file": "components/data-input/checkbox/unchecked.html",
+     "htmlLength": 1092
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Code Input",
+   "group": "Data Input",
+   "storyCount": 8,
+   "classes": [
+    "bpjs-code-input",
+    "bpjs-code-input__control",
+    "bpjs-code-input__slot",
+    "bpjs-code-input__slot--active",
+    "bpjs-code-input__slot--filled",
+    "bpjs-code-input__slots"
+   ],
+   "stories": [
+    {
+     "id": "data-input-code-input--danger",
+     "name": "Danger",
+     "file": "components/data-input/code-input/danger.html",
+     "htmlLength": 647
+    },
+    {
+     "id": "data-input-code-input--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/code-input/disabled.html",
+     "htmlLength": 639
+    },
+    {
+     "id": "data-input-code-input--empty",
+     "name": "Empty",
+     "file": "components/data-input/code-input/empty.html",
+     "htmlLength": 556
+    },
+    {
+     "id": "data-input-code-input--filled",
+     "name": "Filled",
+     "file": "components/data-input/code-input/filled.html",
+     "htmlLength": 689
+    },
+    {
+     "id": "data-input-code-input--focus",
+     "name": "Focus",
+     "file": "components/data-input/code-input/focus.html",
+     "htmlLength": 657
+    },
+    {
+     "id": "data-input-code-input--masked",
+     "name": "Show Value: False (masked)",
+     "file": "components/data-input/code-input/show-value-false-masked.html",
+     "htmlLength": 712
+    },
+    {
+     "id": "data-input-code-input--playground",
+     "name": "Playground",
+     "file": "components/data-input/code-input/playground.html",
+     "htmlLength": 556
+    },
+    {
+     "id": "data-input-code-input--six-digits",
+     "name": "6 digits (OTP)",
+     "file": "components/data-input/code-input/6-digits-otp.html",
+     "htmlLength": 746
+    }
+   ]
+  },
+  {
+   "title": "Data Input/File Upload",
+   "group": "Data Input",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-file-row",
+    "bpjs-file-row--completed",
+    "bpjs-file-row--failed",
+    "bpjs-file-row--uploading",
+    "bpjs-file-row__bar",
+    "bpjs-file-row__icon",
+    "bpjs-file-row__meta",
+    "bpjs-file-row__name",
+    "bpjs-file-row__percent",
+    "bpjs-file-row__progress",
+    "bpjs-file-row__remove",
+    "bpjs-file-row__retry",
+    "bpjs-file-row__separator",
+    "bpjs-file-row__status",
+    "bpjs-file-row__status-icon",
+    "bpjs-file-row__status-wrap",
+    "bpjs-file-upload",
+    "bpjs-file-upload__action",
+    "bpjs-file-upload__hint",
+    "bpjs-file-upload__icon",
+    "bpjs-file-upload__input",
+    "bpjs-file-upload__title",
+    "bpjs-file-upload__zone",
+    "bpjs-form-item",
+    "bpjs-form-item__label",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "data-input-file-upload--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/file-upload/disabled.html",
+     "htmlLength": 1320
+    },
+    {
+     "id": "data-input-file-upload--file-rows",
+     "name": "File rows (uploading, completed, failed)",
+     "file": "components/data-input/file-upload/file-rows-uploading-completed-failed.html",
+     "htmlLength": 20931
+    },
+    {
+     "id": "data-input-file-upload--idle",
+     "name": "Idle",
+     "file": "components/data-input/file-upload/idle.html",
+     "htmlLength": 1308
+    },
+    {
+     "id": "data-input-file-upload--playground",
+     "name": "Playground",
+     "file": "components/data-input/file-upload/playground.html",
+     "htmlLength": 1308
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Form Item",
+   "group": "Data Input",
+   "storyCount": 9,
+   "classes": [
+    "bpjs-checkbox",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__label",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-code-input",
+    "bpjs-code-input__control",
+    "bpjs-code-input__slot",
+    "bpjs-code-input__slot--filled",
+    "bpjs-code-input__slots",
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__caption",
+    "bpjs-form-item__label",
+    "bpjs-form-item__label-row",
+    "bpjs-form-item__optional",
+    "bpjs-form-item__tooltip-trigger",
+    "bpjs-icon",
+    "bpjs-multi-select",
+    "bpjs-multi-select__box",
+    "bpjs-multi-select__check",
+    "bpjs-multi-select__chevron",
+    "bpjs-multi-select__chips",
+    "bpjs-multi-select__content",
+    "bpjs-multi-select__option",
+    "bpjs-multi-select__option-label",
+    "bpjs-multi-select__panel",
+    "bpjs-multi-select__placeholder",
+    "bpjs-multi-select__trigger",
+    "bpjs-radio",
+    "bpjs-radio__control",
+    "bpjs-radio__dot",
+    "bpjs-radio__label",
+    "bpjs-select",
+    "bpjs-select__control",
+    "bpjs-select__icon",
+    "bpjs-text-field",
+    "bpjs-text-field__addon",
+    "bpjs-text-field__addon--prefix",
+    "bpjs-text-field__addon--suffix",
+    "bpjs-text-field__control",
+    "bpjs-text-field__eye-off",
+    "bpjs-text-field__eye-open",
+    "bpjs-text-field__toggle",
+    "bpjs-textarea",
+    "bpjs-textarea__control",
+    "bpjs-tooltip",
+    "bpjs-tooltip--top",
+    "bpjs-tooltip-wrap",
+    "bpjs-tooltip__description",
+    "bpjs-tooltip__title"
+   ],
+   "stories": [
+    {
+     "id": "data-input-form-item--all-form-types",
+     "name": "All 7 Figma form types",
+     "file": "components/data-input/form-item/all-7-figma-form-types.html",
+     "htmlLength": 12346
+    },
+    {
+     "id": "data-input-form-item--danger",
+     "name": "Danger",
+     "file": "components/data-input/form-item/danger.html",
+     "htmlLength": 1194
+    },
+    {
+     "id": "data-input-form-item--default",
+     "name": "Default",
+     "file": "components/data-input/form-item/default.html",
+     "htmlLength": 1170
+    },
+    {
+     "id": "data-input-form-item--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/form-item/disabled.html",
+     "htmlLength": 1182
+    },
+    {
+     "id": "data-input-form-item--focused",
+     "name": "Focused",
+     "file": "components/data-input/form-item/focused.html",
+     "htmlLength": 1170
+    },
+    {
+     "id": "data-input-form-item--optional-with-tooltip",
+     "name": "Optional label & tooltip",
+     "file": "components/data-input/form-item/optional-label-and-tooltip.html",
+     "htmlLength": 2386
+    },
+    {
+     "id": "data-input-form-item--password-toggle",
+     "name": "Password toggle",
+     "file": "components/data-input/form-item/password-toggle.html",
+     "htmlLength": 5288
+    },
+    {
+     "id": "data-input-form-item--playground",
+     "name": "Playground",
+     "file": "components/data-input/form-item/playground.html",
+     "htmlLength": 1170
+    },
+    {
+     "id": "data-input-form-item--with-prefix",
+     "name": "With Prefix",
+     "file": "components/data-input/form-item/with-prefix.html",
+     "htmlLength": 1332
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Multiple Select",
+   "group": "Data Input",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__caption",
+    "bpjs-form-item__label",
+    "bpjs-icon",
+    "bpjs-multi-select",
+    "bpjs-multi-select--filled",
+    "bpjs-multi-select__addon",
+    "bpjs-multi-select__addon--prefix",
+    "bpjs-multi-select__box",
+    "bpjs-multi-select__check",
+    "bpjs-multi-select__chevron",
+    "bpjs-multi-select__chip",
+    "bpjs-multi-select__chip-label",
+    "bpjs-multi-select__chip-remove",
+    "bpjs-multi-select__chips",
+    "bpjs-multi-select__content",
+    "bpjs-multi-select__icon",
+    "bpjs-multi-select__option",
+    "bpjs-multi-select__option-label",
+    "bpjs-multi-select__panel",
+    "bpjs-multi-select__placeholder",
+    "bpjs-multi-select__trigger",
+    "bpjs-sr-only"
+   ],
+   "stories": [
+    {
+     "id": "data-input-multiple-select--form-item",
+     "name": "In Form Item (with caption)",
+     "file": "components/data-input/multiple-select/in-form-item-with-caption.html",
+     "htmlLength": 13017
+    },
+    {
+     "id": "data-input-multiple-select--playground",
+     "name": "Playground",
+     "file": "components/data-input/multiple-select/playground.html",
+     "htmlLength": 7168
+    },
+    {
+     "id": "data-input-multiple-select--states",
+     "name": "States (Idle, Filled, Prefix, Danger, Disabled)",
+     "file": "components/data-input/multiple-select/states-idle-filled-prefix-danger-disabled.html",
+     "htmlLength": 28369
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Pills",
+   "group": "Data Input",
+   "storyCount": 7,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-pill",
+    "bpjs-pill--active",
+    "bpjs-pill--radio",
+    "bpjs-pill__badge",
+    "bpjs-pill__dot",
+    "bpjs-pill__icon",
+    "bpjs-pill__label",
+    "bpjs-radio__control",
+    "bpjs-radio__dot"
+   ],
+   "stories": [
+    {
+     "id": "data-input-pills--active",
+     "name": "Active",
+     "file": "components/data-input/pills/active.html",
+     "htmlLength": 629
+    },
+    {
+     "id": "data-input-pills--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/pills/disabled.html",
+     "htmlLength": 624
+    },
+    {
+     "id": "data-input-pills--group",
+     "name": "Pill toggles",
+     "file": "components/data-input/pills/pill-toggles.html",
+     "htmlLength": 2753
+    },
+    {
+     "id": "data-input-pills--inactive",
+     "name": "Inactive",
+     "file": "components/data-input/pills/inactive.html",
+     "htmlLength": 706
+    },
+    {
+     "id": "data-input-pills--playground",
+     "name": "Playground",
+     "file": "components/data-input/pills/playground.html",
+     "htmlLength": 612
+    },
+    {
+     "id": "data-input-pills--radio-pills",
+     "name": "Radio Pills (single choice)",
+     "file": "components/data-input/pills/radio-pills-single-choice.html",
+     "htmlLength": 806
+    },
+    {
+     "id": "data-input-pills--with-count",
+     "name": "With Count",
+     "file": "components/data-input/pills/with-count.html",
+     "htmlLength": 723
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Radio",
+   "group": "Data Input",
+   "storyCount": 10,
+   "classes": [
+    "bpjs-radio",
+    "bpjs-radio--label-left",
+    "bpjs-radio--lg",
+    "bpjs-radio-group",
+    "bpjs-radio__control",
+    "bpjs-radio__dot",
+    "bpjs-radio__label"
+   ],
+   "stories": [
+    {
+     "id": "data-input-radio--checked",
+     "name": "Checked",
+     "file": "components/data-input/radio/checked.html",
+     "htmlLength": 253
+    },
+    {
+     "id": "data-input-radio--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/radio/disabled.html",
+     "htmlLength": 254
+    },
+    {
+     "id": "data-input-radio--disabled-checked",
+     "name": "Disabled Checked",
+     "file": "components/data-input/radio/disabled-checked.html",
+     "htmlLength": 265
+    },
+    {
+     "id": "data-input-radio--focused",
+     "name": "Focused",
+     "file": "components/data-input/radio/focused.html",
+     "htmlLength": 242
+    },
+    {
+     "id": "data-input-radio--group",
+     "name": "Group (arrow keys)",
+     "file": "components/data-input/radio/group-arrow-keys.html",
+     "htmlLength": 921
+    },
+    {
+     "id": "data-input-radio--group-disabled-option",
+     "name": "Group with a disabled option",
+     "file": "components/data-input/radio/group-with-a-disabled-option.html",
+     "htmlLength": 956
+    },
+    {
+     "id": "data-input-radio--large",
+     "name": "Large",
+     "file": "components/data-input/radio/large.html",
+     "htmlLength": 268
+    },
+    {
+     "id": "data-input-radio--playground",
+     "name": "Playground",
+     "file": "components/data-input/radio/playground.html",
+     "htmlLength": 242
+    },
+    {
+     "id": "data-input-radio--text-left",
+     "name": "Text position left",
+     "file": "components/data-input/radio/text-position-left.html",
+     "htmlLength": 276
+    },
+    {
+     "id": "data-input-radio--unchecked",
+     "name": "Unchecked",
+     "file": "components/data-input/radio/unchecked.html",
+     "htmlLength": 242
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Radio/Radio Card",
+   "group": "Data Input",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-radio-card",
+    "bpjs-radio-card__content",
+    "bpjs-radio-card__control",
+    "bpjs-radio-card__description",
+    "bpjs-radio-card__icon",
+    "bpjs-radio-card__value",
+    "bpjs-radio__control",
+    "bpjs-radio__dot"
+   ],
+   "stories": [
+    {
+     "id": "data-input-radio-radio-card--checked",
+     "name": "Checked",
+     "file": "components/data-input/radio/radio-card/checked.html",
+     "htmlLength": 1155
+    },
+    {
+     "id": "data-input-radio-radio-card--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/radio/radio-card/disabled.html",
+     "htmlLength": 1167
+    },
+    {
+     "id": "data-input-radio-radio-card--group",
+     "name": "Group (arrow keys)",
+     "file": "components/data-input/radio/radio-card/group-arrow-keys.html",
+     "htmlLength": 3037
+    },
+    {
+     "id": "data-input-radio-radio-card--playground",
+     "name": "Playground",
+     "file": "components/data-input/radio/radio-card/playground.html",
+     "htmlLength": 1155
+    },
+    {
+     "id": "data-input-radio-radio-card--unchecked",
+     "name": "Unchecked",
+     "file": "components/data-input/radio/radio-card/unchecked.html",
+     "htmlLength": 1144
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Select",
+   "group": "Data Input",
+   "storyCount": 6,
+   "classes": [
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__caption",
+    "bpjs-form-item__label",
+    "bpjs-icon",
+    "bpjs-select",
+    "bpjs-select__addon",
+    "bpjs-select__addon--prefix",
+    "bpjs-select__control",
+    "bpjs-select__icon"
+   ],
+   "stories": [
+    {
+     "id": "data-input-select--danger",
+     "name": "Danger",
+     "file": "components/data-input/select/danger.html",
+     "htmlLength": 1158
+    },
+    {
+     "id": "data-input-select--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/select/disabled.html",
+     "htmlLength": 1023
+    },
+    {
+     "id": "data-input-select--placeholder",
+     "name": "Placeholder",
+     "file": "components/data-input/select/placeholder.html",
+     "htmlLength": 1011
+    },
+    {
+     "id": "data-input-select--playground",
+     "name": "Playground",
+     "file": "components/data-input/select/playground.html",
+     "htmlLength": 1011
+    },
+    {
+     "id": "data-input-select--selected",
+     "name": "Selected",
+     "file": "components/data-input/select/selected.html",
+     "htmlLength": 1011
+    },
+    {
+     "id": "data-input-select--with-prefix",
+     "name": "With Prefix",
+     "file": "components/data-input/select/with-prefix.html",
+     "htmlLength": 1084
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Switch",
+   "group": "Data Input",
+   "storyCount": 9,
+   "classes": [
+    "bpjs-sr-only",
+    "bpjs-switch",
+    "bpjs-switch-field",
+    "bpjs-switch-field--label-left",
+    "bpjs-switch-field--lg",
+    "bpjs-switch__label",
+    "bpjs-switch__thumb",
+    "bpjs-switch__track"
+   ],
+   "stories": [
+    {
+     "id": "data-input-switch--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/switch/disabled.html",
+     "htmlLength": 279
+    },
+    {
+     "id": "data-input-switch--disabled-on",
+     "name": "Disabled On",
+     "file": "components/data-input/switch/disabled-on.html",
+     "htmlLength": 290
+    },
+    {
+     "id": "data-input-switch--focused",
+     "name": "Focused",
+     "file": "components/data-input/switch/focused.html",
+     "htmlLength": 267
+    },
+    {
+     "id": "data-input-switch--label-visually-hidden",
+     "name": "Label visually hidden",
+     "file": "components/data-input/switch/label-visually-hidden.html",
+     "htmlLength": 275
+    },
+    {
+     "id": "data-input-switch--large",
+     "name": "Large",
+     "file": "components/data-input/switch/large.html",
+     "htmlLength": 300
+    },
+    {
+     "id": "data-input-switch--off",
+     "name": "Off",
+     "file": "components/data-input/switch/off.html",
+     "htmlLength": 267
+    },
+    {
+     "id": "data-input-switch--on",
+     "name": "On",
+     "file": "components/data-input/switch/on.html",
+     "htmlLength": 278
+    },
+    {
+     "id": "data-input-switch--playground",
+     "name": "Playground",
+     "file": "components/data-input/switch/playground.html",
+     "htmlLength": 267
+    },
+    {
+     "id": "data-input-switch--text-left",
+     "name": "Text position left",
+     "file": "components/data-input/switch/text-position-left.html",
+     "htmlLength": 308
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Text Field",
+   "group": "Data Input",
+   "storyCount": 8,
+   "classes": [
+    "bpjs-control-field",
+    "bpjs-icon",
+    "bpjs-sr-only",
+    "bpjs-text-field",
+    "bpjs-text-field__addon",
+    "bpjs-text-field__addon--prefix",
+    "bpjs-text-field__addon--suffix",
+    "bpjs-text-field__control",
+    "bpjs-text-field__eye-off",
+    "bpjs-text-field__eye-open",
+    "bpjs-text-field__icon",
+    "bpjs-text-field__toggle"
+   ],
+   "stories": [
+    {
+     "id": "data-input-text-field--default",
+     "name": "Default",
+     "file": "components/data-input/text-field/default.html",
+     "htmlLength": 282
+    },
+    {
+     "id": "data-input-text-field--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/text-field/disabled.html",
+     "htmlLength": 294
+    },
+    {
+     "id": "data-input-text-field--focused",
+     "name": "Focused",
+     "file": "components/data-input/text-field/focused.html",
+     "htmlLength": 282
+    },
+    {
+     "id": "data-input-text-field--invalid",
+     "name": "Invalid",
+     "file": "components/data-input/text-field/invalid.html",
+     "htmlLength": 302
+    },
+    {
+     "id": "data-input-text-field--password-toggle",
+     "name": "Password toggle",
+     "file": "components/data-input/text-field/password-toggle.html",
+     "htmlLength": 5213
+    },
+    {
+     "id": "data-input-text-field--playground",
+     "name": "Playground",
+     "file": "components/data-input/text-field/playground.html",
+     "htmlLength": 282
+    },
+    {
+     "id": "data-input-text-field--prefix-and-suffix",
+     "name": "Prefix And Suffix",
+     "file": "components/data-input/text-field/prefix-and-suffix.html",
+     "htmlLength": 444
+    },
+    {
+     "id": "data-input-text-field--with-icons",
+     "name": "With Icons",
+     "file": "components/data-input/text-field/with-icons.html",
+     "htmlLength": 1660
+    }
+   ]
+  },
+  {
+   "title": "Data Input/Textarea",
+   "group": "Data Input",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__caption",
+    "bpjs-form-item__label",
+    "bpjs-textarea",
+    "bpjs-textarea__control"
+   ],
+   "stories": [
+    {
+     "id": "data-input-textarea--danger",
+     "name": "Danger",
+     "file": "components/data-input/textarea/danger.html",
+     "htmlLength": 461
+    },
+    {
+     "id": "data-input-textarea--default",
+     "name": "Default",
+     "file": "components/data-input/textarea/default.html",
+     "htmlLength": 441
+    },
+    {
+     "id": "data-input-textarea--disabled",
+     "name": "Disabled",
+     "file": "components/data-input/textarea/disabled.html",
+     "htmlLength": 453
+    },
+    {
+     "id": "data-input-textarea--focused",
+     "name": "Focused",
+     "file": "components/data-input/textarea/focused.html",
+     "htmlLength": 441
+    },
+    {
+     "id": "data-input-textarea--playground",
+     "name": "Playground",
+     "file": "components/data-input/textarea/playground.html",
+     "htmlLength": 441
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Message with Overlay",
+   "group": "Feedback",
+   "storyCount": 2,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-icon",
+    "bpjs-message",
+    "bpjs-message--info",
+    "bpjs-message--overlay",
+    "bpjs-message--success",
+    "bpjs-message-overlay",
+    "bpjs-message__action",
+    "bpjs-message__actions",
+    "bpjs-message__close",
+    "bpjs-message__content",
+    "bpjs-message__description",
+    "bpjs-message__icon",
+    "bpjs-message__title"
+   ],
+   "stories": [
+    {
+     "id": "feedback-message-with-overlay--playground",
+     "name": "Playground",
+     "file": "components/feedback/message-with-overlay/playground.html",
+     "htmlLength": 2308
+    },
+    {
+     "id": "feedback-message-with-overlay--top-right-placement",
+     "name": "Top-right placement (Figma 1724:2448)",
+     "file": "components/feedback/message-with-overlay/top-right-placement-figma-1724-2448.html",
+     "htmlLength": 3841
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Messages",
+   "group": "Feedback",
+   "storyCount": 8,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-message",
+    "bpjs-message--background",
+    "bpjs-message--danger",
+    "bpjs-message--info",
+    "bpjs-message--neutral",
+    "bpjs-message--success",
+    "bpjs-message--warning",
+    "bpjs-message__action",
+    "bpjs-message__actions",
+    "bpjs-message__content",
+    "bpjs-message__description",
+    "bpjs-message__dismiss",
+    "bpjs-message__icon",
+    "bpjs-message__title"
+   ],
+   "stories": [
+    {
+     "id": "feedback-messages--danger",
+     "name": "Danger",
+     "file": "components/feedback/messages/danger.html",
+     "htmlLength": 1780
+    },
+    {
+     "id": "feedback-messages--description-only",
+     "name": "Description only",
+     "file": "components/feedback/messages/description-only.html",
+     "htmlLength": 928
+    },
+    {
+     "id": "feedback-messages--info",
+     "name": "Info",
+     "file": "components/feedback/messages/info.html",
+     "htmlLength": 1894
+    },
+    {
+     "id": "feedback-messages--neutral",
+     "name": "Neutral",
+     "file": "components/feedback/messages/neutral.html",
+     "htmlLength": 1210
+    },
+    {
+     "id": "feedback-messages--on-gray",
+     "name": "On gray background",
+     "file": "components/feedback/messages/on-gray-background.html",
+     "htmlLength": 1235
+    },
+    {
+     "id": "feedback-messages--playground",
+     "name": "Playground",
+     "file": "components/feedback/messages/playground.html",
+     "htmlLength": 1894
+    },
+    {
+     "id": "feedback-messages--success",
+     "name": "Success",
+     "file": "components/feedback/messages/success.html",
+     "htmlLength": 1934
+    },
+    {
+     "id": "feedback-messages--warning",
+     "name": "Warning",
+     "file": "components/feedback/messages/warning.html",
+     "htmlLength": 1901
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Password Meter",
+   "group": "Feedback",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-password-meter",
+    "bpjs-password-meter--medium",
+    "bpjs-password-meter--strong",
+    "bpjs-password-meter--weak",
+    "bpjs-password-meter__bar",
+    "bpjs-password-meter__caption",
+    "bpjs-password-meter__row",
+    "bpjs-password-meter__strength"
+   ],
+   "stories": [
+    {
+     "id": "feedback-password-meter--empty",
+     "name": "Empty",
+     "file": "components/feedback/password-meter/empty.html",
+     "htmlLength": 349
+    },
+    {
+     "id": "feedback-password-meter--medium",
+     "name": "Medium",
+     "file": "components/feedback/password-meter/medium.html",
+     "htmlLength": 434
+    },
+    {
+     "id": "feedback-password-meter--playground",
+     "name": "Playground",
+     "file": "components/feedback/password-meter/playground.html",
+     "htmlLength": 432
+    },
+    {
+     "id": "feedback-password-meter--strong",
+     "name": "Strong",
+     "file": "components/feedback/password-meter/strong.html",
+     "htmlLength": 432
+    },
+    {
+     "id": "feedback-password-meter--weak",
+     "name": "Weak",
+     "file": "components/feedback/password-meter/weak.html",
+     "htmlLength": 431
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Shimmers",
+   "group": "Feedback",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-shimmer",
+    "bpjs-shimmer--circle",
+    "bpjs-shimmer--square"
+   ],
+   "stories": [
+    {
+     "id": "feedback-shimmers--circle",
+     "name": "Circle",
+     "file": "components/feedback/shimmers/circle.html",
+     "htmlLength": 74
+    },
+    {
+     "id": "feedback-shimmers--loading-card",
+     "name": "Loading card",
+     "file": "components/feedback/shimmers/loading-card.html",
+     "htmlLength": 597
+    },
+    {
+     "id": "feedback-shimmers--playground",
+     "name": "Playground",
+     "file": "components/feedback/shimmers/playground.html",
+     "htmlLength": 74
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Snackbar",
+   "group": "Feedback",
+   "storyCount": 12,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-snackbar",
+    "bpjs-snackbar--danger",
+    "bpjs-snackbar--hard",
+    "bpjs-snackbar--info",
+    "bpjs-snackbar--neutral",
+    "bpjs-snackbar--soft",
+    "bpjs-snackbar--success",
+    "bpjs-snackbar--warning",
+    "bpjs-snackbar-overlay",
+    "bpjs-snackbar-overlay--bottom",
+    "bpjs-snackbar-overlay--top",
+    "bpjs-snackbar__action",
+    "bpjs-snackbar__actions",
+    "bpjs-snackbar__close",
+    "bpjs-snackbar__divider",
+    "bpjs-snackbar__icon",
+    "bpjs-snackbar__message"
+   ],
+   "stories": [
+    {
+     "id": "feedback-snackbar--danger-hard",
+     "name": "Danger hard",
+     "file": "components/feedback/snackbar/danger-hard.html",
+     "htmlLength": 1698
+    },
+    {
+     "id": "feedback-snackbar--danger-soft",
+     "name": "Danger soft",
+     "file": "components/feedback/snackbar/danger-soft.html",
+     "htmlLength": 1698
+    },
+    {
+     "id": "feedback-snackbar--info-hard",
+     "name": "Info hard",
+     "file": "components/feedback/snackbar/info-hard.html",
+     "htmlLength": 1812
+    },
+    {
+     "id": "feedback-snackbar--info-soft",
+     "name": "Info soft",
+     "file": "components/feedback/snackbar/info-soft.html",
+     "htmlLength": 1812
+    },
+    {
+     "id": "feedback-snackbar--neutral-hard",
+     "name": "Neutral hard",
+     "file": "components/feedback/snackbar/neutral-hard.html",
+     "htmlLength": 1127
+    },
+    {
+     "id": "feedback-snackbar--neutral-soft",
+     "name": "Neutral soft",
+     "file": "components/feedback/snackbar/neutral-soft.html",
+     "htmlLength": 1127
+    },
+    {
+     "id": "feedback-snackbar--placement",
+     "name": "Placement",
+     "file": "components/feedback/snackbar/placement.html",
+     "htmlLength": 3186
+    },
+    {
+     "id": "feedback-snackbar--playground",
+     "name": "Playground",
+     "file": "components/feedback/snackbar/playground.html",
+     "htmlLength": 1127
+    },
+    {
+     "id": "feedback-snackbar--success-hard",
+     "name": "Success hard",
+     "file": "components/feedback/snackbar/success-hard.html",
+     "htmlLength": 1852
+    },
+    {
+     "id": "feedback-snackbar--success-soft",
+     "name": "Success soft",
+     "file": "components/feedback/snackbar/success-soft.html",
+     "htmlLength": 1852
+    },
+    {
+     "id": "feedback-snackbar--warning-hard",
+     "name": "Warning hard",
+     "file": "components/feedback/snackbar/warning-hard.html",
+     "htmlLength": 1819
+    },
+    {
+     "id": "feedback-snackbar--warning-soft",
+     "name": "Warning soft",
+     "file": "components/feedback/snackbar/warning-soft.html",
+     "htmlLength": 1819
+    }
+   ]
+  },
+  {
+   "title": "Feedback/Spinners",
+   "group": "Feedback",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-spinner",
+    "bpjs-spinner--brand",
+    "bpjs-spinner--gray",
+    "bpjs-spinner--sm",
+    "bpjs-spinner--white",
+    "bpjs-spinner--xs",
+    "bpjs-sr-only"
+   ],
+   "stories": [
+    {
+     "id": "feedback-spinners--playground",
+     "name": "Playground",
+     "file": "components/feedback/spinners/playground.html",
+     "htmlLength": 125
+    },
+    {
+     "id": "feedback-spinners--sizes",
+     "name": "Sizes",
+     "file": "components/feedback/spinners/sizes.html",
+     "htmlLength": 609
+    },
+    {
+     "id": "feedback-spinners--white-on-dark",
+     "name": "White (on dark)",
+     "file": "components/feedback/spinners/white-on-dark.html",
+     "htmlLength": 411
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Border Radius",
+   "group": "Foundation",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-border-radius--radius",
+     "name": "Radius",
+     "file": "components/foundation/border-radius/radius.html",
+     "htmlLength": 3942
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Colors",
+   "group": "Foundation",
+   "storyCount": 3,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-colors--color-styles",
+     "name": "Color Styles",
+     "file": "components/foundation/colors/color-styles.html",
+     "htmlLength": 3111
+    },
+    {
+     "id": "foundation-colors--modes",
+     "name": "Modes",
+     "file": "components/foundation/colors/modes.html",
+     "htmlLength": 26965
+    },
+    {
+     "id": "foundation-colors--themes",
+     "name": "Themes",
+     "file": "components/foundation/colors/themes.html",
+     "htmlLength": 37624
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Effect Style",
+   "group": "Foundation",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-effect-style--styles",
+     "name": "Styles",
+     "file": "components/foundation/effect-style/styles.html",
+     "htmlLength": 4288
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Layout Guide",
+   "group": "Foundation",
+   "storyCount": 2,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-layout-guide--breakpoints",
+     "name": "Breakpoints",
+     "file": "components/foundation/layout-guide/breakpoints.html",
+     "htmlLength": 1618
+    },
+    {
+     "id": "foundation-layout-guide--grids",
+     "name": "Grids",
+     "file": "components/foundation/layout-guide/grids.html",
+     "htmlLength": 3610
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Primitives Variable",
+   "group": "Foundation",
+   "storyCount": 4,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-primitives-variable--brand-radius",
+     "name": "Brand Radius",
+     "file": "components/foundation/primitives-variable/brand-radius.html",
+     "htmlLength": 751
+    },
+    {
+     "id": "foundation-primitives-variable--fonts",
+     "name": "Fonts",
+     "file": "components/foundation/primitives-variable/fonts.html",
+     "htmlLength": 5647
+    },
+    {
+     "id": "foundation-primitives-variable--numbers",
+     "name": "Numbers",
+     "file": "components/foundation/primitives-variable/numbers.html",
+     "htmlLength": 3250
+    },
+    {
+     "id": "foundation-primitives-variable--palettes",
+     "name": "Palettes",
+     "file": "components/foundation/primitives-variable/palettes.html",
+     "htmlLength": 33415
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Spacing",
+   "group": "Foundation",
+   "storyCount": 2,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-spacing--special",
+     "name": "Special",
+     "file": "components/foundation/spacing/special.html",
+     "htmlLength": 3302
+    },
+    {
+     "id": "foundation-spacing--standard",
+     "name": "Standard",
+     "file": "components/foundation/spacing/standard.html",
+     "htmlLength": 6173
+    }
+   ]
+  },
+  {
+   "title": "Foundation/Typography",
+   "group": "Foundation",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "foundation-typography--text-styles",
+     "name": "Text Styles",
+     "file": "components/foundation/typography/text-styles.html",
+     "htmlLength": 21062
+    }
+   ]
+  },
+  {
+   "title": "Introduction",
+   "group": "Introduction",
+   "storyCount": 1,
+   "classes": [],
+   "stories": [
+    {
+     "id": "introduction--overview",
+     "name": "Overview",
+     "file": "components/introduction/overview.html",
+     "htmlLength": 8366
+    }
+   ]
+  },
+  {
+   "title": "Layout/Divider",
+   "group": "Layout",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-divider",
+    "bpjs-divider--center",
+    "bpjs-divider--left",
+    "bpjs-divider--right",
+    "bpjs-divider__label"
+   ],
+   "stories": [
+    {
+     "id": "layout-divider--center-label",
+     "name": "Center label",
+     "file": "components/layout/divider/center-label.html",
+     "htmlLength": 147
+    },
+    {
+     "id": "layout-divider--left-label",
+     "name": "Left label",
+     "file": "components/layout/divider/left-label.html",
+     "htmlLength": 145
+    },
+    {
+     "id": "layout-divider--no-label",
+     "name": "No Label",
+     "file": "components/layout/divider/no-label.html",
+     "htmlLength": 80
+    },
+    {
+     "id": "layout-divider--playground",
+     "name": "Playground",
+     "file": "components/layout/divider/playground.html",
+     "htmlLength": 147
+    },
+    {
+     "id": "layout-divider--right-label",
+     "name": "Right label",
+     "file": "components/layout/divider/right-label.html",
+     "htmlLength": 146
+    }
+   ]
+  },
+  {
+   "title": "Misc Templates/404",
+   "group": "Misc Templates",
+   "storyCount": 1,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-empty-state",
+    "bpjs-empty-state--page",
+    "bpjs-empty-state__body",
+    "bpjs-empty-state__content",
+    "bpjs-empty-state__description",
+    "bpjs-empty-state__footer",
+    "bpjs-empty-state__icon",
+    "bpjs-empty-state__title",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "misc-templates-404--playground",
+     "name": "Playground",
+     "file": "components/misc-templates/404/playground.html",
+     "htmlLength": 1407
+    }
+   ]
+  },
+  {
+   "title": "Misc Templates/Email",
+   "group": "Misc Templates",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-divider",
+    "bpjs-email",
+    "bpjs-email--mobile",
+    "bpjs-email__body",
+    "bpjs-email__callout",
+    "bpjs-email__channel",
+    "bpjs-email__channel-link",
+    "bpjs-email__channels",
+    "bpjs-email__code",
+    "bpjs-email__content",
+    "bpjs-email__copy",
+    "bpjs-email__copyright",
+    "bpjs-email__footer",
+    "bpjs-email__greeting",
+    "bpjs-email__header",
+    "bpjs-email__hero-icon",
+    "bpjs-email__meta",
+    "bpjs-email__meta-label",
+    "bpjs-email__social-link",
+    "bpjs-email__socials",
+    "bpjs-email__socials-block",
+    "bpjs-email__store-badges",
+    "bpjs-email__store-link",
+    "bpjs-email__stores",
+    "bpjs-email__stores-label",
+    "bpjs-email__support",
+    "bpjs-email__support-body",
+    "bpjs-email__support-heading",
+    "bpjs-email__text",
+    "bpjs-email__title",
+    "bpjs-icon",
+    "bpjs-message",
+    "bpjs-message--info",
+    "bpjs-message__content",
+    "bpjs-message__description",
+    "bpjs-message__icon",
+    "bpjs-message__title"
+   ],
+   "stories": [
+    {
+     "id": "misc-templates-email--building-blocks",
+     "name": "Building blocks (Header, Konten, Notice, Bantuan, Footer)",
+     "file": "components/misc-templates/email/building-blocks-header-konten-notice-bantuan-footer.html",
+     "htmlLength": 28374
+    },
+    {
+     "id": "misc-templates-email--desktop",
+     "name": "Platform: Desktop (648px)",
+     "file": "components/misc-templates/email/platform-desktop-648px.html",
+     "htmlLength": 21833
+    },
+    {
+     "id": "misc-templates-email--inline-email-html",
+     "name": "Email-client HTML (table + inline CSS)",
+     "file": "components/misc-templates/email/email-client-html-table-inline-css.html",
+     "htmlLength": 4301
+    },
+    {
+     "id": "misc-templates-email--mobile",
+     "name": "Platform: Mobile (320px)",
+     "file": "components/misc-templates/email/platform-mobile-320px.html",
+     "htmlLength": 21852
+    },
+    {
+     "id": "misc-templates-email--playground",
+     "name": "Playground",
+     "file": "components/misc-templates/email/playground.html",
+     "htmlLength": 21833
+    }
+   ]
+  },
+  {
+   "title": "Misc Templates/Empty State",
+   "group": "Misc Templates",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-empty-state",
+    "bpjs-empty-state__body",
+    "bpjs-empty-state__content",
+    "bpjs-empty-state__description",
+    "bpjs-empty-state__footer",
+    "bpjs-empty-state__icon",
+    "bpjs-empty-state__title",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "misc-templates-empty-state--playground",
+     "name": "Playground",
+     "file": "components/misc-templates/empty-state/playground.html",
+     "htmlLength": 2367
+    },
+    {
+     "id": "misc-templates-empty-state--text",
+     "name": "Text only",
+     "file": "components/misc-templates/empty-state/text-only.html",
+     "htmlLength": 2367
+    },
+    {
+     "id": "misc-templates-empty-state--with-action",
+     "name": "With one action",
+     "file": "components/misc-templates/empty-state/with-one-action.html",
+     "htmlLength": 2505
+    },
+    {
+     "id": "misc-templates-empty-state--with-two-actions",
+     "name": "With two actions (Figma footer)",
+     "file": "components/misc-templates/empty-state/with-two-actions-figma-footer.html",
+     "htmlLength": 2601
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Bottom Menu",
+   "group": "Navigations",
+   "storyCount": 7,
+   "classes": [
+    "bpjs-bottom-menu",
+    "bpjs-bottom-menu__badge",
+    "bpjs-bottom-menu__circle",
+    "bpjs-bottom-menu__icon",
+    "bpjs-bottom-menu__icon-wrap",
+    "bpjs-bottom-menu__item",
+    "bpjs-bottom-menu__item--active",
+    "bpjs-bottom-menu__item--center",
+    "bpjs-bottom-menu__item--load",
+    "bpjs-bottom-menu__label",
+    "bpjs-bottom-menu__shimmer",
+    "bpjs-icon",
+    "bpjs-shimmer"
+   ],
+   "stories": [
+    {
+     "id": "navigations-bottom-menu--center-active",
+     "name": "Center active",
+     "file": "components/navigations/bottom-menu/center-active.html",
+     "htmlLength": 16020
+    },
+    {
+     "id": "navigations-bottom-menu--layanan",
+     "name": "Layanan active",
+     "file": "components/navigations/bottom-menu/layanan-active.html",
+     "htmlLength": 13732
+    },
+    {
+     "id": "navigations-bottom-menu--loading",
+     "name": "Load state",
+     "file": "components/navigations/bottom-menu/load-state.html",
+     "htmlLength": 983
+    },
+    {
+     "id": "navigations-bottom-menu--none-active",
+     "name": "No active item (Menu=None)",
+     "file": "components/navigations/bottom-menu/no-active-item-menu-none.html",
+     "htmlLength": 15969
+    },
+    {
+     "id": "navigations-bottom-menu--notifikasi",
+     "name": "Notifikasi active",
+     "file": "components/navigations/bottom-menu/notifikasi-active.html",
+     "htmlLength": 15610
+    },
+    {
+     "id": "navigations-bottom-menu--playground",
+     "name": "Playground",
+     "file": "components/navigations/bottom-menu/playground.html",
+     "htmlLength": 15035
+    },
+    {
+     "id": "navigations-bottom-menu--profil",
+     "name": "Profil active",
+     "file": "components/navigations/bottom-menu/profil-active.html",
+     "htmlLength": 15905
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Breadcrumb",
+   "group": "Navigations",
+   "storyCount": 6,
+   "classes": [
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__icon",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__menu",
+    "bpjs-breadcrumb__more",
+    "bpjs-breadcrumb__more-wrap",
+    "bpjs-breadcrumb__separator",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "navigations-breadcrumb--custom-more-menu",
+     "name": "More menu turned off",
+     "file": "components/navigations/breadcrumb/more-menu-turned-off.html",
+     "htmlLength": 2469
+    },
+    {
+     "id": "navigations-breadcrumb--deep",
+     "name": "Deep trail",
+     "file": "components/navigations/breadcrumb/deep-trail.html",
+     "htmlLength": 2987
+    },
+    {
+     "id": "navigations-breadcrumb--icon-start",
+     "name": "Icon first item",
+     "file": "components/navigations/breadcrumb/icon-first-item.html",
+     "htmlLength": 3235
+    },
+    {
+     "id": "navigations-breadcrumb--playground",
+     "name": "Playground",
+     "file": "components/navigations/breadcrumb/playground.html",
+     "htmlLength": 1592
+    },
+    {
+     "id": "navigations-breadcrumb--short",
+     "name": "Short trail",
+     "file": "components/navigations/breadcrumb/short-trail.html",
+     "htmlLength": 900
+    },
+    {
+     "id": "navigations-breadcrumb--with-more-menu",
+     "name": "Collapsed with More menu",
+     "file": "components/navigations/breadcrumb/collapsed-with-more-menu.html",
+     "htmlLength": 2472
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Dropdown",
+   "group": "Navigations",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-avatar",
+    "bpjs-avatar--md",
+    "bpjs-avatar__image",
+    "bpjs-dropdown",
+    "bpjs-dropdown-header",
+    "bpjs-dropdown-header--user",
+    "bpjs-dropdown-header__description",
+    "bpjs-dropdown-header__text",
+    "bpjs-dropdown-header__title",
+    "bpjs-dropdown-item",
+    "bpjs-dropdown-item__label",
+    "bpjs-dropdown-item__leading",
+    "bpjs-dropdown__divider",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "navigations-dropdown--disabled-item",
+     "name": "Disabled item",
+     "file": "components/navigations/dropdown/disabled-item.html",
+     "htmlLength": 8146
+    },
+    {
+     "id": "navigations-dropdown--playground",
+     "name": "Playground",
+     "file": "components/navigations/dropdown/playground.html",
+     "htmlLength": 8322
+    },
+    {
+     "id": "navigations-dropdown--user-header",
+     "name": "User header (avatar)",
+     "file": "components/navigations/dropdown/user-header-avatar.html",
+     "htmlLength": 8590
+    },
+    {
+     "id": "navigations-dropdown--with-header",
+     "name": "Header and items",
+     "file": "components/navigations/dropdown/header-and-items.html",
+     "htmlLength": 8322
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Pagination",
+   "group": "Navigations",
+   "storyCount": 6,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-pagination",
+    "bpjs-pagination--mobile",
+    "bpjs-pagination-row",
+    "bpjs-pagination__count",
+    "bpjs-pagination__divider",
+    "bpjs-pagination__ellipsis",
+    "bpjs-pagination__group",
+    "bpjs-pagination__meta",
+    "bpjs-pagination__nav",
+    "bpjs-pagination__page",
+    "bpjs-pagination__page--active",
+    "bpjs-pagination__pages",
+    "bpjs-pagination__per-page",
+    "bpjs-pagination__select",
+    "bpjs-pagination__select-icon",
+    "bpjs-pagination__status",
+    "bpjs-pagination__summary",
+    "bpjs-pagination__summary-muted",
+    "bpjs-select__native"
+   ],
+   "stories": [
+    {
+     "id": "navigations-pagination--last",
+     "name": "Last",
+     "file": "components/navigations/pagination/last.html",
+     "htmlLength": 3533
+    },
+    {
+     "id": "navigations-pagination--middle",
+     "name": "Middle",
+     "file": "components/navigations/pagination/middle.html",
+     "htmlLength": 3773
+    },
+    {
+     "id": "navigations-pagination--mobile",
+     "name": "Platform Mobile",
+     "file": "components/navigations/pagination/platform-mobile.html",
+     "htmlLength": 3325
+    },
+    {
+     "id": "navigations-pagination--playground",
+     "name": "Playground",
+     "file": "components/navigations/pagination/playground.html",
+     "htmlLength": 3533
+    },
+    {
+     "id": "navigations-pagination--row-layout",
+     "name": "Row layout (table footer)",
+     "file": "components/navigations/pagination/row-layout-table-footer.html",
+     "htmlLength": 4592
+    },
+    {
+     "id": "navigations-pagination--with-summary",
+     "name": "With summary and per-page",
+     "file": "components/navigations/pagination/with-summary-and-per-page.html",
+     "htmlLength": 4629
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Segmented",
+   "group": "Navigations",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-segmented",
+    "bpjs-segmented-item",
+    "bpjs-segmented-item--active"
+   ],
+   "stories": [
+    {
+     "id": "navigations-segmented--playground",
+     "name": "Playground",
+     "file": "components/navigations/segmented/playground.html",
+     "htmlLength": 352
+    },
+    {
+     "id": "navigations-segmented--selected",
+     "name": "Selected",
+     "file": "components/navigations/segmented/selected.html",
+     "htmlLength": 352
+    },
+    {
+     "id": "navigations-segmented--with-disabled",
+     "name": "With Disabled",
+     "file": "components/navigations/segmented/with-disabled.html",
+     "htmlLength": 364
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Sidebar",
+   "group": "Navigations",
+   "storyCount": 10,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-nav-item",
+    "bpjs-nav-item--active",
+    "bpjs-nav-item--level-2",
+    "bpjs-nav-item__badge",
+    "bpjs-nav-item__icon",
+    "bpjs-nav-item__label",
+    "bpjs-nav-item__trailing",
+    "bpjs-sidebar",
+    "bpjs-sidebar--admin",
+    "bpjs-sidebar--collapsed",
+    "bpjs-sidebar--level-2",
+    "bpjs-sidebar__chevron",
+    "bpjs-sidebar__collapse",
+    "bpjs-sidebar__description",
+    "bpjs-sidebar__group",
+    "bpjs-sidebar__group-items",
+    "bpjs-sidebar__group-toggle",
+    "bpjs-sidebar__header",
+    "bpjs-sidebar__list",
+    "bpjs-sidebar__logo",
+    "bpjs-sidebar__logo--mark",
+    "bpjs-sidebar__nav",
+    "bpjs-sidebar__search",
+    "bpjs-sidebar__search-button",
+    "bpjs-sidebar__search-field",
+    "bpjs-sidebar__search-input",
+    "bpjs-sidebar__sublist",
+    "bpjs-sidebar__title",
+    "bpjs-sidebar__titles"
+   ],
+   "stories": [
+    {
+     "id": "navigations-sidebar--admin-collapsed",
+     "name": "Admin collapsed",
+     "file": "components/navigations/sidebar/admin-collapsed.html",
+     "htmlLength": 26016
+    },
+    {
+     "id": "navigations-sidebar--admin-expanded",
+     "name": "Admin (dark)",
+     "file": "components/navigations/sidebar/admin-dark.html",
+     "htmlLength": 26045
+    },
+    {
+     "id": "navigations-sidebar--collapsed",
+     "name": "Collapsed",
+     "file": "components/navigations/sidebar/collapsed.html",
+     "htmlLength": 25151
+    },
+    {
+     "id": "navigations-sidebar--expanded",
+     "name": "Expanded",
+     "file": "components/navigations/sidebar/expanded.html",
+     "htmlLength": 25126
+    },
+    {
+     "id": "navigations-sidebar--flat-list",
+     "name": "Flat list with Level 2 tree sidelines",
+     "file": "components/navigations/sidebar/flat-list-with-level-2-tree-sidelines.html",
+     "htmlLength": 17082
+    },
+    {
+     "id": "navigations-sidebar--group-states",
+     "name": "Group expanded and collapsed",
+     "file": "components/navigations/sidebar/group-expanded-and-collapsed.html",
+     "htmlLength": 12844
+    },
+    {
+     "id": "navigations-sidebar--level-two",
+     "name": "Level 2 sub-sidebar (preserved)",
+     "file": "components/navigations/sidebar/level-2-sub-sidebar-preserved.html",
+     "htmlLength": 1965
+    },
+    {
+     "id": "navigations-sidebar--nav-item-states",
+     "name": "Nav Item & Sideline states",
+     "file": "components/navigations/sidebar/nav-item-and-sideline-states.html",
+     "htmlLength": 30247
+    },
+    {
+     "id": "navigations-sidebar--playground",
+     "name": "Playground",
+     "file": "components/navigations/sidebar/playground.html",
+     "htmlLength": 25126
+    },
+    {
+     "id": "navigations-sidebar--with-search",
+     "name": "With Search & Additional Action",
+     "file": "components/navigations/sidebar/with-search-and-additional-action.html",
+     "htmlLength": 26005
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Tab",
+   "group": "Navigations",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-icon",
+    "bpjs-tab",
+    "bpjs-tab-panel",
+    "bpjs-tab__badge",
+    "bpjs-tab__badge--dot",
+    "bpjs-tab__icon",
+    "bpjs-tab__label",
+    "bpjs-tabs"
+   ],
+   "stories": [
+    {
+     "id": "navigations-tab--icon-only",
+     "name": "Icons, no badge",
+     "file": "components/navigations/tab/icons-no-badge.html",
+     "htmlLength": 7195
+    },
+    {
+     "id": "navigations-tab--playground",
+     "name": "Playground",
+     "file": "components/navigations/tab/playground.html",
+     "htmlLength": 3390
+    },
+    {
+     "id": "navigations-tab--scrollable",
+     "name": "Many tabs (scrolls)",
+     "file": "components/navigations/tab/many-tabs-scrolls.html",
+     "htmlLength": 2628
+    },
+    {
+     "id": "navigations-tab--states",
+     "name": "Active, inactive and disabled",
+     "file": "components/navigations/tab/active-inactive-and-disabled.html",
+     "htmlLength": 7780
+    },
+    {
+     "id": "navigations-tab--with-dot-badge",
+     "name": "Dot badge",
+     "file": "components/navigations/tab/dot-badge.html",
+     "htmlLength": 781
+    }
+   ]
+  },
+  {
+   "title": "Navigations/Top Menu",
+   "group": "Navigations",
+   "storyCount": 7,
+   "classes": [
+    "bpjs-avatar",
+    "bpjs-avatar--sm",
+    "bpjs-avatar__image",
+    "bpjs-avatar__status",
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__separator",
+    "bpjs-control-field",
+    "bpjs-icon",
+    "bpjs-sr-only",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon",
+    "bpjs-top-menu",
+    "bpjs-top-menu--main",
+    "bpjs-top-menu--saas",
+    "bpjs-top-menu--sub",
+    "bpjs-top-menu__action",
+    "bpjs-top-menu__actions",
+    "bpjs-top-menu__back",
+    "bpjs-top-menu__logo",
+    "bpjs-top-menu__search",
+    "bpjs-top-menu__title",
+    "bpjs-user-action",
+    "bpjs-user-action__chevron"
+   ],
+   "stories": [
+    {
+     "id": "navigations-top-menu--long-title",
+     "name": "Long title (truncates)",
+     "file": "components/navigations/top-menu/long-title-truncates.html",
+     "htmlLength": 1644
+    },
+    {
+     "id": "navigations-top-menu--main-page",
+     "name": "Main page",
+     "file": "components/navigations/top-menu/main-page.html",
+     "htmlLength": 1155
+    },
+    {
+     "id": "navigations-top-menu--no-actions",
+     "name": "No actions",
+     "file": "components/navigations/top-menu/no-actions.html",
+     "htmlLength": 823
+    },
+    {
+     "id": "navigations-top-menu--playground",
+     "name": "Playground",
+     "file": "components/navigations/top-menu/playground.html",
+     "htmlLength": 1155
+    },
+    {
+     "id": "navigations-top-menu--saas-top-menu",
+     "name": "SAAS top menu (Figma 1509:47867)",
+     "file": "components/navigations/top-menu/saas-top-menu-figma-1509-47867.html",
+     "htmlLength": 5788
+    },
+    {
+     "id": "navigations-top-menu--saas-user-action",
+     "name": "SAAS user action (Figma 1516:51606)",
+     "file": "components/navigations/top-menu/saas-user-action-figma-1516-51606.html",
+     "htmlLength": 1753
+    },
+    {
+     "id": "navigations-top-menu--sub-page",
+     "name": "Sub page",
+     "file": "components/navigations/top-menu/sub-page.html",
+     "htmlLength": 2285
+    }
+   ]
+  },
+  {
+   "title": "Overlay/Bottom Sheet",
+   "group": "Overlay",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-bottom-sheet",
+    "bpjs-bottom-sheet__body",
+    "bpjs-bottom-sheet__close",
+    "bpjs-bottom-sheet__description",
+    "bpjs-bottom-sheet__dragger",
+    "bpjs-bottom-sheet__footer",
+    "bpjs-bottom-sheet__handle",
+    "bpjs-bottom-sheet__header",
+    "bpjs-bottom-sheet__title",
+    "bpjs-bottom-sheet__titles",
+    "bpjs-button",
+    "bpjs-button--block",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "overlay-bottom-sheet--long-content",
+     "name": "Long content (scrolls)",
+     "file": "components/overlay/bottom-sheet/long-content-scrolls.html",
+     "htmlLength": 4071
+    },
+    {
+     "id": "overlay-bottom-sheet--playground",
+     "name": "Playground",
+     "file": "components/overlay/bottom-sheet/playground.html",
+     "htmlLength": 1907
+    },
+    {
+     "id": "overlay-bottom-sheet--static-preview",
+     "name": "Static preview (open)",
+     "file": "components/overlay/bottom-sheet/static-preview-open.html",
+     "htmlLength": 1851
+    },
+    {
+     "id": "overlay-bottom-sheet--with-description",
+     "name": "With description",
+     "file": "components/overlay/bottom-sheet/with-description.html",
+     "htmlLength": 1907
+    },
+    {
+     "id": "overlay-bottom-sheet--without-description",
+     "name": "Without description",
+     "file": "components/overlay/bottom-sheet/without-description.html",
+     "htmlLength": 1790
+    }
+   ]
+  },
+  {
+   "title": "Overlay/Drawer",
+   "group": "Overlay",
+   "storyCount": 7,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-drawer",
+    "bpjs-drawer__body",
+    "bpjs-drawer__close",
+    "bpjs-drawer__description",
+    "bpjs-drawer__footer",
+    "bpjs-drawer__header",
+    "bpjs-drawer__icon",
+    "bpjs-drawer__title",
+    "bpjs-drawer__titles",
+    "bpjs-icon"
+   ],
+   "stories": [
+    {
+     "id": "overlay-drawer--long-content",
+     "name": "Long content (scrolls)",
+     "file": "components/overlay/drawer/long-content-scrolls.html",
+     "htmlLength": 6840
+    },
+    {
+     "id": "overlay-drawer--no-icon-no-description",
+     "name": "No icon, no description",
+     "file": "components/overlay/drawer/no-icon-no-description.html",
+     "htmlLength": 1598
+    },
+    {
+     "id": "overlay-drawer--playground",
+     "name": "Playground",
+     "file": "components/overlay/drawer/playground.html",
+     "htmlLength": 2416
+    },
+    {
+     "id": "overlay-drawer--static-preview",
+     "name": "Static preview (open)",
+     "file": "components/overlay/drawer/static-preview-open.html",
+     "htmlLength": 2373
+    },
+    {
+     "id": "overlay-drawer--with-icon-and-description",
+     "name": "Icon and description",
+     "file": "components/overlay/drawer/icon-and-description.html",
+     "htmlLength": 2416
+    },
+    {
+     "id": "overlay-drawer--without-description",
+     "name": "No description",
+     "file": "components/overlay/drawer/no-description.html",
+     "htmlLength": 2305
+    },
+    {
+     "id": "overlay-drawer--without-icon",
+     "name": "No icon",
+     "file": "components/overlay/drawer/no-icon.html",
+     "htmlLength": 1709
+    }
+   ]
+  },
+  {
+   "title": "Overlay/Modal",
+   "group": "Overlay",
+   "storyCount": 9,
+   "classes": [
+    "bpjs-button",
+    "bpjs-button--block",
+    "bpjs-button--danger",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-button--tertiary",
+    "bpjs-icon",
+    "bpjs-modal",
+    "bpjs-modal--lg",
+    "bpjs-modal--md",
+    "bpjs-modal--sm",
+    "bpjs-modal__body",
+    "bpjs-modal__close",
+    "bpjs-modal__description",
+    "bpjs-modal__footer",
+    "bpjs-modal__footer--vertical",
+    "bpjs-modal__header",
+    "bpjs-modal__heading",
+    "bpjs-modal__icon",
+    "bpjs-modal__title",
+    "bpjs-modal__titles"
+   ],
+   "stories": [
+    {
+     "id": "overlay-modal--destructive",
+     "name": "Destructive",
+     "file": "components/overlay/modal/destructive.html",
+     "htmlLength": 2558
+    },
+    {
+     "id": "overlay-modal--large",
+     "name": "Large",
+     "file": "components/overlay/modal/large.html",
+     "htmlLength": 2469
+    },
+    {
+     "id": "overlay-modal--long-content",
+     "name": "Long content (scrolls)",
+     "file": "components/overlay/modal/long-content-scrolls.html",
+     "htmlLength": 6833
+    },
+    {
+     "id": "overlay-modal--medium",
+     "name": "Medium",
+     "file": "components/overlay/modal/medium.html",
+     "htmlLength": 2469
+    },
+    {
+     "id": "overlay-modal--no-backdrop-close",
+     "name": "Backdrop click disabled",
+     "file": "components/overlay/modal/backdrop-click-disabled.html",
+     "htmlLength": 2521
+    },
+    {
+     "id": "overlay-modal--playground",
+     "name": "Playground",
+     "file": "components/overlay/modal/playground.html",
+     "htmlLength": 2469
+    },
+    {
+     "id": "overlay-modal--small",
+     "name": "Small",
+     "file": "components/overlay/modal/small.html",
+     "htmlLength": 2469
+    },
+    {
+     "id": "overlay-modal--static-preview",
+     "name": "Static preview (open)",
+     "file": "components/overlay/modal/static-preview-open.html",
+     "htmlLength": 2393
+    },
+    {
+     "id": "overlay-modal--vertical-footer",
+     "name": "Vertical footer",
+     "file": "components/overlay/modal/vertical-footer.html",
+     "htmlLength": 1772
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/App Shell",
+   "group": "SAAS Pages",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-app-shell",
+    "bpjs-app-shell--collapsed",
+    "bpjs-app-shell__backdrop",
+    "bpjs-app-shell__body",
+    "bpjs-app-shell__content",
+    "bpjs-app-shell__expand",
+    "bpjs-app-shell__main",
+    "bpjs-app-shell__placeholder",
+    "bpjs-app-shell__sidebar",
+    "bpjs-app-shell__skip",
+    "bpjs-avatar",
+    "bpjs-avatar--sm",
+    "bpjs-avatar__image",
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__separator",
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--sm",
+    "bpjs-control-field",
+    "bpjs-icon",
+    "bpjs-nav-item",
+    "bpjs-nav-item--active",
+    "bpjs-nav-item--level-2",
+    "bpjs-nav-item__badge",
+    "bpjs-nav-item__icon",
+    "bpjs-nav-item__label",
+    "bpjs-nav-item__trailing",
+    "bpjs-page-title",
+    "bpjs-page-title__actions",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-sidebar",
+    "bpjs-sidebar--admin",
+    "bpjs-sidebar--collapsed",
+    "bpjs-sidebar__chevron",
+    "bpjs-sidebar__collapse",
+    "bpjs-sidebar__description",
+    "bpjs-sidebar__group",
+    "bpjs-sidebar__group-items",
+    "bpjs-sidebar__group-toggle",
+    "bpjs-sidebar__header",
+    "bpjs-sidebar__logo",
+    "bpjs-sidebar__logo--mark",
+    "bpjs-sidebar__nav",
+    "bpjs-sidebar__sublist",
+    "bpjs-sidebar__title",
+    "bpjs-sidebar__titles",
+    "bpjs-sr-only",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon",
+    "bpjs-top-menu",
+    "bpjs-top-menu--saas",
+    "bpjs-top-menu__action",
+    "bpjs-top-menu__actions",
+    "bpjs-top-menu__leading",
+    "bpjs-top-menu__search",
+    "bpjs-user-action",
+    "bpjs-user-action__chevron"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-app-shell--light-sidebar",
+     "name": "Light Sidebar",
+     "file": "components/saas-pages/app-shell/light-sidebar.html",
+     "htmlLength": 33354
+    },
+    {
+     "id": "saas-pages-app-shell--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/app-shell/playground.html",
+     "htmlLength": 33394
+    },
+    {
+     "id": "saas-pages-app-shell--sidebar-close",
+     "name": "Sidebar Close",
+     "file": "components/saas-pages/app-shell/sidebar-close.html",
+     "htmlLength": 33446
+    },
+    {
+     "id": "saas-pages-app-shell--sidebar-expand",
+     "name": "Sidebar Expand",
+     "file": "components/saas-pages/app-shell/sidebar-expand.html",
+     "htmlLength": 33394
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/Data Grid",
+   "group": "SAAS Pages",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-app-shell",
+    "bpjs-app-shell--collapsed",
+    "bpjs-app-shell__backdrop",
+    "bpjs-app-shell__body",
+    "bpjs-app-shell__content",
+    "bpjs-app-shell__expand",
+    "bpjs-app-shell__main",
+    "bpjs-app-shell__sidebar",
+    "bpjs-app-shell__skip",
+    "bpjs-avatar",
+    "bpjs-avatar--sm",
+    "bpjs-avatar__image",
+    "bpjs-badge",
+    "bpjs-badge--hard",
+    "bpjs-badge--neutral",
+    "bpjs-badge--success",
+    "bpjs-badge--warning",
+    "bpjs-badge__label",
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__separator",
+    "bpjs-button",
+    "bpjs-button--icon-only",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-checkbox",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-control-field",
+    "bpjs-data-grid",
+    "bpjs-data-grid__card",
+    "bpjs-data-grid__empty",
+    "bpjs-data-grid__footer",
+    "bpjs-data-grid__nowrap",
+    "bpjs-data-grid__scroll",
+    "bpjs-data-grid__search",
+    "bpjs-data-grid__toolbar",
+    "bpjs-data-grid__toolbar-end",
+    "bpjs-empty-state",
+    "bpjs-empty-state__body",
+    "bpjs-empty-state__content",
+    "bpjs-empty-state__description",
+    "bpjs-empty-state__footer",
+    "bpjs-empty-state__icon",
+    "bpjs-empty-state__title",
+    "bpjs-icon",
+    "bpjs-nav-item",
+    "bpjs-nav-item--active",
+    "bpjs-nav-item--level-2",
+    "bpjs-nav-item__badge",
+    "bpjs-nav-item__icon",
+    "bpjs-nav-item__label",
+    "bpjs-nav-item__trailing",
+    "bpjs-page-title",
+    "bpjs-page-title__actions",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-pagination",
+    "bpjs-pagination-row",
+    "bpjs-pagination__divider",
+    "bpjs-pagination__ellipsis",
+    "bpjs-pagination__meta",
+    "bpjs-pagination__nav",
+    "bpjs-pagination__page",
+    "bpjs-pagination__page--active",
+    "bpjs-pagination__pages",
+    "bpjs-pagination__per-page",
+    "bpjs-pagination__select",
+    "bpjs-pagination__select-icon",
+    "bpjs-pagination__summary",
+    "bpjs-pagination__summary-muted",
+    "bpjs-segmented",
+    "bpjs-segmented-item",
+    "bpjs-segmented-item--active",
+    "bpjs-select__native",
+    "bpjs-sidebar",
+    "bpjs-sidebar--admin",
+    "bpjs-sidebar--collapsed",
+    "bpjs-sidebar__chevron",
+    "bpjs-sidebar__collapse",
+    "bpjs-sidebar__description",
+    "bpjs-sidebar__group",
+    "bpjs-sidebar__group-items",
+    "bpjs-sidebar__group-toggle",
+    "bpjs-sidebar__header",
+    "bpjs-sidebar__logo",
+    "bpjs-sidebar__logo--mark",
+    "bpjs-sidebar__nav",
+    "bpjs-sidebar__sublist",
+    "bpjs-sidebar__title",
+    "bpjs-sidebar__titles",
+    "bpjs-sr-only",
+    "bpjs-table",
+    "bpjs-table-card",
+    "bpjs-table-footer",
+    "bpjs-table-scroll",
+    "bpjs-table__action",
+    "bpjs-table__check",
+    "bpjs-table__row-action",
+    "bpjs-table__secondary",
+    "bpjs-table__stack",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon",
+    "bpjs-top-menu",
+    "bpjs-top-menu--saas",
+    "bpjs-top-menu__action",
+    "bpjs-top-menu__actions",
+    "bpjs-top-menu__leading",
+    "bpjs-top-menu__search",
+    "bpjs-user-action",
+    "bpjs-user-action__chevron"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-data-grid--empty-state",
+     "name": "Empty State",
+     "file": "components/saas-pages/data-grid/empty-state.html",
+     "htmlLength": 35541
+    },
+    {
+     "id": "saas-pages-data-grid--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/data-grid/playground.html",
+     "htmlLength": 79833
+    },
+    {
+     "id": "saas-pages-data-grid--sidebar-close",
+     "name": "Sidebar Close",
+     "file": "components/saas-pages/data-grid/sidebar-close.html",
+     "htmlLength": 79885
+    },
+    {
+     "id": "saas-pages-data-grid--sidebar-expand",
+     "name": "Sidebar Expand",
+     "file": "components/saas-pages/data-grid/sidebar-expand.html",
+     "htmlLength": 79833
+    },
+    {
+     "id": "saas-pages-data-grid--standalone",
+     "name": "Standalone Grid",
+     "file": "components/saas-pages/data-grid/standalone-grid.html",
+     "htmlLength": 47447
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/Details",
+   "group": "SAAS Pages",
+   "storyCount": 4,
+   "classes": [
+    "bpjs-app-shell",
+    "bpjs-app-shell--collapsed",
+    "bpjs-app-shell__backdrop",
+    "bpjs-app-shell__body",
+    "bpjs-app-shell__content",
+    "bpjs-app-shell__expand",
+    "bpjs-app-shell__main",
+    "bpjs-app-shell__placeholder",
+    "bpjs-app-shell__sidebar",
+    "bpjs-app-shell__skip",
+    "bpjs-avatar",
+    "bpjs-avatar--sm",
+    "bpjs-avatar__image",
+    "bpjs-badge",
+    "bpjs-badge--hard",
+    "bpjs-badge--success",
+    "bpjs-badge__label",
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__separator",
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--sm",
+    "bpjs-control-field",
+    "bpjs-description",
+    "bpjs-description-list",
+    "bpjs-description-list--horizontal",
+    "bpjs-description__label",
+    "bpjs-description__value",
+    "bpjs-details",
+    "bpjs-details__aside",
+    "bpjs-details__body",
+    "bpjs-details__card",
+    "bpjs-details__card-title",
+    "bpjs-details__main",
+    "bpjs-details__metrics",
+    "bpjs-details__panel",
+    "bpjs-details__tabs",
+    "bpjs-icon",
+    "bpjs-metric",
+    "bpjs-metric__body",
+    "bpjs-metric__header",
+    "bpjs-metric__title",
+    "bpjs-metric__top",
+    "bpjs-metric__value",
+    "bpjs-nav-item",
+    "bpjs-nav-item--active",
+    "bpjs-nav-item--level-2",
+    "bpjs-nav-item__badge",
+    "bpjs-nav-item__icon",
+    "bpjs-nav-item__label",
+    "bpjs-nav-item__trailing",
+    "bpjs-page-title",
+    "bpjs-page-title--details",
+    "bpjs-page-title__actions",
+    "bpjs-page-title__back",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-page-title__meta",
+    "bpjs-sidebar",
+    "bpjs-sidebar--admin",
+    "bpjs-sidebar--collapsed",
+    "bpjs-sidebar__chevron",
+    "bpjs-sidebar__collapse",
+    "bpjs-sidebar__description",
+    "bpjs-sidebar__group",
+    "bpjs-sidebar__group-items",
+    "bpjs-sidebar__group-toggle",
+    "bpjs-sidebar__header",
+    "bpjs-sidebar__logo",
+    "bpjs-sidebar__logo--mark",
+    "bpjs-sidebar__nav",
+    "bpjs-sidebar__sublist",
+    "bpjs-sidebar__title",
+    "bpjs-sidebar__titles",
+    "bpjs-sr-only",
+    "bpjs-tab",
+    "bpjs-tab-panel",
+    "bpjs-tab__label",
+    "bpjs-tabs",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon",
+    "bpjs-top-menu",
+    "bpjs-top-menu--saas",
+    "bpjs-top-menu__action",
+    "bpjs-top-menu__actions",
+    "bpjs-top-menu__leading",
+    "bpjs-top-menu__search",
+    "bpjs-user-action",
+    "bpjs-user-action__chevron"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-details--composed-example",
+     "name": "Composed Example",
+     "file": "components/saas-pages/details/composed-example.html",
+     "htmlLength": 42815
+    },
+    {
+     "id": "saas-pages-details--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/details/playground.html",
+     "htmlLength": 37134
+    },
+    {
+     "id": "saas-pages-details--sidebar-close",
+     "name": "Sidebar Close",
+     "file": "components/saas-pages/details/sidebar-close.html",
+     "htmlLength": 37186
+    },
+    {
+     "id": "saas-pages-details--sidebar-expand",
+     "name": "Sidebar Expand",
+     "file": "components/saas-pages/details/sidebar-expand.html",
+     "htmlLength": 37134
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/Form",
+   "group": "SAAS Pages",
+   "storyCount": 5,
+   "classes": [
+    "bpjs-app-shell",
+    "bpjs-app-shell--collapsed",
+    "bpjs-app-shell__backdrop",
+    "bpjs-app-shell__body",
+    "bpjs-app-shell__content",
+    "bpjs-app-shell__expand",
+    "bpjs-app-shell__main",
+    "bpjs-app-shell__placeholder",
+    "bpjs-app-shell__sidebar",
+    "bpjs-app-shell__skip",
+    "bpjs-avatar",
+    "bpjs-avatar--sm",
+    "bpjs-avatar__image",
+    "bpjs-breadcrumb",
+    "bpjs-breadcrumb__item",
+    "bpjs-breadcrumb__item--separator",
+    "bpjs-breadcrumb__link",
+    "bpjs-breadcrumb__list",
+    "bpjs-breadcrumb__separator",
+    "bpjs-button",
+    "bpjs-button--primary",
+    "bpjs-button--secondary",
+    "bpjs-button--sm",
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__label",
+    "bpjs-form-page",
+    "bpjs-form-page__body",
+    "bpjs-form-page__footer",
+    "bpjs-form-page__placeholder",
+    "bpjs-form-page__sections",
+    "bpjs-form-row",
+    "bpjs-form-row__description",
+    "bpjs-form-row__field--full",
+    "bpjs-form-row__fields",
+    "bpjs-form-row__info",
+    "bpjs-form-row__title",
+    "bpjs-icon",
+    "bpjs-nav-item",
+    "bpjs-nav-item--active",
+    "bpjs-nav-item--level-2",
+    "bpjs-nav-item__badge",
+    "bpjs-nav-item__icon",
+    "bpjs-nav-item__label",
+    "bpjs-nav-item__trailing",
+    "bpjs-page-title",
+    "bpjs-page-title__back",
+    "bpjs-page-title__content",
+    "bpjs-page-title__description",
+    "bpjs-page-title__heading",
+    "bpjs-page-title__main",
+    "bpjs-select",
+    "bpjs-select__control",
+    "bpjs-select__icon",
+    "bpjs-sidebar",
+    "bpjs-sidebar--admin",
+    "bpjs-sidebar--collapsed",
+    "bpjs-sidebar__chevron",
+    "bpjs-sidebar__collapse",
+    "bpjs-sidebar__description",
+    "bpjs-sidebar__group",
+    "bpjs-sidebar__group-items",
+    "bpjs-sidebar__group-toggle",
+    "bpjs-sidebar__header",
+    "bpjs-sidebar__logo",
+    "bpjs-sidebar__logo--mark",
+    "bpjs-sidebar__nav",
+    "bpjs-sidebar__sublist",
+    "bpjs-sidebar__title",
+    "bpjs-sidebar__titles",
+    "bpjs-sr-only",
+    "bpjs-text-field",
+    "bpjs-text-field__addon",
+    "bpjs-text-field__addon--prefix",
+    "bpjs-text-field__control",
+    "bpjs-text-field__icon",
+    "bpjs-textarea",
+    "bpjs-textarea__control",
+    "bpjs-top-menu",
+    "bpjs-top-menu--saas",
+    "bpjs-top-menu__action",
+    "bpjs-top-menu__actions",
+    "bpjs-top-menu__leading",
+    "bpjs-top-menu__search",
+    "bpjs-user-action",
+    "bpjs-user-action__chevron"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-form--composed-form",
+     "name": "Composed Form Example",
+     "file": "components/saas-pages/form/composed-form-example.html",
+     "htmlLength": 40397
+    },
+    {
+     "id": "saas-pages-form--form-row",
+     "name": "Form Row",
+     "file": "components/saas-pages/form/form-row.html",
+     "htmlLength": 4252
+    },
+    {
+     "id": "saas-pages-form--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/form/playground.html",
+     "htmlLength": 33864
+    },
+    {
+     "id": "saas-pages-form--sidebar-close",
+     "name": "Sidebar Close",
+     "file": "components/saas-pages/form/sidebar-close.html",
+     "htmlLength": 33916
+    },
+    {
+     "id": "saas-pages-form--sidebar-expand",
+     "name": "Sidebar Expand",
+     "file": "components/saas-pages/form/sidebar-expand.html",
+     "htmlLength": 33864
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/Login",
+   "group": "SAAS Pages",
+   "storyCount": 1,
+   "classes": [
+    "bpjs-auth",
+    "bpjs-auth__aside",
+    "bpjs-auth__card",
+    "bpjs-auth__fields",
+    "bpjs-auth__footer",
+    "bpjs-auth__header",
+    "bpjs-auth__logo",
+    "bpjs-auth__main",
+    "bpjs-auth__password-group",
+    "bpjs-auth__row",
+    "bpjs-body",
+    "bpjs-body--level-medium",
+    "bpjs-button",
+    "bpjs-button--block",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--text",
+    "bpjs-checkbox",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__label",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__label",
+    "bpjs-heading",
+    "bpjs-heading--bold",
+    "bpjs-heading--xs",
+    "bpjs-icon",
+    "bpjs-text-field",
+    "bpjs-text-field__control",
+    "bpjs-text-field__eye-off",
+    "bpjs-text-field__eye-open",
+    "bpjs-text-field__toggle"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-login--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/login/playground.html",
+     "htmlLength": 7855
+    }
+   ]
+  },
+  {
+   "title": "SAAS Pages/Sign Up",
+   "group": "SAAS Pages",
+   "storyCount": 3,
+   "classes": [
+    "bpjs-auth",
+    "bpjs-auth__aside",
+    "bpjs-auth__card",
+    "bpjs-auth__fields",
+    "bpjs-auth__footer",
+    "bpjs-auth__grid",
+    "bpjs-auth__header",
+    "bpjs-auth__link",
+    "bpjs-auth__logo",
+    "bpjs-auth__main",
+    "bpjs-auth__password-group",
+    "bpjs-body",
+    "bpjs-body--level-medium",
+    "bpjs-button",
+    "bpjs-button--block",
+    "bpjs-button--md",
+    "bpjs-button--primary",
+    "bpjs-button--text",
+    "bpjs-checkbox",
+    "bpjs-checkbox__box",
+    "bpjs-checkbox__control",
+    "bpjs-checkbox__label",
+    "bpjs-checkbox__mark",
+    "bpjs-checkbox__mark--check",
+    "bpjs-checkbox__mark--minus",
+    "bpjs-control-field",
+    "bpjs-form-item",
+    "bpjs-form-item__caption",
+    "bpjs-form-item__label",
+    "bpjs-heading",
+    "bpjs-heading--bold",
+    "bpjs-heading--xs",
+    "bpjs-icon",
+    "bpjs-password-meter",
+    "bpjs-password-meter--strong",
+    "bpjs-password-meter__bar",
+    "bpjs-password-meter__caption",
+    "bpjs-password-meter__row",
+    "bpjs-password-meter__strength",
+    "bpjs-text-field",
+    "bpjs-text-field__addon",
+    "bpjs-text-field__addon--prefix",
+    "bpjs-text-field__control",
+    "bpjs-text-field__eye-off",
+    "bpjs-text-field__eye-open",
+    "bpjs-text-field__toggle"
+   ],
+   "stories": [
+    {
+     "id": "saas-pages-sign-up--error",
+     "name": "Error",
+     "file": "components/saas-pages/sign-up/error.html",
+     "htmlLength": 18571
+    },
+    {
+     "id": "saas-pages-sign-up--filled",
+     "name": "Filled",
+     "file": "components/saas-pages/sign-up/filled.html",
+     "htmlLength": 14564
+    },
+    {
+     "id": "saas-pages-sign-up--playground",
+     "name": "Playground",
+     "file": "components/saas-pages/sign-up/playground.html",
+     "htmlLength": 14360
+    }
+   ]
+  }
+ ]
+}

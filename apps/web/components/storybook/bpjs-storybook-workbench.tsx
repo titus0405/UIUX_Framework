@@ -41,6 +41,7 @@ import {
   getBpjsStoryCatalog,
   type BpjsStoryEntry,
 } from "@/lib/storybook/bpjs-stories";
+import { BpjsDsOfficialBrowser } from "./bpjsds-official-browser";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
 
@@ -143,6 +144,7 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
     ...(initialStory.variants[0]?.props || initialStory.defaultProps),
   });
 
+  const [catalogSource, setCatalogSource] = useState<"official" | "studio">("official");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [collapsedCats, setCollapsedCats] = useState<Record<string, boolean>>({});
@@ -331,39 +333,70 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
                   BPJS Storybook Workbench
                 </span>
                 <span className="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-[#00803f] border border-emerald-200 font-bold">
-                  {catalog.length} Komponen • Live Controls
+                  311 Stories Resmi + {catalog.length} Studio
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Center Mode Switcher: Canvas vs Docs */}
-        <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <button
-            type="button"
-            onClick={() => setViewMode("canvas")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              viewMode === "canvas"
-                ? "bg-[#003366] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <Layers size={13} />
-            <span>Canvas</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("docs")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              viewMode === "docs"
-                ? "bg-[#003366] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <BookOpen size={13} />
-            <span>Docs (Autodocs)</span>
-          </button>
+        {/* Center Switcher: Official @bpjs/design-system (311 Stories) vs Interactive Studio Controls */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button
+              type="button"
+              onClick={() => setCatalogSource("official")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                catalogSource === "official"
+                  ? "bg-[#0E64DF] text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <BookOpen size={13} />
+              <span>@bpjs/ds (311)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCatalogSource("studio")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                catalogSource === "studio"
+                  ? "bg-[#003366] text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <Sliders size={13} />
+              <span>Studio Controls ({catalog.length})</span>
+            </button>
+          </div>
+
+          {catalogSource === "studio" && (
+            <div className="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setViewMode("canvas")}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  viewMode === "canvas"
+                    ? "bg-white text-[#003366] shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Layers size={12} />
+                <span>Canvas</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("docs")}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  viewMode === "docs"
+                    ? "bg-white text-[#003366] shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <BookOpen size={12} />
+                <span>Docs</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Right Action: Send to BPJS Visual Studio */}
@@ -380,7 +413,10 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
         </div>
       </header>
 
-      {/* Main 2-Column Workspace */}
+      {/* Main 2-Column Workspace: Official @bpjs/design-system (311 Stories) OR Interactive Studio Controls */}
+      {catalogSource === "official" ? (
+        <BpjsDsOfficialBrowser onNotice={flashNotice} />
+      ) : (
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
         {/* LEFT SIDEBAR: Searchable Component Tree & Story Variants */}
         <aside className="lg:col-span-3 border-r border-slate-200 bg-white p-3.5 flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
@@ -1120,6 +1156,7 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
           )}
         </main>
       </div>
+      )}
     </div>
   );
 }
