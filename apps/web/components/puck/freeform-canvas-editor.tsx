@@ -3,11 +3,16 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import {
   AlignCenterHorizontal,
+  AlignCenterVertical,
   AlignHorizontalJustifyEnd,
   AlignHorizontalJustifyStart,
+  AlignStartVertical,
   ArrowDownToLine,
   ArrowUpToLine,
+  ChevronDown,
+  ChevronUp,
   Copy,
+  FileText,
   Grid,
   Layers,
   Lock,
@@ -17,6 +22,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Settings2,
   Smartphone,
   Trash2,
   Unlock,
@@ -24,6 +30,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { bpjsPuckConfig, type BpjsPuckProps } from "@/lib/puck/puck-config";
+import { BPJS_PUCK_TEMPLATES } from "@/lib/puck/initial-data";
 import {
   getDefaultNodeSize,
   reflowFreeformNodes,
@@ -37,6 +44,92 @@ export interface FreeformCanvasEditorProps {
   state: FreeformCanvasState;
   onChange: (next: FreeformCanvasState) => void;
   onSyncFromPuck: () => void;
+  pageName?: string;
+  selectedTemplateKey?: string;
+  onSelectTemplate?: (key: string) => void;
+}
+
+/** Codex-style miniature wireframe preview card for each component in the 2-column palette */
+function ComponentWireframeThumb({ type }: { type: keyof BpjsPuckProps }) {
+  const t = String(type);
+  if (t.startsWith("Mjkn")) {
+    if (t === "MjknMenuGrid") {
+      return (
+        <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white p-1 grid grid-cols-3 gap-1">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <span key={i} className="rounded-[2px] bg-[#DBEAFE] border border-[#93C5FD]" />
+          ))}
+        </div>
+      );
+    }
+    if (t === "MjknBottomNav") {
+      return (
+        <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white flex flex-col justify-end p-1">
+          <div className="h-3 border-t border-[#93C5FD] flex items-center justify-around">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#93C5FD]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] -mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#93C5FD]" />
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-gradient-to-b from-[#EFF6FF] to-white p-1.5 flex flex-col justify-between">
+        <div className="flex items-center justify-between">
+          <span className="w-5 h-1.5 rounded bg-[#2563EB]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+        </div>
+        <span className="w-full h-2 rounded bg-[#DBEAFE]" />
+        <span className="w-8 h-1.5 rounded bg-[#BFDBFE]" />
+      </div>
+    );
+  }
+
+  if (t === "Table" || t === "List") {
+    return (
+      <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white p-1 flex flex-col gap-1">
+        <span className="h-2 rounded-[2px] bg-[#DBEAFE]" />
+        <span className="h-1.5 rounded-[2px] bg-slate-100 border border-slate-200" />
+        <span className="h-1.5 rounded-[2px] bg-slate-100 border border-slate-200" />
+      </div>
+    );
+  }
+
+  if (t === "Button" || t === "ButtonGroup" || t === "IconButton") {
+    return (
+      <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white flex items-center justify-center">
+        <span className="w-9 h-4 rounded bg-[#2563EB]/85" />
+      </div>
+    );
+  }
+
+  if (t === "StatCard" || t === "Card") {
+    return (
+      <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white p-1.5 flex flex-col justify-between">
+        <span className="w-6 h-1.5 rounded bg-slate-300" />
+        <span className="w-9 h-3 rounded bg-[#BFDBFE]" />
+      </div>
+    );
+  }
+
+  if (t === "Alert" || t === "Banner" || t === "Toast") {
+    return (
+      <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-[#EFF6FF] p-1.5 flex items-center gap-1.5">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] shrink-0" />
+        <div className="flex-1 space-y-1">
+          <span className="block h-1.5 w-7 rounded bg-[#60A5FA]" />
+          <span className="block h-1 w-full rounded bg-[#BFDBFE]" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-14 h-10 rounded-md border border-[#93C5FD] bg-white p-1.5 flex flex-col justify-between">
+      <span className="w-8 h-1.5 rounded bg-[#93C5FD]" />
+      <span className="w-full h-3 rounded border border-[#BFDBFE] bg-[#F8FAFC]" />
+    </div>
+  );
 }
 
 const RESIZE_HANDLES: { dir: ResizeDir; className: string }[] = [
@@ -189,19 +282,26 @@ export function FreeformCanvasEditor({
   state,
   onChange,
   onSyncFromPuck,
+  pageName = "Halaman Utama BPJS",
+  selectedTemplateKey,
+  onSelectTemplate,
 }: FreeformCanvasEditorProps) {
   const [selectedId, setSelectedId] = useState<string | null>(
     state.nodes[0]?.id ?? null
   );
-  const [leftTab, setLeftTab] = useState<"components" | "layers">("components");
+  const [leftTab, setLeftTab] = useState<"layouts" | "pages">("layouts");
+  const [rightTab, setRightTab] = useState<"design" | "props" | "layers">("design");
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const [openAutoLayoutAcc, setOpenAutoLayoutAcc] = useState(true);
+  const [openSpacingAcc, setOpenSpacingAcc] = useState(false);
   const [search, setSearch] = useState("");
   const [snapGrid, setSnapGrid] = useState(true);
-  const [zoom, setZoom] = useState(state.preset === "mobile" ? 1 : 0.9);
+  const [zoom, setZoom] = useState(state.preset === "mobile" ? 1 : 0.85);
   const [interactionLabel, setInteractionLabel] = useState<string | null>(null);
 
   // Sync comfortable zoom whenever canvas preset switches externally (e.g., MJKN template or MobPersona)
   useEffect(() => {
-    setZoom(state.preset === "mobile" ? 1 : 0.9);
+    setZoom(state.preset === "mobile" ? 1 : 0.85);
   }, [state.preset]);
 
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -522,50 +622,49 @@ export function FreeformCanvasEditor({
   }, [selectedNode]);
 
   return (
-    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-slate-100 text-slate-900 h-[calc(100vh-3.5rem)]">
-      {/* LEFT PANEL: Components Palette & Layers */}
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-[#EEF2F7] text-slate-900 h-[calc(100vh-3.5rem)]">
+      {/* LEFT PANEL: Codex-Style Layouts (2-Col Wireframe Cards) & Pages */}
       <aside className="lg:col-span-3 xl:col-span-2 border-r border-slate-200 bg-white flex flex-col overflow-hidden">
-        <div className="p-2.5 border-b border-slate-200 grid grid-cols-2 gap-1 bg-slate-50/70">
-          <button
-            type="button"
-            onClick={() => setLeftTab("components")}
-            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 transition ${
-              leftTab === "components"
-                ? "bg-[#009b4d] text-white shadow-xs"
-                : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-100"
-            }`}
-          >
-            <Plus size={13} /> Komponen
-          </button>
-          <button
-            type="button"
-            onClick={() => setLeftTab("layers")}
-            className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center justify-center gap-1 transition ${
-              leftTab === "layers"
-                ? "bg-[#009b4d] text-white shadow-xs"
-                : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-100"
-            }`}
-          >
-            <Layers size={13} /> Layers ({state.nodes.length})
-          </button>
+        {/* Segmented Tabs: Layouts | Pages */}
+        <div className="p-3 border-b border-slate-200">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+            <button
+              type="button"
+              onClick={() => setLeftTab("layouts")}
+              className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
+                leftTab === "layouts"
+                  ? "bg-white text-[#003366] shadow-2xs"
+                  : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              Layouts
+            </button>
+            <button
+              type="button"
+              onClick={() => setLeftTab("pages")}
+              className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
+                leftTab === "pages"
+                  ? "bg-white text-[#003366] shadow-2xs"
+                  : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              Pages
+            </button>
+          </div>
         </div>
 
-        {leftTab === "components" ? (
-          <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        {leftTab === "layouts" ? (
+          <div className="flex-1 overflow-y-auto p-3 space-y-4">
             <div className="relative">
               <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari komponen BPJS..."
-                className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#0E64DF] focus:bg-white"
+                placeholder="Cari komponen..."
+                className="w-full pl-8 pr-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#2563EB] focus:bg-white"
               />
             </div>
-
-            <p className="text-[10px] text-slate-500">
-              Klik atau <strong className="text-slate-700">seret langsung</strong> komponen ke kanvas bebas.
-            </p>
 
             {PALETTE_GROUPS.map((grp) => {
               const filtered = grp.items.filter((t) => {
@@ -579,112 +678,146 @@ export function FreeformCanvasEditor({
                 );
               });
               if (filtered.length === 0) return null;
+              const isCollapsed = !!collapsedGroups[grp.title];
 
               return (
-                <div key={grp.title} className="space-y-1.5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#009b4d]">
-                    {grp.title}
-                  </div>
-                  <div className="space-y-1">
-                    {filtered.map((type) => {
-                      const label =
-                        (bpjsPuckConfig.components[type] as { label?: string } | undefined)
-                          ?.label || type;
-                      return (
-                        <div
-                          key={type}
-                          draggable
-                          onDragStart={(e) => {
-                            e.dataTransfer.setData("application/x-bpjs-component", type);
-                            e.dataTransfer.effectAllowed = "copy";
-                          }}
-                          onClick={() => addComponentAt(type)}
-                          className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-[#009b4d]/60 text-xs font-semibold text-slate-800 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing transition"
-                        >
-                          <span className="truncate">{label}</span>
-                          <Plus size={12} className="text-[#009b4d] shrink-0" />
-                        </div>
-                      );
-                    })}
-                  </div>
+                <div key={grp.title} className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCollapsedGroups((prev) => ({
+                        ...prev,
+                        [grp.title]: !prev[grp.title],
+                      }))
+                    }
+                    className="w-full flex items-center justify-between text-xs font-bold text-slate-800 hover:text-[#2563EB] cursor-pointer"
+                  >
+                    <span className="truncate">{grp.title}</span>
+                    {isCollapsed ? (
+                      <ChevronDown size={14} className="text-slate-400 shrink-0" />
+                    ) : (
+                      <ChevronUp size={14} className="text-slate-400 shrink-0" />
+                    )}
+                  </button>
+
+                  {!isCollapsed && (
+                    <div className="grid grid-cols-2 gap-2">
+                      {filtered.map((type) => {
+                        const rawLabel =
+                          (bpjsPuckConfig.components[type] as { label?: string } | undefined)
+                            ?.label || type;
+                        const shortLabel = rawLabel.replace(/^MJKN:\s*/i, "");
+                        return (
+                          <div
+                            key={type}
+                            draggable
+                            onDragStart={(e) => {
+                              e.dataTransfer.setData("application/x-bpjs-component", type);
+                              e.dataTransfer.effectAllowed = "copy";
+                            }}
+                            onClick={() => addComponentAt(type)}
+                            title={`Klik atau seret "${rawLabel}" ke kanvas`}
+                            className="group p-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F3F8FF] border border-slate-200/90 hover:border-[#2563EB]/60 flex flex-col items-center gap-1.5 cursor-grab active:cursor-grabbing transition text-center"
+                          >
+                            <ComponentWireframeThumb type={type} />
+                            <span className="text-[11px] font-semibold text-slate-700 group-hover:text-[#003366] line-clamp-1 w-full">
+                              {shortLabel}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
-            {state.nodes
-              .slice()
-              .sort((a, b) => b.z - a.z)
-              .map((n) => (
-                <div
-                  key={n.id}
-                  onClick={() => setSelectedId(n.id)}
-                  className={`p-2 rounded-lg border text-xs cursor-pointer flex items-center justify-between gap-2 transition ${
-                    selectedId === n.id
-                      ? "bg-[#F3F8FF] border-[#0E64DF] text-[#003366]"
-                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1 pb-1">
+              Template Halaman ({Object.keys(BPJS_PUCK_TEMPLATES).length})
+            </div>
+            {Object.entries(BPJS_PUCK_TEMPLATES).map(([key, tmpl]) => {
+              const active = key === selectedTemplateKey;
+              const isMjkn = key.startsWith("mjkn-");
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => onSelectTemplate?.(key)}
+                  className={`w-full text-left px-2.5 py-2 rounded-xl border text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
+                    active
+                      ? "bg-[#F3F8FF] border-[#2563EB] text-[#003366] font-bold"
+                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 font-semibold"
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="font-bold truncate">{n.type}</div>
-                    <div className="text-[10px] font-mono text-slate-500">
-                      X:{n.x} Y:{n.y} • {n.w}×{n.h}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {n.locked && <Lock size={11} className="text-amber-600" />}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteNode(n.id);
-                      }}
-                      className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    {isMjkn ? (
+                      <Smartphone size={13} className="text-[#027DFD] shrink-0" />
+                    ) : (
+                      <FileText size={13} className="text-slate-400 shrink-0" />
+                    )}
+                    <span className="truncate">{tmpl.name}</span>
+                  </span>
+                  {isMjkn && (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-sky-100 text-[#027DFD] font-extrabold shrink-0">
+                      390px
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
       </aside>
 
-      {/* CENTER STAGE: Freeform Canvas (Bright Light Mode) */}
-      <main className="lg:col-span-6 xl:col-span-7 flex flex-col overflow-hidden bg-slate-100">
-        {/* Freeform Sub-Toolbar */}
+      {/* CENTER STAGE: Codex-Style Clean Canvas with Page Tab, Smart Guides & Floating Mini Bar */}
+      <main className="lg:col-span-6 xl:col-span-7 flex flex-col overflow-hidden bg-[#EEF2F7]">
+        {/* Codex Canvas Sub-Toolbar */}
         <div className="px-4 py-2 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+          {/* Viewport Switcher + Pixel/Zoom Readout (Codex style: 1120 PX / 85 %) */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+            <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
               <button
                 type="button"
                 onClick={() => handleSwitchPreset("desktop")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
+                className={`p-1.5 rounded-md cursor-pointer transition ${
                   state.preset === "desktop"
-                    ? "bg-[#0E64DF] text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#2563EB] text-white shadow-xs"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
+                title="Desktop (1120px)"
               >
-                <Monitor size={12} /> Desktop (1120px)
+                <Monitor size={14} />
               </button>
               <button
                 type="button"
                 onClick={() => handleSwitchPreset("mobile")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
+                className={`p-1.5 rounded-md cursor-pointer transition ${
                   state.preset === "mobile"
-                    ? "bg-[#0E64DF] text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#2563EB] text-white shadow-xs"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
+                title="Mobile (390px)"
               >
-                <Smartphone size={12} /> Mobile (390px)
+                <Smartphone size={14} />
               </button>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-slate-700">
+              <span className="px-2 py-1 rounded-md bg-slate-100 border border-slate-200">
+                {state.canvasWidth} PX
+              </span>
+              <span className="text-slate-400">/</span>
+              <span className="px-2 py-1 rounded-md bg-slate-100 border border-slate-200">
+                {Math.round(zoom * 100)} %
+              </span>
             </div>
 
             <button
               type="button"
               onClick={handleAutoTidy}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F3F8FF] hover:bg-blue-100 text-[#2563EB] border border-[#CFE0F9] cursor-pointer transition"
               title="Susun ulang posisi & ukuran semua komponen agar rapi mengikuti ukuran layar aktif"
             >
               <Maximize2 size={12} />
@@ -694,50 +827,47 @@ export function FreeformCanvasEditor({
             <button
               type="button"
               onClick={() => setSnapGrid((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
                 snapGrid
-                  ? "bg-emerald-50 text-[#00803f] border-emerald-300"
-                  : "bg-slate-100 text-slate-600 border-slate-300"
+                  ? "bg-emerald-50 text-[#00803f] border-emerald-200"
+                  : "bg-slate-100 text-slate-600 border-slate-200"
               }`}
               title="Tempel posisi & ukuran ke kelipatan 8px"
             >
               <Grid size={12} />
-              <span>Snap 8px: {snapGrid ? "ON" : "OFF"}</span>
+              <span>Snap 8px</span>
             </button>
 
             <button
               type="button"
               onClick={onSyncFromPuck}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer transition"
               title="Muat ulang seluruh komponen dari Block Editor (Puck) ke Kanvas Bebas"
             >
               <RefreshCw size={12} />
-              <span>Sinkron dari Puck</span>
+              <span className="hidden sm:inline">Sinkron Puck</span>
             </button>
           </div>
 
-          {/* Zoom Controls */}
+          {/* Zoom Controls + Live Coordinate Readout */}
           <div className="flex items-center gap-1.5">
             {interactionLabel && (
-              <span className="px-2 py-0.5 rounded bg-[#0E64DF] text-white text-[10px] font-mono font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-[#7C3AED] text-white text-[10px] font-mono font-bold shadow-xs">
                 {interactionLabel}
               </span>
             )}
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.1).toFixed(2))))}
-              className="p-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 cursor-pointer"
+              className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
               title="Perkecil Zoom"
             >
               <ZoomOut size={13} />
             </button>
-            <span className="text-[11px] font-mono font-bold text-slate-700 w-10 text-center">
-              {Math.round(zoom * 100)}%
-            </span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(1.25, Number((z + 0.1).toFixed(2))))}
-              className="p-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 cursor-pointer"
+              className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
               title="Perbesar Zoom"
             >
               <ZoomIn size={13} />
@@ -745,372 +875,637 @@ export function FreeformCanvasEditor({
           </div>
         </div>
 
-        {/* Scrollable Artboard Viewport (Bright High-Contrast Canvas Backdrop) */}
+        {/* Scrollable Artboard Viewport */}
         <div
-          className="flex-1 overflow-auto p-6 bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px]"
+          className="flex-1 overflow-auto p-6 bg-[#EEF2F7]"
           onClick={() => setSelectedId(null)}
         >
           <div
             style={{
               width: state.canvasWidth * zoom,
-              height: state.canvasHeight * zoom,
               margin: "0 auto",
             }}
           >
+            {/* Codex-style Page Title Tab above Artboard */}
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-t-xl bg-white border border-b-0 border-slate-200 text-xs font-bold text-[#003366] shadow-2xs">
+              <span>{pageName}</span>
+            </div>
+
             <div
-              ref={canvasRef}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={handleCanvasDrop}
               style={{
-                width: state.canvasWidth,
-                height: state.canvasHeight,
-                transform: `scale(${zoom})`,
-                transformOrigin: "top left",
-                background:
-                  state.preset === "mobile"
-                    ? snapGrid
-                      ? "radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
-                      : "linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
-                    : undefined,
-                backgroundImage:
-                  state.preset !== "mobile" && snapGrid
-                    ? "radial-gradient(#cbd5e1 1px, transparent 1px)"
-                    : undefined,
-                backgroundSize:
-                  state.preset !== "mobile" && snapGrid ? "16px 16px" : undefined,
+                width: state.canvasWidth * zoom,
+                height: state.canvasHeight * zoom,
               }}
-              className={`relative bg-white shadow-2xl border text-[#090A0A] ${
-                state.preset === "mobile"
-                  ? "bpjs-ff-mobile rounded-[38px] border-[6px] border-slate-900"
-                  : "rounded-2xl border-slate-300"
-              }`}
             >
-              {state.nodes.length === 0 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 pointer-events-none gap-2">
-                  <Move size={32} />
-                  <p className="text-sm font-bold text-slate-600">
-                    Kanvas Bebas Kosong
-                  </p>
-                  <p className="text-xs">
-                    Klik atau seret komponen BPJS dari panel kiri, lalu geser & tarik sudut untuk mengubah ukuran.
-                  </p>
-                </div>
-              )}
-
-              {state.nodes.map((node) => {
-                const isSelected = node.id === selectedId;
-                return (
-                  <div
-                    key={node.id}
-                    onPointerDown={(e) => startMove(e, node)}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedId(node.id);
-                    }}
-                    style={{
-                      left: node.x,
-                      top: node.y,
-                      width: node.w,
-                      height: node.h,
-                      zIndex: node.z,
-                    }}
-                    className={`absolute group select-none ${
-                      node.locked ? "cursor-not-allowed" : "cursor-move"
-                    } ${
-                      isSelected
-                        ? "ring-2 ring-[#0E64DF] shadow-lg"
-                        : "hover:ring-1 hover:ring-emerald-500/70"
-                    }`}
-                  >
-                    {/* Top floating label tag when selected */}
-                    {isSelected && (
-                      <div className="absolute -top-6 left-0 px-2 py-0.5 rounded-t-md bg-[#0E64DF] text-white text-[10px] font-bold flex items-center gap-1.5 whitespace-nowrap shadow-sm pointer-events-none">
-                        <span>{node.type}</span>
-                        <span className="opacity-80 font-mono">
-                          {Math.round(node.w)}×{Math.round(node.h)}
-                        </span>
-                        {node.locked && <Lock size={10} />}
-                      </div>
-                    )}
-
-                    {/* Inner Component Visual (pointer-events-none so drag is buttery smooth) */}
-                    <div className="w-full h-full overflow-y-auto overflow-x-hidden pointer-events-none rounded-lg">
-                      <FreeformNodePreview node={node} />
-                    </div>
-
-                    {/* 8-Direction Resize Handles */}
-                    {isSelected &&
-                      !node.locked &&
-                      RESIZE_HANDLES.map((h) => (
-                        <div
-                          key={h.dir}
-                          onPointerDown={(e) => startResize(e, node, h.dir)}
-                          className={`absolute w-3 h-3 rounded-full bg-white border-2 border-[#0E64DF] shadow-sm z-30 ${h.className}`}
-                        />
-                      ))}
+              <div
+                ref={canvasRef}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={handleCanvasDrop}
+                style={{
+                  width: state.canvasWidth,
+                  height: state.canvasHeight,
+                  transform: `scale(${zoom})`,
+                  transformOrigin: "top left",
+                  background:
+                    state.preset === "mobile"
+                      ? snapGrid
+                        ? "radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
+                        : "linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 45%)"
+                      : undefined,
+                  backgroundImage:
+                    state.preset !== "mobile" && snapGrid
+                      ? "radial-gradient(#e2e8f0 1px, transparent 1px)"
+                      : undefined,
+                  backgroundSize:
+                    state.preset !== "mobile" && snapGrid ? "16px 16px" : undefined,
+                }}
+                className={`relative bg-white shadow-[0_16px_44px_-12px_rgba(15,23,42,0.14)] border text-[#090A0A] ${
+                  state.preset === "mobile"
+                    ? "bpjs-ff-mobile rounded-[38px] border-[6px] border-slate-900"
+                    : "rounded-b-2xl rounded-tr-2xl border-slate-200"
+                }`}
+              >
+                {state.nodes.length === 0 && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 pointer-events-none gap-2">
+                    <Move size={32} />
+                    <p className="text-sm font-bold text-slate-600">
+                      Kanvas Bebas Kosong
+                    </p>
+                    <p className="text-xs">
+                      Klik atau seret kartu komponen dari panel Layouts kiri untuk mulai mendesain.
+                    </p>
                   </div>
-                );
-              })}
+                )}
+
+                {/* Codex-style Vertical Smart Spacing Guide (purple dashed line + PX pill) */}
+                {selectedNode && selectedNode.y > 16 && (
+                  <div
+                    style={{
+                      left: selectedNode.x + selectedNode.w / 2,
+                      top: 0,
+                      height: selectedNode.y,
+                    }}
+                    className="absolute border-l border-dashed border-[#7C3AED] pointer-events-none z-40"
+                  >
+                    <span className="absolute top-1/2 -translate-y-1/2 left-2 px-1.5 py-0.5 rounded bg-[#7C3AED] text-white text-[10px] font-mono font-bold whitespace-nowrap shadow-xs">
+                      {Math.round(selectedNode.y)} PX
+                    </span>
+                  </div>
+                )}
+
+                {state.nodes.map((node) => {
+                  const isSelected = node.id === selectedId;
+                  return (
+                    <div
+                      key={node.id}
+                      onPointerDown={(e) => startMove(e, node)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedId(node.id);
+                      }}
+                      style={{
+                        left: node.x,
+                        top: node.y,
+                        width: node.w,
+                        height: node.h,
+                        zIndex: node.z,
+                      }}
+                      className={`absolute group select-none ${
+                        node.locked ? "cursor-not-allowed" : "cursor-move"
+                      } ${
+                        isSelected
+                          ? "ring-2 ring-[#2563EB] shadow-md"
+                          : "hover:ring-1 hover:ring-[#2563EB]/60"
+                      }`}
+                    >
+                      {/* Top floating amber/blue type badge when selected (Codex style) */}
+                      {isSelected && (
+                        <div className="absolute -top-7 left-0 px-2.5 py-0.5 rounded-md bg-[#FACC15] text-slate-950 text-[10px] font-extrabold flex items-center gap-1.5 whitespace-nowrap shadow-xs pointer-events-none z-40">
+                          <span>{node.type}</span>
+                          <span className="opacity-75 font-mono">
+                            {Math.round(node.w)}×{Math.round(node.h)}
+                          </span>
+                          {node.locked && <Lock size={10} />}
+                        </div>
+                      )}
+
+                      {/* Inner Component Visual */}
+                      <div className="w-full h-full overflow-y-auto overflow-x-hidden pointer-events-none rounded-lg">
+                        <FreeformNodePreview node={node} />
+                      </div>
+
+                      {/* 8-Direction Square Resize Handles (Codex / Figma style) */}
+                      {isSelected &&
+                        !node.locked &&
+                        RESIZE_HANDLES.map((h) => (
+                          <div
+                            key={h.dir}
+                            onPointerDown={(e) => startResize(e, node, h.dir)}
+                            className={`absolute w-2.5 h-2.5 rounded-[2px] bg-white border-2 border-[#2563EB] shadow-xs z-40 ${h.className}`}
+                          />
+                        ))}
+
+                      {/* Floating Blue Mini Action Bar below Selected Node (Codex style) */}
+                      {isSelected && (
+                        <div
+                          onPointerDown={(e) => e.stopPropagation()}
+                          className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 rounded-full bg-[#2563EB] text-white shadow-lg flex items-center gap-1.5 z-50"
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              duplicateSelected();
+                            }}
+                            className="p-0.5 hover:bg-white/20 rounded-full cursor-pointer"
+                            title="Duplikat Elemen"
+                          >
+                            <Plus size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteNode(node.id);
+                            }}
+                            className="p-0.5 hover:bg-white/20 rounded-full cursor-pointer"
+                            title="Hapus Elemen"
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateNode(node.id, { locked: !node.locked });
+                            }}
+                            className="p-0.5 hover:bg-white/20 rounded-full cursor-pointer"
+                            title={node.locked ? "Buka Kunci" : "Kunci Elemen"}
+                          >
+                            {node.locked ? <Unlock size={12} /> : <Lock size={12} />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setRightTab("props");
+                            }}
+                            className="p-0.5 hover:bg-white/20 rounded-full cursor-pointer"
+                            title="Edit Properti Komponen"
+                          >
+                            <Settings2 size={12} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </main>
 
-      {/* RIGHT PANEL: Position, Size, Align & Component Props Inspector (Bright Light Mode) */}
-      <aside className="lg:col-span-3 border-l border-slate-200 bg-white p-4 overflow-y-auto space-y-5 text-slate-900">
-        {selectedNode ? (
-          <>
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div>
-                <div className="text-xs font-extrabold text-[#003366]">
-                  {selectedNode.type}
-                </div>
-                <div className="text-[10px] font-mono text-slate-500">
-                  {selectedNode.id}
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => updateNode(selectedNode.id, { locked: !selectedNode.locked })}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
-                  title={selectedNode.locked ? "Buka Kunci" : "Kunci Posisi & Ukuran"}
-                >
-                  {selectedNode.locked ? (
-                    <Lock size={13} className="text-amber-600" />
-                  ) : (
-                    <Unlock size={13} />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={duplicateSelected}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
-                  title="Duplikat (Ctrl/Cmd + D)"
-                >
-                  <Copy size={13} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => deleteNode(selectedNode.id)}
-                  className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
-                  title="Hapus (Del)"
-                >
-                  <Trash2 size={13} />
-                </button>
-              </div>
-            </div>
+      {/* RIGHT PANEL: Codex-Style 3-Tab Inspector (Design | Props | Layers) */}
+      <aside className="lg:col-span-3 border-l border-slate-200 bg-white flex flex-col overflow-hidden text-slate-900">
+        {/* Segmented Inspector Tabs */}
+        <div className="p-3 border-b border-slate-200">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+            {(
+              [
+                { id: "design", label: "Design" },
+                { id: "props", label: "Props" },
+                { id: "layers", label: `Layers (${state.nodes.length})` },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setRightTab(t.id)}
+                className={`py-1.5 px-1 rounded-lg text-[11px] font-bold cursor-pointer transition truncate ${
+                  rightTab === t.id
+                    ? "bg-white text-[#003366] shadow-2xs"
+                    : "text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-            {/* Position & Size Numeric Controls */}
-            <div className="space-y-2.5">
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#009b4d]">
-                Posisi & Ukuran (px)
-              </h4>
-
-              <div className="grid grid-cols-2 gap-2">
-                {(
-                  [
-                    ["x", "Posisi X"],
-                    ["y", "Posisi Y"],
-                    ["w", "Lebar (W)"],
-                    ["h", "Tinggi (H)"],
-                  ] as const
-                ).map(([key, label]) => (
-                  <div key={key} className="space-y-1">
-                    <label className="text-[10px] text-slate-600 font-semibold block">
-                      {label}
-                    </label>
-                    <input
-                      type="number"
-                      disabled={selectedNode.locked}
-                      value={Math.round(selectedNode[key])}
-                      onChange={(e) => {
-                        const val = Number(e.target.value) || 0;
-                        const min = key === "w" ? 80 : key === "h" ? 40 : 0;
-                        updateNode(selectedNode.id, { [key]: Math.max(min, val) });
-                      }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none disabled:opacity-50"
-                    />
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          {rightTab === "layers" ? (
+            <div className="space-y-1.5">
+              {state.nodes
+                .slice()
+                .sort((a, b) => b.z - a.z)
+                .map((n) => (
+                  <div
+                    key={n.id}
+                    onClick={() => setSelectedId(n.id)}
+                    className={`p-2.5 rounded-xl border text-xs cursor-pointer flex items-center justify-between gap-2 transition ${
+                      selectedId === n.id
+                        ? "bg-[#F3F8FF] border-[#2563EB] text-[#003366]"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold truncate">{n.type}</div>
+                      <div className="text-[10px] font-mono text-slate-500">
+                        X:{Math.round(n.x)} Y:{Math.round(n.y)} • {Math.round(n.w)}×{Math.round(n.h)}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {n.locked && <Lock size={11} className="text-amber-600" />}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteNode(n.id);
+                        }}
+                        className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                        title="Hapus lapisan"
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
                   </div>
                 ))}
-              </div>
-
-              {/* Quick Align & Layering */}
-              <div className="grid grid-cols-4 gap-1.5 pt-1">
-                <button
-                  type="button"
-                  disabled={selectedNode.locked}
-                  onClick={() => updateNode(selectedNode.id, { x: state.preset === "mobile" ? 16 : 24 })}
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
-                  title="Rata Kiri"
-                >
-                  <AlignHorizontalJustifyStart size={14} />
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedNode.locked}
-                  onClick={() =>
-                    updateNode(selectedNode.id, {
-                      x: Math.max(0, Math.round((state.canvasWidth - selectedNode.w) / 2)),
-                    })
-                  }
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
-                  title="Tengah Horizontal"
-                >
-                  <AlignCenterHorizontal size={14} />
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedNode.locked}
-                  onClick={() =>
-                    updateNode(selectedNode.id, {
-                      x: Math.max(0, state.canvasWidth - selectedNode.w - (state.preset === "mobile" ? 16 : 24)),
-                    })
-                  }
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
-                  title="Rata Kanan"
-                >
-                  <AlignHorizontalJustifyEnd size={14} />
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedNode.locked}
-                  onClick={() => {
-                    const pad = state.preset === "mobile" ? 16 : 24;
-                    updateNode(selectedNode.id, {
-                      x: pad,
-                      w: Math.max(120, state.canvasWidth - pad * 2),
-                    });
-                  }}
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 disabled:opacity-40 flex justify-center cursor-pointer"
-                  title="Lebar Penuh Kanvas"
-                >
-                  <Maximize2 size={14} />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => bringToFront(selectedNode.id)}
-                  className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                >
-                  <ArrowUpToLine size={12} /> Paling Depan
-                </button>
-                <button
-                  type="button"
-                  onClick={() => sendToBack(selectedNode.id)}
-                  className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                >
-                  <ArrowDownToLine size={12} /> Paling Belakang
-                </button>
-              </div>
+              {state.nodes.length === 0 && (
+                <p className="text-xs text-slate-400 text-center py-6">
+                  Belum ada lapisan di kanvas.
+                </p>
+              )}
             </div>
+          ) : selectedNode ? (
+            rightTab === "design" ? (
+              <>
+                {/* Selected Header */}
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#003366] truncate">
+                      {selectedNode.type}
+                    </div>
+                    <div className="text-[10px] font-mono text-slate-400 truncate">
+                      {selectedNode.id}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => updateNode(selectedNode.id, { locked: !selectedNode.locked })}
+                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      title={selectedNode.locked ? "Buka Kunci" : "Kunci"}
+                    >
+                      {selectedNode.locked ? (
+                        <Lock size={13} className="text-amber-600" />
+                      ) : (
+                        <Unlock size={13} />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={duplicateSelected}
+                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      title="Duplikat"
+                    >
+                      <Copy size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => deleteNode(selectedNode.id)}
+                      className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
+                      title="Hapus"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
 
-            {/* Component Properties Inspector */}
-            {selectedFields.length > 0 && (
-              <div className="space-y-2.5 pt-3 border-t border-slate-200">
-                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0E64DF]">
-                  Properti Komponen
-                </h4>
-                {selectedFields.map(([fieldKey, fieldDef]) => {
-                  const currentVal = selectedNode.props[fieldKey];
-                  if ((fieldDef.type === "select" || fieldDef.type === "radio") && fieldDef.options) {
-                    return (
-                      <div key={fieldKey} className="space-y-1">
-                        <label className="text-[11px] text-slate-600 font-semibold block">
-                          {fieldDef.label || fieldKey}
-                        </label>
-                        <select
-                          value={String(currentVal ?? "")}
+                {/* Align Bar (Codex-style 6-icon alignment row) */}
+                <div className="space-y-2 pb-3 border-b border-slate-100">
+                  <h4 className="text-xs font-bold text-slate-800">Align</h4>
+                  <div className="grid grid-cols-6 gap-1">
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() =>
+                        updateNode(selectedNode.id, {
+                          x: state.preset === "mobile" ? 16 : 24,
+                        })
+                      }
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Rata Kiri"
+                    >
+                      <AlignHorizontalJustifyStart size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() =>
+                        updateNode(selectedNode.id, {
+                          x: Math.max(0, Math.round((state.canvasWidth - selectedNode.w) / 2)),
+                        })
+                      }
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Tengah Horizontal"
+                    >
+                      <AlignCenterHorizontal size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() =>
+                        updateNode(selectedNode.id, {
+                          x: Math.max(
+                            0,
+                            state.canvasWidth -
+                              selectedNode.w -
+                              (state.preset === "mobile" ? 16 : 24)
+                          ),
+                        })
+                      }
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Rata Kanan"
+                    >
+                      <AlignHorizontalJustifyEnd size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() => updateNode(selectedNode.id, { y: 16 })}
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Rata Atas"
+                    >
+                      <AlignStartVertical size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() =>
+                        updateNode(selectedNode.id, {
+                          y: Math.max(0, Math.round((state.canvasHeight - selectedNode.h) / 2)),
+                        })
+                      }
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Tengah Vertikal"
+                    >
+                      <AlignCenterVertical size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={selectedNode.locked}
+                      onClick={() => {
+                        const pad = state.preset === "mobile" ? 16 : 24;
+                        updateNode(selectedNode.id, {
+                          x: pad,
+                          w: Math.max(120, state.canvasWidth - pad * 2),
+                        });
+                      }}
+                      className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#2563EB] disabled:opacity-40 flex justify-center cursor-pointer"
+                      title="Lebar Penuh Kanvas"
+                    >
+                      <Maximize2 size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Size & Position Grid (Codex-style prefix inputs: X, Y, W, H, Z) */}
+                <div className="space-y-2.5 pb-3 border-b border-slate-100">
+                  <h4 className="text-xs font-bold text-slate-800">Size</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ["x", "X"],
+                        ["y", "Y"],
+                        ["w", "W"],
+                        ["h", "H"],
+                      ] as const
+                    ).map(([key, prefix]) => (
+                      <div
+                        key={key}
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 focus-within:border-[#2563EB] focus-within:bg-white"
+                      >
+                        <span className="text-[11px] font-bold text-slate-400 w-3 shrink-0">
+                          {prefix}
+                        </span>
+                        <input
+                          type="number"
+                          disabled={selectedNode.locked}
+                          value={Math.round(selectedNode[key])}
                           onChange={(e) => {
-                            const matched = fieldDef.options?.find(
-                              (o) => String(o.value) === e.target.value
-                            );
-                            updateNodeProp(
-                              selectedNode.id,
-                              fieldKey,
-                              matched ? matched.value : e.target.value
-                            );
+                            const val = Number(e.target.value) || 0;
+                            const min = key === "w" ? 80 : key === "h" ? 40 : 0;
+                            updateNode(selectedNode.id, { [key]: Math.max(min, val) });
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
-                        >
-                          {fieldDef.options.map((o) => (
-                            <option key={String(o.value)} value={String(o.value)}>
-                              {o.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    );
-                  }
-
-                  if (fieldDef.type === "textarea") {
-                    return (
-                      <div key={fieldKey} className="space-y-1">
-                        <label className="text-[11px] text-slate-600 font-semibold block">
-                          {fieldDef.label || fieldKey}
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={String(currentVal ?? "")}
-                          onChange={(e) =>
-                            updateNodeProp(selectedNode.id, fieldKey, e.target.value)
-                          }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
+                          className="w-full bg-transparent text-xs font-mono font-semibold text-slate-900 outline-none disabled:opacity-50"
                         />
                       </div>
-                    );
-                  }
+                    ))}
+                  </div>
+                </div>
 
-                  if (fieldDef.type === "number") {
+                {/* Auto Layout Accordion */}
+                <div className="pb-3 border-b border-slate-100 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenAutoLayoutAcc((v) => !v)}
+                    className="w-full flex items-center justify-between text-xs font-bold text-slate-800 cursor-pointer"
+                  >
+                    <span>Auto Layout &amp; Z-Order</span>
+                    <Plus
+                      size={14}
+                      className={`text-slate-400 transition-transform ${
+                        openAutoLayoutAcc ? "rotate-45" : ""
+                      }`}
+                    />
+                  </button>
+                  {openAutoLayoutAcc && (
+                    <div className="space-y-2 pt-1">
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => bringToFront(selectedNode.id)}
+                          className="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <ArrowUpToLine size={12} /> Paling Depan
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => sendToBack(selectedNode.id)}
+                          className="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <ArrowDownToLine size={12} /> Belakang
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleAutoTidy}
+                        className="w-full py-1.5 px-2.5 rounded-lg bg-[#F3F8FF] hover:bg-blue-100 border border-[#CFE0F9] text-[#2563EB] text-[11px] font-bold cursor-pointer"
+                      >
+                        Auto-Rapikan Seluruh Kanvas
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Spacing & Canvas Height Accordion */}
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenSpacingAcc((v) => !v)}
+                    className="w-full flex items-center justify-between text-xs font-bold text-slate-800 cursor-pointer"
+                  >
+                    <span>Spacing &amp; Artboard</span>
+                    {openSpacingAcc ? (
+                      <ChevronUp size={14} className="text-slate-400" />
+                    ) : (
+                      <ChevronDown size={14} className="text-slate-400" />
+                    )}
+                  </button>
+                  {openSpacingAcc && (
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center justify-between text-[11px] text-slate-600">
+                        <span>Tinggi Kanvas (px)</span>
+                        <input
+                          type="number"
+                          min={500}
+                          max={4000}
+                          step={50}
+                          value={Math.round(state.canvasHeight)}
+                          onChange={(e) =>
+                            onChange({
+                              ...state,
+                              canvasHeight: Math.max(500, Number(e.target.value) || 844),
+                            })
+                          }
+                          className="w-24 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-right"
+                        />
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        Z-Index aktif: <strong className="font-mono text-slate-800">{selectedNode.z}</strong>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              /* PROPS TAB (Component Properties) */
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <h4 className="text-xs font-extrabold text-[#003366]">
+                    Properti {selectedNode.type}
+                  </h4>
+                  <span className="text-[10px] font-mono text-slate-400">
+                    {selectedFields.length} field
+                  </span>
+                </div>
+
+                {selectedFields.length > 0 ? (
+                  selectedFields.map(([fieldKey, fieldDef]) => {
+                    const currentVal = selectedNode.props[fieldKey];
+                    if ((fieldDef.type === "select" || fieldDef.type === "radio") && fieldDef.options) {
+                      return (
+                        <div key={fieldKey} className="space-y-1">
+                          <label className="text-[11px] text-slate-600 font-semibold block">
+                            {fieldDef.label || fieldKey}
+                          </label>
+                          <select
+                            value={String(currentVal ?? "")}
+                            onChange={(e) => {
+                              const matched = fieldDef.options?.find(
+                                (o) => String(o.value) === e.target.value
+                              );
+                              updateNodeProp(
+                                selectedNode.id,
+                                fieldKey,
+                                matched ? matched.value : e.target.value
+                              );
+                            }}
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white outline-none"
+                          >
+                            {fieldDef.options.map((o) => (
+                              <option key={String(o.value)} value={String(o.value)}>
+                                {o.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      );
+                    }
+
+                    if (fieldDef.type === "textarea") {
+                      return (
+                        <div key={fieldKey} className="space-y-1">
+                          <label className="text-[11px] text-slate-600 font-semibold block">
+                            {fieldDef.label || fieldKey}
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={String(currentVal ?? "")}
+                            onChange={(e) =>
+                              updateNodeProp(selectedNode.id, fieldKey, e.target.value)
+                            }
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white outline-none"
+                          />
+                        </div>
+                      );
+                    }
+
+                    if (fieldDef.type === "number") {
+                      return (
+                        <div key={fieldKey} className="space-y-1">
+                          <label className="text-[11px] text-slate-600 font-semibold block">
+                            {fieldDef.label || fieldKey}
+                          </label>
+                          <input
+                            type="number"
+                            value={Number(currentVal ?? 0)}
+                            onChange={(e) =>
+                              updateNodeProp(selectedNode.id, fieldKey, Number(e.target.value))
+                            }
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white outline-none"
+                          />
+                        </div>
+                      );
+                    }
+
                     return (
                       <div key={fieldKey} className="space-y-1">
                         <label className="text-[11px] text-slate-600 font-semibold block">
                           {fieldDef.label || fieldKey}
                         </label>
                         <input
-                          type="number"
-                          value={Number(currentVal ?? 0)}
+                          type="text"
+                          value={String(currentVal ?? "")}
                           onChange={(e) =>
-                            updateNodeProp(selectedNode.id, fieldKey, Number(e.target.value))
+                            updateNodeProp(selectedNode.id, fieldKey, e.target.value)
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white outline-none"
                         />
                       </div>
                     );
-                  }
-
-                  return (
-                    <div key={fieldKey} className="space-y-1">
-                      <label className="text-[11px] text-slate-600 font-semibold block">
-                        {fieldDef.label || fieldKey}
-                      </label>
-                      <input
-                        type="text"
-                        value={String(currentVal ?? "")}
-                        onChange={(e) =>
-                          updateNodeProp(selectedNode.id, fieldKey, e.target.value)
-                        }
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-[#0E64DF] focus:bg-white outline-none"
-                      />
-                    </div>
-                  );
-                })}
+                  })
+                ) : (
+                  <p className="text-xs text-slate-400 text-center py-6">
+                    Komponen ini tidak memiliki properti kustom.
+                  </p>
+                )}
               </div>
-            )}
-          </>
-        ) : (
-          <div className="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2 mt-4">
-            <Move size={22} className="mx-auto text-slate-400" />
-            <p className="text-xs font-bold text-slate-700">
-              Pilih Elemen di Kanvas
-            </p>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Klik komponen di kanvas untuk menyeret posisi (X, Y), menarik 8 titik sudut untuk ubah ukuran, atau mengubah propertinya di sini.
-            </p>
-          </div>
-        )}
+            )
+          ) : (
+            <div className="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2 mt-4">
+              <Move size={22} className="mx-auto text-slate-400" />
+              <p className="text-xs font-bold text-slate-700">
+                Pilih Elemen di Kanvas
+              </p>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Klik elemen di kanvas untuk melihat smart spacing guide, mengubah Align &amp; Size di tab Design, atau mengedit teks/varian di tab Props.
+              </p>
+            </div>
+          )}
+        </div>
       </aside>
     </div>
   );
