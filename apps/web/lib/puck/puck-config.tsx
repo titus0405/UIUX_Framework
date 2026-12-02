@@ -1,5 +1,6 @@
 import React from "react";
 import { type Config, type Data, DropZone } from "@measured/puck";
+import { MjknWelcomeSplash } from "@/components/bpjs/mjkn-welcome-splash";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -384,6 +385,14 @@ export type BpjsPuckProps = {
     tab4: string;
     activeTab: "1" | "2" | "3" | "4";
   };
+  MjknWelcomeSplash: {
+    personaName: string;
+    brandTitle: string;
+    tagline: string;
+    durationSec: number;
+    contrastMode: "light" | "high-contrast" | "dark";
+    largeFont: boolean;
+  };
 
   // --- 6. AUDIT & MONITORING SMKI (ISO 27001) ---
   SmkiKpiStrip: {
@@ -617,8 +626,9 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "mobpersona": {
-      title: "MobPersona • MJKN Personalisasi (DS 1.1 • 8 Komponen)",
+      title: "MobPersona • MJKN Personalisasi (DS 1.1 • 9 Komponen)",
       components: [
+        "MjknWelcomeSplash",
         "MjknHeader",
         "MjknBanner",
         "MjknMenuGrid",
@@ -3395,6 +3405,63 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
           </div>
         );
       },
+    },
+
+    MjknWelcomeSplash: {
+      label: "MJKN Welcome Motion (Gotong Royong Bloom)",
+      fields: {
+        personaName: { type: "text", label: "Nama Sapaan Persona" },
+        brandTitle: { type: "text", label: "Judul Brand" },
+        tagline: { type: "text", label: "Semboyan / Tagline" },
+        durationSec: { type: "number", label: "Durasi Animasi (detik)" },
+        contrastMode: {
+          type: "select",
+          label: "Mode Kontras Layar",
+          options: [
+            { label: "Terang (BPJS DS 1.1)", value: "light" },
+            { label: "Kontras AAA (Rasio >= 7:1)", value: "high-contrast" },
+            { label: "Mode Gelap (Dark AAA)", value: "dark" },
+          ],
+        },
+        largeFont: {
+          type: "radio",
+          label: "Skala Font Ekstra Besar (+130%)",
+          options: [
+            { label: "Normal", value: false },
+            { label: "Besar (+130%)", value: true },
+          ],
+        },
+      },
+      defaultProps: {
+        personaName: "Pak Slamet",
+        brandTitle: "BPJS Kesehatan",
+        tagline: "Dengan Gotong Royong, Semua Tertolong",
+        durationSec: 4,
+        contrastMode: "light",
+        largeFont: false,
+      },
+      render: ({
+        personaName,
+        brandTitle,
+        tagline,
+        durationSec,
+        contrastMode,
+        largeFont,
+      }) => (
+        <div className="mjkn-native relative w-full h-[540px] rounded-[28px] overflow-hidden border border-slate-200 shadow-sm">
+          <MjknWelcomeSplash
+            key={`${personaName}-${brandTitle}-${tagline}-${durationSec}-${contrastMode}-${String(largeFont)}`}
+            personaName={personaName || "Pak Slamet"}
+            brandTitle={brandTitle || "BPJS Kesehatan"}
+            tagline={tagline || "Dengan Gotong Royong, Semua Tertolong"}
+            durationSec={Number(durationSec) || 4}
+            contrastMode={contrastMode || "light"}
+            largeFont={Boolean(largeFont)}
+            stayOpen={true}
+            onComplete={() => {}}
+          />
+        </div>
+      ),
     },
 
     MjknBottomNav: {

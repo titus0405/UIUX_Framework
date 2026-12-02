@@ -476,6 +476,75 @@ function renderPuckItemToHtml(
       return `<article class="mjkn-invoice">\n  <div class="mjkn-card__top">\n    <strong class="mjkn-invoice__name">${escHtml(p.memberName || "Peserta JKN")}</strong>\n    <span class="mjkn-inv-pill">${overdue ? "⚠️ Menunggak" : "✓ Lunas"}</span>\n  </div>\n  <div class="mjkn-invoice__foot">\n    <div><small>Total tagihan</small><strong class="mjkn-invoice__amount">${overdue ? escHtml(p.amount || "Rp 210.000") : "Rp 0"}</strong></div>\n    <span class="mjkn-invoice__link">${escHtml(p.ctaLabel || "Detail")} &rsaquo;</span>\n  </div>\n</article>`;
     }
 
+    case "MjknWelcomeSplash": {
+      const personaName = escHtml(p.personaName || "Pak Slamet");
+      const brandTitle = escHtml(p.brandTitle || "BPJS Kesehatan");
+      const tagline = escHtml(p.tagline || "Dengan Gotong Royong, Semua Tertolong");
+      const durationSec = Math.max(1.5, Math.min(10, Number(p.durationSec) || 4));
+      const progressSec = Math.max(1, Number((durationSec - 0.45).toFixed(2)));
+      const mode = String(p.contrastMode || "light");
+      const isDark = mode === "dark";
+      const isAaa = mode === "high-contrast";
+      const large = Boolean(p.largeFont);
+      const modeCls = isDark
+        ? " mjkn-welcome--dark"
+        : isAaa
+        ? " mjkn-welcome--aaa"
+        : "";
+      return `<section class="mjkn-welcome${modeCls}" role="status" aria-live="polite" aria-label="Selamat datang di Mobile JKN, ${personaName}" style="min-height: 560px;">
+  <div class="mjkn-welcome__top">
+    <span class="mjkn-welcome__pill">Mobile JKN</span>
+    <button type="button" class="mjkn-welcome__skip">Lewati</button>
+  </div>
+  <div class="mjkn-welcome__center">
+    <div class="mjkn-welcome__stage">
+      <span class="mjkn-welcome__halo" aria-hidden="true"></span>
+      <div class="mjkn-welcome__squircle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 78" width="66" height="67" aria-hidden="true">
+          <g class="bpjs-bloom-core" style="transform-origin: 38.5px 39px;">
+            <path fill-rule="evenodd" fill="#3c893f" d="m29.19 48.56l6.23-5.6h-6.9v-7.69h3.25l-6.08-5.51-5.84 5.42h2.98v9.24c0.02 2.86 0.5 4.15 2.98 4.18z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m47.99 29.8l-6.23 5.6h6.9v7.69h-3.25l6.08 5.51 5.83-5.42h-2.98v-9.24c-0.02-2.86-0.49-4.15-2.98-4.18z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m47.97 48.58l-5.6-6.23v6.9h-7.69v-3.25l-5.52 6.08 5.43 5.83v-2.98h9.24c2.86-0.02 4.15-0.49 4.18-2.98z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m29.21 29.78l5.59 6.23v-6.9h7.7v3.25l5.51-6.08-5.42-5.84v2.98h-9.24c-2.86 0.02-4.16 0.5-4.19 2.98z" />
+          </g>
+          <g class="bpjs-bloom-fig bpjs-bloom-fig-1" style="transform-origin: 18px 18px;">
+            <path fill-rule="evenodd" fill="#1c4596" d="m4.36 22.02c-0.78 1.26-1.45 1.26-2.04 6.61-0.6 5.34 2.8 10.97 2.8 10.97 0 0-0.35-2.58 1.27-4.71 1.63-2.13 4.87-5.29 6.39-7.42 1.52-2.13 1.91-4.85 1.91-4.85-1.4 0.64-2.95 0.99-4.59 0.99-2.1 0-4.06-0.58-5.74-1.59z" />
+            <path fill-rule="evenodd" fill="#1c4596" d="m17.95 12.62c0 4.35-3.52 7.88-7.88 7.88-4.35 0-7.88-3.53-7.88-7.88 0-4.35 3.53-7.88 7.88-7.88 4.36 0 7.88 3.53 7.88 7.88z" />
+            <path fill-rule="evenodd" fill="#1c4596" d="m19.04 5.99c0 0 6.05-4.37 12.13-5.22 6.08-0.85 14.8 0.6 14.8 0.6 0 0-4.2 0.3-6.82 1.83-2.61 1.54-4.7 3.89-7.8 6.69-3.1 2.79-5.29 4.62-7.48 5.65-1.41 0.67-2.62 0.83-3.3 0.86q0.65-1.78 0.66-3.78c0-2.48-0.82-4.78-2.19-6.63z" />
+          </g>
+          <g class="bpjs-bloom-fig bpjs-bloom-fig-2" style="transform-origin: 59px 18px;">
+            <path fill-rule="evenodd" fill="#3c893f" d="m55.39 4.58c-1.25-0.79-1.26-1.45-6.6-2.05-5.34-0.59-10.98 2.8-10.98 2.8 0 0 2.59-0.35 4.72 1.28 2.12 1.62 5.28 4.86 7.41 6.38 2.13 1.52 4.85 1.92 4.85 1.92-0.63-1.4-0.98-2.96-0.98-4.59 0-2.1 0.58-4.06 1.58-5.74z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m64.79 18.17c-4.35 0-7.88-3.53-7.88-7.88 0-4.35 3.53-7.88 7.88-7.88 4.35 0 7.88 3.53 7.88 7.88 0 4.35-3.53 7.88-7.88 7.88z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m71.43 19.26c0 0 4.37 6.05 5.22 12.13 0.85 6.08-0.61 14.8-0.61 14.8 0 0-0.29-4.21-1.83-6.82-1.53-2.62-3.89-4.7-6.68-7.8-2.8-3.1-4.62-5.29-5.66-7.48-0.66-1.41-0.82-2.62-0.85-3.3q1.78 0.64 3.77 0.65c2.49 0 4.78-0.81 6.63-2.18z" />
+          </g>
+          <g class="bpjs-bloom-fig bpjs-bloom-fig-3" style="transform-origin: 59px 60px;">
+            <path fill-rule="evenodd" fill="#1c4596" d="m72.81 56.34c0.79-1.26 1.45-1.27 2.05-6.61 0.59-5.34-2.8-10.97-2.8-10.97 0 0 0.35 2.58-1.28 4.71-1.62 2.13-4.86 5.29-6.38 7.42-1.52 2.12-1.92 4.85-1.92 4.85 1.4-0.64 2.96-0.99 4.59-0.99 2.1 0 4.07 0.58 5.74 1.59z" />
+            <path fill-rule="evenodd" fill="#1c4596" d="m59.22 65.74c0-4.36 3.53-7.89 7.88-7.89 4.36 0 7.88 3.53 7.88 7.89 0 4.35-3.52 7.88-7.88 7.88-4.35 0-7.88-3.53-7.88-7.88z" />
+            <path fill-rule="evenodd" fill="#1c4596" d="m58.14 72.37c0 0-6.05 4.37-12.13 5.22-6.08 0.85-14.81-0.61-14.81-0.61 0 0 4.21-0.29 6.82-1.83 2.62-1.53 4.7-3.88 7.8-6.68 3.1-2.79 5.29-4.62 7.48-5.65 1.41-0.67 2.62-0.83 3.31-0.86q-0.65 1.78-0.66 3.78c0 2.48 0.81 4.77 2.19 6.63z" />
+          </g>
+          <g class="bpjs-bloom-fig bpjs-bloom-fig-4" style="transform-origin: 18px 60px;">
+            <path fill-rule="evenodd" fill="#3c893f" d="m21.78 73.78c1.26 0.79 1.27 1.45 6.61 2.04 5.34 0.6 10.97-2.79 10.97-2.79 0 0-2.58 0.35-4.71-1.28-2.13-1.63-5.29-4.86-7.42-6.38-2.12-1.52-4.85-1.92-4.85-1.92 0.64 1.4 0.99 2.95 0.99 4.59 0 2.1-0.58 4.06-1.59 5.74z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m12.38 60.19c4.36 0 7.88 3.53 7.88 7.88 0 4.35-3.52 7.88-7.88 7.88-4.35 0-7.88-3.53-7.88-7.88 0-4.35 3.53-7.88 7.88-7.88z" />
+            <path fill-rule="evenodd" fill="#3c893f" d="m5.75 59.1c0 0-4.37-6.05-5.22-12.13-0.85-6.08 0.61-14.8 0.61-14.8 0 0 0.29 4.21 1.83 6.82 1.53 2.61 3.88 4.7 6.68 7.8 2.79 3.1 4.62 5.29 5.65 7.48 0.67 1.41 0.83 2.62 0.86 3.3q-1.78-0.64-3.78-0.65c-2.48 0-4.77 0.81-6.63 2.18z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="bpjs-bloom-rise mjkn-welcome__copy">
+      <div class="mjkn-welcome__greeting" style="font-size: ${large ? "12.5px" : "11.5px"};">Selamat datang, ${personaName}</div>
+      <h2 class="mjkn-welcome__title" style="font-size: ${large ? "20px" : "18px"};">${brandTitle}</h2>
+      <p class="mjkn-welcome__tagline" style="font-size: ${large ? "12.5px" : "11.5px"};">${tagline}</p>
+    </div>
+  </div>
+  <div class="mjkn-welcome__foot">
+    <div class="mjkn-welcome__track">
+      <div class="bpjs-bloom-progress mjkn-welcome__bar" style="animation-duration: ${progressSec}s;"></div>
+    </div>
+    <small class="mjkn-welcome__hint">Menyiapkan beranda personal Anda... (${durationSec} dtk)</small>
+  </div>
+</section>`;
+    }
+
     case "MjknBottomNav": {
       const active = String(p.activeTab || "1");
       return `<nav class="mjkn-bnav" aria-label="Navigasi Bawah Mobile JKN">\n  <div class="mjkn-bnav__item${active === "1" ? " mjkn-bnav__item--active" : ""}"><span>🏠</span><small>${escHtml(p.tab1 || "Beranda")}</small></div>\n  <div class="mjkn-bnav__item${active === "2" ? " mjkn-bnav__item--active" : ""}"><span>⊞</span><small>${escHtml(p.tab2 || "Layanan")}</small></div>\n  <div class="mjkn-bnav__fab"><span>💳</span></div>\n  <div class="mjkn-bnav__item${active === "3" ? " mjkn-bnav__item--active" : ""}"><span>🔔</span><small>${escHtml(p.tab3 || "Notifikasi")}</small></div>\n  <div class="mjkn-bnav__item${active === "4" ? " mjkn-bnav__item--active" : ""}"><span>👤</span><small>${escHtml(p.tab4 || "Profil")}</small></div>\n</nav>`;
@@ -1256,6 +1325,20 @@ Container(
 )`;
     }
 
+    case "MjknWelcomeSplash": {
+      const personaName = escDart(p.personaName || "Pak Slamet");
+      const brandTitle = escDart(p.brandTitle || "BPJS Kesehatan");
+      const tagline = escDart(p.tagline || "Dengan Gotong Royong, Semua Tertolong");
+      const durationMs = Math.round(Math.max(1.5, Math.min(10, Number(p.durationSec) || 4)) * 1000);
+      return `MjknWelcomeSplashCard(
+  personaName: '${personaName}',
+  brandTitle: '${brandTitle}',
+  tagline: '${tagline}',
+  durationMs: ${durationMs},
+  onComplete: () {},
+)`;
+    }
+
     case "MjknBottomNav":
       // Dirender otomatis sebagai Scaffold.bottomNavigationBar + FloatingActionButton
       return "";
@@ -1416,11 +1499,357 @@ Container(
   }
 }
 
+function generateFlutterWelcomeSplashScreen(
+  item: PuckItem,
+  pageTitle: string
+): string {
+  const p = item.props || {};
+  const className = toFlutterClassName(pageTitle || "MjknWelcomeSplash");
+  const personaName = escDart(p.personaName || "Pak Slamet");
+  const brandTitle = escDart(p.brandTitle || "BPJS Kesehatan");
+  const tagline = escDart(p.tagline || "Dengan Gotong Royong, Semua Tertolong");
+  const durationSec = Math.max(1.5, Math.min(10, Number(p.durationSec) || 4));
+  const durationMs = Math.round(durationSec * 1000);
+  const mode = String(p.contrastMode || "light");
+  const isDark = mode === "dark";
+  const isAaa = mode === "high-contrast";
+  const large = Boolean(p.largeFont);
+
+  const bgColors = isDark
+    ? "[Color(0xFF09172E), Color(0xFF0F2342), Color(0xFF0A2E2B)]"
+    : isAaa
+    ? "[Colors.white, Color(0xFFEDF5FF), Color(0xFFECFDF5)]"
+    : "[Color(0xFFF2F9FF), Colors.white, Color(0xFFEEFBF3)]";
+  const titleColor = isDark
+    ? "Colors.white"
+    : isAaa
+    ? "Color(0xFF001E42)"
+    : "Color(0xFF003366)";
+  const subColor = isDark
+    ? "Color(0xFFCBD5E1)"
+    : isAaa
+    ? "Color(0xFF0F172A)"
+    : "Color(0xFF475569)";
+  const greetingBg = isDark
+    ? "Color(0x1AFFFFFF)"
+    : isAaa
+    ? "Color(0xFF003366)"
+    : "Color(0x140E64DF)";
+  const greetingFg = isDark
+    ? "Color(0xFFF8FAFC)"
+    : isAaa
+    ? "Colors.white"
+    : "Color(0xFF0E64DF)";
+
+  return `// ============================================================================
+// Flutter (Dart) — Welcome Motion "Gotong Royong Bloom" (Konsep A)
+// Generated by BPJS Visual Studio (MobPersona MJKN DS 1.1)
+// Sumber Logo : assets/icons/icon.svg (BPJS Kesehatan)
+// Durasi      : ${durationSec} detik (${durationMs} ms) • Mode: ${escDart(mode)}
+// Aksesibilitas: WCAG 2.1 AA/AAA + MediaQuery.disableAnimationsOf(context)
+// ============================================================================
+
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+
+class ${className} extends StatefulWidget {
+  final String personaName;
+  final String brandTitle;
+  final String tagline;
+  final Duration duration;
+  final VoidCallback? onComplete;
+
+  const ${className}({
+    super.key,
+    this.personaName = '${personaName}',
+    this.brandTitle = '${brandTitle}',
+    this.tagline = '${tagline}',
+    this.duration = const Duration(milliseconds: ${durationMs}),
+    this.onComplete,
+  });
+
+  @override
+  State<${className}> createState() => _${className}State();
+}
+
+class _${className}State extends State<${className}>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _coreScale;
+  late final Animation<double> _coreRotate;
+  late final List<Animation<double>> _figureScales;
+  late final Animation<double> _textFade;
+  late final Animation<Offset> _textSlide;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+
+    // 1. Inti 4 panah hijau (#3c893f): 0.01 -> 0.14
+    _coreScale = Tween<double>(begin: 0.45, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.01, 0.14, curve: Curves.easeOutBack),
+      ),
+    );
+    _coreRotate = Tween<double>(begin: -0.45, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.01, 0.14, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    // 2. 4 Figur Gotong Royong (stagger searah jarum jam: biru -> hijau -> biru -> hijau)
+    _figureScales = List.generate(4, (i) {
+      final start = 0.09 + (i * 0.025);
+      final end = (start + 0.12).clamp(0.0, 0.95);
+      return Tween<double>(begin: 0.58, end: 1.0).animate(
+        CurvedAnimation(
+          parent: _controller,
+          curve: Interval(start, end, curve: Curves.easeOutBack),
+        ),
+      );
+    });
+
+    // 3. Sapaan personal & judul muncul halus (fade + slide-up)
+    _textFade = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.22, 0.36, curve: Curves.easeOut),
+      ),
+    );
+    _textSlide = Tween<Offset>(
+      begin: const Offset(0, 0.18),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.22, 0.36, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        widget.onComplete?.call();
+      }
+    });
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _skip() {
+    _controller.stop();
+    widget.onComplete?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            stops: [0.0, 0.55, 1.0],
+            colors: ${bgColors},
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFECFDF5),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                      ),
+                      child: const Text(
+                        'MOBILE JKN',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF00803F),
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _skip,
+                      child: const Text(
+                        'Lewati',
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, _) {
+                        return Container(
+                          width: 96,
+                          height: 96,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(26),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x38003366),
+                                blurRadius: 28,
+                                offset: Offset(0, 12),
+                              ),
+                            ],
+                          ),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Transform.rotate(
+                                angle: reduceMotion ? 0 : _coreRotate.value,
+                                child: Transform.scale(
+                                  scale: reduceMotion ? 1.0 : _coreScale.value,
+                                  child: const Icon(
+                                    Icons.health_and_safety_rounded,
+                                    size: 38,
+                                    color: Color(0xFF3C893F),
+                                  ),
+                                ),
+                              ),
+                              ...List.generate(4, (i) {
+                                final angle = (i * math.pi / 2) - (3 * math.pi / 4);
+                                final isBlue = i % 2 == 0;
+                                final scale = reduceMotion ? 1.0 : _figureScales[i].value;
+                                return Transform.translate(
+                                  offset: Offset(math.cos(angle) * 26, math.sin(angle) * 26),
+                                  child: Transform.scale(
+                                    scale: scale,
+                                    child: Container(
+                                      width: 14,
+                                      height: 14,
+                                      decoration: BoxDecoration(
+                                        color: isBlue
+                                            ? const Color(0xFF1C4596)
+                                            : const Color(0xFF3C893F),
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 18),
+                    FadeTransition(
+                      opacity: reduceMotion ? const AlwaysStoppedAnimation(1.0) : _textFade,
+                      child: SlideTransition(
+                        position: reduceMotion
+                            ? const AlwaysStoppedAnimation(Offset.zero)
+                            : _textSlide,
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: const ${greetingBg},
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                'Selamat datang, \${widget.personaName}',
+                                style: const TextStyle(
+                                  fontSize: ${large ? 13 : 12},
+                                  fontWeight: FontWeight.w700,
+                                  color: ${greetingFg},
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              widget.brandTitle,
+                              style: const TextStyle(
+                                fontSize: ${large ? 20 : 18},
+                                fontWeight: FontWeight.w800,
+                                color: ${titleColor},
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.tagline,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: ${large ? 13 : 12},
+                                color: ${subColor},
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  width: 200,
+                  child: Column(
+                    children: [
+                      AnimatedBuilder(
+                        animation: _controller,
+                        builder: (context, _) => ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: _controller.value,
+                            minHeight: 4,
+                            backgroundColor: const Color(0xFFE2E8F0),
+                            valueColor: const AlwaysStoppedAnimation(Color(0xFF009B4D)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Menyiapkan beranda personal Anda...',
+                        style: TextStyle(fontSize: 10, color: ${subColor}),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+`;
+}
+
 function generateFlutterDocument(
   items: PuckItem[],
   pageTitle: string,
   zones?: Record<string, PuckItem[]>
 ): string {
+  // Standalone Welcome Motion -> emit full StatefulWidget with AnimationController
+  if (items.length === 1 && items[0].type === "MjknWelcomeSplash") {
+    return generateFlutterWelcomeSplashScreen(items[0], pageTitle);
+  }
+
   const className = toFlutterClassName(pageTitle);
   const bottomNavItem = items.find((i) => i.type === "MjknBottomNav");
   const bodyItems = items.filter((i) => i.type !== "MjknBottomNav");
@@ -1995,7 +2424,45 @@ const BPJS_GENERATED_STYLES = `    *, *::before, *::after { box-sizing: border-b
     .mjkn-bnav__item small { font-size: 10px; }
     .mjkn-bnav__item--active { color: #0e64df; font-weight: 600; }
     .mjkn-bnav__fab { width: 46px; height: 46px; border-radius: 999px; border: 1px solid #d6d6d6; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
-    .mjkn-bnav__fab span { width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(180deg, #367ee4 0%, #0c53ba 100%); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }`;
+    .mjkn-bnav__fab span { width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(180deg, #367ee4 0%, #0c53ba 100%); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+    .mjkn-welcome { background: linear-gradient(165deg, #f2f9ff 0%, #ffffff 55%, #eefbf3 100%); border-radius: 24px; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; color: #003366; }
+    .mjkn-welcome--aaa { background: linear-gradient(165deg, #ffffff 0%, #edf5ff 60%, #ecfdf5 100%); color: #001e42; }
+    .mjkn-welcome--dark { background: linear-gradient(165deg, #09172e 0%, #0f2342 55%, #0a2e2b 100%); color: #ffffff; }
+    .mjkn-welcome__top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .mjkn-welcome__pill { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #ecfdf5; color: #00803f; border: 1px solid #a7f3d0; }
+    .mjkn-welcome--dark .mjkn-welcome__pill { background: rgba(255,255,255,0.12); color: #6ee7b7; border-color: rgba(255,255,255,0.2); }
+    .mjkn-welcome__skip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; cursor: pointer; }
+    .mjkn-welcome--dark .mjkn-welcome__skip { background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.25); }
+    .mjkn-welcome__center { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: auto 0; }
+    .mjkn-welcome__stage { position: relative; display: flex; align-items: center; justify-content: center; }
+    .mjkn-welcome__halo { position: absolute; width: 116px; height: 116px; border-radius: 999px; background: radial-gradient(circle, rgba(0,155,77,0.24) 0%, rgba(14,100,223,0.16) 55%, transparent 72%); animation: bpjsBloomHalo 1.1s ease-out 0.3s forwards; opacity: 0; }
+    .mjkn-welcome__squircle { position: relative; width: 96px; height: 96px; border-radius: 26px; background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 14px 34px -8px rgba(0,51,102,0.22); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .mjkn-welcome__copy { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 280px; }
+    .mjkn-welcome__greeting { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(14,100,223,0.08); color: #0e64df; font-weight: 700; }
+    .mjkn-welcome--aaa .mjkn-welcome__greeting { background: #003366; color: #ffffff; }
+    .mjkn-welcome--dark .mjkn-welcome__greeting { background: rgba(255,255,255,0.12); color: #f8fafc; }
+    .mjkn-welcome__title { margin: 0; font-weight: 800; line-height: 1.25; }
+    .mjkn-welcome__tagline { margin: 0; color: #475569; font-weight: 500; }
+    .mjkn-welcome--dark .mjkn-welcome__tagline { color: #cbd5e1; }
+    .mjkn-welcome__foot { width: 100%; max-width: 200px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .mjkn-welcome__track { width: 100%; height: 4px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .mjkn-welcome--dark .mjkn-welcome__track { background: rgba(255,255,255,0.15); }
+    .mjkn-welcome__bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0e64df 0%, #009b4d 100%); width: 0%; animation: bpjsBloomProgress 3.55s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards; }
+    .mjkn-welcome__hint { font-size: 10px; font-weight: 600; color: #64748b; }
+    .mjkn-welcome--dark .mjkn-welcome__hint { color: #cbd5e1; }
+    @keyframes bpjsBloomCore { 0% { opacity: 0; transform: scale(0.45) rotate(-26deg); } 70% { opacity: 1; transform: scale(1.06) rotate(3deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+    @keyframes bpjsBloomFigure { 0% { opacity: 0; transform: scale(0.58); } 72% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes bpjsBloomHalo { 0% { opacity: 0; transform: scale(0.6); } 55% { opacity: 1; transform: scale(1.18); } 100% { opacity: 0.75; transform: scale(1.05); } }
+    @keyframes bpjsBloomRise { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes bpjsBloomProgress { 0% { width: 0%; } 100% { width: 100%; } }
+    .bpjs-bloom-core { opacity: 0; animation: bpjsBloomCore 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .bpjs-bloom-fig { opacity: 0; animation: bpjsBloomFigure 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .bpjs-bloom-fig-1 { animation-delay: 0.34s; }
+    .bpjs-bloom-fig-2 { animation-delay: 0.43s; }
+    .bpjs-bloom-fig-3 { animation-delay: 0.52s; }
+    .bpjs-bloom-fig-4 { animation-delay: 0.61s; }
+    .bpjs-bloom-rise { opacity: 0; animation: bpjsBloomRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.88s forwards; }
+    @media (prefers-reduced-motion: reduce) { .bpjs-bloom-core, .bpjs-bloom-fig, .mjkn-welcome__halo, .bpjs-bloom-rise { animation: none !important; opacity: 1 !important; transform: none !important; } }`;
 
 function wrapMarkupByFormat(
   bodyHtml: string,

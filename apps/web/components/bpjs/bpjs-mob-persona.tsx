@@ -119,6 +119,7 @@ export function BpjsMobPersona({
     MJKN_ALL_SERVICES.slice(0, 6).map((s) => s.id)
   );
   const [showLocalFlutterModal, setShowLocalFlutterModal] = useState(false);
+  const [showWelcomeCodeModal, setShowWelcomeCodeModal] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(defaultOpen || standalone);
   const [welcomeRunKey, setWelcomeRunKey] = useState<number>(0);
 
@@ -518,10 +519,19 @@ export function BpjsMobPersona({
                           type="button"
                           onClick={replayWelcome}
                           className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00803f] hover:underline cursor-pointer"
-                          title="Putar ulang animasi Welcome Logo BPJS (Konsep A)"
+                          title="Putar ulang animasi Welcome Logo BPJS (4 detik)"
                         >
                           <Play size={11} />
                           <span>Welcome</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowWelcomeCodeModal(true)}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#003366] hover:text-[#0E64DF] hover:underline cursor-pointer"
+                          title="Generate Kode Welcome Motion (Flutter Dart, HTML5, React, Vue, Laravel Blade, JSON)"
+                        >
+                          <Code2 size={12} />
+                          <span>Kode Welcome</span>
                         </button>
                         <button
                           type="button"
@@ -1335,12 +1345,51 @@ export function BpjsMobPersona({
     />
   );
 
+  const localWelcomeCodeModal = (
+    <CodeGeneratorModal
+      open={showWelcomeCodeModal}
+      onClose={() => setShowWelcomeCodeModal(false)}
+      defaultFormat="flutter"
+      title={`Welcome Motion (Gotong Royong Bloom) — ${currentPersona.sim.shortName}`}
+      fileSlug={`mjkn_welcome_motion_${currentPersona.id}`}
+      generate={(fmt) =>
+        generateCodeFromPuckData(
+          {
+            root: {
+              props: {
+                title: "MjknWelcomeSplash",
+                deviceMode: "mobile",
+              },
+            },
+            content: [
+              {
+                type: "MjknWelcomeSplash",
+                props: {
+                  id: "mjkn-welcome-splash-export",
+                  personaName: currentPersona.sim.shortName,
+                  brandTitle: "BPJS Kesehatan",
+                  tagline: "Dengan Gotong Royong, Semua Tertolong",
+                  durationSec: 4,
+                  contrastMode,
+                  largeFont: simLargeFont,
+                },
+              },
+            ],
+          },
+          fmt,
+          "MjknWelcomeSplash"
+        )
+      }
+    />
+  );
+
   // When standalone={true} (e.g. /mobpersona page), render inline without modal overlay or duplicate spotlight card
   if (standalone) {
     return (
       <>
         {explorerWorkspace}
         {localFlutterModal}
+        {localWelcomeCodeModal}
       </>
     );
   }
@@ -1348,6 +1397,7 @@ export function BpjsMobPersona({
   return (
     <>
       {localFlutterModal}
+      {localWelcomeCodeModal}
       {/* HOMEPAGE SECTION: MobPersona Spotlight Card */}
       <section
         id="mobpersona"

@@ -135,6 +135,8 @@ export function getDefaultNodeSize(
         return { w: fullW, h: 288 };
       case "MjknInvoiceCard":
         return { w: fullW, h: 112 };
+      case "MjknWelcomeSplash":
+        return { w: fullW, h: 560 };
       case "MjknBottomNav":
         return { w: fullW, h: 68 };
       default:
@@ -246,6 +248,8 @@ export function getDefaultNodeSize(
       return { w: Math.min(420, fullW), h: 292 };
     case "MjknInvoiceCard":
       return { w: Math.min(420, fullW), h: 116 };
+    case "MjknWelcomeSplash":
+      return { w: Math.min(390, fullW), h: 560 };
     case "MjknBottomNav":
       return { w: Math.min(420, fullW), h: 72 };
     default:

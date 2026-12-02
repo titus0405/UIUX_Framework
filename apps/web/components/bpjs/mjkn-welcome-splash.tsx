@@ -8,6 +8,10 @@ export interface MjknWelcomeSplashProps {
   contrastMode: MjknContrastMode;
   largeFont: boolean;
   onComplete: () => void;
+  durationSec?: number;
+  brandTitle?: string;
+  tagline?: string;
+  stayOpen?: boolean;
 }
 
 /**
@@ -21,18 +25,27 @@ export function MjknWelcomeSplash({
   contrastMode,
   largeFont,
   onComplete,
+  durationSec = 4,
+  brandTitle = "BPJS Kesehatan",
+  tagline = "Dengan Gotong Royong, Semua Tertolong",
+  stayOpen = false,
 }: MjknWelcomeSplashProps) {
   const [exiting, setExiting] = useState(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
+  const clampedSec = Math.max(1.5, Math.min(10, Number(durationSec) || 4));
+  const progressDurationSec = Math.max(1, Number((clampedSec - 0.45).toFixed(2)));
+
   useEffect(() => {
+    if (stayOpen) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    const fadeAt = prefersReduced ? 1200 : 3650;
-    const doneAt = prefersReduced ? 1500 : 4000;
+    const totalMs = Math.round(clampedSec * 1000);
+    const fadeAt = prefersReduced ? 1200 : Math.max(900, totalMs - 350);
+    const doneAt = prefersReduced ? 1500 : totalMs;
 
     const fadeTimer = window.setTimeout(() => setExiting(true), fadeAt);
     const doneTimer = window.setTimeout(() => onCompleteRef.current(), doneAt);
@@ -41,7 +54,7 @@ export function MjknWelcomeSplash({
       window.clearTimeout(fadeTimer);
       window.clearTimeout(doneTimer);
     };
-  }, []);
+  }, [clampedSec, stayOpen]);
 
   const handleSkip = () => {
     setExiting(true);
@@ -259,7 +272,7 @@ export function MjknWelcomeSplash({
               fontSize: largeFont ? "20px" : "18px",
             }}
           >
-            BPJS Kesehatan
+            {brandTitle}
           </h2>
           <p
             className="m-0 font-medium leading-relaxed"
@@ -268,7 +281,7 @@ export function MjknWelcomeSplash({
               fontSize: largeFont ? "12.5px" : "11.5px",
             }}
           >
-            Dengan Gotong Royong, Semua Tertolong
+            {tagline}
           </p>
         </div>
       </div>
@@ -284,6 +297,7 @@ export function MjknWelcomeSplash({
             className="bpjs-bloom-progress h-full rounded-full"
             style={{
               background: "linear-gradient(90deg, #0E64DF 0%, #009b4d 100%)",
+              animationDuration: `${progressDurationSec}s`,
             }}
           />
         </div>

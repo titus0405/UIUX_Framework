@@ -167,6 +167,7 @@ const PALETTE_GROUPS = [
   {
     title: "MobPersona • MJKN (DS 1.1)",
     items: [
+      "MjknWelcomeSplash",
       "MjknHeader",
       "MjknBanner",
       "MjknMenuGrid",
