@@ -66,6 +66,10 @@ export function getDefaultNodeSize(
         return { w: fullW, h: 76 };
       case "StatCard":
         return { w: fullW, h: 128 };
+      case "SmkiKpiStrip":
+        return { w: fullW, h: 460 };
+      case "AuditDistributionCard":
+        return { w: fullW, h: 332 };
       case "Card":
       case "ModalDialog":
       case "EmptyState":
@@ -144,6 +148,10 @@ export function getDefaultNodeSize(
       return { w: Math.min(fullW, 640), h: 76 };
     case "StatCard":
       return { w: Math.min(340, fullW), h: 148 };
+    case "SmkiKpiStrip":
+      return { w: fullW, h: 144 };
+    case "AuditDistributionCard":
+      return { w: Math.min(528, fullW), h: 336 };
     case "Card":
     case "ModalDialog":
     case "EmptyState":

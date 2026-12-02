@@ -196,6 +196,8 @@ const PALETTE_GROUPS = [
       "SectionHeading",
       "Card",
       "StatCard",
+      "SmkiKpiStrip",
+      "AuditDistributionCard",
       "Table",
       "List",
       "Badge",

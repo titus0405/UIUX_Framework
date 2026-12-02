@@ -481,6 +481,47 @@ function renderPuckItemToHtml(
       return `<nav class="mjkn-bnav" aria-label="Navigasi Bawah Mobile JKN">\n  <div class="mjkn-bnav__item${active === "1" ? " mjkn-bnav__item--active" : ""}"><span>🏠</span><small>${escHtml(p.tab1 || "Beranda")}</small></div>\n  <div class="mjkn-bnav__item${active === "2" ? " mjkn-bnav__item--active" : ""}"><span>⊞</span><small>${escHtml(p.tab2 || "Layanan")}</small></div>\n  <div class="mjkn-bnav__fab"><span>💳</span></div>\n  <div class="mjkn-bnav__item${active === "3" ? " mjkn-bnav__item--active" : ""}"><span>🔔</span><small>${escHtml(p.tab3 || "Notifikasi")}</small></div>\n  <div class="mjkn-bnav__item${active === "4" ? " mjkn-bnav__item--active" : ""}"><span>👤</span><small>${escHtml(p.tab4 || "Profil")}</small></div>\n</nav>`;
     }
 
+    case "SmkiKpiStrip":
+      return `<section class="bpjs-smki-kpi" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+  <div class="bpjs-stat-card-box"><span class="bpjs-stat-card-box__label">Total Audit</span><div class="bpjs-stat-card-box__value" style="color:#003366;">${escHtml(p.totalAudit || "67")} <small style="font-size:12px;color:#64748b;">Audit</small></div><div class="bpjs-text-muted" style="margin-top:6px;">${escHtml(p.totalAuditSub || "")}</div></div>
+  <div class="bpjs-stat-card-box" style="border-color:#a7f3d0;"><span class="bpjs-stat-card-box__label">Conformity</span><div class="bpjs-stat-card-box__value" style="color:#00803f;">${escHtml(p.conformity || "371")} <span class="bpjs-badge bpjs-badge--success">${escHtml(p.conformityPct || "82%")}</span></div><div class="bpjs-text-muted" style="margin-top:6px;">Sesuai ketentuan ISO 27001</div></div>
+  <div class="bpjs-stat-card-box" style="border-color:#fecdd3;background:#fff1f2;"><span class="bpjs-stat-card-box__label" style="color:#9f1239;">Non-Conformity (NC)</span><div class="bpjs-stat-card-box__value" style="color:#be123c;">${escHtml(p.nonConformity || "29")} <small style="font-size:12px;">Temuan</small></div><div class="bpjs-text-muted" style="margin-top:6px;color:#9f1239;">${escHtml(p.nonConformitySub || "")}</div></div>
+  <div class="bpjs-stat-card-box" style="border-color:#bfdbfe;"><span class="bpjs-stat-card-box__label">Opportunity (OFI)</span><div class="bpjs-stat-card-box__value" style="color:#0e64df;">${escHtml(p.ofiCount || "52")} <small style="font-size:12px;color:#64748b;">Saran</small></div><div class="bpjs-text-muted" style="margin-top:6px;">${escHtml(p.ofiSub || "")}</div></div>
+</section>`;
+
+    case "AuditDistributionCard": {
+      const cmap: Record<string, string> = {
+        green: "#009b4d",
+        red: "#dc2626",
+        blue: "#0e64df",
+        amber: "#d97706",
+        slate: "#64748b",
+      };
+      const rows = [1, 2, 3, 4, 5]
+        .map((n) => ({
+          label: String(p[`item${n}Label`] || "").trim(),
+          val: String(p[`item${n}Value`] || ""),
+          pct: Number(p[`item${n}Pct`]) || 0,
+          color: cmap[String(p[`item${n}Color`])] || "#009b4d",
+        }))
+        .filter((r) => Boolean(r.label));
+      const barSegs = rows
+        .map((r) => `<div style="width:${Math.max(r.pct, 2)}%;height:100%;background:${r.color};"></div>`)
+        .join("");
+      const rowHtml = rows
+        .map(
+          (r) =>
+            `    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><span style="display:flex;align-items:center;gap:8px;font-weight:600;color:#1e293b;"><i style="width:4px;height:14px;border-radius:99px;background:${r.color};display:inline-block;"></i>${escHtml(r.label)}</span><strong style="font-family:monospace;color:#334155;">${escHtml(r.val)} &rsaquo;</strong></div>`
+        )
+        .join("\n");
+      return `<section class="bpjs-card" style="display:flex;flex-direction:column;gap:12px;">
+  <div><h3 class="bpjs-card__title">${escHtml(p.title || "Distribusi Hasil Audit")}</h3><p class="bpjs-card__subtitle">${escHtml(p.subtitle || "")}</p></div>
+  <div style="display:flex;align-items:baseline;gap:8px;"><strong style="font-size:28px;font-weight:900;color:#003366;">${escHtml(p.headlineValue || "452")}</strong><span class="bpjs-text-muted">${escHtml(p.headlineUnit || "")}</span></div>
+  <div style="width:100%;height:10px;border-radius:999px;background:#f1f5f9;overflow:hidden;display:flex;gap:2px;">${barSegs}</div>
+  <div>\n${rowHtml}\n  </div>
+</section>`;
+    }
+
     default:
       return `<div class="bpjs-component" data-component="${escHtml(item.type)}"><!-- Komponen ${escHtml(item.type)} --></div>`;
   }

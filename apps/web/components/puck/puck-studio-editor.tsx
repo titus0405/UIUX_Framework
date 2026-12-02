@@ -352,12 +352,27 @@ export function PuckStudioEditor() {
   // Reset to default
   const handleReset = () => {
     if (confirm("Reset kanvas kembali ke template default?")) {
-      const tmpl = BPJS_PUCK_TEMPLATES[selectedTemplateKey] || BPJS_PUCK_TEMPLATES.dashboard;
+      const key = BPJS_PUCK_TEMPLATES[selectedTemplateKey] ? selectedTemplateKey : "dashboard";
+      const tmpl = BPJS_PUCK_TEMPLATES[key];
+      const isMjkn = key.startsWith("mjkn-");
       setData(tmpl.data);
       setPuckVersion((v) => v + 1);
       try {
         localStorage.setItem(PUCK_STORAGE_KEY, JSON.stringify(tmpl.data));
       } catch {}
+      const targetPreset: "desktop" | "mobile" = isMjkn ? "mobile" : "desktop";
+      const w = targetPreset === "mobile" ? 390 : 1120;
+      const nodes = convertPuckDataToFreeform(tmpl.data, w, targetPreset);
+      const minH = targetPreset === "mobile" ? 844 : 900;
+      const maxBottom = nodes.reduce((m, n) => Math.max(m, n.y + n.h + 64), minH);
+      const nextFf: FreeformCanvasState = {
+        canvasWidth: w,
+        canvasHeight: maxBottom,
+        preset: targetPreset,
+        nodes,
+      };
+      setFreeformState(nextFf);
+      saveFreeformCanvas(nextFf);
       showNotification(`Kanvas berhasil direset ke template ${tmpl.name}!`);
     }
   };
@@ -580,7 +595,7 @@ export function PuckStudioEditor() {
                 <option value="lupa-password">2. Halaman Lupa Kata Sandi</option>
               </optgroup>
               <optgroup label="Dashboard & Penyajian Data (4 Template)">
-                <option value="dashboard">3. Dashboard Utama JKN</option>
+                <option value="dashboard">3. Dashboard Utama JKN (Audit SMKI)</option>
                 <option value="data-list-filter">4. Daftar Data (Filter & Paginasi)</option>
                 <option value="detail-page">8. Detail Data Peserta</option>
                 <option value="report">11. Cetak & Rekapitulasi Laporan</option>

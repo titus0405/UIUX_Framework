@@ -384,6 +384,44 @@ export type BpjsPuckProps = {
     tab4: string;
     activeTab: "1" | "2" | "3" | "4";
   };
+
+  // --- 6. AUDIT & MONITORING SMKI (ISO 27001) ---
+  SmkiKpiStrip: {
+    totalAudit: string;
+    totalAuditSub: string;
+    conformity: string;
+    conformityPct: string;
+    nonConformity: string;
+    nonConformitySub: string;
+    ofiCount: string;
+    ofiSub: string;
+  };
+  AuditDistributionCard: {
+    title: string;
+    subtitle: string;
+    headlineValue: string;
+    headlineUnit: string;
+    item1Label: string;
+    item1Value: string;
+    item1Pct: number;
+    item1Color: "green" | "red" | "blue" | "amber" | "slate";
+    item2Label: string;
+    item2Value: string;
+    item2Pct: number;
+    item2Color: "green" | "red" | "blue" | "amber" | "slate";
+    item3Label: string;
+    item3Value: string;
+    item3Pct: number;
+    item3Color: "green" | "red" | "blue" | "amber" | "slate";
+    item4Label: string;
+    item4Value: string;
+    item4Pct: number;
+    item4Color: "green" | "red" | "blue" | "amber" | "slate";
+    item5Label: string;
+    item5Value: string;
+    item5Pct: number;
+    item5Color: "green" | "red" | "blue" | "amber" | "slate";
+  };
 };
 
 export type BpjsRootProps = {
@@ -441,10 +479,12 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "data": {
-      title: "Penyajian Data (PRD §3.3 • 14 Komponen)",
+      title: "Penyajian Data (PRD §3.3 • 16 Komponen)",
       components: [
         "Table",
         "StatCard",
+        "SmkiKpiStrip",
+        "AuditDistributionCard",
         "Card",
         "List",
         "Badge",
@@ -3332,6 +3372,285 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
               </span>
             </div>
           </nav>
+        );
+      },
+    },
+
+    // =========================================================================
+    // 6. AUDIT & MONITORING SMKI / ISO 27001 (WCAG 2.1 AA Upgraded)
+    // =========================================================================
+    SmkiKpiStrip: {
+      label: "SMKI: 4 Kartu KPI Audit",
+      fields: {
+        totalAudit: { type: "text", label: "Total Audit" },
+        totalAuditSub: { type: "text", label: "Rincian Total Audit" },
+        conformity: { type: "text", label: "Nilai Conformity" },
+        conformityPct: { type: "text", label: "Persentase Conformity" },
+        nonConformity: { type: "text", label: "Nilai Non-Conformity (NC)" },
+        nonConformitySub: { type: "text", label: "Subjudul Non-Conformity" },
+        ofiCount: { type: "text", label: "Nilai OFI" },
+        ofiSub: { type: "text", label: "Subjudul OFI" },
+      },
+      defaultProps: {
+        totalAudit: "67",
+        totalAuditSub: "14 selesai • 13 berjalan • 40 terjadwal",
+        conformity: "371",
+        conformityPct: "82%",
+        nonConformity: "29",
+        nonConformitySub: "Tidak terpenuhi / butuh aksi segera",
+        ofiCount: "52",
+        ofiSub: "Saran peningkatan keamanan",
+      },
+      render: ({
+        totalAudit,
+        totalAuditSub,
+        conformity,
+        conformityPct,
+        nonConformity,
+        nonConformitySub,
+        ofiCount,
+        ofiSub,
+      }) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full">
+          {/* KPI 1: Total Audit */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-600">Total Audit</span>
+              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#003366] flex items-center justify-center">
+                <ClipboardCheck size={15} />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-black text-[#003366] tabular-nums">{totalAudit}</span>
+              <span className="text-xs font-semibold text-slate-500">Audit</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-600 m-0">{totalAuditSub}</p>
+          </div>
+
+          {/* KPI 2: Conformity */}
+          <div className="bg-white border border-emerald-200 rounded-2xl p-4 shadow-2xs flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-700">Conformity</span>
+              <span className="w-7 h-7 rounded-lg bg-emerald-50 text-[#009b4d] flex items-center justify-center">
+                <CheckCircle2 size={15} />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-black text-[#00803f] tabular-nums">{conformity}</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#00803f] border border-emerald-200 text-[11px] font-extrabold">
+                {conformityPct}
+              </span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-600 m-0">Sesuai ketentuan ISO 27001</p>
+          </div>
+
+          {/* KPI 3: Non-Conformity (High-salience alert accent) */}
+          <div className="bg-rose-50/45 border border-rose-200 rounded-2xl p-4 shadow-2xs flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-rose-900">Non-Conformity (NC)</span>
+              <span className="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+                <AlertTriangle size={15} />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-black text-rose-700 tabular-nums">{nonConformity}</span>
+              <span className="text-xs font-bold text-rose-700">Temuan</span>
+            </div>
+            <p className="text-[11px] font-semibold text-rose-800/90 m-0">{nonConformitySub}</p>
+          </div>
+
+          {/* KPI 4: OFI */}
+          <div className="bg-white border border-blue-200 rounded-2xl p-4 shadow-2xs flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-700">Opportunity (OFI)</span>
+              <span className="w-7 h-7 rounded-lg bg-[#F3F8FF] text-[#0E64DF] flex items-center justify-center">
+                <Info size={15} />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-black text-[#0E64DF] tabular-nums">{ofiCount}</span>
+              <span className="text-xs font-semibold text-slate-500">Saran</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-600 m-0">{ofiSub}</p>
+          </div>
+        </div>
+      ),
+    },
+
+    AuditDistributionCard: {
+      label: "SMKI: Distribusi & Tindak Lanjut",
+      fields: {
+        title: { type: "text", label: "Judul Kartu" },
+        subtitle: { type: "text", label: "Subjudul" },
+        headlineValue: { type: "text", label: "Angka Utama" },
+        headlineUnit: { type: "text", label: "Satuan / Keterangan" },
+        item1Label: { type: "text", label: "Baris 1: Label" },
+        item1Value: { type: "text", label: "Baris 1: Nilai (mis. 371 • 82,1%)" },
+        item1Pct: { type: "number", label: "Baris 1: Persen Bar (0-100)" },
+        item1Color: {
+          type: "select",
+          label: "Baris 1: Warna",
+          options: [
+            { label: "Hijau (Conformity/Disetujui)", value: "green" },
+            { label: "Merah (NC/Ditolak)", value: "red" },
+            { label: "Biru (OFI/Verifikasi)", value: "blue" },
+            { label: "Oranye (Dikerjakan)", value: "amber" },
+            { label: "Abu-abu (Belum PoA)", value: "slate" },
+          ],
+        },
+        item2Label: { type: "text", label: "Baris 2: Label" },
+        item2Value: { type: "text", label: "Baris 2: Nilai" },
+        item2Pct: { type: "number", label: "Baris 2: Persen Bar (0-100)" },
+        item2Color: {
+          type: "select",
+          label: "Baris 2: Warna",
+          options: [
+            { label: "Hijau", value: "green" },
+            { label: "Merah", value: "red" },
+            { label: "Biru", value: "blue" },
+            { label: "Oranye", value: "amber" },
+            { label: "Abu-abu", value: "slate" },
+          ],
+        },
+        item3Label: { type: "text", label: "Baris 3: Label" },
+        item3Value: { type: "text", label: "Baris 3: Nilai" },
+        item3Pct: { type: "number", label: "Baris 3: Persen Bar (0-100)" },
+        item3Color: {
+          type: "select",
+          label: "Baris 3: Warna",
+          options: [
+            { label: "Hijau", value: "green" },
+            { label: "Merah", value: "red" },
+            { label: "Biru", value: "blue" },
+            { label: "Oranye", value: "amber" },
+            { label: "Abu-abu", value: "slate" },
+          ],
+        },
+        item4Label: { type: "text", label: "Baris 4: Label (opsional)" },
+        item4Value: { type: "text", label: "Baris 4: Nilai" },
+        item4Pct: { type: "number", label: "Baris 4: Persen Bar (0-100)" },
+        item4Color: {
+          type: "select",
+          label: "Baris 4: Warna",
+          options: [
+            { label: "Hijau", value: "green" },
+            { label: "Merah", value: "red" },
+            { label: "Biru", value: "blue" },
+            { label: "Oranye", value: "amber" },
+            { label: "Abu-abu", value: "slate" },
+          ],
+        },
+        item5Label: { type: "text", label: "Baris 5: Label (opsional)" },
+        item5Value: { type: "text", label: "Baris 5: Nilai" },
+        item5Pct: { type: "number", label: "Baris 5: Persen Bar (0-100)" },
+        item5Color: {
+          type: "select",
+          label: "Baris 5: Warna",
+          options: [
+            { label: "Hijau", value: "green" },
+            { label: "Merah", value: "red" },
+            { label: "Biru", value: "blue" },
+            { label: "Oranye", value: "amber" },
+            { label: "Abu-abu", value: "slate" },
+          ],
+        },
+      },
+      defaultProps: {
+        title: "Distribusi Hasil Audit",
+        subtitle: "Proporsi Conformity, Non-Conformity, dan OFI",
+        headlineValue: "452",
+        headlineUnit: "Penilaian",
+        item1Label: "Conformity",
+        item1Value: "371 • 82,1%",
+        item1Pct: 82,
+        item1Color: "green",
+        item2Label: "Non-Conformity",
+        item2Value: "29 • 6,4%",
+        item2Pct: 6.4,
+        item2Color: "red",
+        item3Label: "Opportunity for Improvement",
+        item3Value: "52 • 11,5%",
+        item3Pct: 11.6,
+        item3Color: "blue",
+        item4Label: "",
+        item4Value: "",
+        item4Pct: 0,
+        item4Color: "amber",
+        item5Label: "",
+        item5Value: "",
+        item5Pct: 0,
+        item5Color: "slate",
+      },
+      render: (props) => {
+        const colorMap: Record<string, string> = {
+          green: "#009b4d",
+          red: "#dc2626",
+          blue: "#0E64DF",
+          amber: "#d97706",
+          slate: "#64748b",
+        };
+        const rows = [
+          { label: props.item1Label, value: props.item1Value, pct: Number(props.item1Pct) || 0, color: colorMap[props.item1Color] || "#009b4d" },
+          { label: props.item2Label, value: props.item2Value, pct: Number(props.item2Pct) || 0, color: colorMap[props.item2Color] || "#dc2626" },
+          { label: props.item3Label, value: props.item3Value, pct: Number(props.item3Pct) || 0, color: colorMap[props.item3Color] || "#0E64DF" },
+          { label: props.item4Label, value: props.item4Value, pct: Number(props.item4Pct) || 0, color: colorMap[props.item4Color] || "#d97706" },
+          { label: props.item5Label, value: props.item5Value, pct: Number(props.item5Pct) || 0, color: colorMap[props.item5Color] || "#64748b" },
+        ].filter((r) => Boolean(r.label && r.label.trim()));
+
+        return (
+          <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-4 w-full">
+            <div>
+              <h3 className="text-sm font-extrabold text-[#003366] m-0">{props.title}</h3>
+              <p className="text-xs text-slate-600 mt-0.5 m-0">{props.subtitle}</p>
+            </div>
+
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <span className="text-3xl font-black text-[#003366] tabular-nums">
+                {props.headlineValue}
+              </span>
+              <span className="text-xs font-semibold text-slate-600">
+                {props.headlineUnit}
+              </span>
+            </div>
+
+            {/* Stacked Multi-Segment Progress Bar */}
+            <div
+              className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5"
+              role="img"
+              aria-label={`Grafik proporsi ${props.title}`}
+            >
+              {rows.map((r, i) => (
+                <div
+                  key={i}
+                  style={{ width: `${Math.max(r.pct, 2)}%`, backgroundColor: r.color }}
+                  className="h-full first:rounded-l-full last:rounded-r-full transition-all"
+                  title={`${r.label}: ${r.value}`}
+                />
+              ))}
+            </div>
+
+            {/* Drill-down Breakdown Rows */}
+            <div className="divide-y divide-slate-100">
+              {rows.map((r, i) => (
+                <div
+                  key={i}
+                  className="py-2 flex items-center justify-between gap-2 text-xs hover:bg-slate-50 px-1.5 rounded-lg transition"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className="w-1 h-4 rounded-full shrink-0"
+                      style={{ backgroundColor: r.color }}
+                    />
+                    <span className="font-semibold text-slate-800 truncate">{r.label}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0 font-mono text-[11px] font-bold text-slate-700">
+                    <span>{r.value}</span>
+                    <ChevronRight size={13} className="text-slate-400" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         );
       },
     },
