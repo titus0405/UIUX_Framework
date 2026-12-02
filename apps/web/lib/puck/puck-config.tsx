@@ -499,6 +499,24 @@ export type BpjsPuckProps = {
     row4Label: string;
     row4Value: string;
   };
+  BpjsLozenge: {
+    label: string;
+    tone: "success" | "danger" | "inprogress" | "warning" | "neutral";
+    appearance: "subtle" | "bold";
+  };
+  BpjsInlineEdit: {
+    label: string;
+    value: string;
+    helperText: string;
+    isEditing: boolean;
+  };
+  BpjsStack: {
+    direction: "vertical" | "horizontal";
+    gapToken: "8px (space.100)" | "16px (space.200)" | "24px (space.300)" | "32px (space.400)";
+    item1: string;
+    item2: string;
+    item3: string;
+  };
 };
 
 export type BpjsRootProps = {
@@ -581,7 +599,7 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       components: ["Alert", "Toast", "ModalDialog", "Drawer", "Banner"],
     },
     "bpjsds-official": {
-      title: "@bpjs/design-system v1.1 (10 Komponen)",
+      title: "@bpjs/design-system v1.1 (13 Komponen)",
       components: [
         "BpjsMetric",
         "BpjsBarChart",
@@ -593,6 +611,9 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
         "BpjsSnackbar",
         "BpjsBottomSheet",
         "BpjsDescriptionList",
+        "BpjsLozenge",
+        "BpjsInlineEdit",
+        "BpjsStack",
       ],
     },
     "mobpersona": {
@@ -4332,6 +4353,187 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
           </dl>
         </section>
       ),
+    },
+
+    BpjsLozenge: {
+      label: "Enterprise: Status Lozenge",
+      fields: {
+        label: { type: "text", label: "Teks Status" },
+        tone: {
+          type: "select",
+          label: "Nada Semantik",
+          options: [
+            { label: "Hijau — Disetujui / Aktif", value: "success" },
+            { label: "Merah — Melewati Jadwal / NC", value: "danger" },
+            { label: "Biru — Verifikasi Asesor", value: "inprogress" },
+            { label: "Oranye — Dikerjakan Auditi", value: "warning" },
+            { label: "Netral — Draft / Arsip", value: "neutral" },
+          ],
+        },
+        appearance: {
+          type: "radio",
+          label: "Gaya Tampilan",
+          options: [
+            { label: "Subtle (Lembut)", value: "subtle" },
+            { label: "Bold (Tegas)", value: "bold" },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "DISETUJUI (APPROVED)",
+        tone: "success",
+        appearance: "subtle",
+      },
+      render: ({ label, tone, appearance }) => {
+        const isBold = appearance === "bold";
+        const styles: Record<string, string> = isBold
+          ? {
+              success: "bg-[#00803f] text-white border-[#00803f]",
+              danger: "bg-[#be123c] text-white border-[#be123c]",
+              inprogress: "bg-[#0E64DF] text-white border-[#0E64DF]",
+              warning: "bg-[#b45309] text-white border-[#b45309]",
+              neutral: "bg-slate-700 text-white border-slate-700",
+            }
+          : {
+              success: "bg-emerald-50 text-[#00803f] border-emerald-300",
+              danger: "bg-rose-50 text-rose-800 border-rose-300",
+              inprogress: "bg-blue-50 text-[#0E64DF] border-blue-300",
+              warning: "bg-amber-50 text-amber-900 border-amber-300",
+              neutral: "bg-slate-100 text-slate-700 border-slate-300",
+            };
+        return (
+          <span
+            className={`inline-flex items-center px-2.5 py-1 rounded-md border text-[11px] font-extrabold uppercase tracking-wide leading-none ${
+              styles[tone] || styles.success
+            }`}
+          >
+            {label}
+          </span>
+        );
+      },
+    },
+
+    BpjsInlineEdit: {
+      label: "Enterprise: Inline Edit Field",
+      fields: {
+        label: { type: "text", label: "Label Atribut" },
+        value: { type: "text", label: "Nilai Saat Ini" },
+        helperText: { type: "text", label: "Keterangan Singkat" },
+        isEditing: {
+          type: "radio",
+          label: "Mode Tampilan",
+          options: [
+            { label: "Baca (Klik untuk Edit)", value: false },
+            { label: "Sedang Diedit (Simpan/Batal)", value: true },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Penanggung Jawab Tindak Lanjut (Auditi)",
+        value: "dr. Hendra Wijaya — Kepala Bidang PMR KC Cirebon",
+        helperText: "Klik nilai untuk mengedit langsung tanpa membuka halaman form terpisah.",
+        isEditing: false,
+      },
+      render: ({ label, value, helperText, isEditing }) => (
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 w-full space-y-1.5">
+          <div className="text-[11px] font-bold text-slate-500">{label}</div>
+          {isEditing ? (
+            <div className="space-y-2">
+              <input
+                type="text"
+                readOnly
+                value={value}
+                className="w-full px-3 py-2 rounded-lg border-2 border-[#0E64DF] bg-white text-xs font-semibold text-slate-900 outline-none"
+              />
+              <div className="flex items-center justify-end gap-1.5">
+                <span className="px-2.5 py-1 rounded-lg bg-[#0E64DF] text-white text-[11px] font-bold">
+                  ✓ Simpan
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-bold">
+                  ✕ Batal
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div className="px-2.5 py-1.5 -mx-2.5 rounded-lg hover:bg-slate-100 border border-transparent hover:border-slate-200 flex items-center justify-between gap-2 transition">
+              <span className="text-xs font-bold text-slate-900">{value}</span>
+              <span className="text-[10px] font-bold text-[#0E64DF] px-2 py-0.5 rounded bg-blue-50 border border-blue-200 shrink-0">
+                Edit Inline
+              </span>
+            </div>
+          )}
+          {helperText && <p className="text-[11px] text-slate-500 m-0">{helperText}</p>}
+        </div>
+      ),
+    },
+
+    BpjsStack: {
+      label: "Primitive: Stack / Inline (Grid 8px)",
+      fields: {
+        direction: {
+          type: "radio",
+          label: "Arah Susunan",
+          options: [
+            { label: "Stack (Vertikal)", value: "vertical" },
+            { label: "Inline (Horizontal)", value: "horizontal" },
+          ],
+        },
+        gapToken: {
+          type: "select",
+          label: "Token Spasi (8px Grid)",
+          options: [
+            { label: "8px (space.100)", value: "8px (space.100)" },
+            { label: "16px (space.200)", value: "16px (space.200)" },
+            { label: "24px (space.300)", value: "24px (space.300)" },
+            { label: "32px (space.400)", value: "32px (space.400)" },
+          ],
+        },
+        item1: { type: "text", label: "Slot 1" },
+        item2: { type: "text", label: "Slot 2" },
+        item3: { type: "text", label: "Slot 3" },
+      },
+      defaultProps: {
+        direction: "horizontal",
+        gapToken: "16px (space.200)",
+        item1: "Kartu Informasi Peserta",
+        item2: "Riwayat Pelayanan Faskes",
+        item3: "Status Iuran Aktif",
+      },
+      render: ({ direction, gapToken, item1, item2, item3 }) => {
+        const px = gapToken.startsWith("32")
+          ? 32
+          : gapToken.startsWith("24")
+          ? 24
+          : gapToken.startsWith("8")
+          ? 8
+          : 16;
+        return (
+          <div className="bg-white border border-dashed border-[#93C5FD] rounded-xl p-4 w-full space-y-2.5">
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#0E64DF]">
+              <span>{direction === "horizontal" ? "Inline Primitive" : "Stack Primitive"}</span>
+              <span className="px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
+                gap: {gapToken}
+              </span>
+            </div>
+            <div
+              className="flex flex-wrap"
+              style={{
+                flexDirection: direction === "horizontal" ? "row" : "column",
+                gap: `${px}px`,
+              }}
+            >
+              {[item1, item2, item3].filter(Boolean).map((txt, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 min-w-[140px] px-3.5 py-3 rounded-lg bg-[#F3F8FF] border border-[#CFE0F9] text-xs font-bold text-[#003366]"
+                >
+                  {txt}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      },
     },
   },
 };

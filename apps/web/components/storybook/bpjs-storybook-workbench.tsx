@@ -42,12 +42,13 @@ import {
   type BpjsStoryEntry,
 } from "@/lib/storybook/bpjs-stories";
 import { BpjsDsOfficialBrowser } from "./bpjsds-official-browser";
+import { getComponentUsageGuide } from "@/lib/storybook-usage-guide";
 
 const PUCK_STORAGE_KEY = "bpjs-puck-studio-data-v1";
 
 type ViewportMode = "responsive" | "tablet" | "mobile";
 type StageBgMode = "light" | "white" | "sky" | "dark";
-type AddonTab = "controls" | "code" | "a11y" | "tokens";
+type AddonTab = "controls" | "usage" | "code" | "a11y" | "tokens";
 type CategoryFilter = "all" | "mobile" | "web";
 
 /** Safely renders any BPJS Puck component isolated outside <Puck> */
@@ -922,8 +923,9 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
                   {(
                     [
                       { id: "controls", label: `Controls (${activeStory.fields.length})`, icon: Sliders },
+                      { id: "usage", label: "Usage (Do & Don't)", icon: BookOpen },
                       { id: "code", label: "Code (6 Format)", icon: Code2 },
-                      { id: "a11y", label: "Accessibility (WCAG AA)", icon: ShieldCheck },
+                      { id: "a11y", label: "Accessibility & Keyboard", icon: ShieldCheck },
                       { id: "tokens", label: "Tokens & CSS", icon: Palette },
                     ] as const
                   ).map((tab) => {
@@ -1046,6 +1048,38 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
                   )
                 )}
 
+                {/* 1B. USAGE (DO & DON'T) TAB */}
+                {addonTab === "usage" && (() => {
+                  const guide = getComponentUsageGuide(activeStory.name, activeStory.categoryTitle);
+                  const doList = activeStory.dos.length > 0 ? activeStory.dos : [guide.doText];
+                  const dontList = activeStory.donts.length > 0 ? activeStory.donts : [guide.dontText];
+                  return (
+                    <div className="space-y-3">
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                        <strong className="text-[#003366]">Kapan Digunakan:</strong> {guide.whenToUse}
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 border-l-4 border-l-[#009b4d] text-xs space-y-1">
+                          <div className="font-extrabold text-[#00803f] uppercase text-[10px]">✓ Do (Lakukan)</div>
+                          <ul className="list-disc pl-4 space-y-1 text-slate-700 m-0 leading-relaxed">
+                            {doList.map((txt, idx) => (
+                              <li key={idx}>{txt}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200 border-l-4 border-l-rose-600 text-xs space-y-1">
+                          <div className="font-extrabold text-rose-700 uppercase text-[10px]">✕ Don&apos;t (Hindari)</div>
+                          <ul className="list-disc pl-4 space-y-1 text-slate-700 m-0 leading-relaxed">
+                            {dontList.map((txt, idx) => (
+                              <li key={idx}>{txt}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {/* 2. CODE TAB (6 Formats, Auto-Flutter for Mjkn*) */}
                 {addonTab === "code" && (
                   <div className="space-y-2.5">
@@ -1128,6 +1162,26 @@ export function BpjsStorybookWorkbench({ locale = "id" }: { locale?: string }) {
                           </span>
                         </div>
                       ))}
+                    </div>
+
+                    {/* Keyboard Shortcuts Strip */}
+                    <div className="pt-2 border-t border-slate-100">
+                      <div className="text-[11px] font-extrabold text-[#003366] mb-1.5">
+                        Pintasan Keyboard (Navigasi Aksesibel)
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {getComponentUsageGuide(activeStory.name, activeStory.categoryTitle).keyboard.map((kb) => (
+                          <div
+                            key={kb.key}
+                            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px]"
+                          >
+                            <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono font-extrabold text-[10px] text-slate-800">
+                              {kb.key}
+                            </kbd>
+                            <span className="text-slate-600">{kb.action}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}

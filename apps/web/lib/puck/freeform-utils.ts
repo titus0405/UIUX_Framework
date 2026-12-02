@@ -189,6 +189,12 @@ export function getDefaultNodeSize(
       return { w: Math.min(480, fullW), h: 256 };
     case "BpjsDescriptionList":
       return { w: Math.min(640, fullW), h: 232 };
+    case "BpjsLozenge":
+      return { w: 200, h: 44 };
+    case "BpjsInlineEdit":
+      return { w: Math.min(520, fullW), h: 112 };
+    case "BpjsStack":
+      return { w: Math.min(720, fullW), h: 140 };
     case "Card":
     case "ModalDialog":
     case "EmptyState":

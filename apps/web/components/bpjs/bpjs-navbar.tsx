@@ -21,6 +21,8 @@ import {
   X,
 } from "lucide-react";
 
+import { BpjsCommandSearch } from "./bpjs-command-search";
+
 type OpenMenuKey = null | "design-system" | "studio" | "guides";
 
 export function BpjsNavbar() {
@@ -37,6 +39,8 @@ export function BpjsNavbar() {
   const prototypeHref = `${localePrefix}/prototype`;
   const aiGeneratorHref = `${localePrefix}/ai-generator`;
   const storybookHref = `${localePrefix}/storybook`;
+  const patternsHref = `${localePrefix}/patterns`;
+  const getStartedHref = `${localePrefix}/get-started`;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -367,7 +371,43 @@ export function BpjsNavbar() {
 
             {openDropdown === "guides" && (
               <div className="absolute top-full right-0 pt-2 z-50">
-                <div className="w-72 p-2 rounded-2xl bg-white/98 backdrop-blur-2xl border border-slate-200 shadow-[0_14px_40px_rgba(0,51,102,0.12)] space-y-0.5">
+                <div className="w-80 p-2 rounded-2xl bg-white/98 backdrop-blur-2xl border border-slate-200 shadow-[0_14px_40px_rgba(0,51,102,0.12)] space-y-0.5">
+                  <a
+                    href={getStartedHref}
+                    onClick={() => setOpenDropdown(null)}
+                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#009b4d] flex items-center justify-center shrink-0">
+                      <Sparkles size={16} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-800 group-hover:text-[#003366]">
+                        Get Started (Berbasis Peran)
+                      </div>
+                      <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                        Panduan Desainer, Developer Web &amp; Flutter
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={patternsHref}
+                    onClick={() => setOpenDropdown(null)}
+                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0E64DF] flex items-center justify-center shrink-0">
+                      <LayoutTemplate size={16} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-800 group-hover:text-[#003366]">
+                        UX Patterns &amp; Do / Don&apos;t
+                      </div>
+                      <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                        Validasi NIK, Modal Kritis, Empty State &amp; Tabel
+                      </p>
+                    </div>
+                  </a>
+
                   <a
                     href="#dokumentasi-statis"
                     onClick={() => setOpenDropdown(null)}
@@ -429,8 +469,10 @@ export function BpjsNavbar() {
           </div>
         </div>
 
-        {/* Right: 2 Crisp Primary CTAs + Mobile Hamburger */}
+        {/* Right: Global Search (⌘K) + 2 Crisp Primary CTAs + Mobile Hamburger */}
         <div className="flex items-center gap-2 shrink-0">
+          <BpjsCommandSearch localePrefix={localePrefix} />
+
           <a
             href={aiGeneratorHref}
             target="_blank"
@@ -515,6 +557,22 @@ export function BpjsNavbar() {
             <div className="px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
               Panduan & Dokumentasi
             </div>
+            <a
+              href={getStartedHref}
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between"
+            >
+              <span>Get Started (Berbasis Peran)</span>
+              <span className="text-[#009b4d] text-xs font-bold">→</span>
+            </a>
+            <a
+              href={patternsHref}
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between"
+            >
+              <span>UX Patterns &amp; Do / Don&apos;t</span>
+              <span className="text-[#0E64DF] text-xs font-bold">→</span>
+            </a>
             <a
               href="#dokumentasi-statis"
               onClick={() => setMobileMenuOpen(false)}

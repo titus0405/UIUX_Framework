@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronRight,
@@ -19,6 +20,7 @@ import {
   Tablet,
   Tag,
 } from "lucide-react";
+import { getComponentUsageGuide } from "@/lib/storybook-usage-guide";
 
 interface BpjsDsStoryItem {
   id: string;
@@ -44,7 +46,7 @@ interface BpjsDsInventory {
 }
 
 type ViewportMode = "responsive" | "tablet" | "mobile";
-type OfficialAddonTab = "html" | "classes" | "tokens";
+type OfficialAddonTab = "html" | "usage" | "classes" | "tokens";
 
 const LIGHTWEIGHT_INTERACTIVE_SHIM = `
 <script>
@@ -571,6 +573,18 @@ export function BpjsDsOfficialBrowser({
               </button>
               <button
                 type="button"
+                onClick={() => setAddonTab("usage")}
+                className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-extrabold border-b-2 transition cursor-pointer whitespace-nowrap ${
+                  addonTab === "usage"
+                    ? "border-[#0E64DF] text-[#0E64DF]"
+                    : "border-transparent text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                <BookOpen size={13} />
+                <span>Usage (Do &amp; Don&apos;t) &amp; Keyboard</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setAddonTab("classes")}
                 className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-extrabold border-b-2 transition cursor-pointer whitespace-nowrap ${
                   addonTab === "classes"
@@ -638,6 +652,43 @@ export function BpjsDsOfficialBrowser({
                 </pre>
               </div>
             )}
+
+            {addonTab === "usage" && (() => {
+              const guide = getComponentUsageGuide(
+                activeComp?.title || "",
+                activeComp?.group || ""
+              );
+              return (
+                <div className="space-y-3">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                    <strong className="text-[#003366]">Kapan Digunakan:</strong> {guide.whenToUse}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 border-l-4 border-l-[#009b4d] text-xs space-y-1">
+                      <div className="font-extrabold text-[#00803f] uppercase text-[10px]">✓ Do (Lakukan)</div>
+                      <p className="text-slate-700 m-0 leading-relaxed">{guide.doText}</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200 border-l-4 border-l-rose-600 text-xs space-y-1">
+                      <div className="font-extrabold text-rose-700 uppercase text-[10px]">✕ Don&apos;t (Hindari)</div>
+                      <p className="text-slate-700 m-0 leading-relaxed">{guide.dontText}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {guide.keyboard.map((kb) => (
+                      <div
+                        key={kb.key}
+                        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px]"
+                      >
+                        <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono font-extrabold text-[10px] text-slate-800">
+                          {kb.key}
+                        </kbd>
+                        <span className="text-slate-600">{kb.action}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             {addonTab === "classes" && (
               <div className="space-y-2.5">

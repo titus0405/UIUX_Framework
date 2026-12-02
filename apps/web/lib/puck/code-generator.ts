@@ -596,6 +596,33 @@ ${[1, 2, 3, 4].filter((n) => p[`row${n}Label`]).map((n) => `    <div style="disp
   </dl>
 </section>`;
 
+    case "BpjsLozenge": {
+      const tone = String(p.tone || "success");
+      const bold = p.appearance === "bold";
+      const bgMap: Record<string, string> = bold
+        ? { success: "#00803f", danger: "#be123c", inprogress: "#0e64df", warning: "#b45309", neutral: "#334155" }
+        : { success: "#ecfdf5", danger: "#fff1f2", inprogress: "#eff6ff", warning: "#fffbeb", neutral: "#f1f5f9" };
+      const fgMap: Record<string, string> = bold
+        ? { success: "#ffffff", danger: "#ffffff", inprogress: "#ffffff", warning: "#ffffff", neutral: "#ffffff" }
+        : { success: "#00803f", danger: "#9f1239", inprogress: "#0e64df", warning: "#92400e", neutral: "#334155" };
+      return `<span class="bpjs-lozenge" style="display:inline-block;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase;background:${bgMap[tone] || "#ecfdf5"};color:${fgMap[tone] || "#00803f"};">${escHtml(p.label || "DISETUJUI")}</span>`;
+    }
+
+    case "BpjsInlineEdit":
+      return `<div class="bpjs-inline-edit bpjs-card" style="padding:14px;">
+  <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">${escHtml(p.label || "Label")}</div>
+  <div style="font-size:13px;font-weight:700;color:#0f172a;">${escHtml(p.value || "")}</div>
+  ${p.helperText ? `<p style="font-size:11px;color:#64748b;margin:4px 0 0;">${escHtml(p.helperText)}</p>` : ""}
+</div>`;
+
+    case "BpjsStack": {
+      const isRow = p.direction === "horizontal";
+      const gap = String(p.gapToken || "16px").split(" ")[0];
+      return `<div class="bpjs-stack" style="display:flex;flex-direction:${isRow ? "row" : "column"};gap:${escHtml(gap)};flex-wrap:wrap;">
+${[p.item1, p.item2, p.item3].filter(Boolean).map((item) => `  <div class="bpjs-card" style="flex:1;min-width:140px;padding:12px;font-weight:700;color:#003366;">${escHtml(item)}</div>`).join("\n")}
+</div>`;
+    }
+
     default:
       return `<div class="bpjs-component" data-component="${escHtml(item.type)}"><!-- Komponen ${escHtml(item.type)} --></div>`;
   }

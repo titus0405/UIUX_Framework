@@ -159,6 +159,9 @@ const PALETTE_GROUPS = [
       "BpjsSnackbar",
       "BpjsBottomSheet",
       "BpjsDescriptionList",
+      "BpjsLozenge",
+      "BpjsInlineEdit",
+      "BpjsStack",
     ] as (keyof BpjsPuckProps)[],
   },
   {
