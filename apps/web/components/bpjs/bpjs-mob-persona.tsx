@@ -27,6 +27,7 @@ import {
   GitBranch,
   RotateCcw,
   Code2,
+  Play,
 } from "lucide-react";
 import {
   buildFreeformStateFromMobPersona,
@@ -48,6 +49,7 @@ import {
   MjknPersonalisasiScreen,
   type MjknRouteScreen,
 } from "./mjkn-personalisasi-screen";
+import { MjknWelcomeSplash } from "./mjkn-welcome-splash";
 
 // Re-export for compatibility with existing imports
 export { MOB_PERSONAS, OPEN_UX_PILLARS, MJKN_SCENARIOS };
@@ -117,6 +119,21 @@ export function BpjsMobPersona({
     MJKN_ALL_SERVICES.slice(0, 6).map((s) => s.id)
   );
   const [showLocalFlutterModal, setShowLocalFlutterModal] = useState(false);
+  const [showWelcome, setShowWelcome] = useState<boolean>(defaultOpen || standalone);
+  const [welcomeRunKey, setWelcomeRunKey] = useState<number>(0);
+
+  // Auto-play Konsep A Welcome Motion whenever the MobPersona simulator opens
+  useEffect(() => {
+    if (isOpen) {
+      setShowWelcome(true);
+      setWelcomeRunKey((k) => k + 1);
+    }
+  }, [isOpen]);
+
+  const replayWelcome = () => {
+    setShowWelcome(true);
+    setWelcomeRunKey((k) => k + 1);
+  };
 
   const currentPersona =
     MOB_PERSONAS.find((p) => p.id === selectedPersonaId) || MOB_PERSONAS[0];
@@ -496,15 +513,26 @@ export function BpjsMobPersona({
                         <GitBranch size={15} className="text-[#0E64DF]" />
                         <span>6 Skenario MJKN Personalisasi</span>
                       </h3>
-                      <button
-                        type="button"
-                        onClick={() => handleSelectScenario(scenarioId)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0E64DF] hover:underline cursor-pointer"
-                        title="Ulangi skenario aktif dari awal"
-                      >
-                        <RotateCcw size={12} />
-                        <span>Reset</span>
-                      </button>
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={replayWelcome}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00803f] hover:underline cursor-pointer"
+                          title="Putar ulang animasi Welcome Logo BPJS (Konsep A)"
+                        >
+                          <Play size={11} />
+                          <span>Welcome</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectScenario(scenarioId)}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0E64DF] hover:underline cursor-pointer"
+                          title="Ulangi skenario aktif dari awal"
+                        >
+                          <RotateCcw size={12} />
+                          <span>Reset</span>
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
@@ -694,6 +722,15 @@ export function BpjsMobPersona({
 
                       {/* Faithful MJKN Personalisasi App Screen */}
                       <div className="flex-1 overflow-hidden relative">
+                        {showWelcome && (
+                          <MjknWelcomeSplash
+                            key={welcomeRunKey}
+                            personaName={currentPersona.sim.shortName}
+                            contrastMode={contrastMode}
+                            largeFont={simLargeFont}
+                            onComplete={() => setShowWelcome(false)}
+                          />
+                        )}
                         <MjknPersonalisasiScreen
                           currentPersona={currentPersona}
                           scenarioId={scenarioId}

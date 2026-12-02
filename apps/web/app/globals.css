@@ -223,3 +223,126 @@ body {
   padding-left: 12px !important;
   padding-right: 12px !important;
 }
+
+/* ==========================================================================
+   MobPersona Welcome Motion — Konsep A ("Gotong Royong Bloom" from icon.svg)
+   ========================================================================== */
+@keyframes bpjsBloomCore {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-26deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes bpjsBloomFigure {
+  0% {
+    opacity: 0;
+    transform: scale(0.58);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bpjsBloomHalo {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bpjsBloomRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bpjsBloomProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.bpjs-bloom-core {
+  opacity: 0;
+  animation: bpjsBloomCore 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.bpjs-bloom-fig {
+  opacity: 0;
+  animation: bpjsBloomFigure 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bpjs-bloom-fig-1 {
+  animation-delay: 0.34s;
+}
+
+.bpjs-bloom-fig-2 {
+  animation-delay: 0.43s;
+}
+
+.bpjs-bloom-fig-3 {
+  animation-delay: 0.52s;
+}
+
+.bpjs-bloom-fig-4 {
+  animation-delay: 0.61s;
+}
+
+.bpjs-bloom-halo {
+  opacity: 0;
+  animation: bpjsBloomHalo 1.1s ease-out 0.3s forwards;
+}
+
+.bpjs-bloom-rise {
+  opacity: 0;
+  animation: bpjsBloomRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.88s forwards;
+}
+
+.bpjs-bloom-progress {
+  width: 0%;
+  animation: bpjsBloomProgress 3.55s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpjs-bloom-core,
+  .bpjs-bloom-fig,
+  .bpjs-bloom-halo,
+  .bpjs-bloom-rise {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .bpjs-bloom-progress {
+    animation-duration: 1.15s !important;
+  }
+}
