@@ -545,6 +545,424 @@ function renderPuckItemToHtml(
 </section>`;
     }
 
+    case "MjknPermissionCard": {
+      const title = escHtml(p.title || "Izin Akses");
+      const subtitle = escHtml(
+        p.subtitle ||
+          "Untuk memastikan pengalaman penggunaan yang optimal, izinkan beberapa akses berikut:"
+      );
+      const ctaLabel = escHtml(p.ctaLabel || "Selanjutnya");
+      const perms = [
+        { icon: "📷", name: "Kamera", allowed: Boolean(p.cameraAllowed) },
+        { icon: "📍", name: "Lokasi", allowed: Boolean(p.locationAllowed) },
+        { icon: "🔔", name: "Notifikasi", allowed: Boolean(p.notifAllowed) },
+        { icon: "🗂️", name: "Media Penyimpanan", allowed: Boolean(p.storageAllowed) },
+      ];
+      const rows = perms
+        .map(
+          (item) => `    <div class="mjkn-perm__row" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #f1f5f9;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#f2f9ff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;">${item.icon}</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:700;color:#090a0a;">${item.name}</div>
+        <div style="font-size:11px;font-weight:600;color:${item.allowed ? "#009736" : "#64748b"};">${item.allowed ? "Diizinkan" : "Tidak diizinkan"}</div>
+      </div>
+      <button type="button" style="padding:5px 10px;border-radius:8px;border:1px solid #d6d6d6;background:#ffffff;color:#0e64df;font-size:11px;font-weight:700;cursor:pointer;">Ubah</button>
+    </div>`
+        )
+        .join("\n");
+      return `<section class="mjkn-native mjkn-perm" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+  <header>
+    <h3 style="margin:0;font-size:18px;font-weight:800;color:#090a0a;">${title}</h3>
+    <p style="margin:4px 0 0;font-size:12px;color:#575757;line-height:1.5;">${subtitle}</p>
+  </header>
+  <div style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+${rows}
+  </div>
+  <div style="padding:12px 14px;border-radius:12px;background:#f2f9ff;border:1px solid #bfdbfe;font-size:11.5px;color:#1e3a8a;line-height:1.45;">
+    <strong>Lainnya · Perlindungan Privasi:</strong> Izin hanya digunakan untuk fitur layanan kesehatan BPJS Kesehatan dan dapat diubah kapan saja di pengaturan perangkat.
+  </div>
+  <button type="button" style="width:100%;padding:12px 16px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${ctaLabel}</button>
+</section>`;
+    }
+
+    case "MjknOnboardingSlide": {
+      const step = Number(p.stepIndex) || 1;
+      const title = escHtml(p.title || "Atur Tampilan Sesuai Kenyamanan Anda");
+      const body = escHtml(
+        p.body ||
+          "Sesuaikan ukuran tulisan dan tampilan menu utama agar layanan JKN lebih mudah dibaca setiap hari."
+      );
+      const scaleLabel = escHtml(p.fontScaleLabel || "Normal (100%)");
+      const ctaLabel = escHtml(p.ctaLabel || "Lanjutkan");
+      const dots = [1, 2, 3, 4]
+        .map(
+          (i) =>
+            `<span style="display:inline-block;height:8px;width:${i === step ? "22px" : "8px"};border-radius:999px;background:${i === step ? "#0e64df" : "#cbd5e1"};"></span>`
+        )
+        .join("");
+      return `<section class="mjkn-native mjkn-onboarding" style="background:linear-gradient(180deg,#f2f9ff 0%,#ffffff 55%);border:1px solid #d6d6d6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <span style="padding:4px 10px;border-radius:999px;background:#e0f2fe;color:#0e64df;font-size:11px;font-weight:700;">Langkah ${step}/4</span>
+    <button type="button" style="border:none;background:transparent;color:#575757;font-size:12px;font-weight:600;cursor:pointer;">Lewati</button>
+  </div>
+  <div style="height:128px;border-radius:16px;background:linear-gradient(135deg,#0e64df 0%,#009736 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffffff;gap:6px;">
+    <div style="width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">Aa</div>
+    <span style="font-size:11px;font-weight:600;opacity:0.95;">Skala Tulisan: ${scaleLabel}</span>
+  </div>
+  <div style="text-align:center;">
+    <h3 style="margin:0;font-size:17px;font-weight:800;color:#090a0a;">${title}</h3>
+    <p style="margin:6px 0 0;font-size:12.5px;color:#575757;line-height:1.5;">${body}</p>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:6px;">${dots}</div>
+  <button type="button" style="width:100%;padding:12px 16px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${ctaLabel}</button>
+</section>`;
+    }
+
+    case "MjknAuthWelcome": {
+      const title = escHtml(p.title || "Selamat Datang Kembali");
+      const subtitle = escHtml(
+        p.subtitle ||
+          "Masuk ke akun Mobile JKN untuk mengakses kartu digital, antrean faskes, dan layanan kesehatan Anda."
+      );
+      const primaryLabel = escHtml(p.primaryLabel || "Masuk dengan akun");
+      const biometricLabel = escHtml(p.biometricLabel || "Masuk dengan biometrik");
+      const registerPrompt = escHtml(p.registerPrompt || "Belum punya akun?");
+      const registerLabel = escHtml(p.registerLabel || "Daftar sekarang");
+      return `<section class="mjkn-native mjkn-auth-welcome" style="background:linear-gradient(180deg,#f2f9ff 0%,#ffffff 45%);border:1px solid #d6d6d6;border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;text-align:center;">
+  <div style="width:60px;height:60px;margin:0 auto;border-radius:16px;background:linear-gradient(135deg,#0e64df 0%,#009736 100%);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;">JKN</div>
+  <div>
+    <h3 style="margin:0;font-size:19px;font-weight:800;color:#090a0a;">${title}</h3>
+    <p style="margin:6px 0 0;font-size:12.5px;color:#575757;line-height:1.5;">${subtitle}</p>
+  </div>
+  <button type="button" style="width:100%;padding:12px 16px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${primaryLabel}</button>
+  <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:#94a3b8;">
+    <span style="flex:1;height:1px;background:#e2e8f0;"></span><span>atau</span><span style="flex:1;height:1px;background:#e2e8f0;"></span>
+  </div>
+  <button type="button" style="width:100%;padding:12px 16px;border:1.5px solid #0e64df;border-radius:12px;background:#ffffff;color:#0e64df;font-size:13px;font-weight:700;cursor:pointer;">🪪 ${biometricLabel}</button>
+  <p style="margin:2px 0 0;font-size:12px;color:#575757;">${registerPrompt} <a href="#register" style="color:#0e64df;font-weight:700;text-decoration:none;">${registerLabel}</a></p>
+</section>`;
+    }
+
+    case "MjknMenuCustomizer": {
+      const title = escHtml(p.title || "Atur Menu Pilihanmu");
+      const helperText = escHtml(
+        p.helperText || "Pilih hingga 6 layanan favorit untuk tampil di Beranda Mobile JKN Anda."
+      );
+      const activeCategory = String(p.activeCategory || "Semua (21)");
+      const saveLabel = escHtml(p.saveLabel || "Simpan");
+      const slots = [
+        p.slot1 || "Info Program JKN",
+        p.slot2 || "Info Lokasi Faskes",
+        p.slot3 || "Pendaftaran Pelayanan",
+        p.slot4 || "Telehealth",
+        p.slot5 || "Skrining Kesehatan",
+        p.slot6 || "Info Riwayat Pelayanan",
+      ];
+      const categories = [
+        "Semua (21)",
+        "Kesehatan (7)",
+        "Kepesertaan (3)",
+        "Iuran & Pembayaran (4)",
+        "Lainnya (7)",
+      ];
+      const catalog = [
+        { name: "Pendaftaran Pelayanan (Antrean)", desc: "Ambil nomor antrean FKTP & FKRTL tanpa mengantre di loket", checked: true },
+        { name: "Skrining Riwayat Kesehatan", desc: "Deteksi dini risiko diabetes, hipertensi, jantung & ginjal", checked: true },
+        { name: "Info Iuran & Autodebit", desc: "Cek rincian tagihan bulanan serta aktivasi autodebit", checked: false },
+      ];
+      const slotHtml = slots
+        .map(
+          (s) => `    <div style="position:relative;padding:10px 6px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;text-align:center;">
+      <span style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:999px;background:#dc2626;color:#ffffff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">−</span>
+      <div style="font-size:16px;margin-bottom:4px;">📌</div>
+      <div style="font-size:10.5px;font-weight:700;color:#090a0a;line-height:1.25;">${escHtml(s)}</div>
+    </div>`
+        )
+        .join("\n");
+      const chipHtml = categories
+        .map(
+          (c) =>
+            `<span style="padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;${
+              c === activeCategory
+                ? "background:#0e64df;color:#ffffff;"
+                : "background:#f1f5f9;color:#475569;"
+            }">${escHtml(c)}</span>`
+        )
+        .join("");
+      const listHtml = catalog
+        .map(
+          (item) => `    <label style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;">
+      <input type="checkbox"${item.checked ? " checked" : ""} style="margin-top:3px;accent-color:#0e64df;" />
+      <span style="flex:1;">
+        <strong style="display:block;font-size:12px;color:#090a0a;">${escHtml(item.name)}</strong>
+        <small style="font-size:11px;color:#575757;">${escHtml(item.desc)}</small>
+      </span>
+    </label>`
+        )
+        .join("\n");
+      return `<section class="mjkn-native mjkn-customizer" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:20px 20px 14px 14px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto;"></div>
+  <header>
+    <h3 style="margin:0;font-size:16px;font-weight:800;color:#090a0a;">${title}</h3>
+    <p style="margin:4px 0 0;font-size:11.5px;color:#575757;">${helperText}</p>
+  </header>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+${slotHtml}
+  </div>
+  <input type="search" placeholder="Cari layanan Mobile JKN..." style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;" />
+  <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;">${chipHtml}</div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+${listHtml}
+  </div>
+  <button type="button" style="width:100%;padding:12px 16px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${saveLabel}</button>
+</section>`;
+    }
+
+    case "MjknNewsFeed": {
+      const sectionTitle = escHtml(p.sectionTitle || "Terbaru di Berita dan Artikel");
+      const seeAllLabel = escHtml(p.seeAllLabel || "Lihat semua");
+      const backToTopLabel = escHtml(p.backToTopLabel || "Kembali ke atas");
+      const items = [
+        { title: p.news1Title || "Optimalisasi Layanan Digital JKN untuk Akses Kesehatan Merata", meta: p.news1Meta || "Nasional · 14 May 2026" },
+        { title: p.news2Title || "Tips Menjaga Kesehatan Jantung di Usia Produktif dan Lansia", meta: p.news2Meta || "Artikel Kesehatan · 14 May 2026" },
+        { title: p.news3Title || "Antrean Online Faskes Kini Lebih Cepat via Mobile JKN", meta: p.news3Meta || "Layanan · 14 May 2026" },
+        { title: p.news4Title || "Pentingnya Skrining Riwayat Kesehatan Rutin Setahun Sekali", meta: p.news4Meta || "Preventif · 14 May 2026" },
+      ];
+      const cards = items
+        .map(
+          (n) => `    <article style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;">
+      <div style="width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#e0f2fe,#dcfce7);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;">📰</div>
+      <div style="flex:1;min-width:0;">
+        <h4 style="margin:0;font-size:12.5px;font-weight:700;color:#090a0a;line-height:1.35;">${escHtml(n.title)}</h4>
+        <span style="display:inline-block;margin-top:4px;font-size:11px;color:#575757;">${escHtml(n.meta)}</span>
+      </div>
+    </article>`
+        )
+        .join("\n");
+      return `<section class="mjkn-native mjkn-news" style="background:#f8fafc;border:1px solid #d6d6d6;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <h3 style="margin:0;font-size:15px;font-weight:800;color:#090a0a;">${sectionTitle}</h3>
+    <a href="#berita" style="font-size:12px;font-weight:700;color:#0e64df;text-decoration:none;white-space:nowrap;">${seeAllLabel}</a>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+${cards}
+  </div>
+  <button type="button" style="align-self:center;padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0e64df;font-size:12px;font-weight:700;cursor:pointer;">↑ ${backToTopLabel}</button>
+</section>`;
+    }
+
+    case "MjknCaptchaField": {
+      const label = escHtml(p.label || "Captcha");
+      const code = escHtml(p.captchaCode || "5C2QJ");
+      const ph = escHtml(p.placeholder || "Masukkan kode verifikasi");
+      const helper = escHtml(p.helperText || "Ketik 5 karakter di atas untuk verifikasi keamanan akun JKN.");
+      return `<div class="mjkn-native mjkn-captcha" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+  <label style="font-size:12px;font-weight:700;color:#090a0a;">${label}</label>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div style="flex:1;height:44px;border-radius:10px;border:1px solid #bfdbfe;background:linear-gradient(90deg,#eff6ff,#f8fafc,#ecfdf5);display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:18px;font-weight:900;letter-spacing:0.35em;color:#003366;font-style:italic;">${code}</div>
+    <button type="button" aria-label="Muat ulang captcha" style="width:44px;height:44px;border-radius:10px;border:1px solid #d6d6d6;background:#ffffff;color:#0e64df;font-size:16px;cursor:pointer;">↻</button>
+  </div>
+  <input type="text" value="${code}" placeholder="${ph}" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid #adadad;font-size:13px;font-weight:600;letter-spacing:0.08em;" />
+  <small style="font-size:11px;color:#575757;">${helper}</small>
+</div>`;
+    }
+
+    case "MjknSecurityWatermark": {
+      const name = escHtml(p.memberName || "Budiarto Ramdhani");
+      const cardNo = escHtml(p.cardNumber || "0001234567890");
+      const ts = escHtml(p.timestamp || "25-05-2026 21:42:41");
+      const isPaid = p.status !== "belum-bayar";
+      const saldo = escHtml(p.saldoText || "Rp 0");
+      const bill = escHtml(p.billText || "Lunas");
+      return `<article class="mjkn-native mjkn-watermark-card" style="position:relative;overflow:hidden;background:#ffffff;border:1px solid #d6d6d6;border-radius:16px;padding:16px;">
+  <div aria-hidden="true" style="position:absolute;inset:0;opacity:0.07;transform:rotate(-12deg) scale(1.2);font-family:monospace;font-size:10px;font-weight:700;color:#003366;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;white-space:nowrap;">
+    <span>${cardNo} ${ts} • ${cardNo} ${ts}</span>
+    <span>${cardNo} ${ts} • ${cardNo} ${ts}</span>
+    <span>${cardNo} ${ts} • ${cardNo} ${ts}</span>
+  </div>
+  <div style="position:relative;z-index:1;">
+    <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${isPaid ? "#e6f7ec" : "#fee2e2"};color:${isPaid ? "#009736" : "#dc2626"};">${isPaid ? "Sudah bayar" : "Belum bayar"}</span>
+    <h4 style="margin:4px 0 0;font-size:14px;font-weight:700;color:#090a0a;">${name}</h4>
+    <div style="font-family:monospace;font-size:11px;color:#575757;">${cardNo}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">
+      <div><small style="font-size:11px;color:#575757;">Sisa saldo</small><div style="font-size:12px;font-weight:700;color:#090a0a;">${saldo}</div></div>
+      <div style="text-align:right;"><small style="font-size:11px;color:#575757;">Tagihan bulan ini</small><div style="font-size:12px;font-weight:700;color:${isPaid ? "#009736" : "#dc2626"};">${bill}</div></div>
+    </div>
+  </div>
+</article>`;
+    }
+
+    case "MjknDateChoiceTile": {
+      const label = escHtml(p.label || "Jadwal Kunjungan");
+      const sel = String(p.selected || "1");
+      const opts = [
+        { id: "1", t: escHtml(p.opt1Label || "Hari ini"), d: escHtml(p.opt1Date || "20 Jun 2026") },
+        { id: "2", t: escHtml(p.opt2Label || "Besok"), d: escHtml(p.opt2Date || "21 Jun 2026") },
+      ];
+      return `<div class="mjkn-native mjkn-date-tile" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+  <span style="font-size:12px;font-weight:700;color:#090a0a;">${label}</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+${opts.map((o) => `    <button type="button" style="text-align:left;padding:12px;border-radius:12px;border:1.5px solid ${sel === o.id ? "#0e64df" : "#d6d6d6"};background:${sel === o.id ? "#f2f9ff" : "#ffffff"};cursor:pointer;"><small style="display:block;font-size:11px;color:${sel === o.id ? "#0e64df" : "#575757"};">${o.t}</small><strong style="font-size:13px;color:#090a0a;">${o.d}</strong></button>`).join("\n")}
+  </div>
+</div>`;
+    }
+
+    case "MjknSymptomChips": {
+      const label = escHtml(p.label || "Keluhan");
+      const optTag = escHtml(p.optionalTag || "(Opsional)");
+      const chips = [p.chip1, p.chip2, p.chip3, p.chip4, p.chip5, p.chip6].filter(Boolean).map(String);
+      const picked = new Set(String(p.selectedCsv || "Demam,Batuk").split(",").map((s) => s.trim().toLowerCase()));
+      return `<div class="mjkn-native mjkn-symptom-chips" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+  <div style="font-size:12px;"><strong style="color:#090a0a;">${label}</strong> <span style="color:#737373;">${optTag}</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+${chips.map((c) => {
+  const on = picked.has(c.trim().toLowerCase());
+  return `    <button type="button" aria-pressed="${on}" style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid ${on ? "#0e64df" : "#d6d6d6"};background:${on ? "#f2f9ff" : "#ffffff"};color:${on ? "#0e64df" : "#334155"};cursor:pointer;">${on ? "✓ " : ""}${escHtml(c)}</button>`;
+}).join("\n")}
+  </div>
+</div>`;
+    }
+
+    case "MjknLoginForm": {
+      const title = escHtml(p.title || "Masuk Akun");
+      const subtitle = escHtml(p.subtitle || "Silakan masuk untuk mengakses layanan JKN Anda.");
+      const nik = escHtml(p.nikValue || "5308000505050002");
+      const captcha = escHtml(p.captchaCode || "5C2QJ");
+      const submitLabel = escHtml(p.submitLabel || "Masuk");
+      return `<form class="mjkn-native mjkn-login" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+  <header><h3 style="margin:0;font-size:18px;font-weight:800;color:#090a0a;">${title}</h3><p style="margin:4px 0 0;font-size:12px;color:#575757;">${subtitle}</p></header>
+  <div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">NIK / No. JKN</label><input type="text" value="${nik}" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid #adadad;" /></div>
+  <div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Password</label><input type="password" value="••••••••" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid #adadad;" /></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;"><label><input type="checkbox"${p.rememberMe ? " checked" : ""} /> Ingat saya</label><a href="#reset" style="color:#0e64df;font-weight:700;text-decoration:none;">Lupa password?</a></div>
+  <div><label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Captcha</label><div style="display:flex;gap:8px;margin-bottom:6px;"><div style="flex:1;height:40px;border-radius:10px;border:1px solid #bfdbfe;background:#f2f9ff;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:900;letter-spacing:0.3em;color:#003366;">${captcha}</div><button type="button" style="width:40px;height:40px;border-radius:10px;border:1px solid #d6d6d6;background:#ffffff;color:#0e64df;">↻</button></div><input type="text" value="${captcha}" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid #adadad;" /></div>
+  <button type="submit" style="width:100%;height:44px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${submitLabel}</button>
+  <p style="margin:0;text-align:center;font-size:11px;color:#575757;">Dengan masuk ke akun, Anda telah menyetujui semua <strong style="color:#0e64df;">Syarat Ketentuan dan Kebijakan</strong> kami</p>
+</form>`;
+    }
+
+    case "MjknReferralCard": {
+      const pageTitle = escHtml(p.pageTitle || "Rujukan Fasilitas Kesehatan");
+      const patient = escHtml(p.patientName || "Budiarto Ramdhani");
+      const refNo = escHtml(p.referralNo || "090101000825P000001.SRKDXXdPN...");
+      const booking = escHtml(p.bookingCode || "Belum didapat");
+      const queueNo = escHtml(p.queueNo || "Belum didapat");
+      const visitPlan = escHtml(p.visitPlan || "Belum dipilih");
+      const hospital = escHtml(p.hospitalName || "RSUD Kemayoran");
+      const specialty = escHtml(p.specialtyName || "Penyakit Dalam");
+      const cta = escHtml(p.ctaLabel || "Buat antrean");
+      return `<section class="mjkn-native mjkn-referral" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #f1f5f9;"><h3 style="margin:0;font-size:15px;font-weight:700;color:#090a0a;">${pageTitle}</h3><span style="padding:2px 8px;border-radius:999px;background:#e6f7ec;color:#009736;font-size:10px;font-weight:700;">Rujukan Aktif</span></div>
+  <div><small style="font-size:11px;color:#575757;">Peserta Rujukan</small><div style="margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #d6d6d6;background:#f8fafc;font-size:12px;font-weight:600;">${patient}</div></div>
+  <div style="border:1px solid #d6d6d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+    <div><small style="font-size:11px;color:#575757;">No. Rujukan</small><div style="font-family:monospace;font-size:12px;font-weight:700;">${refNo}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px;border-top:1px solid #f1f5f9;">
+      <div><small style="font-size:11px;color:#575757;">Kode Booking</small><div style="font-size:12px;font-weight:600;">${booking}</div></div>
+      <div><small style="font-size:11px;color:#575757;">No. Antrean</small><div style="font-size:12px;font-weight:600;">${queueNo}</div></div>
+    </div>
+    <div><small style="font-size:11px;color:#575757;">Rencana Kunjungan</small><div style="font-size:12px;font-weight:600;">${visitPlan}</div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid #f1f5f9;"><div><small style="font-size:11px;color:#575757;">Fasilitas Kesehatan</small><div style="font-size:12px;font-weight:700;">${hospital}</div></div><a href="#detail" style="font-size:12px;font-weight:700;color:#0e64df;text-decoration:none;">Detail</a></div>
+    <div><small style="font-size:11px;color:#575757;">Rujukan Faskes Tingkat Pertama</small><div style="font-size:12px;font-weight:700;">${specialty}</div></div>
+    <button type="button" style="width:100%;height:40px;border:none;border-radius:10px;background:#0e64df;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;">${cta}</button>
+  </div>
+</section>`;
+    }
+
+    case "MjknQueueBookingForm": {
+      const title = escHtml(p.pageTitle || "Buat Antrean");
+      const badge = escHtml(p.stepBadge || "1 dari 2");
+      const fk1 = escHtml(p.faskes1Name || "Klinik Meruya Medika");
+      const fk2 = escHtml(p.faskes2Name || "Drg. Amanda Daria");
+      const selFk = String(p.selectedFaskes || "1");
+      const selDay = String(p.selectedDay || "1");
+      const patient = escHtml(p.patientName || "Budiarto Ramdhani");
+      const poli = escHtml(p.poliLabel || "Poli Umum");
+      const doctor = escHtml(p.doctorLabel || "dr. Ratna Dewi");
+      const cta = escHtml(p.ctaLabel || "Selanjutnya");
+      return `<form class="mjkn-native mjkn-queue-form" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #f1f5f9;"><h3 style="margin:0;font-size:15px;font-weight:700;">${title}</h3><span style="padding:3px 10px;border-radius:999px;background:#f2f9ff;color:#0e64df;font-size:11px;font-weight:700;">${badge}</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid ${selFk === "1" ? "#0e64df" : "#d6d6d6"};background:${selFk === "1" ? "#f2f9ff" : "#ffffff"};display:flex;justify-content:space-between;align-items:center;"><div><small style="font-size:11px;color:#575757;">Faskes Tingkat Pertama</small><div style="font-size:12px;font-weight:700;">${fk1}</div></div><a href="#detail" style="font-size:12px;font-weight:700;color:#0e64df;text-decoration:none;">Detail</a></div>
+    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid ${selFk === "2" ? "#0e64df" : "#d6d6d6"};background:${selFk === "2" ? "#f2f9ff" : "#ffffff"};display:flex;justify-content:space-between;align-items:center;"><div><small style="font-size:11px;color:#575757;">Faskes Gigi</small><div style="font-size:12px;font-weight:700;">${fk2}</div></div><a href="#detail" style="font-size:12px;font-weight:700;color:#0e64df;text-decoration:none;">Detail</a></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div style="padding:10px;border-radius:10px;border:1.5px solid ${selDay === "1" ? "#0e64df" : "#d6d6d6"};background:${selDay === "1" ? "#f2f9ff" : "#ffffff"};"><small style="font-size:11px;color:#575757;">Hari ini</small><div style="font-size:12px;font-weight:700;">20 Jun 2026</div></div>
+    <div style="padding:10px;border-radius:10px;border:1.5px solid ${selDay === "2" ? "#0e64df" : "#d6d6d6"};background:${selDay === "2" ? "#f2f9ff" : "#ffffff"};"><small style="font-size:11px;color:#575757;">Besok</small><div style="font-size:12px;font-weight:700;">21 Jun 2026</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+    <div><strong>Peserta:</strong> ${patient}</div>
+    <div><strong>Poli Tujuan:</strong> ${poli}</div>
+    <div><strong>Tenaga Medis:</strong> ${doctor}</div>
+  </div>
+  <button type="submit" style="width:100%;height:44px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${cta}</button>
+</form>`;
+    }
+
+    case "MjknMultiQueueSheet": {
+      const title = escHtml(p.title || "Anda memiliki 2 antrean terdaftar");
+      const subtitle = escHtml(p.subtitle || "Pilih antrean yang ingin dilihat.");
+      const sel = String(p.selected || "1");
+      const items = [
+        { id: "1", name: escHtml(p.item1Name || "Budiarto Ramdhani (Anda)"), meta: escHtml(p.item1Meta || "RS Fatmawati · Rujukan FKRTL") },
+        { id: "2", name: escHtml(p.item2Name || "Karlina Maheira"), meta: escHtml(p.item2Meta || "Klinik Medika · FKTP") },
+      ];
+      return `<section class="mjkn-native mjkn-multiqueue-sheet" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:20px 20px 14px 14px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto;"></div>
+  <header><h3 style="margin:0;font-size:15px;font-weight:700;color:#090a0a;">${title}</h3><p style="margin:4px 0 0;font-size:12px;color:#575757;">${subtitle}</p></header>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+${items.map((q) => `    <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1.5px solid ${sel === q.id ? "#0e64df" : "#d6d6d6"};background:${sel === q.id ? "#f2f9ff" : "#ffffff"};"><input type="radio" name="mjkn_queue"${sel === q.id ? " checked" : ""} /><span><strong style="display:block;font-size:12.5px;color:#090a0a;">${q.name}</strong><small style="font-size:11px;color:#575757;">${q.meta}</small></span></label>`).join("\n")}
+  </div>
+  <button type="button" style="width:100%;height:44px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${escHtml(p.primaryLabel || "Lihat tiket antrean")}</button>
+  <button type="button" style="width:100%;height:40px;border:1px solid #d6d6d6;border-radius:12px;background:#ffffff;color:#575757;font-size:12.5px;font-weight:700;cursor:pointer;">${escHtml(p.cancelLabel || "Batal")}</button>
+</section>`;
+    }
+
+    case "MjknVisitReminderSheet": {
+      const title = escHtml(p.title || "Pengingat Jadwal Kunjungan");
+      const desc = escHtml(p.description || "Anda memiliki jadwal pemeriksaan yang sudah terdaftar. Periksa kembali informasi berikut sebelum berkunjung.");
+      const patient = escHtml(p.patientName || "Budiarto Ramdhani");
+      const faskes = escHtml(p.faskesName || "Klinik Medika Meruya");
+      const dt = escHtml(p.scheduleDateTime || "05 Nov 2026 10:00 WIB");
+      const cta = escHtml(p.ctaLabel || "Cek tiket antrean");
+      return `<section class="mjkn-native mjkn-reminder-sheet" style="background:#ffffff;border:1px solid #d6d6d6;border-radius:20px 20px 14px 14px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto;"></div>
+  <header><h3 style="margin:0;font-size:15px;font-weight:700;color:#090a0a;">${title}</h3><p style="margin:4px 0 0;font-size:12px;color:#575757;line-height:1.5;">${desc}</p></header>
+  <dl style="margin:0;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;font-size:12px;">
+    <div style="display:flex;justify-content:space-between;"><dt style="color:#575757;">Nama</dt><dd style="margin:0;font-weight:700;color:#090a0a;">${patient}</dd></div>
+    <div style="display:flex;justify-content:space-between;"><dt style="color:#575757;">Faskes</dt><dd style="margin:0;font-weight:700;color:#090a0a;">${faskes}</dd></div>
+    <div style="display:flex;justify-content:space-between;"><dt style="color:#575757;">Tanggal &amp; Waktu</dt><dd style="margin:0;font-weight:700;color:#0e64df;">${dt}</dd></div>
+  </dl>
+  <button type="button" style="width:100%;height:44px;border:none;border-radius:12px;background:#0e64df;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">${cta}</button>
+</section>`;
+    }
+
+    case "MjknFamilyBillingCard": {
+      const pageTitle = escHtml(p.pageTitle || "Info Iuran");
+      const total = escHtml(p.totalAmount || "Rp 300.000");
+      const period = escHtml(p.period || "Juni 2026");
+      const dueNote = escHtml(p.dueNote || "Bayar sebelum tanggal 10 setiap bulannya.");
+      const members = [
+        { name: escHtml(p.member1Name || "Budiarto Ramdhani"), paid: true, bill: "Lunas" },
+        { name: escHtml(p.member2Name || "Agustian Radian"), paid: false, bill: escHtml(p.member2Bill || "Rp 300.000") },
+        { name: escHtml(p.member3Name || "Karlina Maheira"), paid: true, bill: "Lunas" },
+      ];
+      return `<section class="mjkn-native mjkn-family-billing" style="background:#f8fafc;border:1px solid #d6d6d6;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;"><h3 style="margin:0;font-size:15px;font-weight:700;">${pageTitle}</h3><span style="padding:3px 10px;border-radius:999px;background:#f2f9ff;color:#0e64df;font-size:11px;font-weight:700;">${period}</span></div>
+  <div style="background:#ffffff;border:1px solid #d6d6d6;border-radius:14px;padding:14px;">
+    <small style="font-size:11px;color:#575757;">Total tagihan</small>
+    <div style="font-size:20px;font-weight:800;color:#090a0a;">${total}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;background:#f2f9ff;border-radius:10px;padding:10px;margin:10px 0;">
+      <div><small style="font-size:10px;color:#575757;">Jumlah peserta</small><div style="font-size:14px;font-weight:800;color:#003366;">${escHtml(p.memberCount || "3")}</div></div>
+      <div><small style="font-size:10px;color:#575757;">Sudah bayar</small><div style="font-size:14px;font-weight:800;color:#009736;">${escHtml(p.paidCount || "2")}</div></div>
+      <div><small style="font-size:10px;color:#575757;">Belum bayar</small><div style="font-size:14px;font-weight:800;color:#dc2626;">${escHtml(p.unpaidCount || "1")}</div></div>
+    </div>
+    <small style="font-size:11px;color:#575757;">${dueNote}</small>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+${members.map((m) => `    <article style="background:#ffffff;border:1px solid #d6d6d6;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;"><div><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:${m.paid ? "#e6f7ec" : "#fee2e2"};color:${m.paid ? "#009736" : "#dc2626"};">${m.paid ? "Sudah bayar" : "Belum bayar"}</span><div style="font-size:12.5px;font-weight:700;margin-top:3px;">${m.name}</div></div><strong style="font-size:12.5px;color:${m.paid ? "#009736" : "#dc2626"};">${m.bill}</strong></article>`).join("\n")}
+  </div>
+</section>`;
+    }
+
     case "MjknBottomNav": {
       const active = String(p.activeTab || "1");
       return `<nav class="mjkn-bnav" aria-label="Navigasi Bawah Mobile JKN">\n  <div class="mjkn-bnav__item${active === "1" ? " mjkn-bnav__item--active" : ""}"><span>🏠</span><small>${escHtml(p.tab1 || "Beranda")}</small></div>\n  <div class="mjkn-bnav__item${active === "2" ? " mjkn-bnav__item--active" : ""}"><span>⊞</span><small>${escHtml(p.tab2 || "Layanan")}</small></div>\n  <div class="mjkn-bnav__fab"><span>💳</span></div>\n  <div class="mjkn-bnav__item${active === "3" ? " mjkn-bnav__item--active" : ""}"><span>🔔</span><small>${escHtml(p.tab3 || "Notifikasi")}</small></div>\n  <div class="mjkn-bnav__item${active === "4" ? " mjkn-bnav__item--active" : ""}"><span>👤</span><small>${escHtml(p.tab4 || "Profil")}</small></div>\n</nav>`;
@@ -1336,6 +1754,814 @@ Container(
   tagline: '${tagline}',
   durationMs: ${durationMs},
   onComplete: () {},
+)`;
+    }
+
+    case "MjknPermissionCard": {
+      const title = escDart(p.title || "Izin Akses");
+      const subtitle = escDart(
+        p.subtitle ||
+          "Untuk memastikan pengalaman penggunaan yang optimal, izinkan beberapa akses berikut:"
+      );
+      const ctaLabel = escDart(p.ctaLabel || "Selanjutnya");
+      const perms = [
+        { name: "Kamera", icon: "Icons.camera_alt_outlined", allowed: Boolean(p.cameraAllowed) },
+        { name: "Lokasi", icon: "Icons.location_on_outlined", allowed: Boolean(p.locationAllowed) },
+        { name: "Notifikasi", icon: "Icons.notifications_none_rounded", allowed: Boolean(p.notifAllowed) },
+        { name: "Media Penyimpanan", icon: "Icons.folder_open_outlined", allowed: Boolean(p.storageAllowed) },
+      ];
+      const permWidgets = perms
+        .map(
+          (item) => `        ListTile(
+          dense: true,
+          leading: CircleAvatar(
+            backgroundColor: MjknTokens.surfaceBg,
+            child: Icon(${item.icon}, size: 18, color: MjknTokens.brandBlue),
+          ),
+          title: const Text('${item.name}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+          subtitle: Text(
+            '${item.allowed ? "Diizinkan" : "Tidak diizinkan"}',
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: ${item.allowed ? "MjknTokens.brandGreen" : "MjknTokens.textSecondary"}),
+          ),
+          trailing: OutlinedButton(
+            onPressed: () {},
+            style: OutlinedButton.styleFrom(minimumSize: const Size(56, 32), padding: const EdgeInsets.symmetric(horizontal: 10)),
+            child: const Text('Ubah', style: TextStyle(fontSize: 11)),
+          ),
+        ),`
+        )
+        .join("\n");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${title}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 4),
+      const Text('${subtitle}', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 12),
+      Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: MjknTokens.borderNeutral),
+        ),
+        child: Column(
+          children: [
+${permWidgets}
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: MjknTokens.surfaceBg,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Text(
+          'Lainnya · Perlindungan Privasi: Izin dapat diubah kapan saja melalui pengaturan perangkat Anda.',
+          style: TextStyle(fontSize: 11, color: MjknTokens.navyBpjs),
+        ),
+      ),
+      const SizedBox(height: 14),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: MjknTokens.brandBlue,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+          child: const Text('${ctaLabel}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknOnboardingSlide": {
+      const step = Number(p.stepIndex) || 1;
+      const title = escDart(p.title || "Atur Tampilan Sesuai Kenyamanan Anda");
+      const body = escDart(
+        p.body ||
+          "Sesuaikan ukuran tulisan dan tampilan menu utama agar layanan JKN lebih mudah dibaca setiap hari."
+      );
+      const scaleLabel = escDart(p.fontScaleLabel || "Normal (100%)");
+      const ctaLabel = escDart(p.ctaLabel || "Lanjutkan");
+      return `Container(
+  padding: const EdgeInsets.all(18),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(20),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(color: MjknTokens.surfaceBg, borderRadius: BorderRadius.circular(99)),
+            child: const Text('Langkah ${step}/4', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: MjknTokens.brandBlue)),
+          ),
+          TextButton(onPressed: () {}, child: const Text('Lewati')),
+        ],
+      ),
+      const SizedBox(height: 10),
+      Container(
+        height: 124,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(colors: [MjknTokens.brandBlue, MjknTokens.brandGreen]),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: const [
+            Text('Aa', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: Colors.white)),
+            SizedBox(height: 4),
+            Text('Skala Tulisan: ${scaleLabel}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white)),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      const Text('${title}', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 6),
+      const Text('${body}', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 14),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(4, (i) => Container(
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          height: 8,
+          width: i + 1 == ${step} ? 22 : 8,
+          decoration: BoxDecoration(
+            color: i + 1 == ${step} ? MjknTokens.brandBlue : MjknTokens.borderNeutral,
+            borderRadius: BorderRadius.circular(99),
+          ),
+        )),
+      ),
+      const SizedBox(height: 14),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${ctaLabel}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknAuthWelcome": {
+      const title = escDart(p.title || "Selamat Datang Kembali");
+      const subtitle = escDart(
+        p.subtitle ||
+          "Masuk ke akun Mobile JKN untuk mengakses kartu digital, antrean faskes, dan layanan kesehatan Anda."
+      );
+      const primaryLabel = escDart(p.primaryLabel || "Masuk dengan akun");
+      const biometricLabel = escDart(p.biometricLabel || "Masuk dengan biometrik");
+      const registerPrompt = escDart(p.registerPrompt || "Belum punya akun?");
+      const registerLabel = escDart(p.registerLabel || "Daftar sekarang");
+      return `Container(
+  padding: const EdgeInsets.all(20),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(20),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    children: [
+      Container(
+        width: 58,
+        height: 58,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(colors: [MjknTokens.brandBlue, MjknTokens.brandGreen]),
+        ),
+        child: const Text('JKN', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white)),
+      ),
+      const SizedBox(height: 14),
+      const Text('${title}', textAlign: TextAlign.center, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 6),
+      const Text('${subtitle}', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 16),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${primaryLabel}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+      const SizedBox(height: 10),
+      const Text('atau', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 10),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: OutlinedButton.icon(
+          onPressed: () {},
+          icon: const Icon(Icons.fingerprint_rounded, color: MjknTokens.brandBlue),
+          label: const Text('${biometricLabel}', style: TextStyle(fontWeight: FontWeight.w700, color: MjknTokens.brandBlue)),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text('${registerPrompt} ', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+          GestureDetector(
+            onTap: () {},
+            child: const Text('${registerLabel}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: MjknTokens.brandBlue)),
+          ),
+        ],
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknMenuCustomizer": {
+      const title = escDart(p.title || "Atur Menu Pilihanmu");
+      const helperText = escDart(
+        p.helperText || "Pilih hingga 6 layanan favorit untuk tampil di Beranda Mobile JKN Anda."
+      );
+      const saveLabel = escDart(p.saveLabel || "Simpan");
+      const slots = [
+        escDart(p.slot1 || "Info Program JKN"),
+        escDart(p.slot2 || "Info Lokasi Faskes"),
+        escDart(p.slot3 || "Pendaftaran Pelayanan"),
+        escDart(p.slot4 || "Telehealth"),
+        escDart(p.slot5 || "Skrining Kesehatan"),
+        escDart(p.slot6 || "Info Riwayat Pelayanan"),
+      ];
+      const slotChips = slots
+        .map(
+          (s) => `          Chip(
+            label: const Text('${s}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+            deleteIcon: const Icon(Icons.remove_circle, size: 16, color: MjknTokens.dangerRed),
+            onDeleted: () {},
+          ),`
+        )
+        .join("\n");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: const BorderRadius.vertical(top: Radius.circular(20), bottom: Radius.circular(14)),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Center(
+        child: Container(
+          width: 40,
+          height: 4,
+          decoration: BoxDecoration(color: MjknTokens.borderNeutral, borderRadius: BorderRadius.circular(99)),
+        ),
+      ),
+      const SizedBox(height: 12),
+      const Text('${title}', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 4),
+      const Text('${helperText}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+${slotChips}
+        ],
+      ),
+      const SizedBox(height: 12),
+      TextField(
+        decoration: InputDecoration(
+          hintText: 'Cari layanan Mobile JKN...',
+          prefixIcon: const Icon(Icons.search_rounded, size: 18),
+          isDense: true,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      ),
+      const SizedBox(height: 12),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${saveLabel}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknNewsFeed": {
+      const sectionTitle = escDart(p.sectionTitle || "Terbaru di Berita dan Artikel");
+      const seeAllLabel = escDart(p.seeAllLabel || "Lihat semua");
+      const backToTopLabel = escDart(p.backToTopLabel || "Kembali ke atas");
+      const items = [
+        { title: escDart(p.news1Title || "Optimalisasi Layanan Digital JKN untuk Akses Kesehatan Merata"), meta: escDart(p.news1Meta || "Nasional · 14 May 2026") },
+        { title: escDart(p.news2Title || "Tips Menjaga Kesehatan Jantung di Usia Produktif dan Lansia"), meta: escDart(p.news2Meta || "Artikel Kesehatan · 14 May 2026") },
+        { title: escDart(p.news3Title || "Antrean Online Faskes Kini Lebih Cepat via Mobile JKN"), meta: escDart(p.news3Meta || "Layanan · 14 May 2026") },
+        { title: escDart(p.news4Title || "Pentingnya Skrining Riwayat Kesehatan Rutin Setahun Sekali"), meta: escDart(p.news4Meta || "Preventif · 14 May 2026") },
+      ];
+      const newsWidgets = items
+        .map(
+          (n) => `      Card(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: MjknTokens.borderNeutral),
+        ),
+        child: const ListTile(
+          leading: CircleAvatar(
+            backgroundColor: MjknTokens.surfaceBg,
+            child: Icon(Icons.article_outlined, color: MjknTokens.brandBlue),
+          ),
+          title: Text('${n.title}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+          subtitle: Text('${n.meta}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+        ),
+      ),`
+        )
+        .join("\n");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: MjknTokens.surfaceBg,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Expanded(
+            child: Text('${sectionTitle}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+          ),
+          TextButton(onPressed: () {}, child: const Text('${seeAllLabel}')),
+        ],
+      ),
+${newsWidgets}
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        onPressed: () {},
+        icon: const Icon(Icons.arrow_upward_rounded, size: 16),
+        label: const Text('${backToTopLabel}'),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknCaptchaField": {
+      const label = escDart(p.label || "Captcha");
+      const code = escDart(p.captchaCode || "5C2QJ");
+      const ph = escDart(p.placeholder || "Masukkan kode verifikasi");
+      return `Container(
+  padding: const EdgeInsets.all(14),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${label}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          Expanded(
+            child: Container(
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: MjknTokens.surfaceBg,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: MjknTokens.brandBlue.withValues(alpha: 0.3)),
+              ),
+              child: const Text(
+                '${code}',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 6, fontStyle: FontStyle.italic, color: MjknTokens.navyBpjs),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          IconButton.outlined(onPressed: () {}, icon: const Icon(Icons.refresh_rounded, color: MjknTokens.brandBlue)),
+        ],
+      ),
+      const SizedBox(height: 8),
+      TextField(
+        decoration: InputDecoration(
+          hintText: '${ph}',
+          isDense: true,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknSecurityWatermark": {
+      const name = escDart(p.memberName || "Budiarto Ramdhani");
+      const cardNo = escDart(p.cardNumber || "0001234567890");
+      const ts = escDart(p.timestamp || "25-05-2026 21:42:41");
+      const isPaid = p.status !== "belum-bayar";
+      const saldo = escDart(p.saldoText || "Rp 0");
+      const bill = escDart(p.billText || "Lunas");
+      return `ClipRRect(
+  borderRadius: BorderRadius.circular(16),
+  child: Stack(
+    children: [
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: MjknTokens.borderNeutral),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Chip(
+              label: const Text('${isPaid ? "Sudah bayar" : "Belum bayar"}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+              backgroundColor: ${isPaid ? "const Color(0xFFE6F7EC)" : "const Color(0xFFFEE2E2)"},
+            ),
+            const Text('${name}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+            const Text('${cardNo}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+            const Divider(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: const [
+                Text('Sisa saldo: ${saldo}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                Text('Tagihan: ${bill}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ],
+        ),
+      ),
+      Positioned.fill(
+        child: IgnorePointer(
+          child: Transform.rotate(
+            angle: -0.2,
+            child: Opacity(
+              opacity: 0.08,
+              child: Center(
+                child: const Text('${cardNo} ${ts}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknDateChoiceTile": {
+      const label = escDart(p.label || "Jadwal Kunjungan");
+      const sel = String(p.selected || "1");
+      const o1t = escDart(p.opt1Label || "Hari ini");
+      const o1d = escDart(p.opt1Date || "20 Jun 2026");
+      const o2t = escDart(p.opt2Label || "Besok");
+      const o2d = escDart(p.opt2Date || "21 Jun 2026");
+      return `Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const Text('${label}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+    const SizedBox(height: 8),
+    Row(
+      children: [
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: ${sel === "1" ? "MjknTokens.surfaceBg" : "Colors.white"},
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: ${sel === "1" ? "MjknTokens.brandBlue" : "MjknTokens.borderNeutral"}),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${o1t}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+                Text('${o1d}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: ${sel === "2" ? "MjknTokens.surfaceBg" : "Colors.white"},
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: ${sel === "2" ? "MjknTokens.brandBlue" : "MjknTokens.borderNeutral"}),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${o2t}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+                Text('${o2d}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  ],
+)`;
+    }
+
+    case "MjknSymptomChips": {
+      const label = escDart(p.label || "Keluhan");
+      const chips = [p.chip1, p.chip2, p.chip3, p.chip4, p.chip5, p.chip6].filter(Boolean).map((c) => escDart(c));
+      const picked = new Set(String(p.selectedCsv || "Demam,Batuk").split(",").map((s) => s.trim().toLowerCase()));
+      const chipWidgets = chips
+        .map(
+          (c) => `      FilterChip(
+        label: const Text('${c}'),
+        selected: ${picked.has(c.toLowerCase()) ? "true" : "false"},
+        onSelected: (_) {},
+      ),`
+        )
+        .join("\n");
+      return `Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const Text('${label} (Opsional)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+    const SizedBox(height: 8),
+    Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+${chipWidgets}
+      ],
+    ),
+  ],
+)`;
+    }
+
+    case "MjknLoginForm": {
+      const title = escDart(p.title || "Masuk Akun");
+      const subtitle = escDart(p.subtitle || "Silakan masuk untuk mengakses layanan JKN Anda.");
+      const captcha = escDart(p.captchaCode || "5C2QJ");
+      const submitLabel = escDart(p.submitLabel || "Masuk");
+      return `Container(
+  padding: const EdgeInsets.all(18),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${title}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 4),
+      const Text('${subtitle}', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 14),
+      const TextField(decoration: InputDecoration(labelText: 'NIK / No. JKN', border: OutlineInputBorder())),
+      const SizedBox(height: 10),
+      const TextField(obscureText: true, decoration: InputDecoration(labelText: 'Password', border: OutlineInputBorder())),
+      const SizedBox(height: 10),
+      Container(
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: MjknTokens.surfaceBg, borderRadius: BorderRadius.circular(10)),
+        child: const Text('Captcha: ${captcha}', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 3)),
+      ),
+      const SizedBox(height: 14),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${submitLabel}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknReferralCard": {
+      const pageTitle = escDart(p.pageTitle || "Rujukan Fasilitas Kesehatan");
+      const patient = escDart(p.patientName || "Budiarto Ramdhani");
+      const refNo = escDart(p.referralNo || "090101000825P000001.SRKDXXdPN...");
+      const hospital = escDart(p.hospitalName || "RSUD Kemayoran");
+      const specialty = escDart(p.specialtyName || "Penyakit Dalam");
+      const cta = escDart(p.ctaLabel || "Buat antrean");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${pageTitle}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: MjknTokens.textPrimary)),
+      const SizedBox(height: 8),
+      const Text('Peserta: ${patient}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+      const SizedBox(height: 4),
+      const Text('No. Rujukan: ${refNo}', style: TextStyle(fontSize: 11, color: MjknTokens.textSecondary)),
+      const Divider(height: 18),
+      const Text('${hospital} · ${specialty}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 12),
+      SizedBox(
+        width: double.infinity,
+        height: 44,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${cta}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknQueueBookingForm": {
+      const title = escDart(p.pageTitle || "Buat Antrean");
+      const badge = escDart(p.stepBadge || "1 dari 2");
+      const fk1 = escDart(p.faskes1Name || "Klinik Meruya Medika");
+      const poli = escDart(p.poliLabel || "Poli Umum");
+      const doctor = escDart(p.doctorLabel || "dr. Ratna Dewi");
+      const cta = escDart(p.ctaLabel || "Selanjutnya");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: const [
+          Text('${title}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+          Chip(label: Text('${badge}', style: TextStyle(fontSize: 11, color: MjknTokens.brandBlue))),
+        ],
+      ),
+      const SizedBox(height: 8),
+      const ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        title: Text('${fk1}', style: TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text('${poli} · ${doctor}'),
+      ),
+      const SizedBox(height: 12),
+      SizedBox(
+        width: double.infinity,
+        height: 48,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${cta}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknMultiQueueSheet": {
+      const title = escDart(p.title || "Anda memiliki 2 antrean terdaftar");
+      const subtitle = escDart(p.subtitle || "Pilih antrean yang ingin dilihat.");
+      const n1 = escDart(p.item1Name || "Budiarto Ramdhani (Anda)");
+      const m1 = escDart(p.item1Meta || "RS Fatmawati · Rujukan FKRTL");
+      const n2 = escDart(p.item2Name || "Karlina Maheira");
+      const m2 = escDart(p.item2Meta || "Klinik Medika · FKTP");
+      const cta = escDart(p.primaryLabel || "Lihat tiket antrean");
+      const cancel = escDart(p.cancelLabel || "Batal");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: const BorderRadius.vertical(top: Radius.circular(20), bottom: Radius.circular(14)),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${title}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      const Text('${subtitle}', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 10),
+      RadioListTile<int>(value: 1, groupValue: 1, onChanged: (_) {}, title: const Text('${n1}'), subtitle: const Text('${m1}')),
+      RadioListTile<int>(value: 2, groupValue: 1, onChanged: (_) {}, title: const Text('${n2}'), subtitle: const Text('${m2}')),
+      const SizedBox(height: 10),
+      SizedBox(
+        width: double.infinity,
+        height: 46,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${cta}'),
+        ),
+      ),
+      const SizedBox(height: 8),
+      SizedBox(
+        width: double.infinity,
+        height: 42,
+        child: OutlinedButton(onPressed: () {}, child: const Text('${cancel}')),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknVisitReminderSheet": {
+      const title = escDart(p.title || "Pengingat Jadwal Kunjungan");
+      const desc = escDart(p.description || "Anda memiliki jadwal pemeriksaan yang sudah terdaftar.");
+      const patient = escDart(p.patientName || "Budiarto Ramdhani");
+      const faskes = escDart(p.faskesName || "Klinik Medika Meruya");
+      const dt = escDart(p.scheduleDateTime || "05 Nov 2026 10:00 WIB");
+      const cta = escDart(p.ctaLabel || "Cek tiket antrean");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: const BorderRadius.vertical(top: Radius.circular(20), bottom: Radius.circular(14)),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('${title}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      const Text('${desc}', style: TextStyle(fontSize: 12, color: MjknTokens.textSecondary)),
+      const SizedBox(height: 12),
+      const Text('Nama: ${patient}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+      const Text('Faskes: ${faskes}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+      const Text('Jadwal: ${dt}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: MjknTokens.brandBlue)),
+      const SizedBox(height: 14),
+      SizedBox(
+        width: double.infinity,
+        height: 46,
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(backgroundColor: MjknTokens.brandBlue, foregroundColor: Colors.white),
+          child: const Text('${cta}', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ],
+  ),
+)`;
+    }
+
+    case "MjknFamilyBillingCard": {
+      const pageTitle = escDart(p.pageTitle || "Info Iuran");
+      const total = escDart(p.totalAmount || "Rp 300.000");
+      const period = escDart(p.period || "Juni 2026");
+      const m1 = escDart(p.member1Name || "Budiarto Ramdhani");
+      const m2 = escDart(p.member2Name || "Agustian Radian");
+      const m2Bill = escDart(p.member2Bill || "Rp 300.000");
+      const m3 = escDart(p.member3Name || "Karlina Maheira");
+      return `Container(
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: MjknTokens.surfaceBg,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: MjknTokens.borderNeutral),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: const [
+      Text('${pageTitle} · ${period}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      SizedBox(height: 6),
+      Text('Total tagihan: ${total}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+      Divider(height: 20),
+      ListTile(dense: true, title: Text('${m1}'), trailing: Text('Lunas', style: TextStyle(color: MjknTokens.brandGreen, fontWeight: FontWeight.w700))),
+      ListTile(dense: true, title: Text('${m2}'), trailing: Text('${m2Bill}', style: TextStyle(color: MjknTokens.dangerRed, fontWeight: FontWeight.w700))),
+      ListTile(dense: true, title: Text('${m3}'), trailing: Text('Lunas', style: TextStyle(color: MjknTokens.brandGreen, fontWeight: FontWeight.w700))),
+    ],
+  ),
 )`;
     }
 

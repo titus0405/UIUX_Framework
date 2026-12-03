@@ -75,6 +75,7 @@ export interface BpjsMobPersonaProps {
 
 const QUICK_ROUTES: { id: MjknRouteScreen; label: string }[] = [
   { id: "scenario-select", label: "Pemilih Skenario" },
+  { id: "permissions", label: "Izin Akses" },
   { id: "onboarding", label: "Onboarding" },
   { id: "login", label: "Login" },
   { id: "home", label: "Beranda" },
@@ -108,9 +109,7 @@ export function BpjsMobPersona({
     initialPersona.sim.defaultScenario
   );
   const [activeRoute, setActiveRoute] = useState<MjknRouteScreen>("home");
-  const [simLargeFont, setSimLargeFont] = useState<boolean>(
-    initialPersona.sim.defaultLargeFont
-  );
+  const [simLargeFont, setSimLargeFont] = useState<boolean>(false);
   const [contrastMode, setContrastMode] = useState<MjknContrastMode>(
     initialPersona.sim.defaultContrast
   );
@@ -120,6 +119,7 @@ export function BpjsMobPersona({
   );
   const [showLocalFlutterModal, setShowLocalFlutterModal] = useState(false);
   const [showWelcomeCodeModal, setShowWelcomeCodeModal] = useState(false);
+  const [guestMode, setGuestMode] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(defaultOpen || standalone);
   const [welcomeRunKey, setWelcomeRunKey] = useState<number>(0);
 
@@ -209,7 +209,6 @@ export function BpjsMobPersona({
     setSelectedPersonaId(personaId);
     const p = MOB_PERSONAS.find((item) => item.id === personaId);
     if (!p) return;
-    setSimLargeFont(p.sim.defaultLargeFont);
     setContrastMode(p.sim.defaultContrast);
     setScenarioId(p.sim.defaultScenario);
     const sc = MJKN_SCENARIOS.find((s) => s.id === p.sim.defaultScenario);
@@ -631,6 +630,23 @@ export function BpjsMobPersona({
                       />
                     </label>
 
+                    <label className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                      <div>
+                        <span className="text-xs font-bold text-slate-800 block">
+                          Mode Tamu / Pra-Login (Guest Beranda)
+                        </span>
+                        <span className="text-[11px] text-slate-500">
+                          Menampilkan state Beranda sebelum masuk akun sesuai Figma Personalisasi MJKN
+                        </span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={guestMode}
+                        onChange={(e) => setGuestMode(e.target.checked)}
+                        className="w-4 h-4 accent-[#0E64DF] cursor-pointer shrink-0 ml-2"
+                      />
+                    </label>
+
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
                         <Contrast size={14} className="text-[#003366]" />
@@ -753,6 +769,7 @@ export function BpjsMobPersona({
                           onRouteChange={setActiveRoute}
                           selectedServices={selectedServices}
                           onSelectedServicesChange={setSelectedServices}
+                          guestMode={guestMode}
                         />
                       </div>
 

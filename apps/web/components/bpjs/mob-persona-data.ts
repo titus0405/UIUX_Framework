@@ -208,7 +208,7 @@ export const MOB_PERSONAS: MobPersona[] = [
       steps: "3.240",
       heartRate: "76",
       defaultScenario: 3,
-      defaultLargeFont: true,
+      defaultLargeFont: false,
       defaultContrast: "high-contrast",
       familyQueues: [
         { name: "Slamet Raharjo (Anda)", detail: "RSUP Dr. Sardjito • Rujukan FKRTL", queueNumber: "A-23" },

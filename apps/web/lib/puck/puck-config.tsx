@@ -11,8 +11,10 @@ import {
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
+  Clock,
   Coins,
   CreditCard,
+  Eye,
   FileEdit,
   Flame,
   Footprints,
@@ -21,8 +23,11 @@ import {
   Home,
   Info,
   LayoutGrid,
+  MapPin,
   Receipt,
+  RefreshCw,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
   Ticket,
   User,
@@ -393,6 +398,152 @@ export type BpjsPuckProps = {
     contrastMode: "light" | "high-contrast" | "dark";
     largeFont: boolean;
   };
+  MjknPermissionCard: {
+    title: string;
+    subtitle: string;
+    cameraAllowed: boolean;
+    locationAllowed: boolean;
+    notifAllowed: boolean;
+    storageAllowed: boolean;
+    ctaLabel: string;
+  };
+  MjknOnboardingSlide: {
+    stepIndex: "1" | "2" | "3" | "4";
+    title: string;
+    body: string;
+    fontScaleLabel: "Normal (100%)" | "Besar (115%)" | "Ekstra Besar (130%)";
+    ctaLabel: string;
+  };
+  MjknAuthWelcome: {
+    title: string;
+    subtitle: string;
+    primaryLabel: string;
+    biometricLabel: string;
+    registerPrompt: string;
+    registerLabel: string;
+  };
+  MjknMenuCustomizer: {
+    title: string;
+    helperText: string;
+    activeCategory: "Semua (21)" | "Kesehatan (7)" | "Kepesertaan (3)" | "Iuran & Pembayaran (4)" | "Lainnya (7)";
+    slot1: string;
+    slot2: string;
+    slot3: string;
+    slot4: string;
+    slot5: string;
+    slot6: string;
+    saveLabel: string;
+  };
+  MjknNewsFeed: {
+    sectionTitle: string;
+    seeAllLabel: string;
+    news1Title: string;
+    news1Meta: string;
+    news2Title: string;
+    news2Meta: string;
+    news3Title: string;
+    news3Meta: string;
+    news4Title: string;
+    news4Meta: string;
+    backToTopLabel: string;
+  };
+  MjknCaptchaField: {
+    label: string;
+    captchaCode: string;
+    placeholder: string;
+    helperText: string;
+  };
+  MjknSecurityWatermark: {
+    memberName: string;
+    cardNumber: string;
+    timestamp: string;
+    status: "lunas" | "belum-bayar";
+    saldoText: string;
+    billText: string;
+  };
+  MjknDateChoiceTile: {
+    label: string;
+    opt1Label: string;
+    opt1Date: string;
+    opt2Label: string;
+    opt2Date: string;
+    selected: "1" | "2";
+  };
+  MjknSymptomChips: {
+    label: string;
+    optionalTag: string;
+    chip1: string;
+    chip2: string;
+    chip3: string;
+    chip4: string;
+    chip5: string;
+    chip6: string;
+    selectedCsv: string;
+  };
+  MjknLoginForm: {
+    title: string;
+    subtitle: string;
+    nikValue: string;
+    captchaCode: string;
+    rememberMe: boolean;
+    submitLabel: string;
+  };
+  MjknReferralCard: {
+    pageTitle: string;
+    patientName: string;
+    referralNo: string;
+    bookingCode: string;
+    queueNo: string;
+    visitPlan: string;
+    hospitalName: string;
+    specialtyName: string;
+    ctaLabel: string;
+  };
+  MjknQueueBookingForm: {
+    pageTitle: string;
+    stepBadge: string;
+    faskes1Name: string;
+    faskes2Name: string;
+    selectedFaskes: "1" | "2";
+    selectedDay: "1" | "2";
+    patientName: string;
+    poliLabel: string;
+    doctorLabel: string;
+    selectedSymptoms: string;
+    ctaLabel: string;
+  };
+  MjknMultiQueueSheet: {
+    title: string;
+    subtitle: string;
+    item1Name: string;
+    item1Meta: string;
+    item2Name: string;
+    item2Meta: string;
+    selected: "1" | "2";
+    primaryLabel: string;
+    cancelLabel: string;
+  };
+  MjknVisitReminderSheet: {
+    title: string;
+    description: string;
+    patientName: string;
+    faskesName: string;
+    scheduleDateTime: string;
+    ctaLabel: string;
+  };
+  MjknFamilyBillingCard: {
+    pageTitle: string;
+    totalAmount: string;
+    period: string;
+    memberCount: string;
+    paidCount: string;
+    unpaidCount: string;
+    dueNote: string;
+    member1Name: string;
+    member2Name: string;
+    member2Bill: string;
+    member3Name: string;
+  };
 
   // --- 6. AUDIT & MONITORING SMKI (ISO 27001) ---
   SmkiKpiStrip: {
@@ -626,16 +777,31 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ],
     },
     "mobpersona": {
-      title: "MobPersona • MJKN Personalisasi (DS 1.1 • 9 Komponen)",
+      title: "MobPersona • MJKN Personalisasi (DS 1.1 • 24 Komponen)",
       components: [
         "MjknWelcomeSplash",
+        "MjknPermissionCard",
+        "MjknOnboardingSlide",
+        "MjknAuthWelcome",
+        "MjknLoginForm",
         "MjknHeader",
         "MjknBanner",
         "MjknMenuGrid",
+        "MjknMenuCustomizer",
         "MjknMediaSection",
+        "MjknNewsFeed",
         "MjknHealthCard",
+        "MjknReferralCard",
+        "MjknQueueBookingForm",
         "MjknTicketCard",
+        "MjknMultiQueueSheet",
+        "MjknVisitReminderSheet",
         "MjknInvoiceCard",
+        "MjknFamilyBillingCard",
+        "MjknCaptchaField",
+        "MjknSecurityWatermark",
+        "MjknDateChoiceTile",
+        "MjknSymptomChips",
         "MjknBottomNav",
       ],
     },
@@ -3464,6 +3630,520 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
       ),
     },
 
+    MjknPermissionCard: {
+      label: "MJKN Izin Akses Perangkat",
+      fields: {
+        title: { type: "text", label: "Judul Layar" },
+        subtitle: { type: "text", label: "Subjudul" },
+        cameraAllowed: {
+          type: "radio",
+          label: "Izin Kamera",
+          options: [
+            { label: "Diizinkan", value: true },
+            { label: "Tidak diizinkan", value: false },
+          ],
+        },
+        locationAllowed: {
+          type: "radio",
+          label: "Izin Lokasi",
+          options: [
+            { label: "Diizinkan", value: true },
+            { label: "Tidak diizinkan", value: false },
+          ],
+        },
+        notifAllowed: {
+          type: "radio",
+          label: "Izin Notifikasi",
+          options: [
+            { label: "Diizinkan", value: true },
+            { label: "Tidak diizinkan", value: false },
+          ],
+        },
+        storageAllowed: {
+          type: "radio",
+          label: "Media Penyimpanan",
+          options: [
+            { label: "Diizinkan", value: true },
+            { label: "Tidak diizinkan", value: false },
+          ],
+        },
+        ctaLabel: { type: "text", label: "Label Tombol Utama" },
+      },
+      defaultProps: {
+        title: "Izin Akses",
+        subtitle: "Sebelum memulai, aktifkan fitur berikut di perangkat Anda.",
+        cameraAllowed: true,
+        locationAllowed: true,
+        notifAllowed: false,
+        storageAllowed: true,
+        ctaLabel: "Selanjutnya",
+      },
+      render: ({
+        title,
+        subtitle,
+        cameraAllowed,
+        locationAllowed,
+        notifAllowed,
+        storageAllowed,
+        ctaLabel,
+      }) => {
+        const rows = [
+          { label: "Kamera", allowed: Boolean(cameraAllowed) },
+          { label: "Lokasi", allowed: Boolean(locationAllowed) },
+          { label: "Notifikasi", allowed: Boolean(notifAllowed) },
+          { label: "Media Penyimpanan", allowed: Boolean(storageAllowed) },
+        ];
+        return (
+          <section className="mjkn-native bg-[#F2F9FF] rounded-[20px] border border-[#D6D6D6] p-4 space-y-3.5 text-[#090A0A]">
+            <div className="space-y-1">
+              <h3 className="text-[20px] font-semibold tracking-tight m-0 text-[#090A0A]">
+                {title}
+              </h3>
+              <p className="text-[12px] text-[#475569] m-0 leading-relaxed">{subtitle}</p>
+              <div className="text-[11px] text-[#737373] pt-0.5">
+                Mengapa izin ini diperlukan?{" "}
+                <span className="font-semibold text-[#0E64DF]">Lihat alasan</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              {rows.map((r) => (
+                <div
+                  key={r.label}
+                  className="p-3 rounded-[14px] bg-white border border-[#E2E8F0] flex items-center justify-between gap-2"
+                >
+                  <div className="space-y-0.5">
+                    <div className="text-[13px] font-semibold text-[#090A0A]">{r.label}</div>
+                    <span
+                      className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        r.allowed
+                          ? "bg-[#EAF8EE] text-[#009736]"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {r.allowed ? "Diizinkan" : "Tidak diizinkan"}
+                    </span>
+                  </div>
+                  <span className="px-3 py-1 rounded-lg border border-[#D6D6D6] text-[11px] font-semibold text-[#0E64DF] bg-white">
+                    Ubah
+                  </span>
+                </div>
+              ))}
+
+              <div className="p-3 rounded-[14px] bg-slate-50 border border-[#E2E8F0] space-y-1">
+                <div className="text-[12px] font-semibold text-[#090A0A]">Lainnya</div>
+                <p className="text-[11px] text-[#475569] m-0 leading-snug">
+                  Kami juga memeriksa aplikasi di perangkat Anda untuk mencegah ancaman berbahaya.
+                </p>
+                <span className="inline-block text-[11px] font-semibold text-[#0E64DF]">
+                  Lihat Kebijakan dan Privasi
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="w-full py-2.5 rounded-[10px] bg-[#0E64DF] text-white text-[13px] font-semibold"
+            >
+              {ctaLabel}
+            </button>
+          </section>
+        );
+      },
+    },
+
+    MjknOnboardingSlide: {
+      label: "MJKN Onboarding Slide (4 Slide + Skala Font)",
+      fields: {
+        stepIndex: {
+          type: "select",
+          label: "Slide Aktif",
+          options: [
+            { label: "Slide 1 — Layanan Kesehatan", value: "1" },
+            { label: "Slide 2 — Menu Pilihan Anda", value: "2" },
+            { label: "Slide 3 — Ukuran Tulisan Nyaman", value: "3" },
+            { label: "Slide 4 — Pantau Kesehatan Harian", value: "4" },
+          ],
+        },
+        title: { type: "text", label: "Judul Slide" },
+        body: { type: "textarea", label: "Deskripsi" },
+        fontScaleLabel: {
+          type: "select",
+          label: "Preview Ukuran Tulisan",
+          options: [
+            { label: "Normal (100%)", value: "Normal (100%)" },
+            { label: "Besar (115%)", value: "Besar (115%)" },
+            { label: "Ekstra Besar (130%)", value: "Ekstra Besar (130%)" },
+          ],
+        },
+        ctaLabel: { type: "text", label: "Label Tombol Lanjut" },
+      },
+      defaultProps: {
+        stepIndex: "3",
+        title: "Sesuaikan Tampilan Agar Lebih Nyaman",
+        body: "Anda dapat mengatur ukuran tulisan sesuai ukuran yang nyaman untuk Anda.",
+        fontScaleLabel: "Normal (100%)",
+        ctaLabel: "Selanjutnya",
+      },
+      render: ({ stepIndex, title, body, fontScaleLabel, ctaLabel }) => {
+        const activeIdx = Number(stepIndex || "1") - 1;
+        return (
+          <section className="mjkn-native bg-gradient-to-b from-[#F2F9FF] to-white rounded-[20px] border border-[#D6D6D6] p-5 flex flex-col justify-between gap-4 text-center">
+            <div className="flex items-center justify-between text-[11px] font-semibold">
+              <span className="px-2 py-0.5 rounded-full bg-white border border-[#CFE0F9] text-[#0E64DF]">
+                Langkah {stepIndex}/4
+              </span>
+              <span className="text-[#737373]">Lewati</span>
+            </div>
+
+            <div className="space-y-3 py-2">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0E64DF] to-[#009736] text-white flex items-center justify-center mx-auto shadow-md text-2xl font-black">
+                Aa
+              </div>
+              <h3 className="text-[17px] font-bold text-[#003366] m-0 leading-snug">{title}</h3>
+              <p className="text-[12px] text-[#475569] m-0 leading-relaxed">{body}</p>
+
+              <div className="p-2.5 rounded-xl bg-white border border-[#D6D6D6] flex items-center justify-between text-[11px]">
+                <span className="text-[#737373] font-medium">Skala Tulisan</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F3F8FF] text-[#0E64DF] font-bold border border-[#CFE0F9]">
+                  {fontScaleLabel}
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-center gap-1.5">
+                {[0, 1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === activeIdx ? "w-5 bg-[#0E64DF]" : "w-1.5 bg-[#D6D6D6]"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="w-full py-2.5 rounded-[10px] bg-[#0E64DF] text-white text-[13px] font-semibold"
+              >
+                {ctaLabel}
+              </button>
+            </div>
+          </section>
+        );
+      },
+    },
+
+    MjknAuthWelcome: {
+      label: "MJKN Selamat Datang Kembali (Akun / Biometrik)",
+      fields: {
+        title: { type: "text", label: "Judul Sambutan" },
+        subtitle: { type: "text", label: "Subjudul" },
+        primaryLabel: { type: "text", label: "Tombol Masuk Akun" },
+        biometricLabel: { type: "text", label: "Tombol Biometrik" },
+        registerPrompt: { type: "text", label: "Teks Belum Punya Akun" },
+        registerLabel: { type: "text", label: "Tautan Daftar" },
+      },
+      defaultProps: {
+        title: "Selamat Datang Kembali",
+        subtitle: "Silakan pilih metode masuk untuk mulai mengakses layanan Mobile JKN Anda.",
+        primaryLabel: "Masuk dengan akun",
+        biometricLabel: "Masuk dengan biometrik",
+        registerPrompt: "Belum punya akun?",
+        registerLabel: "Daftar sekarang",
+      },
+      render: ({
+        title,
+        subtitle,
+        primaryLabel,
+        biometricLabel,
+        registerPrompt,
+        registerLabel,
+      }) => (
+        <section className="mjkn-native bg-white rounded-[20px] border border-[#D6D6D6] p-5 space-y-4 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[#F2F9FF] border border-[#CFE0F9] p-2.5 flex items-center justify-center mx-auto">
+            <img
+              src="/BPJS_Kesehatan.svg"
+              alt="BPJS Kesehatan"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-[20px] font-semibold text-[#090A0A] m-0">{title}</h3>
+            <p className="text-[12px] text-[#475569] m-0 leading-relaxed">{subtitle}</p>
+          </div>
+
+          <div className="space-y-2.5 pt-1">
+            <button
+              type="button"
+              className="w-full py-2.5 rounded-[10px] bg-[#0E64DF] text-white text-[13px] font-semibold"
+            >
+              {primaryLabel}
+            </button>
+            <div className="flex items-center gap-2 text-[11px] text-[#737373]">
+              <span className="flex-1 h-px bg-[#E2E8F0]" />
+              <span>atau</span>
+              <span className="flex-1 h-px bg-[#E2E8F0]" />
+            </div>
+            <button
+              type="button"
+              className="w-full py-2.5 rounded-[10px] bg-white border border-[#0E64DF] text-[#0E64DF] text-[13px] font-semibold"
+            >
+              {biometricLabel}
+            </button>
+          </div>
+
+          <div className="text-[12px] text-[#475569] pt-1">
+            {registerPrompt}{" "}
+            <span className="font-semibold text-[#0E64DF]">{registerLabel}</span>
+          </div>
+        </section>
+      ),
+    },
+
+    MjknMenuCustomizer: {
+      label: "MJKN Atur Menu Pilihanmu (Bottom Sheet 21 Layanan)",
+      fields: {
+        title: { type: "text", label: "Judul Sheet" },
+        helperText: { type: "textarea", label: "Instruksi Pilihan (3–6 Layanan)" },
+        activeCategory: {
+          type: "select",
+          label: "Tab Kategori Aktif",
+          options: [
+            { label: "Semua (21)", value: "Semua (21)" },
+            { label: "Kesehatan (7)", value: "Kesehatan (7)" },
+            { label: "Kepesertaan (3)", value: "Kepesertaan (3)" },
+            { label: "Iuran & Pembayaran (4)", value: "Iuran & Pembayaran (4)" },
+            { label: "Lainnya (7)", value: "Lainnya (7)" },
+          ],
+        },
+        slot1: { type: "text", label: "Slot 1" },
+        slot2: { type: "text", label: "Slot 2" },
+        slot3: { type: "text", label: "Slot 3" },
+        slot4: { type: "text", label: "Slot 4" },
+        slot5: { type: "text", label: "Slot 5" },
+        slot6: { type: "text", label: "Slot 6" },
+        saveLabel: { type: "text", label: "Tombol Simpan" },
+      },
+      defaultProps: {
+        title: "Atur Menu Pilihanmu",
+        helperText:
+          "Hapus layanan terlebih dahulu sebelum menambahkan. Anda bisa menambahkan hingga 6 Layanan dan minimal 3 layanan.",
+        activeCategory: "Semua (21)",
+        slot1: "Antrean Faskes",
+        slot2: "Info Peserta",
+        slot3: "Info Iuran",
+        slot4: "Ubah Data Peserta",
+        slot5: "Penambahan Peserta",
+        slot6: "Telehealth",
+        saveLabel: "Simpan",
+      },
+      render: ({
+        title,
+        helperText,
+        activeCategory,
+        slot1,
+        slot2,
+        slot3,
+        slot4,
+        slot5,
+        slot6,
+        saveLabel,
+      }) => {
+        const slots = [slot1, slot2, slot3, slot4, slot5, slot6].filter(Boolean);
+        const cats = [
+          "Semua (21)",
+          "Kesehatan (7)",
+          "Kepesertaan (3)",
+          "Iuran & Pembayaran (4)",
+          "Lainnya (7)",
+        ];
+        const previewCatalog = [
+          {
+            name: "Pendaftaran Pelayanan (Antrean)",
+            desc: "Ambil nomor antrean di fasilitas kesehatan tanpa mengantre panjang.",
+            checked: true,
+          },
+          {
+            name: "Telehealth",
+            desc: "Konsultasi dengan dokter secara online kapan saja dan di mana saja.",
+            checked: true,
+          },
+          {
+            name: "Skrining Riwayat Kesehatan",
+            desc: "Ikuti Skrining Riwayat Kesehatan gratis untuk deteksi risiko dini.",
+            checked: false,
+          },
+        ];
+        return (
+          <section className="mjkn-native bg-white rounded-t-[24px] rounded-b-[16px] border border-[#D6D6D6] p-4 space-y-3 shadow-md text-[#090A0A]">
+            <div className="w-10 h-1 rounded-full bg-[#CBD5E1] mx-auto" />
+            <div className="flex items-center justify-between">
+              <h3 className="text-[15px] font-bold m-0 text-[#090A0A]">{title}</h3>
+              <span className="text-slate-400 text-sm font-bold">✕</span>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-[12px] font-bold text-[#090A0A]">Pengaturan Layanan Pilihan</div>
+              <p className="text-[11px] text-[#737373] m-0 leading-snug">{helperText}</p>
+              <div className="grid grid-cols-3 gap-2 pt-1">
+                {slots.map((name, idx) => (
+                  <div
+                    key={idx}
+                    className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col items-center text-center gap-1 relative"
+                  >
+                    <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#EA2E2B] text-white text-[10px] font-black flex items-center justify-center">
+                      −
+                    </span>
+                    <div className="w-8 h-8 rounded-lg bg-[#EAF2FF] text-[#0E64DF] flex items-center justify-center text-xs font-extrabold">
+                      {idx + 1}
+                    </div>
+                    <span className="text-[10px] font-semibold text-[#090A0A] line-clamp-2 leading-tight">
+                      {name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="h-1 bg-slate-100 -mx-4" />
+
+            <div className="space-y-2">
+              <div className="text-[12px] font-bold text-[#090A0A]">Pilih Layanan</div>
+              <div className="px-3 py-2 rounded-lg border border-[#D6D6D6] text-[11px] text-[#737373] bg-slate-50">
+                🔍 Cari layanan...
+              </div>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                {cats.map((c) => {
+                  const active = c === activeCategory;
+                  return (
+                    <span
+                      key={c}
+                      className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border whitespace-nowrap ${
+                        active
+                          ? "bg-[#F3F8FF] border-[#0E64DF] text-[#0E64DF]"
+                          : "bg-white border-[#D6D6D6] text-[#475569]"
+                      }`}
+                    >
+                      {c}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="divide-y divide-slate-100">
+                {previewCatalog.map((item) => (
+                  <div key={item.name} className="py-2 flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-semibold text-[#090A0A]">{item.name}</div>
+                      <div className="text-[10px] text-[#737373] line-clamp-1">{item.desc}</div>
+                    </div>
+                    <span
+                      className={`w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${
+                        item.checked
+                          ? "bg-[#0E64DF] border-[#0E64DF] text-white"
+                          : "border-[#94A3B8] text-transparent"
+                      }`}
+                    >
+                      ✓
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="w-full py-2.5 rounded-[10px] bg-[#0E64DF] text-white text-[13px] font-semibold"
+            >
+              {saveLabel}
+            </button>
+          </section>
+        );
+      },
+    },
+
+    MjknNewsFeed: {
+      label: "MJKN Terbaru di Berita & Artikel (+ Kembali ke Atas)",
+      fields: {
+        sectionTitle: { type: "text", label: "Judul Seksi" },
+        seeAllLabel: { type: "text", label: "Tautan Lihat Semua" },
+        news1Title: { type: "text", label: "Berita 1 — Judul" },
+        news1Meta: { type: "text", label: "Berita 1 — Kategori & Tanggal" },
+        news2Title: { type: "text", label: "Berita 2 — Judul" },
+        news2Meta: { type: "text", label: "Berita 2 — Kategori & Tanggal" },
+        news3Title: { type: "text", label: "Berita 3 — Judul" },
+        news3Meta: { type: "text", label: "Berita 3 — Kategori & Tanggal" },
+        news4Title: { type: "text", label: "Berita 4 — Judul" },
+        news4Meta: { type: "text", label: "Berita 4 — Kategori & Tanggal" },
+        backToTopLabel: { type: "text", label: "Tombol Kembali ke Atas" },
+      },
+      defaultProps: {
+        sectionTitle: "Terbaru di Berita dan Artikel",
+        seeAllLabel: "Lihat semua",
+        news1Title:
+          "BPJS Kesehatan Inisiasi Kolaborasi dengan Koperasi Kelurahan Merah Putih",
+        news1Meta: "Berita Nasional • 14 May 2026",
+        news2Title: "Jangan Tunggu Sakit, BPJS Kesehatan Imbau Jaga Keaktifan JKN",
+        news2Meta: "Berita Nasional • 14 May 2026",
+        news3Title:
+          "BPJS Kesehatan dan Pemkab Gorontalo Perkuat Sinergi Penyelenggaraan Program JKN",
+        news3Meta: "Berita Daerah • 14 May 2026",
+        news4Title: "BPJS Kesehatan Keliling Permudah Layanan JKN di CFD Kota Palu",
+        news4Meta: "Berita Daerah • 14 May 2026",
+        backToTopLabel: "Kembali ke atas",
+      },
+      render: ({
+        sectionTitle,
+        seeAllLabel,
+        news1Title,
+        news1Meta,
+        news2Title,
+        news2Meta,
+        news3Title,
+        news3Meta,
+        news4Title,
+        news4Meta,
+        backToTopLabel,
+      }) => {
+        const items = [
+          { title: news1Title, meta: news1Meta },
+          { title: news2Title, meta: news2Meta },
+          { title: news3Title, meta: news3Meta },
+          { title: news4Title, meta: news4Meta },
+        ].filter((n) => Boolean(n.title));
+        return (
+          <section className="mjkn-native space-y-2.5 w-full text-[#090A0A]">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[14px] font-bold text-[#090A0A] m-0">{sectionTitle}</h3>
+              <span className="text-[11px] font-semibold text-[#0E64DF]">{seeAllLabel}</span>
+            </div>
+
+            <div className="space-y-2">
+              {items.map((n, idx) => (
+                <article
+                  key={idx}
+                  className="p-3 rounded-[12px] bg-white border border-[#E2E8F0] space-y-1"
+                >
+                  <div className="text-[12.5px] font-bold text-[#090A0A] leading-snug">
+                    {n.title}
+                  </div>
+                  <div className="text-[11px] text-[#737373]">{n.meta}</div>
+                </article>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="w-full py-2.5 rounded-[10px] bg-white border border-[#D6D6D6] text-[#0E64DF] text-[13px] font-semibold"
+            >
+              {backToTopLabel}
+            </button>
+          </section>
+        );
+      },
+    },
+
     MjknBottomNav: {
       label: "MJKN AppBottomMenu (5 Slot + KIS FAB)",
       fields: {
@@ -3552,6 +4232,919 @@ export const bpjsPuckConfig: Config<BpjsPuckProps, BpjsRootProps> = {
               </span>
             </div>
           </nav>
+        );
+      },
+    },
+
+    MjknCaptchaField: {
+      label: "MJKN Atom: Captcha Input + Refresh (1:7473)",
+      fields: {
+        label: { type: "text", label: "Label Field" },
+        captchaCode: { type: "text", label: "Kode Captcha" },
+        placeholder: { type: "text", label: "Placeholder Input" },
+        helperText: { type: "text", label: "Teks Bantuan" },
+      },
+      defaultProps: {
+        label: "Captcha",
+        captchaCode: "5C2QJ",
+        placeholder: "Masukkan kode verifikasi",
+        helperText: "Ketik 5 karakter di atas untuk verifikasi keamanan akun JKN.",
+      },
+      render: ({ label, captchaCode, placeholder, helperText }) => (
+        <div className="bg-white border border-[#D6D6D6] rounded-[14px] p-3.5 space-y-2.5 w-full">
+          <label className="text-xs font-bold text-[#090A0A] block">{label}</label>
+          <div className="flex items-center gap-2">
+            <div
+              className="flex-1 h-11 rounded-[10px] border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] via-[#F8FAFC] to-[#ECFDF5] flex items-center justify-center relative overflow-hidden select-none"
+              aria-label={`Kode Captcha ${captchaCode}`}
+            >
+              <span className="font-mono text-lg font-black tracking-[0.35em] text-[#003366] italic skew-x-[-10deg]">
+                {captchaCode}
+              </span>
+              <span className="pointer-events-none absolute inset-x-3 h-[1.5px] bg-[#0E64DF]/30 rotate-[-6deg]" />
+            </div>
+            <button
+              type="button"
+              className="w-11 h-11 rounded-[10px] border border-[#D6D6D6] bg-white text-[#0E64DF] flex items-center justify-center shrink-0 hover:bg-[#F2F9FF]"
+              aria-label="Muat ulang captcha"
+            >
+              <RefreshCw size={16} />
+            </button>
+          </div>
+          <input
+            type="text"
+            readOnly
+            value={captchaCode}
+            placeholder={placeholder}
+            className="w-full h-10 px-3 rounded-[10px] border border-[#ADADAD] bg-white text-sm font-semibold tracking-wider text-[#090A0A]"
+          />
+          <p className="text-[11px] text-[#575757] m-0">{helperText}</p>
+        </div>
+      ),
+    },
+
+    MjknSecurityWatermark: {
+      label: "MJKN Atom: Security Watermark Card (22:17893)",
+      fields: {
+        memberName: { type: "text", label: "Nama Peserta" },
+        cardNumber: { type: "text", label: "Nomor Kartu JKN" },
+        timestamp: { type: "text", label: "Timestamp Watermark" },
+        status: {
+          type: "radio",
+          label: "Status Pembayaran",
+          options: [
+            { label: "Sudah bayar", value: "lunas" },
+            { label: "Belum bayar", value: "belum-bayar" },
+          ],
+        },
+        saldoText: { type: "text", label: "Sisa Saldo" },
+        billText: { type: "text", label: "Tagihan Bulan Ini" },
+      },
+      defaultProps: {
+        memberName: "Budiarto Ramdhani",
+        cardNumber: "0001234567890",
+        timestamp: "25-05-2026 21:42:41",
+        status: "lunas",
+        saldoText: "Rp 0",
+        billText: "Lunas",
+      },
+      render: ({ memberName, cardNumber, timestamp, status, saldoText, billText }) => {
+        const isPaid = status === "lunas";
+        const wmText = `${cardNumber} ${timestamp}`;
+        return (
+          <div className="relative overflow-hidden bg-white border border-[#D6D6D6] rounded-[16px] p-4 w-full">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex flex-col justify-between opacity-[0.08] -rotate-12 scale-125 text-[10px] font-mono font-bold text-[#003366] whitespace-nowrap"
+            >
+              {[0, 1, 2, 3, 4].map((row) => (
+                <div key={row} className="tracking-wider">
+                  {wmText} • {wmText}
+                </div>
+              ))}
+            </div>
+            <div className="relative z-10 space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span
+                    className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold mb-1 ${
+                      isPaid
+                        ? "bg-[#E6F7EC] text-[#009736]"
+                        : "bg-[#FEE2E2] text-[#DC2626]"
+                    }`}
+                  >
+                    {isPaid ? "Sudah bayar" : "Belum bayar"}
+                  </span>
+                  <div className="text-sm font-bold text-[#090A0A]">{memberName}</div>
+                  <div className="text-[11px] font-mono text-[#575757]">{cardNumber}</div>
+                </div>
+                <ShieldCheck size={18} className="text-[#0E64DF] shrink-0" />
+              </div>
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#F1F5F9]">
+                <div>
+                  <div className="text-[11px] text-[#575757]">Sisa saldo</div>
+                  <div className="text-xs font-bold text-[#090A0A]">{saldoText}</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-[11px] text-[#575757]">Tagihan bulan ini</div>
+                  <div
+                    className={`text-xs font-bold ${
+                      isPaid ? "text-[#009736]" : "text-[#DC2626]"
+                    }`}
+                  >
+                    {billText}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknDateChoiceTile: {
+      label: "MJKN Atom: Quick Date Tile Hari Ini/Besok (22:15680)",
+      fields: {
+        label: { type: "text", label: "Label Jadwal" },
+        opt1Label: { type: "text", label: "Opsi 1 Label" },
+        opt1Date: { type: "text", label: "Opsi 1 Tanggal" },
+        opt2Label: { type: "text", label: "Opsi 2 Label" },
+        opt2Date: { type: "text", label: "Opsi 2 Tanggal" },
+        selected: {
+          type: "radio",
+          label: "Pilihan Aktif",
+          options: [
+            { label: "Hari ini", value: "1" },
+            { label: "Besok", value: "2" },
+          ],
+        },
+      },
+      defaultProps: {
+        label: "Jadwal Kunjungan",
+        opt1Label: "Hari ini",
+        opt1Date: "20 Jun 2026",
+        opt2Label: "Besok",
+        opt2Date: "21 Jun 2026",
+        selected: "1",
+      },
+      render: ({ label, opt1Label, opt1Date, opt2Label, opt2Date, selected }) => {
+        const items = [
+          { id: "1", title: opt1Label, date: opt1Date },
+          { id: "2", title: opt2Label, date: opt2Date },
+        ];
+        return (
+          <div className="bg-white border border-[#D6D6D6] rounded-[14px] p-3.5 space-y-2 w-full">
+            <span className="text-xs font-bold text-[#090A0A] block">{label}</span>
+            <div className="grid grid-cols-2 gap-2.5">
+              {items.map((it) => {
+                const active = selected === it.id;
+                return (
+                  <div
+                    key={it.id}
+                    className={`rounded-[12px] p-3 border transition-colors ${
+                      active
+                        ? "border-[#0E64DF] bg-[#F2F9FF]"
+                        : "border-[#D6D6D6] bg-white"
+                    }`}
+                  >
+                    <div
+                      className={`text-[11px] font-medium ${
+                        active ? "text-[#0E64DF]" : "text-[#575757]"
+                      }`}
+                    >
+                      {it.title}
+                    </div>
+                    <div className="text-sm font-bold text-[#090A0A] mt-0.5 flex items-center justify-between">
+                      <span>{it.date}</span>
+                      <Calendar
+                        size={14}
+                        className={active ? "text-[#0E64DF]" : "text-[#94A3B8]"}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknSymptomChips: {
+      label: "MJKN Atom: Multi-Select Symptom Chips (22:15680)",
+      fields: {
+        label: { type: "text", label: "Label Keluhan" },
+        optionalTag: { type: "text", label: "Tag Opsional" },
+        chip1: { type: "text", label: "Chip 1" },
+        chip2: { type: "text", label: "Chip 2" },
+        chip3: { type: "text", label: "Chip 3" },
+        chip4: { type: "text", label: "Chip 4" },
+        chip5: { type: "text", label: "Chip 5" },
+        chip6: { type: "text", label: "Chip 6" },
+        selectedCsv: { type: "text", label: "Keluhan Terpilih (pisahkan koma)" },
+      },
+      defaultProps: {
+        label: "Keluhan",
+        optionalTag: "(Opsional)",
+        chip1: "Demam",
+        chip2: "Batuk",
+        chip3: "Pilek",
+        chip4: "Sakit Kepala",
+        chip5: "Nyeri/pegal",
+        chip6: "Mual/muntah",
+        selectedCsv: "Demam,Batuk",
+      },
+      render: ({
+        label,
+        optionalTag,
+        chip1,
+        chip2,
+        chip3,
+        chip4,
+        chip5,
+        chip6,
+        selectedCsv,
+      }) => {
+        const chips = [chip1, chip2, chip3, chip4, chip5, chip6].filter(Boolean);
+        const picked = new Set(
+          String(selectedCsv || "")
+            .split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter(Boolean)
+        );
+        return (
+          <div className="bg-white border border-[#D6D6D6] rounded-[14px] p-3.5 space-y-2.5 w-full">
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="font-bold text-[#090A0A]">{label}</span>
+              <span className="text-[#737373]">{optionalTag}</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {chips.map((c) => {
+                const isSelected = picked.has(c.trim().toLowerCase());
+                return (
+                  <span
+                    key={c}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                      isSelected
+                        ? "bg-[#F2F9FF] border-[#0E64DF] text-[#0E64DF]"
+                        : "bg-white border-[#D6D6D6] text-[#334155]"
+                    }`}
+                  >
+                    {isSelected && <CheckCircle2 size={13} />}
+                    {c}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        );
+      },
+    },
+
+    MjknLoginForm: {
+      label: "MJKN: Form Masuk Akun + Captcha (1:7473)",
+      fields: {
+        title: { type: "text", label: "Judul Layar" },
+        subtitle: { type: "text", label: "Subjudul" },
+        nikValue: { type: "text", label: "Contoh NIK / No. JKN" },
+        captchaCode: { type: "text", label: "Kode Captcha" },
+        rememberMe: {
+          type: "radio",
+          label: "Centang Ingat Saya",
+          options: [
+            { label: "Ya", value: true },
+            { label: "Tidak", value: false },
+          ],
+        },
+        submitLabel: { type: "text", label: "Teks Tombol Masuk" },
+      },
+      defaultProps: {
+        title: "Masuk Akun",
+        subtitle: "Silakan masuk untuk mengakses layanan JKN Anda.",
+        nikValue: "5308000505050002",
+        captchaCode: "5C2QJ",
+        rememberMe: true,
+        submitLabel: "Masuk",
+      },
+      render: ({ title, subtitle, nikValue, captchaCode, rememberMe, submitLabel }) => (
+        <section className="bg-white border border-[#D6D6D6] rounded-[18px] p-4 space-y-3.5 w-full">
+          <div>
+            <h3 className="text-lg font-extrabold text-[#090A0A] m-0">{title}</h3>
+            <p className="text-xs text-[#575757] mt-1 m-0">{subtitle}</p>
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-[#090A0A] block">NIK / No. JKN</label>
+            <input
+              type="text"
+              readOnly
+              value={nikValue}
+              className="w-full h-10 px-3 rounded-[10px] border border-[#ADADAD] text-xs font-mono text-[#090A0A]"
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-[#090A0A] block">Password</label>
+            <div className="relative">
+              <input
+                type="password"
+                readOnly
+                value="••••••••"
+                className="w-full h-10 px-3 pr-9 rounded-[10px] border border-[#ADADAD] text-xs text-[#090A0A]"
+              />
+              <Eye size={15} className="absolute right-3 top-2.5 text-[#737373]" />
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-xs">
+            <label className="inline-flex items-center gap-2 text-[#090A0A]">
+              <input type="checkbox" readOnly checked={Boolean(rememberMe)} className="accent-[#0E64DF]" />
+              <span>Ingat saya</span>
+            </label>
+            <span className="font-bold text-[#0E64DF]">Lupa password?</span>
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#090A0A] block">Captcha</label>
+            <div className="flex items-center gap-2">
+              <div className="flex-1 h-10 rounded-[10px] border border-[#BFDBFE] bg-[#F2F9FF] flex items-center justify-center font-mono text-base font-black tracking-[0.3em] text-[#003366] italic">
+                {captchaCode}
+              </div>
+              <button
+                type="button"
+                className="w-10 h-10 rounded-[10px] border border-[#D6D6D6] bg-white text-[#0E64DF] flex items-center justify-center"
+                aria-label="Refresh captcha"
+              >
+                <RefreshCw size={15} />
+              </button>
+            </div>
+            <input
+              type="text"
+              readOnly
+              value={captchaCode}
+              className="w-full h-10 px-3 rounded-[10px] border border-[#ADADAD] text-xs font-semibold tracking-wider text-[#090A0A]"
+            />
+          </div>
+          <button
+            type="button"
+            className="w-full h-11 rounded-[12px] bg-[#0E64DF] text-white text-sm font-bold"
+          >
+            {submitLabel}
+          </button>
+          <p className="text-[11px] text-center text-[#575757] m-0 leading-relaxed">
+            Dengan masuk ke akun, Anda telah menyetujui semua{" "}
+            <strong className="text-[#0E64DF]">Syarat Ketentuan dan Kebijakan</strong> kami
+          </p>
+        </section>
+      ),
+    },
+
+    MjknReferralCard: {
+      label: "MJKN: Rujukan Fasilitas Kesehatan (10:22747)",
+      fields: {
+        pageTitle: { type: "text", label: "Judul Halaman" },
+        patientName: { type: "text", label: "Peserta Rujukan" },
+        referralNo: { type: "text", label: "No. Rujukan" },
+        bookingCode: { type: "text", label: "Kode Booking" },
+        queueNo: { type: "text", label: "No. Antrean" },
+        visitPlan: { type: "text", label: "Rencana Kunjungan" },
+        hospitalName: { type: "text", label: "Fasilitas Kesehatan Tujuan" },
+        specialtyName: { type: "text", label: "Poli Spesialis" },
+        ctaLabel: { type: "text", label: "Label Tombol CTA" },
+      },
+      defaultProps: {
+        pageTitle: "Rujukan Fasilitas Kesehatan",
+        patientName: "Budiarto Ramdhani",
+        referralNo: "090101000825P000001.SRKDXXdPN...",
+        bookingCode: "Belum didapat",
+        queueNo: "Belum didapat",
+        visitPlan: "Belum dipilih",
+        hospitalName: "RSUD Kemayoran",
+        specialtyName: "Penyakit Dalam",
+        ctaLabel: "Buat antrean",
+      },
+      render: ({
+        pageTitle,
+        patientName,
+        referralNo,
+        bookingCode,
+        queueNo,
+        visitPlan,
+        hospitalName,
+        specialtyName,
+        ctaLabel,
+      }) => (
+        <section className="bg-white border border-[#D6D6D6] rounded-[18px] p-4 space-y-3.5 w-full">
+          <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-2.5">
+            <h3 className="text-sm font-bold text-[#090A0A] m-0">{pageTitle}</h3>
+            <span className="px-2 py-0.5 rounded-full bg-[#E6F7EC] text-[#009736] text-[10px] font-bold">
+              Rujukan Aktif
+            </span>
+          </div>
+          <div className="space-y-1">
+            <span className="text-[11px] font-semibold text-[#575757] block">Peserta Rujukan</span>
+            <div className="h-10 px-3 rounded-[10px] border border-[#D6D6D6] bg-[#F8FAFC] flex items-center justify-between text-xs font-semibold text-[#090A0A]">
+              <span>{patientName}</span>
+              <ChevronRight size={15} className="text-[#737373]" />
+            </div>
+          </div>
+          <div className="rounded-[14px] border border-[#D6D6D6] p-3.5 space-y-2.5 bg-[#FCFDFF]">
+            <div>
+              <div className="text-[11px] text-[#575757]">No. Rujukan</div>
+              <div className="text-xs font-bold font-mono text-[#090A0A] truncate">{referralNo}</div>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#F1F5F9]">
+              <div>
+                <div className="text-[11px] text-[#575757]">Kode Booking</div>
+                <div className="text-xs font-semibold text-[#090A0A]">{bookingCode}</div>
+              </div>
+              <div>
+                <div className="text-[11px] text-[#575757]">No. Antrean</div>
+                <div className="text-xs font-semibold text-[#090A0A]">{queueNo}</div>
+              </div>
+              <div className="col-span-2">
+                <div className="text-[11px] text-[#575757]">Rencana Kunjungan</div>
+                <div className="text-xs font-semibold text-[#090A0A]">{visitPlan}</div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-[#F1F5F9]">
+              <div>
+                <div className="text-[11px] text-[#575757]">Fasilitas Kesehatan</div>
+                <div className="text-xs font-bold text-[#090A0A] flex items-center gap-1">
+                  <Building2 size={13} className="text-[#0E64DF]" />
+                  {hospitalName}
+                </div>
+              </div>
+              <span className="text-xs font-bold text-[#0E64DF]">Detail</span>
+            </div>
+            <div className="pt-2 border-t border-[#F1F5F9]">
+              <div className="text-[11px] text-[#575757]">Rujukan Faskes Tingkat Pertama</div>
+              <div className="text-xs font-bold text-[#090A0A]">{specialtyName}</div>
+            </div>
+            <button
+              type="button"
+              className="w-full h-10 rounded-[10px] bg-[#0E64DF] text-white text-xs font-bold"
+            >
+              {ctaLabel}
+            </button>
+          </div>
+        </section>
+      ),
+    },
+
+    MjknQueueBookingForm: {
+      label: "MJKN: Form Buat Antrean 1 dari 2 (22:15680)",
+      fields: {
+        pageTitle: { type: "text", label: "Judul Halaman" },
+        stepBadge: { type: "text", label: "Badge Langkah" },
+        faskes1Name: { type: "text", label: "Faskes Tingkat Pertama" },
+        faskes2Name: { type: "text", label: "Faskes Gigi" },
+        selectedFaskes: {
+          type: "radio",
+          label: "Faskes Terpilih",
+          options: [
+            { label: "FKTP", value: "1" },
+            { label: "Faskes Gigi", value: "2" },
+          ],
+        },
+        selectedDay: {
+          type: "radio",
+          label: "Jadwal Kunjungan",
+          options: [
+            { label: "Hari ini (20 Jun 2026)", value: "1" },
+            { label: "Besok (21 Jun 2026)", value: "2" },
+          ],
+        },
+        patientName: { type: "text", label: "Peserta Pemeriksaan" },
+        poliLabel: { type: "text", label: "Poli Tujuan" },
+        doctorLabel: { type: "text", label: "Tenaga Medis" },
+        selectedSymptoms: { type: "text", label: "Keluhan Terpilih (koma)" },
+        ctaLabel: { type: "text", label: "Label Tombol Lanjut" },
+      },
+      defaultProps: {
+        pageTitle: "Buat Antrean",
+        stepBadge: "1 dari 2",
+        faskes1Name: "Klinik Meruya Medika",
+        faskes2Name: "Drg. Amanda Daria",
+        selectedFaskes: "1",
+        selectedDay: "1",
+        patientName: "Budiarto Ramdhani",
+        poliLabel: "Poli Umum",
+        doctorLabel: "dr. Ratna Dewi",
+        selectedSymptoms: "Demam,Batuk",
+        ctaLabel: "Selanjutnya",
+      },
+      render: ({
+        pageTitle,
+        stepBadge,
+        faskes1Name,
+        faskes2Name,
+        selectedFaskes,
+        selectedDay,
+        patientName,
+        poliLabel,
+        doctorLabel,
+        selectedSymptoms,
+        ctaLabel,
+      }) => {
+        const picked = new Set(
+          String(selectedSymptoms || "")
+            .split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter(Boolean)
+        );
+        const symptoms = ["Demam", "Batuk", "Pilek", "Sakit Kepala", "Nyeri/pegal", "Mual/muntah"];
+        return (
+          <section className="bg-white border border-[#D6D6D6] rounded-[18px] p-4 space-y-3.5 w-full">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-2.5">
+              <h3 className="text-sm font-bold text-[#090A0A] m-0">{pageTitle}</h3>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F2F9FF] text-[#0E64DF] text-[11px] font-bold">
+                {stepBadge}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-[11px] font-semibold text-[#575757] block">
+                Pilih fasilitas kesehatan.
+              </span>
+              {[
+                { id: "1", type: "Faskes Tingkat Pertama", name: faskes1Name },
+                { id: "2", type: "Faskes Gigi", name: faskes2Name },
+              ].map((fk) => {
+                const active = selectedFaskes === fk.id;
+                return (
+                  <div
+                    key={fk.id}
+                    className={`rounded-[12px] p-3 border flex items-center justify-between gap-2 ${
+                      active ? "border-[#0E64DF] bg-[#F2F9FF]" : "border-[#D6D6D6] bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                          active ? "border-[#0E64DF]" : "border-[#ADADAD]"
+                        }`}
+                      >
+                        {active && <span className="w-2 h-2 rounded-full bg-[#0E64DF]" />}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[11px] text-[#575757]">{fk.type}</div>
+                        <div className="text-xs font-bold text-[#090A0A] truncate">{fk.name}</div>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#0E64DF] shrink-0">Detail</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="text-xs font-semibold text-[#090A0A] block">Jadwal Kunjungan</span>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: "1", t: "Hari ini", d: "20 Jun 2026" },
+                  { id: "2", t: "Besok", d: "21 Jun 2026" },
+                ].map((day) => {
+                  const active = selectedDay === day.id;
+                  return (
+                    <div
+                      key={day.id}
+                      className={`rounded-[10px] p-2.5 border ${
+                        active ? "border-[#0E64DF] bg-[#F2F9FF]" : "border-[#D6D6D6] bg-white"
+                      }`}
+                    >
+                      <div className="text-[11px] text-[#575757]">{day.t}</div>
+                      <div className="text-xs font-bold text-[#090A0A]">{day.d}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              {[
+                { l: "Siapa yang membutuhkan pemeriksaan?", v: patientName },
+                { l: "Poli Tujuan", v: poliLabel },
+                { l: "Tenaga Medis", v: doctorLabel },
+              ].map((f) => (
+                <div key={f.l} className="space-y-1">
+                  <span className="text-[11px] font-semibold text-[#090A0A] block">{f.l}</span>
+                  <div className="h-9 px-3 rounded-[10px] border border-[#D6D6D6] bg-white flex items-center justify-between text-xs text-[#090A0A]">
+                    <span>{f.v}</span>
+                    <ChevronRight size={14} className="text-[#737373]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-xs">
+                <strong className="text-[#090A0A]">Keluhan</strong>{" "}
+                <span className="text-[#737373]">(Opsional)</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {symptoms.map((sym) => {
+                  const active = picked.has(sym.toLowerCase());
+                  return (
+                    <span
+                      key={sym}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                        active
+                          ? "bg-[#F2F9FF] border-[#0E64DF] text-[#0E64DF]"
+                          : "bg-white border-[#D6D6D6] text-[#334155]"
+                      }`}
+                    >
+                      {sym}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="w-full h-11 rounded-[12px] bg-[#0E64DF] text-white text-xs font-bold"
+            >
+              {ctaLabel}
+            </button>
+          </section>
+        );
+      },
+    },
+
+    MjknMultiQueueSheet: {
+      label: "MJKN: Bottom Sheet Multi-Antrean (22:10246)",
+      fields: {
+        title: { type: "text", label: "Judul Bottom Sheet" },
+        subtitle: { type: "text", label: "Subjudul" },
+        item1Name: { type: "text", label: "Peserta 1" },
+        item1Meta: { type: "text", label: "Faskes & Jenis 1" },
+        item2Name: { type: "text", label: "Peserta 2" },
+        item2Meta: { type: "text", label: "Faskes & Jenis 2" },
+        selected: {
+          type: "radio",
+          label: "Antrean Terpilih",
+          options: [
+            { label: "Antrean 1", value: "1" },
+            { label: "Antrean 2", value: "2" },
+          ],
+        },
+        primaryLabel: { type: "text", label: "Tombol Utama" },
+        cancelLabel: { type: "text", label: "Tombol Batal" },
+      },
+      defaultProps: {
+        title: "Anda memiliki 2 antrean terdaftar",
+        subtitle: "Pilih antrean yang ingin dilihat.",
+        item1Name: "Budiarto Ramdhani (Anda)",
+        item1Meta: "RS Fatmawati · Rujukan FKRTL",
+        item2Name: "Karlina Maheira",
+        item2Meta: "Klinik Medika · FKTP",
+        selected: "1",
+        primaryLabel: "Lihat tiket antrean",
+        cancelLabel: "Batal",
+      },
+      render: ({
+        title,
+        subtitle,
+        item1Name,
+        item1Meta,
+        item2Name,
+        item2Meta,
+        selected,
+        primaryLabel,
+        cancelLabel,
+      }) => (
+        <section className="bg-white border border-[#D6D6D6] rounded-t-[20px] rounded-b-[14px] p-4 space-y-3.5 w-full shadow-sm">
+          <div className="w-10 h-1 rounded-full bg-[#CBD5E1] mx-auto" />
+          <div>
+            <h3 className="text-sm font-bold text-[#090A0A] m-0">{title}</h3>
+            <p className="text-xs text-[#575757] mt-1 m-0">{subtitle}</p>
+          </div>
+          <div className="space-y-2">
+            {[
+              { id: "1", name: item1Name, meta: item1Meta },
+              { id: "2", name: item2Name, meta: item2Meta },
+            ].map((q) => {
+              const active = selected === q.id;
+              return (
+                <div
+                  key={q.id}
+                  className={`rounded-[12px] p-3 border flex items-center gap-3 ${
+                    active ? "border-[#0E64DF] bg-[#F2F9FF]" : "border-[#D6D6D6] bg-white"
+                  }`}
+                >
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      active ? "border-[#0E64DF]" : "border-[#ADADAD]"
+                    }`}
+                  >
+                    {active && <span className="w-2 h-2 rounded-full bg-[#0E64DF]" />}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-[#090A0A]">{q.name}</div>
+                    <div className="text-[11px] text-[#575757]">{q.meta}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="space-y-2 pt-1">
+            <button
+              type="button"
+              className="w-full h-11 rounded-[12px] bg-[#0E64DF] text-white text-xs font-bold"
+            >
+              {primaryLabel}
+            </button>
+            <button
+              type="button"
+              className="w-full h-10 rounded-[12px] border border-[#D6D6D6] bg-white text-[#575757] text-xs font-bold"
+            >
+              {cancelLabel}
+            </button>
+          </div>
+        </section>
+      ),
+    },
+
+    MjknVisitReminderSheet: {
+      label: "MJKN: Bottom Sheet Pengingat Kunjungan (25:19339)",
+      fields: {
+        title: { type: "text", label: "Judul Pengingat" },
+        description: { type: "textarea", label: "Deskripsi Pengingat" },
+        patientName: { type: "text", label: "Nama Peserta" },
+        faskesName: { type: "text", label: "Nama Faskes" },
+        scheduleDateTime: { type: "text", label: "Tanggal & Waktu Kunjungan" },
+        ctaLabel: { type: "text", label: "Label Tombol CTA" },
+      },
+      defaultProps: {
+        title: "Pengingat Jadwal Kunjungan",
+        description:
+          "Anda memiliki jadwal pemeriksaan yang sudah terdaftar. Periksa kembali informasi berikut sebelum berkunjung.",
+        patientName: "Budiarto Ramdhani",
+        faskesName: "Klinik Medika Meruya",
+        scheduleDateTime: "05 Nov 2026 10:00 WIB",
+        ctaLabel: "Cek tiket antrean",
+      },
+      render: ({ title, description, patientName, faskesName, scheduleDateTime, ctaLabel }) => (
+        <section className="bg-white border border-[#D6D6D6] rounded-t-[20px] rounded-b-[14px] p-4 space-y-3.5 w-full shadow-sm">
+          <div className="w-10 h-1 rounded-full bg-[#CBD5E1] mx-auto" />
+          <div className="flex items-start gap-2.5">
+            <span className="w-9 h-9 rounded-[10px] bg-[#F2F9FF] text-[#0E64DF] flex items-center justify-center shrink-0">
+              <Clock size={18} />
+            </span>
+            <div>
+              <h3 className="text-sm font-bold text-[#090A0A] m-0">{title}</h3>
+              <p className="text-xs text-[#575757] mt-1 m-0 leading-relaxed">{description}</p>
+            </div>
+          </div>
+          <div className="rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-2 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[#575757]">Nama</span>
+              <span className="font-bold text-[#090A0A]">{patientName}</span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[#575757]">Faskes</span>
+              <span className="font-bold text-[#090A0A] flex items-center gap-1">
+                <MapPin size={12} className="text-[#0E64DF]" />
+                {faskesName}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[#575757]">Tanggal & Waktu</span>
+              <span className="font-bold text-[#0E64DF]">{scheduleDateTime}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="w-full h-11 rounded-[12px] bg-[#0E64DF] text-white text-xs font-bold"
+          >
+            {ctaLabel}
+          </button>
+        </section>
+      ),
+    },
+
+    MjknFamilyBillingCard: {
+      label: "MJKN: Info Iuran Keluarga Multi-Peserta (22:17893)",
+      fields: {
+        pageTitle: { type: "text", label: "Judul Layar" },
+        totalAmount: { type: "text", label: "Total Tagihan" },
+        period: { type: "text", label: "Periode Tagihan" },
+        memberCount: { type: "text", label: "Jumlah Peserta" },
+        paidCount: { type: "text", label: "Sudah Bayar" },
+        unpaidCount: { type: "text", label: "Belum Bayar" },
+        dueNote: { type: "text", label: "Catatan Jatuh Tempo" },
+        member1Name: { type: "text", label: "Anggota 1 (Lunas)" },
+        member2Name: { type: "text", label: "Anggota 2 (Belum Bayar)" },
+        member2Bill: { type: "text", label: "Tagihan Anggota 2" },
+        member3Name: { type: "text", label: "Anggota 3 (Lunas)" },
+      },
+      defaultProps: {
+        pageTitle: "Info Iuran",
+        totalAmount: "Rp 300.000",
+        period: "Juni 2026",
+        memberCount: "3",
+        paidCount: "2",
+        unpaidCount: "1",
+        dueNote: "Bayar sebelum tanggal 10 setiap bulannya.",
+        member1Name: "Budiarto Ramdhani",
+        member2Name: "Agustian Radian",
+        member2Bill: "Rp 300.000",
+        member3Name: "Karlina Maheira",
+      },
+      render: ({
+        pageTitle,
+        totalAmount,
+        period,
+        memberCount,
+        paidCount,
+        unpaidCount,
+        dueNote,
+        member1Name,
+        member2Name,
+        member2Bill,
+        member3Name,
+      }) => {
+        const members = [
+          { name: member1Name, paid: true, saldo: "Rp 0", bill: "Lunas" },
+          { name: member2Name, paid: false, saldo: "Rp 50.000", bill: member2Bill },
+          { name: member3Name, paid: true, saldo: "Rp 0", bill: "Lunas" },
+        ];
+        return (
+          <section className="bg-[#F8FAFC] border border-[#D6D6D6] rounded-[18px] p-4 space-y-3.5 w-full">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#090A0A] m-0">{pageTitle}</h3>
+              <span className="text-[11px] font-bold text-[#0E64DF] bg-[#F2F9FF] px-2.5 py-0.5 rounded-full">
+                {period}
+              </span>
+            </div>
+
+            <div className="bg-white border border-[#D6D6D6] rounded-[14px] p-3.5 space-y-3">
+              <div>
+                <div className="text-[11px] text-[#575757]">Total tagihan</div>
+                <div className="text-xl font-extrabold text-[#090A0A]">{totalAmount}</div>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center bg-[#F2F9FF] rounded-[10px] p-2.5">
+                <div>
+                  <div className="text-[10px] text-[#575757]">Jumlah peserta</div>
+                  <div className="text-sm font-extrabold text-[#003366]">{memberCount}</div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-[#575757]">Sudah bayar</div>
+                  <div className="text-sm font-extrabold text-[#009736]">{paidCount}</div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-[#575757]">Belum bayar</div>
+                  <div className="text-sm font-extrabold text-[#DC2626]">{unpaidCount}</div>
+                </div>
+              </div>
+              <p className="text-[11px] text-[#575757] m-0">{dueNote}</p>
+            </div>
+
+            <div className="space-y-2">
+              <div>
+                <div className="text-xs font-bold text-[#090A0A]">Detail Peserta</div>
+                <div className="text-[11px] text-[#575757]">
+                  Berikut rincian status dan nominal tagihan tiap anggota.
+                </div>
+              </div>
+              {members.map((m) => (
+                <div
+                  key={m.name}
+                  className="relative overflow-hidden bg-white border border-[#D6D6D6] rounded-[12px] p-3"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute inset-0 opacity-[0.06] -rotate-12 text-[9px] font-mono font-bold text-[#003366] flex items-center justify-center whitespace-nowrap"
+                  >
+                    0001234567890 25-05-2026 21:42:41 • 0001234567890
+                  </div>
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div>
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold mb-0.5 ${
+                          m.paid
+                            ? "bg-[#E6F7EC] text-[#009736]"
+                            : "bg-[#FEE2E2] text-[#DC2626]"
+                        }`}
+                      >
+                        {m.paid ? "Sudah bayar" : "Belum bayar"}
+                      </span>
+                      <div className="text-xs font-bold text-[#090A0A]">{m.name}</div>
+                      <div className="text-[10px] font-mono text-[#575757]">0001234567890</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[10px] text-[#575757]">Tagihan bulan ini</div>
+                      <div
+                        className={`text-xs font-bold ${
+                          m.paid ? "text-[#009736]" : "text-[#DC2626]"
+                        }`}
+                      >
+                        {m.bill}
+                      </div>
+                      <div className="text-[10px] text-[#575757]">Sisa saldo: {m.saldo}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         );
       },
     },

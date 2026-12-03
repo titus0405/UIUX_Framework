@@ -137,6 +137,36 @@ export function getDefaultNodeSize(
         return { w: fullW, h: 112 };
       case "MjknWelcomeSplash":
         return { w: fullW, h: 560 };
+      case "MjknPermissionCard":
+        return { w: fullW, h: 460 };
+      case "MjknOnboardingSlide":
+        return { w: fullW, h: 360 };
+      case "MjknAuthWelcome":
+        return { w: fullW, h: 320 };
+      case "MjknMenuCustomizer":
+        return { w: fullW, h: 540 };
+      case "MjknNewsFeed":
+        return { w: fullW, h: 360 };
+      case "MjknCaptchaField":
+        return { w: fullW, h: 168 };
+      case "MjknSecurityWatermark":
+        return { w: fullW, h: 156 };
+      case "MjknDateChoiceTile":
+        return { w: fullW, h: 112 };
+      case "MjknSymptomChips":
+        return { w: fullW, h: 120 };
+      case "MjknLoginForm":
+        return { w: fullW, h: 452 };
+      case "MjknReferralCard":
+        return { w: fullW, h: 416 };
+      case "MjknQueueBookingForm":
+        return { w: fullW, h: 590 };
+      case "MjknMultiQueueSheet":
+        return { w: fullW, h: 332 };
+      case "MjknVisitReminderSheet":
+        return { w: fullW, h: 292 };
+      case "MjknFamilyBillingCard":
+        return { w: fullW, h: 512 };
       case "MjknBottomNav":
         return { w: fullW, h: 68 };
       default:
@@ -250,6 +280,36 @@ export function getDefaultNodeSize(
       return { w: Math.min(420, fullW), h: 116 };
     case "MjknWelcomeSplash":
       return { w: Math.min(390, fullW), h: 560 };
+    case "MjknPermissionCard":
+      return { w: Math.min(400, fullW), h: 480 };
+    case "MjknOnboardingSlide":
+      return { w: Math.min(400, fullW), h: 360 };
+    case "MjknAuthWelcome":
+      return { w: Math.min(400, fullW), h: 320 };
+    case "MjknMenuCustomizer":
+      return { w: Math.min(400, fullW), h: 560 };
+    case "MjknNewsFeed":
+      return { w: Math.min(420, fullW), h: 380 };
+    case "MjknCaptchaField":
+      return { w: Math.min(390, fullW), h: 172 };
+    case "MjknSecurityWatermark":
+      return { w: Math.min(400, fullW), h: 160 };
+    case "MjknDateChoiceTile":
+      return { w: Math.min(400, fullW), h: 116 };
+    case "MjknSymptomChips":
+      return { w: Math.min(400, fullW), h: 124 };
+    case "MjknLoginForm":
+      return { w: Math.min(400, fullW), h: 460 };
+    case "MjknReferralCard":
+      return { w: Math.min(400, fullW), h: 420 };
+    case "MjknQueueBookingForm":
+      return { w: Math.min(400, fullW), h: 600 };
+    case "MjknMultiQueueSheet":
+      return { w: Math.min(400, fullW), h: 340 };
+    case "MjknVisitReminderSheet":
+      return { w: Math.min(400, fullW), h: 300 };
+    case "MjknFamilyBillingCard":
+      return { w: Math.min(420, fullW), h: 520 };
     case "MjknBottomNav":
       return { w: Math.min(420, fullW), h: 72 };
     default:
